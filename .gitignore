@@ -71,3 +71,4 @@ tutorial-output/
 audio/
 .auth/
 docs/tutorials/video/
+.env*
