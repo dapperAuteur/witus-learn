@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ChosenMark } from "@/components/chosen-mark";
+import { filterChipClass } from "@/lib/filter-chip";
 import {
   CROSSROADS_BACKFILL_COMMAND,
   CROSSROADS_BACKFILL_URL,
@@ -251,7 +253,6 @@ export function TeacherCatalog({
     }
   }
 
-  const chip = "rounded-full border border-neutral-300 px-3 py-1 text-sm dark:border-neutral-700";
   const btn = "min-h-9 rounded-md border border-neutral-300 px-3 text-sm disabled:opacity-50 dark:border-neutral-700";
 
   return (
@@ -269,9 +270,10 @@ export function TeacherCatalog({
             key={s}
             type="button"
             onClick={() => setStatus(s)}
-            className={`${chip} ${status === s ? "font-semibold" : ""}`}
+            className={`${filterChipClass(status === s)} text-sm`}
             aria-pressed={status === s}
           >
+            {status === s ? <ChosenMark /> : null}
             {s === "all" ? "All" : s === "hold" ? "On hold" : s[0].toUpperCase() + s.slice(1)}
           </button>
         ))}
