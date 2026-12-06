@@ -166,6 +166,7 @@ export const TUTORIAL_SCRIPTS: TutorialScript[] = [
   placeholder("school-users-and-course-requests", "Your school's users and course requests"),
   placeholder("request-a-course", "Requesting a course from your school"),
   placeholder("account-settings", "Your account settings"),
+  placeholder("path-certificates-and-set-badges", "Path certificates and set badges"),
 ];
 
 export function tutorialScriptFor(helpSlug: string): TutorialScript | undefined {
