@@ -12,6 +12,8 @@ import { matchEntities } from "@/lib/entities";
 import { isVettingLocked } from "@/lib/vetting";
 import { coursePriceView } from "@/lib/sale-pricing";
 import { CourseCard } from "@/components/course-card";
+import { ChosenMark } from "@/components/chosen-mark";
+import { filterChipClass } from "@/lib/filter-chip";
 import { getUsernames } from "@/db/queries/authoring";
 import { coursePagePath } from "@/lib/course-href";
 
@@ -106,7 +108,10 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
     if (showEcosystem && product) ecosystemChip = { name: product.name, href: product.href };
   }
 
-  const chip = "rounded-full border border-neutral-300 px-3 py-1 hover:border-current dark:border-neutral-700";
+  // Which chip is the list showing right now? Exactly one is chosen: an archive view outranks a
+  // category, and no category means "All".
+  const allChosen = !sp.category && !archivedOnly;
+  const categoryChosen = (name: string) => sp.category === name && !archivedOnly;
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
       <div className="flex items-center justify-between">
@@ -139,14 +144,19 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
 
       {categories.length > 0 || hasArchived ? (
         <nav className="mb-6 flex flex-wrap gap-2 text-sm" aria-label="Categories">
-          <Link href="/courses" className={`${chip} ${!sp.category && !archivedOnly ? "font-semibold" : ""}`} aria-current={!sp.category && !archivedOnly ? "true" : undefined}>All</Link>
+          <Link href="/courses" className={filterChipClass(allChosen)} aria-current={allChosen ? "true" : undefined}>
+            {allChosen ? <ChosenMark /> : null}
+            All
+          </Link>
           {categories.map((c) => (
-            <Link key={c.id} href={`/courses?category=${encodeURIComponent(c.name)}`} className={`${chip} ${sp.category === c.name && !archivedOnly ? "font-semibold" : ""}`} aria-current={sp.category === c.name && !archivedOnly ? "true" : undefined}>
+            <Link key={c.id} href={`/courses?category=${encodeURIComponent(c.name)}`} className={filterChipClass(categoryChosen(c.name))} aria-current={categoryChosen(c.name) ? "true" : undefined}>
+              {categoryChosen(c.name) ? <ChosenMark /> : null}
               {c.name}
             </Link>
           ))}
           {hasArchived ? (
-            <Link href="/courses?archived=1" className={`${chip} ${archivedOnly ? "font-semibold" : ""}`} aria-current={archivedOnly ? "true" : undefined}>
+            <Link href="/courses?archived=1" className={filterChipClass(archivedOnly)} aria-current={archivedOnly ? "true" : undefined}>
+              {archivedOnly ? <ChosenMark /> : null}
               Archived editions
             </Link>
           ) : null}

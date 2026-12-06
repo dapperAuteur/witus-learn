@@ -13,6 +13,10 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "src/db/migrations/**",
     "content/**",
+    // Local planning notes (gitignored). BAM keeps drafts there, including stray .tsx and .js
+    // mockups that are not part of the app; linting them failed `pnpm lint` on this machine
+    // before any of the content guards after eslint could run. CI never sees the folder.
+    "plans/**",
   ]),
   {
     // Ecosystem copy, kept byte-for-byte identical to witus-online lib/analytics (its INTEGRATE.md

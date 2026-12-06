@@ -5,6 +5,13 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **The chosen filter chip looks chosen** (\`fix/selected-category-pill\`, no migration). BAM, 2026-12-05:
+  "sorting classes should make category chosen obvious, its hard to see because the pill looks like all others after
+  being chosen". On **/courses** the chosen category chip (and "All" and "Archived editions") differed from the rest
+  by font weight alone. It is now filled, carries a check mark and keeps \`aria-current\`; the fill is neutral, not
+  the tenant accent, so its contrast does not depend on a school's color. The status chips on the **/teach** catalog
+  had the same fault and share the helper (\`src/lib/filter-chip.ts\`). Chips also get a 44px target on touch screens
+  and a focus outline with its own color. Guarded by \`tests/filter-chip.test.ts\`.
 - 🔧 **Request an existing course; a school admin's assignment is an offer the teacher accepts**
   (\`feat/course-requests-existing-and-accept\`, migration \`0084_course_offers_and_existing_requests\`, applied by
   \`migrate-production.yml\`). BAM, 2026-11-10: "request a course should allow teacher to choose from list of

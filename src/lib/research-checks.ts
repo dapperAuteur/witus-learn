@@ -10318,6 +10318,58 @@ export const RESEARCH_CHECKS: ResearchCheck[] = [
     needs: ["The printed page number, read from the page image of the scan"],
     where: ["https://archive.org/details/sim_automotive-industries_1906-12-27_15_26 (page images)"],
   },
+  // ── Philadelphia: The University and the Block, lesson 10 (the MOVE bombing) ────────────────────
+  // Filed 2026-12-06 from the research for the MOVE course brief
+  // (plans/future-courses/culture-and-history/move/2026-12-06-move-reading-the-record-brief.md, rows
+  // E16 and E18). Rubric Part F: a claim found wrong elsewhere becomes a check the same day. The
+  // research read the commission's report on page images on 2026-12-05; a second reading on
+  // 2026-12-06 could not open the scan, so both stay open until a person has the page in front of them.
+  {
+    key: "pa-move-grossly-negligent-attribution",
+    course: "philadelphia-the-university-and-the-block",
+    lesson: "pa-powers-move",
+    quote: 'the tactics were "grossly negligent"',
+    title: "Which MOVE Commission findings say 'grossly negligent', and about what?",
+    severity: "medium",
+    question:
+      "In the 1986 report of the Philadelphia Special Investigation Commission, which numbered findings use the words 'grossly negligent', and what does each one describe?",
+    claim:
+      "Lesson 10 says the commission concluded that dropping a bomb on an occupied rowhouse was 'unconscionable' and that the tactics were 'grossly negligent', citing a secondary encyclopedia entry. A recall card repeats it, and the fill-in exercise that asks for the one word the commission used about dropping the bomb accepts 'grossly negligent' as well as 'unconscionable'. The 2026-12-05 research read the report itself and found 'grossly negligent' in Findings 15 and 16 only, both about the failure to protect the children in the house (the Mayor in 15; the Managing Director and the Police Commissioner in 16), and 'unconscionable' in Findings 18 (the gunfire), 24 (the bomb) and 27 (using the fire as a tactical weapon).",
+    stakes:
+      "Medium. The course tells learners to work from the report, and this sentence pins a quoted phrase on the wrong subject. A learner who opens the report will not find the tactics called grossly negligent, and the exercise marks a wrong answer right.",
+    needs: [
+      "The headline sentences of Findings 15, 16, 18, 24 and 27, read on the page images, with the printed page of each",
+      "If they read as the research found: the lesson and the recall card say 'unconscionable' for the bomb (Finding 24) and keep 'grossly negligent' for the failure to protect the children (Findings 15 and 16), and the exercise's accept list drops 'grossly negligent'",
+      "The report cited in the lesson's Sources block with its Temple address and the printed pages, so the lesson rests on the report and not on an encyclopedia's summary of it",
+    ],
+    where: [
+      "Temple University Libraries, MOVE (Organization) Collections, item 6211 (the report with the dissent): https://digital.library.temple.edu/digital/collection/p16002coll18/id/6211 (needs a browser)",
+      "The same report as a 34-page scan: https://movebombing.omeka.net/items/show/31 (summary of findings on printed pp. 9 to 10; detail on pp. 17 to 20)",
+    ],
+  },
+  {
+    key: "pa-move-homes-and-homeless-count",
+    course: "philadelphia-the-university-and-the-block",
+    lesson: "pa-powers-move",
+    quote: "More than 60 homes were destroyed and more than 250 people were left homeless",
+    title: "61 houses or 61 families, and 'some 250' or 'more than 250'?",
+    severity: "low",
+    question:
+      "What does the first page of the commission's 1986 report say was lost in the fire, and do the federal court opinions count the same thing?",
+    claim:
+      "Lesson 10, its recall card and the map marker say more than 60 homes were destroyed and more than 250 people were left homeless, citing a secondary encyclopedia entry. The 2026-12-05 research read the report's first page as 'Sixty-one families, some 250 men, women and children, were homeless', which counts families and says 'some', not 'more than'. Federal opinions say 61 houses; a 2010 newspaper timeline says 53 houses destroyed and 8 damaged.",
+    stakes:
+      "Low. The scale is not in doubt. But this course teaches that every figure has an owner, and here three sources count three different things under one number.",
+    needs: [
+      "The sentence on printed page 1 of the report, read on the page image",
+      "The wording in In re City of Philadelphia Litigation, 49 F.3d 945 (3d Cir. 1995), at the end of Part I",
+      "Then the lesson gives each figure its owner: 61 families and about 250 people (the commission), 61 houses (the courts)",
+    ],
+    where: [
+      "Temple University Libraries, MOVE (Organization) Collections, item 6211: https://digital.library.temple.edu/digital/collection/p16002coll18/id/6211 (needs a browser)",
+      "The same report as a scan: https://movebombing.omeka.net/items/show/31",
+    ],
+  },
 ];
 
 export function getResearchCheck(key: string): ResearchCheck | undefined {
