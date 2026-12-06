@@ -5,6 +5,7 @@ import { brandName } from "@/lib/branding";
 import { sendEmail } from "@/lib/mailer";
 import { env } from "@/lib/env";
 import { schoolDisclaimerFor } from "@/lib/school-disclaimer";
+import { joinTitles } from "@/lib/path-certificates";
 
 // Per-tenant completion certificate email. The sender + brand come from the
 // tenant row, so a BVC certificate never says Learn.WitUS / CentenarianOS.
@@ -33,6 +34,44 @@ export async function sendCompletionEmail(opts: {
     // `/verify/<token>` is PUBLIC by design (a stranger is meant to be able to open it and check
     // the certificate), so it survives the Inbox mirror's redaction — see email-redact.ts.
     kind: "certificate",
+    tenant: opts.tenant.slug,
+  });
+}
+
+// Path certificate email: sent once, on the day a learner finishes the last course of a named
+// set (src/lib/specializations.ts; rules in src/lib/path-certificates.ts). Same per-tenant sender
+// as the course certificate, and the same honesty line the dashboard prints under
+// "Specializations": a record on this site, not an external certification or license.
+export async function sendPathCertificateEmail(opts: {
+  tenant: TenantRecord;
+  title: string;
+  /** The set's emoji, already resolved for the school's gamification dose (null on "off"). */
+  badgeIcon: string | null;
+  courseTitles: string[];
+  to: string;
+  studentName: string | null;
+  token: string;
+  siteUrl: string;
+}): Promise<void> {
+  const brand = brandName(opts.tenant);
+  const verifyUrl = `${opts.siteUrl}/verify/path/${opts.token}`;
+  const who = opts.studentName ? `${opts.studentName}, ` : "";
+  const face = opts.badgeIcon ? `${opts.badgeIcon} ` : "";
+  const schoolNote = schoolDisclaimerFor(opts.tenant.slug);
+  await sendEmail({
+    to: opts.to,
+    from: opts.tenant.email.from,
+    replyTo: opts.tenant.email.replyTo,
+    subject: `${face}You finished ${opts.title} on ${brand}`,
+    text:
+      `${who}you have finished all ${opts.courseTitles.length} courses of "${opts.title}" with ${brand}: ` +
+      `${joinTitles(opts.courseTitles)}.\n\n` +
+      `Your path certificate, a page you can share:\n${verifyUrl}\n\n` +
+      `It is a record on ${brand} of the courses you completed. It is not an external certification or a license.\n` +
+      (schoolNote ? `\n${schoolNote.text}\n` : ""),
+    // `/verify/path/<token>` is PUBLIC by design, like `/verify/<token>`, and sits under the same
+    // "/verify/" prefix that email-redact.ts keeps in the Inbox mirror.
+    kind: "path-certificate",
     tenant: opts.tenant.slug,
   });
 }

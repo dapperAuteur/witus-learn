@@ -16,10 +16,11 @@ import { listLessons } from "@/db/queries/authoring";
 import { getLastViewedLessonId } from "@/db/queries/progress";
 import { selectResume } from "@/lib/resume";
 import {
-  SPECIALIZATIONS,
   computeSpecializations,
   specializationCourseSlugs,
+  specializationsForDose,
   type CompletionRef,
+  type GamificationDose,
   type PublishedCourseRef,
   type SpecializationStatus,
 } from "@/lib/specializations";
@@ -347,12 +348,18 @@ export async function getLearnerStats(tenantId: string, userId: string): Promise
  * both the published-course lookup and the completions join filter courses.tenant_id, so a
  * specialization resolves only against this tenant's own published catalog and another
  * brand's completion of an identically-slugged course can never count here.
+ *
+ * `dose` is the school's gamification setting (tenant.flags.gamification ?? "light"). It is
+ * REQUIRED so no caller can forget it: a badge-faced set does not exist on a school set to "off"
+ * (specializationsForDose), and that has to hold on every page that lists sets.
  */
 export async function getSpecializations(
   tenantId: string,
   userId: string,
+  dose: GamificationDose,
 ): Promise<SpecializationStatus[]> {
-  const slugs = specializationCourseSlugs(SPECIALIZATIONS);
+  const defs = specializationsForDose(dose);
+  const slugs = specializationCourseSlugs(defs);
   if (slugs.length === 0) return [];
 
   const courseRows = await db
@@ -400,7 +407,7 @@ export async function getSpecializations(
     completions.set(row.slug, { completedAt: row.completedAt, verificationToken: row.verificationToken });
   }
 
-  return computeSpecializations(SPECIALIZATIONS, published, completions);
+  return computeSpecializations(defs, published, completions);
 }
 
 function computeStreaks(dayCount: Map<string, number>) {

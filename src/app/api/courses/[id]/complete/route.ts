@@ -1,6 +1,8 @@
 import { apiContext, auditorReadOnlyBlock, canAccessCourse, canEditCourse, errorJson, json } from "@/lib/api";
 import { createCompletion, hasCompletedAllLessons, isEnrolled } from "@/db/queries/enrollment";
-import { sendCompletionEmail } from "@/lib/emails";
+import { sendCompletionEmail, sendPathCertificateEmail } from "@/lib/emails";
+import { mintPathCertificates } from "@/db/queries/path-certificates";
+import { badgeForDose } from "@/lib/path-certificates";
 import { getSiteUrl } from "@/lib/site-url";
 import { getActiveLearner } from "@/lib/active-learner";
 
@@ -51,6 +53,33 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
       token: completion.verificationToken,
       siteUrl: await getSiteUrl(),
     });
+  }
+
+  // Path certificates (src/lib/path-certificates.ts): when this course was the last one of a named
+  // set, store the certificate and send its one email. Runs on every call, not only `created`, so
+  // a mint that failed once is retried the next time the learner finishes anything here; the
+  // unique constraint keeps it to one row and one email. A failure here must never fail the course
+  // completion above, which is already recorded: log it and answer as before.
+  try {
+    const dose = sdb.tenant.flags.gamification ?? "light";
+    const minted = await mintPathCertificates(sdb.tenantId, learner.id, dose);
+    if (minted.length > 0) {
+      const siteUrl = await getSiteUrl();
+      for (const cert of minted) {
+        await sendPathCertificateEmail({
+          tenant: sdb.tenant,
+          title: cert.title,
+          badgeIcon: badgeForDose(cert.badgeIcon && cert.badgeLabel ? { icon: cert.badgeIcon, label: cert.badgeLabel } : null, dose)?.icon ?? null,
+          courseTitles: cert.courses.map((c) => c.title),
+          to: session.user.email,
+          studentName: learner.name ?? session.user.name ?? null,
+          token: cert.verificationToken,
+          siteUrl,
+        });
+      }
+    }
+  } catch (err) {
+    console.error("[complete] path certificate mint failed; the course completion stands.", err);
   }
 
   return json({ completed: true, verificationToken: completion.verificationToken });
