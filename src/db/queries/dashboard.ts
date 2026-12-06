@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, gte, inArray, isNotNull, ne, or, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNotNull, or, sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import {
   courseCompletions,
@@ -15,15 +15,8 @@ import {
 import { listLessons } from "@/db/queries/authoring";
 import { getLastViewedLessonId } from "@/db/queries/progress";
 import { selectResume } from "@/lib/resume";
-import {
-  computeSpecializations,
-  specializationCourseSlugs,
-  specializationsForDose,
-  type CompletionRef,
-  type GamificationDose,
-  type PublishedCourseRef,
-  type SpecializationStatus,
-} from "@/lib/specializations";
+import { type GamificationDose, type SpecializationStatus } from "@/lib/specializations";
+import { loadSpecializationStatuses } from "@/lib/path-certificate-store";
 
 export interface NextLesson {
   slug: string;
@@ -358,56 +351,8 @@ export async function getSpecializations(
   userId: string,
   dose: GamificationDose,
 ): Promise<SpecializationStatus[]> {
-  const defs = specializationsForDose(dose);
-  const slugs = specializationCourseSlugs(defs);
-  if (slugs.length === 0) return [];
-
-  const courseRows = await db
-    .select({ id: courses.id, slug: courses.slug, title: courses.title })
-    .from(courses)
-    .where(
-      and(
-        eq(courses.tenantId, tenantId),
-        inArray(courses.slug, slugs),
-        eq(courses.isPublished, true),
-        // Defense in depth (plans/67): a private course can never be a specialization leg, so a
-        // program is invisible until its public flip even if a def names it early.
-        ne(courses.visibility, "private"),
-      ),
-    );
-
-  const published = new Map<string, PublishedCourseRef>();
-  const idBySlug = new Map<string, string>();
-  for (const row of courseRows) {
-    if (!row.slug || published.has(row.slug)) continue; // first match wins on a duplicate slug
-    published.set(row.slug, { title: row.title });
-    idBySlug.set(row.slug, row.id);
-  }
-  if (published.size === 0) return [];
-
-  const completionRows = await db
-    .select({
-      slug: courses.slug,
-      completedAt: courseCompletions.completedAt,
-      verificationToken: courseCompletions.verificationToken,
-    })
-    .from(courseCompletions)
-    .innerJoin(courses, eq(courses.id, courseCompletions.courseId))
-    .where(
-      and(
-        eq(courseCompletions.userId, userId),
-        eq(courses.tenantId, tenantId),
-        inArray(courses.id, [...idBySlug.values()]),
-      ),
-    );
-
-  const completions = new Map<string, CompletionRef>();
-  for (const row of completionRows) {
-    if (!row.slug) continue;
-    completions.set(row.slug, { completedAt: row.completedAt, verificationToken: row.verificationToken });
-  }
-
-  return computeSpecializations(defs, published, completions);
+  // One implementation, shared with the completion route's mint and the backfill script.
+  return loadSpecializationStatuses(db, tenantId, userId, dose);
 }
 
 function computeStreaks(dayCount: Map<string, number>) {

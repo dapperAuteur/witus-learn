@@ -237,3 +237,48 @@ describe("the public page and the route", () => {
     expect(route).toContain("the course completion stands");
   });
 });
+
+describe("backfill-path-certificates.yml", () => {
+  const workflow = readFileSync(join(process.cwd(), ".github/workflows/backfill-path-certificates.yml"), "utf-8");
+  const pkg = JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf-8")) as { scripts: Record<string, string> };
+
+  it("runs on a push to main that changes the rule file or the certificate code, and on demand", () => {
+    expect(workflow).toMatch(/on:\n {2}push:\n {4}branches: \[main\]/);
+    for (const path of [
+      "src/lib/specializations.ts",
+      "src/lib/path-certificates.ts",
+      "src/lib/path-certificate-store.ts",
+      "scripts/backfill-path-certificates.ts",
+    ]) {
+      expect(workflow, path).toContain(`- "${path}"`);
+    }
+    expect(workflow).toMatch(/\n {2}workflow_dispatch:/);
+  });
+
+  it("never cancels a run in progress and fails closed without the secret", () => {
+    expect(workflow).toMatch(/concurrency:\n {2}group: backfill-path-certificates\n(?: {2}#.*\n)* {2}cancel-in-progress: false/);
+    expect(workflow).toContain('if [ -z "$NEON_DIRECT_URL" ]');
+    expect(workflow).toContain("DATABASE_URL_UNPOOLED: ${{ secrets.NEON_DIRECT_URL }}");
+  });
+
+  it("applies pending migrations before it mints, and runs the script the package script names", () => {
+    expect(workflow.indexOf("scripts/migrate.ts")).toBeGreaterThan(-1);
+    expect(workflow.indexOf("scripts/migrate.ts")).toBeLessThan(workflow.indexOf("tsx scripts/backfill-path-certificates.ts"));
+    expect(pkg.scripts["certificates:backfill:prod"]).toContain("scripts/backfill-path-certificates.ts");
+  });
+
+  it("pins every action to an exact version", () => {
+    const uses = [...workflow.matchAll(/uses: (\S+)/g)].map((m) => m[1]);
+    expect(uses.length).toBeGreaterThan(0);
+    for (const u of uses) expect(u, u).toMatch(/@v\d+\.\d+\.\d+$/);
+  });
+
+  it("the script sends no email and the shared store has no server-only import (a tsx script runs it)", () => {
+    const script = readFileSync(join(process.cwd(), "scripts/backfill-path-certificates.ts"), "utf-8");
+    const store = readFileSync(join(process.cwd(), "src/lib/path-certificate-store.ts"), "utf-8");
+    expect(script).not.toMatch(/sendEmail|sendPathCertificateEmail|mailer/);
+    expect(store).not.toMatch(/^import "server-only";/m);
+    // An import statement, not the header comment that explains who passes the client in.
+    expect(store).not.toMatch(/^import .*from "@\/db\/client";/m);
+  });
+});

@@ -1,10 +1,8 @@
 import "server-only";
-import { randomBytes } from "node:crypto";
 import { and, desc, eq, inArray, ne } from "drizzle-orm";
 import { db } from "@/db/client";
 import { courseCompletions, courses, pathCertificates, userProfiles, type PathCertificate } from "@/db/schema";
-import { getSpecializations } from "@/db/queries/dashboard";
-import { certificateSnapshot, certificatesToMint } from "@/lib/path-certificates";
+import { mintPathCertificatesWith } from "@/lib/path-certificate-store";
 import {
   legsOf,
   specializationsForDose,
@@ -27,50 +25,16 @@ export async function listPathCertificates(tenantId: string, userId: string): Pr
 }
 
 /**
- * Store a certificate for every set this learner has earned in this school and has none for yet.
- * Idempotent: the unique (tenant, user, set) constraint plus ON CONFLICT DO NOTHING means two
- * racing requests mint one row, and only the request that inserted it gets it back. Returns ONLY
- * the rows this call created, so the caller sends each email exactly once.
- *
- * "Earned" is whatever getSpecializations computes for this tenant at this dose, so a set with an
- * unpublished or private leg, or a badge-faced set on a school set to "off", is never minted.
+ * Store a certificate for every set this learner has earned in this school and has none for yet,
+ * and return ONLY the rows this call created (so the caller sends each email exactly once). The
+ * implementation is shared with the backfill script: src/lib/path-certificate-store.ts.
  */
 export async function mintPathCertificates(
   tenantId: string,
   userId: string,
   dose: GamificationDose,
 ): Promise<PathCertificate[]> {
-  const statuses = await getSpecializations(tenantId, userId, dose);
-  if (!statuses.some((s) => s.earned)) return [];
-
-  const existing = await db
-    .select({ slug: pathCertificates.specializationSlug })
-    .from(pathCertificates)
-    .where(and(eq(pathCertificates.tenantId, tenantId), eq(pathCertificates.userId, userId)));
-  const toMint = certificatesToMint(statuses, new Set(existing.map((r) => r.slug)));
-
-  const created: PathCertificate[] = [];
-  for (const status of toMint) {
-    const [row] = await db
-      .insert(pathCertificates)
-      .values({
-        tenantId,
-        userId,
-        specializationSlug: status.slug,
-        title: status.title,
-        badgeIcon: status.badge?.icon ?? null,
-        badgeLabel: status.badge?.label ?? null,
-        courses: certificateSnapshot(status),
-        earnedAt: status.earnedAt as Date,
-        verificationToken: randomBytes(16).toString("hex"),
-      })
-      .onConflictDoNothing({
-        target: [pathCertificates.tenantId, pathCertificates.userId, pathCertificates.specializationSlug],
-      })
-      .returning();
-    if (row) created.push(row);
-  }
-  return created;
+  return mintPathCertificatesWith(db, tenantId, userId, dose);
 }
 
 export interface VerifiedPathCertificate {

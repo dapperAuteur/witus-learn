@@ -1,0 +1,101 @@
+# Store a path certificate for every learner who has already finished every course of a named set
+# (src/lib/specializations.ts) and has none yet, so nobody runs `pnpm certificates:backfill:prod` by
+# hand. The completion route mints a certificate the moment a set is earned; this job covers the
+# learners who earned one before the table existed (migration 0087) or before a set was added to the
+# rule file. Rules for what a certificate is: src/lib/path-certificates.ts.
+#
+# Runs when a push to main changes the rule file, the certificate code or the script, and on demand
+# (Actions -> "Backfill path certificates" -> Run workflow; tick "list" for a read-only count).
+# Order inside the job:
+#   1. wait for this commit's "Migrate production database" and "Seed production courses" runs, if
+#      any (the table has to exist, and a set added together with its courses needs them seeded);
+#   2. apply pending migrations itself (a no-op when the migrate job already did; it makes a manual
+#      run safe on its own);
+#   3. scripts/backfill-path-certificates.ts (what `pnpm certificates:backfill:prod` runs).
+#
+# Idempotent: a second run mints nothing. It sends no email and prints school slugs, set slugs and
+# counts only. Secret: NEON_DIRECT_URL, the one the migrate and seed workflows read (OPERATING.md,
+# section 3a). Fails closed when it is missing. Manual fallback: OPERATING.md, section 3d.
+name: Backfill path certificates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/lib/specializations.ts"
+      - "src/lib/path-certificates.ts"
+      - "src/lib/path-certificate-store.ts"
+      - "scripts/backfill-path-certificates.ts"
+  workflow_dispatch:
+    inputs:
+      list:
+        description: "Read-only: count the certificates that would be minted, and mint none"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: backfill-path-certificates
+  # Never cancel a run halfway: a second merge waits for the first run to finish.
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Require NEON_DIRECT_URL
+        env:
+          NEON_DIRECT_URL: ${{ secrets.NEON_DIRECT_URL }}
+        run: |
+          if [ -z "$NEON_DIRECT_URL" ]; then
+            echo "::error::Set the repository secret NEON_DIRECT_URL (OPERATING.md, section 3a: Automatic migrations)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4.4.0
+
+      - uses: pnpm/action-setup@v4.4.0
+
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Wait for this commit's migration and seed runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 120); do
+            pending=0
+            for wf in migrate-production.yml seed-production.yml; do
+              n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$wf" --commit "$GITHUB_SHA" \
+                --json status --jq '[.[] | select(.status != "completed")] | length')
+              pending=$((pending + ${n:-0}))
+            done
+            if [ "$pending" = "0" ]; then echo "No migration or seed run in progress for $GITHUB_SHA."; exit 0; fi
+            echo "Migration or seed run in progress, waiting 30 s ($i/120)."
+            sleep 30
+          done
+          echo "::error::The migration or seed run for this commit did not finish in 60 minutes; re-run this workflow after it does."
+          exit 1
+
+      - name: Apply pending migrations
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.NEON_DIRECT_URL }}
+        run: pnpm exec tsx scripts/migrate.ts
+
+      - name: Backfill path certificates
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.NEON_DIRECT_URL }}
+          LIST_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.list && '--list' || '' }}
+        run: |
+          set -o pipefail
+          pnpm exec tsx scripts/backfill-path-certificates.ts $LIST_ONLY | tee "$RUNNER_TEMP/backfill.log"
+          { echo "## Path certificates${LIST_ONLY:+ (list only)}"; echo '```'; grep -E '^(ok|would|none|FAILED|Done:)' "$RUNNER_TEMP/backfill.log" || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
