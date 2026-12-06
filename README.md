@@ -1537,8 +1537,26 @@ complete. Definitions are committed typed course-slug triples in
 read time from `course_completions`** (no new table), tenant-scoped so a triple with any leg
 unpublished in the requesting tenant simply does not exist there. Shown on the learner dashboard
 (earned + in-progress with the remaining courses) and the Family view (earned only). Each earned
-leg links to its existing `/verify/[token]` course credential; the specialization mints no token
-and is deliberately presented as an internal platform record, never an external certification.
+leg links to its existing `/verify/[token]` course credential. A set is deliberately presented as
+an internal platform record, never an external certification.
+
+**Path certificates and badges (2026-12-06, migration `0087_path_certificates`).** A set may carry a
+`badge` (one emoji and a short name); the first is **From Fiber to Fabric** (Making String,
+Knot-Tying, Crocheting, 🧶). The rule file is still the only place a set is defined and "earned" is
+still computed, but the day a set is earned `POST /api/courses/[id]/complete` also stores a **path
+certificate** (`path_certificates`: tenant, learner, set, earned date, a snapshot of the course list,
+a token) and sends one email. Its public page is **`/verify/path/[token]`**, tenant-scoped by column
+(another school's token is a 404), with its own title, description and social card, and `noindex`.
+A badge-faced set follows the school's gamification setting: shown at "light" and "full", and absent
+on "off" (no row, no badge, no certificate, no course-page line); sets without a badge show at every
+setting. Each course page of a live badge-faced set says what finishing earns and links the other
+courses. Rules for a stored award (never withdrawn when a course changes, deleted only with the
+account, no revoke) are at the top of [src/lib/path-certificates.ts](src/lib/path-certificates.ts);
+the app and the backfill share one implementation in
+[src/lib/path-certificate-store.ts](src/lib/path-certificate-store.ts). Learners who had already
+finished a set get their certificate, without an email, from `pnpm certificates:backfill:prod`, run by
+`.github/workflows/backfill-path-certificates.yml` (OPERATING.md, section 3d). Pinned by
+`tests/path-certificates.test.ts` and `tests/isolation/path-certificates.db.test.ts`.
 
 ## Media verification (`/admin/media`)
 

@@ -5,7 +5,18 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
-- 🔧 **The chosen filter chip looks chosen** (\`fix/selected-category-pill\`, no migration). BAM, 2026-12-05:
+- 🔧 **Path certificates, and a badge for finishing a set of courses** (\`feat/path-certificate\`, migration
+  \`0087_path_certificates\`, applied by \`migrate-production.yml\`). BAM, 2026-10-06: knot-tying and the fiber courses
+  should "link to each other and let students know about the connection", with "a badge for those that complete both
+  paths"; his answers of 2026-12-06 chose the series as it stands, an emoji badge, the Specializations heading, a line
+  on the course pages, and "public page and an email". A set in \`src/lib/specializations.ts\` may now carry a badge;
+  the first is **From Fiber to Fabric** (Making String, Knot-Tying, Crocheting, 🧶). Finishing the last course of any
+  set stores a **path certificate** (\`path_certificates\`) with a public, tenant-scoped page at
+  **/verify/path/[token]** and sends one email. A badge-faced set follows the gamification setting (shown at "light"
+  and "full", absent on "off"). Course pages of the set say what finishing earns. Past finishers get theirs from
+  \`backfill-path-certificates.yml\`, with no email. Help: "Path certificates and set badges". Not built: a school
+  admin making a set (sets are code), a drawn badge image, and a revoke button.
+- ✅ **The chosen filter chip looks chosen** (\`fix/selected-category-pill\`, no migration; live 2026-12-06). BAM, 2026-12-05:
   "sorting classes should make category chosen obvious, its hard to see because the pill looks like all others after
   being chosen". On **/courses** the chosen category chip (and "All" and "Archived editions") differed from the rest
   by font weight alone. It is now filled, carries a check mark and keeps \`aria-current\`; the fill is neutral, not
@@ -2010,8 +2021,10 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   ADDED triples when built, never silent rewrites); award/progress is computed at read time from
   course_completions (no new table, NO migration), tenant-scoped in getSpecializations() and pinned
   by tests/specializations.test.ts. Each earned leg links to its existing /verify/[token] course
-  credential; the specialization mints no token. UI copy states it is an internal platform record,
-  not an external certification. Plan: \`plans/future/12-documentarian-program.md\`.
+  credential. UI copy states it is an internal platform record, not an external certification. Since
+  \`feat/path-certificate\` (2026-12-06, the first Platform item) an earned set also stores a path
+  certificate with its own token and page; "earned" is still computed here.
+  Plan: \`plans/future/12-documentarian-program.md\`.
 - ✅ **My Field Log** (\`feat/field-log-schema\`): a per-user documentation-project workspace for the
   Documentarian program: projects with story **legs** (sites/nodes of a chain, e.g. cocoa farm → factory
   → corporate office), a **link-only capture log** + **consent ledger**, **crews** (co-owned projects),

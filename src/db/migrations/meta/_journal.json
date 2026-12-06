@@ -610,6 +610,13 @@
       "when": 1795623578279,
       "tag": "0086_archived_course_editions",
       "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1796594581195,
+      "tag": "0087_path_certificates",
+      "breakpoints": true
     }
   ]
 }

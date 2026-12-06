@@ -214,6 +214,40 @@ pnpm cyoa:index:prod --course <slug> [--tenant <slug>] [--force]   # one course
 Needs `MISTRAL_API_KEY` in `.env.prod` (for everything but `--list`). Exit code 1 when any course
 failed, after trying all of them.
 
+### 3d. Path certificates backfill (`.github/workflows/backfill-path-certificates.yml`)
+
+A **path certificate** is the stored record that a learner finished every course of a named set
+(`src/lib/specializations.ts`; table `path_certificates`, **migration 0087**; rules at the top of
+`src/lib/path-certificates.ts`). The completion route stores one, and sends its one email, the moment
+a set is earned. The backfill covers the learners who had already earned a set before the table
+existed, or before a new set was added to the rule file. It sends **no email**.
+
+**The automatic path.** A push to `main` that changes the rule file, `src/lib/path-certificates.ts`,
+`src/lib/path-certificate-store.ts` or the script runs the workflow **Backfill path certificates**. It
+waits for that commit's migrate and seed runs, applies pending migrations itself (a no-op when the
+migrate job already did), then runs `scripts/backfill-path-certificates.ts`. It is idempotent: a second
+run mints nothing. The run summary prints one line per school (`ok`, `none` or `FAILED`) with set slugs
+and counts, never a name, an address or a token, and a `Done:` line.
+
+**Run it by hand (no merge needed).** Actions, **Backfill path certificates**, **Run workflow** on
+`main`; tick **list** for a read-only count. Or:
+
+```bash
+gh workflow run backfill-path-certificates.yml --repo dapperAuteur/witus-learn --ref main            # mint
+gh workflow run backfill-path-certificates.yml --repo dapperAuteur/witus-learn --ref main -f list=true  # count only
+```
+
+**Manual fallback (the laptop).**
+
+```bash
+pnpm db:migrate:prod                     # applies 0087 if it hasn't run
+pnpm certificates:backfill:prod --list   # read-only: per school, how many certificates would be minted
+pnpm certificates:backfill:prod          # mint them
+```
+
+Same secret as the migrate workflow (`NEON_DIRECT_URL`, §3a); nothing new to set. A school whose
+gamification setting is "off" gets no certificate for a set that has a badge, by design.
+
 ---
 
 ## 4. Which seed owns which course (so you know what to re-run)

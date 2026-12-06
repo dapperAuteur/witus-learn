@@ -23,6 +23,7 @@ import {
 import { listGlossary, listSources } from "@/db/queries/pedagogy";
 import { getPathsForCourse } from "@/db/queries/paths";
 import { listBundlesForCourse } from "@/db/queries/bundles";
+import { listBadgeSetsForCourse } from "@/db/queries/path-certificates";
 import { listActivePromotions } from "@/db/queries/promotions";
 import { bundlePriceView, coursePriceView, formatPrice } from "@/lib/sale-pricing";
 import { PriceTag } from "@/components/price-tag";
@@ -154,7 +155,7 @@ export default async function CourseBySlugPage({ params }: Params) {
   }
 
   const sdb = await getScopedDb();
-  const [glossary, sources, prerequisites, courseBundles, promotions, quizIntegrity] = await Promise.all([
+  const [glossary, sources, prerequisites, courseBundles, promotions, quizIntegrity, badgeSets] = await Promise.all([
     listGlossary(course.id),
     listSources(course.id),
     listPrerequisites(course.id),
@@ -165,6 +166,9 @@ export default async function CourseBySlugPage({ params }: Params) {
     // Counts from SQL (option LENGTHS only), the same numbers quizIntegrityFromLessons computed from
     // every quiz's JSON, which this page no longer loads (cloud-briefs/learn-db-egress-2026-10-20.md).
     sdb.courseQuizIntegrity(course.id),
+    // The badge-faced sets this course belongs to that are live in this school at its gamification
+    // dose (src/lib/specializations.ts). No query for a course in no set; none on "off".
+    listBadgeSetsForCourse(course.tenantId, course.slug, view.tenant.flags.gamification ?? "light"),
   ]);
   const priceView = coursePriceView(course, course.tenantId, promotions);
   const unmetPrereqIds = view.activeLearnerId
@@ -466,6 +470,35 @@ export default async function CourseBySlugPage({ params }: Params) {
           .
         </p>
       ) : null}
+
+      {/* Finishing this course counts toward a badge (BAM, 2026-12-06: "I like this"). It is the
+          only place a learner hears about the badge before earning it, so it names the other
+          courses and links them. The certificate behind it is src/lib/path-certificates.ts. */}
+      {badgeSets.map((set) => (
+        <p
+          key={set.slug}
+          className="mt-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-sm text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300"
+        >
+          <span aria-hidden="true" className="mr-1.5 text-base">
+            {set.badge.icon}
+          </span>
+          Finish all {set.courses.length} courses to earn the <strong>{set.badge.label}</strong> badge and a
+          path certificate you can share:{" "}
+          {set.courses.map((c, i) => (
+            <span key={c.slug}>
+              {i > 0 ? (i === set.courses.length - 1 ? " and " : ", ") : ""}
+              {c.id === course.id ? (
+                <span className="font-medium">{c.title} (this course)</span>
+              ) : (
+                <Link href={coursePagePath(c, c.username)} className="underline underline-offset-2">
+                  {c.title}
+                </Link>
+              )}
+            </span>
+          ))}
+          .
+        </p>
+      ))}
 
       {isOpenWhileUnvetted(course) ? <UnvettedDisclosure /> : null}
 
