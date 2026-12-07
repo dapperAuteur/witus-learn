@@ -10,6 +10,7 @@ import { redactSecrets } from "./email-redact";
 export type EmailKind =
   | "magic-link"
   | "certificate"
+  | "path-certificate"
   | "cohort-invite"
   | "guardian-invite"
   | "course-audit-invite"

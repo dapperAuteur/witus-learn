@@ -939,14 +939,71 @@ family's child.
    that one child.
 3. At **/family** they see that child's enrolled-course progress %, recall accuracy, quiz average,
    earned credentials, and which live-class days they attended. Under credentials it also lists any
-   earned **specializations**: a named track of three courses (a shared research core, a craft
-   course, and a subject course) that only appears once the child has completed all three. It is a
-   record on this site, not an external certification, and a parent never sees partial progress
-   toward one, only earned specializations.
+   earned **specializations**: a named set of courses (for example a shared research core, a craft
+   course, and a subject course) that only appears once the child has completed every course in it.
+   A set that has a badge shows its emoji beside the name. It is a record on this site, not an
+   external certification, and a parent never sees partial progress toward one, only earned
+   specializations. See **Path certificates and set badges** for what the child receives.
 
 A parent only ever sees children they've been explicitly linked to. Kids keep their own accounts
 (this is not a shared/managed login), a future release may add managed sub-profiles for children
 too young for their own account.`,
+  },
+  {
+    slug: "path-certificates-and-set-badges",
+    title: "Path certificates and set badges",
+    category: "Teaching",
+    keywords: [
+      "path certificate", "badge", "specialization", "set of courses", "series", "credential", "certificate",
+      "verify", "gamification", "fiber to fabric", "share", "email",
+    ],
+    body: `# Path certificates and set badges
+
+A **set** is a named group of courses a learner can finish as one thing, for example the series
+**From Fiber to Fabric** (Making String, Knot-Tying, Crocheting). Sets are listed on the learner's
+**Dashboard** under **Credentials → Specializations**.
+
+## What a learner gets for finishing every course of a set
+
+1. **A path certificate.** A page of its own at \`/verify/path/[token]\` with the set's name, the
+   learner's name, the date the last course was finished, and each course with a link to that
+   course's own certificate. Anyone with the link can open it; it is not listed in the menu and
+   search engines are asked not to index it.
+2. **One email**, sent on the day the last course is finished, with the link. For a child's managed
+   profile the email goes to the adult who is signed in, as course certificates do.
+3. **A badge**, when the set has one. A badge is one emoji and a short name, like the seven progress
+   badges. From Fiber to Fabric has 🧶.
+
+A path certificate is a record on this site of courses completed here. It is not an external
+certification or a license, and the page and the email both say so.
+
+## Where learners hear about it
+
+- On the **course page** of each course in a set that has a badge: one line saying that finishing
+  all of the courses earns the badge and the certificate, with links to the other courses.
+- On the **Dashboard**, once they have finished one course of the set: the set with "1 of 3 courses",
+  a mark beside each finished course, and after the last one **Open your path certificate**.
+
+## Your school's gamification setting decides what shows
+
+**Admin → Settings → Gamification** has three levels.
+
+| Setting | A set with a badge | A set without one |
+|---|---|---|
+| Off | Not shown anywhere, and no certificate is made | Shown, with its certificate |
+| Light (the default) | Shown with its emoji on the Specializations row | Shown, with its certificate |
+| Full | The same, and the emoji also joins the **Badges** row | Shown, with its certificate |
+
+## What you cannot do yet
+
+- **Make a set yourself.** Sets are defined in the app's code, so a new one is a request to the
+  platform owner. A set needs at least three courses, all published and public on your school.
+- **Take a certificate back.** There is no revoke button. A certificate is a record of the day it was
+  earned: it still opens if a course in it is later unpublished or archived. It is deleted only with
+  the learner's account.
+
+A set never changes after someone has earned it. When a course joins a series, the larger set is a
+new badge with its own certificate, and the earlier one stands.`,
   },
   {
     slug: "notes-and-annotations",

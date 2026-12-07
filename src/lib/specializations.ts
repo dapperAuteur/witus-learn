@@ -30,10 +30,30 @@
 // the same Trusted Documentation Rubric); the STORY True track supplies the medium craft; the
 // subject leg is a matching catalog course. When the plan-12 courses ship, add triples that
 // use them (or retire these) rather than silently rewriting an earned combination.
+//
+// BADGE FACE AND PATH CERTIFICATE (2026-12-06, plans/app-improvements/path-completion-badge):
+// a definition may carry a `badge` (one emoji and a short name, like the seven progress badges).
+// A badge-faced set is GAMIFICATION, so a school whose dose is "off" has none of it: no row, no
+// badge, no certificate, no course-page line (specializationsForDose below). Sets without a badge
+// show at every dose, as before. "Earned" is still computed here at read time; the day a set is
+// earned the completion route also stores a path certificate (src/lib/path-certificates.ts,
+// table path_certificates) with its own public page, /verify/path/[token]. The rule file stays
+// the only place a set of courses is defined.
 
 export type SpecializationRole = "core" | "medium" | "subject";
 
 export const SPECIALIZATION_ROLES: readonly SpecializationRole[] = ["core", "medium", "subject"];
+
+/** The emoji face of a set that is also a badge. One emoji, never an image path: it renders
+ *  beside the seven progress badges (computeGamification in src/db/queries/dashboard.ts). */
+export interface SpecializationBadge {
+  icon: string;
+  /** Short name shown under the emoji; keep it to about 16 characters. */
+  label: string;
+}
+
+/** tenants.flags.gamification (src/db/schema/tenancy.ts); unset means "light". */
+export type GamificationDose = "off" | "light" | "full";
 
 export interface SpecializationDef {
   /** Stable identifier (used as a React key and in copy anchors, never in a URL yet). */
@@ -47,6 +67,8 @@ export interface SpecializationDef {
   medium: string;
   /** Course slug of the subject (material) course. */
   subject: string;
+  /** Optional emoji face. A set with one follows the gamification dose (see the header). */
+  badge?: SpecializationBadge;
 }
 
 /** One leg of a PROGRAM specialization: any number of courses, each with a human label. */
@@ -69,6 +91,8 @@ export interface ProgramSpecializationDef {
   description: string;
   /** 3..N legs, in display order. */
   legs: SpecializationLeg[];
+  /** Optional emoji face. A set with one follows the gamification dose (see the header). */
+  badge?: SpecializationBadge;
 }
 
 export type AnySpecializationDef = SpecializationDef | ProgramSpecializationDef;
@@ -111,7 +135,35 @@ export const SPECIALIZATIONS: readonly AnySpecializationDef[] = [
     medium: "civic-documentation",
     subject: "us-state-local-government",
   },
+  // The series From Fiber to Fabric as it stood on 2026-12-06 (FIBRE-00, 01, 02; BAM's answer 1 in
+  // plans/app-improvements/path-completion-badge-3-options.md). When a fourth course joins the
+  // series (Braiding is briefed, not built), ADD a second, larger set: editing these legs would
+  // take the badge away from everyone who earned it with three.
+  {
+    slug: "from-fiber-to-fabric",
+    title: "From Fiber to Fabric",
+    description:
+      "Making String, Knot-Tying and Crocheting: the three courses of the series, from twisting a cord, to tying it, to working it into fabric with a hook.",
+    legs: [
+      { label: "Making String", courseSlug: "making-string" },
+      { label: "Knot-Tying", courseSlug: "knot-tying" },
+      { label: "Crocheting", courseSlug: "crochet" },
+    ],
+    badge: { icon: "🧶", label: "Fiber to Fabric" },
+  },
 ];
+
+/**
+ * The definitions a school at this gamification dose has at all. A badge-faced set is dropped on
+ * "off" (BAM, 2026-12-06: on a school set to "off" the row hides too); everything else is
+ * returned unchanged, so the three documentary sets still show at every dose.
+ */
+export function specializationsForDose(
+  dose: GamificationDose,
+  defs: readonly AnySpecializationDef[] = SPECIALIZATIONS,
+): AnySpecializationDef[] {
+  return dose === "off" ? defs.filter((d) => !d.badge) : [...defs];
+}
 
 /** A published course in the requesting tenant, keyed by slug in the maps below. */
 export interface PublishedCourseRef {
@@ -139,6 +191,8 @@ export interface SpecializationStatus {
   slug: string;
   title: string;
   description: string;
+  /** The set's emoji face, or null for a plain specialization. */
+  badge: SpecializationBadge | null;
   /** True only when EVERY leg is completed. Never imply otherwise in UI. */
   earned: boolean;
   /** The date the LAST of the three was completed (null until earned). */
@@ -201,6 +255,7 @@ export function computeSpecializations(
       slug: def.slug,
       title: def.title,
       description: def.description,
+      badge: def.badge ?? null,
       earned,
       earnedAt,
       completedCount: courses.length - remaining.length,

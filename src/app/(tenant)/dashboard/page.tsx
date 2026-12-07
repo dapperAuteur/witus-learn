@@ -4,6 +4,7 @@ import { requireTenant } from "@/lib/tenant";
 import { getSession } from "@/lib/session";
 import { getActiveLearner } from "@/lib/active-learner";
 import { getLearnerDashboard, getLearnerStats, getSpecializations } from "@/db/queries/dashboard";
+import { listPathCertificates } from "@/db/queries/path-certificates";
 import { listStudentOverridesWithCourse } from "@/db/queries/overrides";
 import { getRecallHistory } from "@/db/queries/recall";
 import { ProgressBar, WeekBars } from "@/components/progress-bits";
@@ -65,23 +66,46 @@ export default async function DashboardPage() {
   // section below stays on the signed-in account regardless (see "Manage your profile").
   const learner = await getActiveLearner(session);
   const activeLearnerId = learner?.id ?? session.user.id;
-  const [dashboard, stats, recallHistory, specializations, adjustments] = await Promise.all([
-    getLearnerDashboard(tenant.id, activeLearnerId),
-    getLearnerStats(tenant.id, activeLearnerId),
-    getRecallHistory(tenant.id, activeLearnerId),
-    getSpecializations(tenant.id, activeLearnerId),
-    listStudentOverridesWithCourse(tenant.id, activeLearnerId),
-  ]);
-  // Only specializations the learner has STARTED (or earned). An untouched track renders
-  // nothing: listing every possible combination would bury the credentials that are real.
-  const startedSpecializations = specializations.filter((s) => s.completedCount > 0);
-  const { streak, bestStreak, week, courses, xp, level, xpIntoLevel, xpForLevel, badges } = dashboard;
-  const lessonsCompleted = courses.reduce((sum, c) => sum + c.completed, 0);
-
   // Same gate as the tenant home / learner-dashboard.tsx: XP + badges only show at the
   // "full" gamification dose; streak/week are shown regardless (they're "light" content).
   const gamification = tenant.flags.gamification ?? "light";
   const full = gamification === "full";
+  const [dashboard, stats, recallHistory, specializations, adjustments, pathCertificates] = await Promise.all([
+    getLearnerDashboard(tenant.id, activeLearnerId),
+    getLearnerStats(tenant.id, activeLearnerId),
+    getRecallHistory(tenant.id, activeLearnerId),
+    // The dose decides whether a badge-faced set exists here at all (none on "off").
+    getSpecializations(tenant.id, activeLearnerId, gamification),
+    listStudentOverridesWithCourse(tenant.id, activeLearnerId),
+    // Stored path certificates (src/lib/path-certificates.ts). A failed read costs the links, not
+    // the dashboard: the rows below still render from the computed status.
+    listPathCertificates(tenant.id, activeLearnerId).catch((err) => {
+      console.error("[dashboard] path certificates could not be read.", err);
+      return [];
+    }),
+  ]);
+  // Only specializations the learner has STARTED (or earned). An untouched track renders
+  // nothing: listing every possible combination would bury the credentials that are real.
+  const startedSpecializations = specializations.filter((s) => s.completedCount > 0);
+  const certificateTokenBySet = new Map(pathCertificates.map((c) => [c.specializationSlug, c.verificationToken]));
+  // A certificate whose set is no longer computed here (a course in it was unpublished or archived
+  // after it was earned) still stands as a record, so it keeps a row. A badge-faced one follows
+  // the dose: on "off" it is not listed.
+  const liveSetSlugs = new Set(specializations.map((s) => s.slug));
+  const standingCertificates = pathCertificates.filter(
+    (c) => !liveSetSlugs.has(c.specializationSlug) && (gamification !== "off" || !c.badgeIcon),
+  );
+  const { streak, bestStreak, week, courses, xp, level, xpIntoLevel, xpForLevel } = dashboard;
+  const lessonsCompleted = courses.reduce((sum, c) => sum + c.completed, 0);
+
+  // A badge-faced set the learner has started joins the Badges row, dimmed until it is earned,
+  // exactly like the seven progress badges.
+  const badges = [
+    ...dashboard.badges,
+    ...startedSpecializations
+      .filter((s) => s.badge)
+      .map((s) => ({ key: `set-${s.slug}`, label: s.badge!.label, icon: s.badge!.icon, earned: s.earned })),
+  ];
   const earnedBadges = badges.filter((b) => b.earned);
 
   return (
@@ -223,7 +247,20 @@ export default async function DashboardPage() {
                   className="rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-medium">{s.title}</span>
+                    <span className="font-medium">
+                      {/* The set's emoji face, at "light" and "full" (a school on "off" has no
+                          badge-faced set at all). Dimmed until earned, like the Badges row. */}
+                      {s.badge ? (
+                        <span
+                          role="img"
+                          aria-label={`${s.badge.label} badge${s.earned ? "" : ", not earned yet"}`}
+                          className={`mr-2 text-xl ${s.earned ? "" : "opacity-40 grayscale"}`}
+                        >
+                          {s.badge.icon}
+                        </span>
+                      ) : null}
+                      {s.title}
+                    </span>
                     {s.earned && s.earnedAt ? (
                       <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
                         Earned{" "}
@@ -255,7 +292,40 @@ export default async function DashboardPage() {
                     <p className="mt-2 text-xs text-neutral-600">
                       Still to finish: {s.remaining.map((c) => c.title).join(", ")}
                     </p>
+                  ) : certificateTokenBySet.has(s.slug) ? (
+                    <Link
+                      href={`/verify/path/${certificateTokenBySet.get(s.slug)}`}
+                      className="mt-2 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2"
+                      style={{ color: "var(--accent)" }}
+                    >
+                      Open your path certificate, a page you can share
+                    </Link>
                   ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
+        {standingCertificates.length > 0 ? (
+          <div className="mt-6">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-neutral-600">Earlier path certificates</h3>
+            <p className="mt-1 text-xs text-neutral-600">
+              Earned here before one of the courses changed. The certificate still stands as a
+              record of what you finished.
+            </p>
+            <ul className="mt-3 space-y-2">
+              {standingCertificates.map((c) => (
+                <li key={c.id}>
+                  <Link
+                    href={`/verify/path/${c.verificationToken}`}
+                    className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white p-4 hover:border-current dark:border-neutral-800 dark:bg-neutral-900"
+                  >
+                    <span className="font-medium">{c.title}</span>
+                    <span className="shrink-0 text-xs text-neutral-600">
+                      {c.earnedAt.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>

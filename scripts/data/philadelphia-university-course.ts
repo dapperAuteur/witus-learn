@@ -605,9 +605,9 @@ export const PHILADELPHIA_UNIVERSITY_COURSE: AuthoredCourse = {
       section: "Section 3 · Powers",
       body: `West Philadelphia holds a second decision that people often place beside the Black Bottom because it is the same city, the same part of town, and the same broad injustice. **This lesson exists to teach you not to do that carelessly.** The MOVE bombing is a real, documented, and grievous municipal decision, and it is **not** part of the university-expansion story. Handling it correctly is itself the lesson of this section: **precision about what belongs to which decision.**
 
-**What is documented, stated plainly and once.** On **13 May 1985**, after an armed standoff, **Philadelphia police dropped an explosive device from a helicopter onto the roof of the house at 6221 Osage Avenue**, the headquarters of the Black liberation and back-to-nature group MOVE, in the **Cobbs Creek** neighborhood of West Philadelphia. The device started a fire that the authorities allowed to burn. **Eleven people died, six adults and five children. More than 60 homes were destroyed and more than 250 people were left homeless** (Tomek, n.d.-b). Those are the facts, and they are enough. This lesson will not dramatise them further.
+**What is documented, stated plainly and once.** On **13 May 1985**, after an armed standoff, **Philadelphia police dropped an explosive device from a helicopter onto the roof of the house at 6221 Osage Avenue**, the headquarters of the Black liberation and back-to-nature group MOVE, in the **Cobbs Creek** neighborhood of West Philadelphia. The device started a fire that the authorities allowed to burn (Tomek, n.d.-b). **Eleven people died, six adults and five children.** The commission's report counts what the fire took in families, not buildings: "Sixty-one families, some 250 men, women and children, were homeless" (Philadelphia Special Investigation Commission, 1986, p. 1). The federal appeals court that later heard the lawsuits counts buildings: the fire went "out of control killing 11 people and destroying 61 houses" (*In re City of Philadelphia Litigation*, 1995, Part I), and the state historical marker says it "destroyed 61 homes" (Pennsylvania Historical and Museum Commission, 2017). **Sixty-one families and 61 houses are two counts with two owners, so quote the one you mean.** Those are the facts, and they are enough. This lesson will not dramatise them further.
 
-**Why it has an official record, which is what makes it teachable at all.** The mayor convened the **Philadelphia Special Investigation Commission**, known as the MOVE Commission, which held weeks of televised hearings and **issued its report on 6 March 1986**. The commission concluded that dropping a bomb on an occupied rowhouse was "unconscionable" and that the tactics were "grossly negligent" (Tomek, n.d.-b). **Because there is a commission report, this is documentable rather than only remembered**, which is the standard this whole course holds. **Read the report.** This lesson deliberately does not paraphrase the deaths of children from second-hand accounts or reproduce victim lists that vary between sources; the commission's own report, and the archival scholarship built on it, are where a learner should go, and this course points you there rather than standing between you and it.
+**Why it has an official record, which is what makes it teachable at all.** The mayor convened the **Philadelphia Special Investigation Commission**, known as the MOVE Commission, which held weeks of televised hearings and **issued its report on 6 March 1986**. The commission concluded that "Dropping A Bomb On An Occupied Row House Was Unconscionable" (Finding 24). It kept the words "grossly negligent" for a different failure: the Mayor's, in Finding 15, and the Managing Director's and the Police Commissioner's, in Finding 16, for going ahead when they knew children were in the house (Philadelphia Special Investigation Commission, 1986, pp. 9 and 10). **Because there is a commission report, this is documentable rather than only remembered**, which is the standard this whole course holds. **Read the report.** This lesson deliberately does not paraphrase the deaths of children from second-hand accounts or reproduce victim lists that vary between sources; the commission's own report, and the archival scholarship built on it, are where a learner should go, and this course points you there rather than standing between you and it.
 
 **Now the two disciplines this lesson is really teaching.**
 
@@ -629,7 +629,9 @@ export const PHILADELPHIA_UNIVERSITY_COURSE: AuthoredCourse = {
 **Why it is in this course at all.** Because a metro-spine course claims to teach you to read a whole city's decisions, and a reader who has only the Black Bottom might reach for the bombing as "more of the same." It is not more of the same. **It is a different power, in a different neighborhood, with a different record, and knowing that is knowing the city.**
 
 ## Sources
-- Philadelphia Special Investigation Commission. (1986, March 6). *Report of the Philadelphia Special Investigation Commission (MOVE Commission)*.
+- *In re City of Philadelphia Litigation*, 49 F.3d 945 (3d Cir. 1995). https://static.case.law/f3d/49/html/0945-01.html (the count of houses is the last sentence but one of Part I)
+- Pennsylvania Historical and Museum Commission. (2017). *The MOVE Bombing* [Historical marker record 2017HM00025]. https://data.pa.gov/resource/xt8f-pzzz.json?id=2017HM00025
+- Philadelphia Special Investigation Commission. (1986, March 6). *The findings, conclusions and recommendations of the Philadelphia Special Investigation Commission*. Temple University Libraries, Special Collections Research Center. https://digital.library.temple.edu/digital/collection/p16002coll18/id/6211 (printed page 1 for the count of families; printed pages 9 and 10 for the summary of findings; in the scan each printed page is two pages later)
 - Tomek, B. C. (n.d.-b). *MOVE*. Encyclopedia of Greater Philadelphia, Rutgers University. https://philadelphiaencyclopedia.org/essays/move/`,
       recallContent: [
         {
@@ -949,7 +951,7 @@ export const PHILADELPHIA_UNIVERSITY_COURSE: AuthoredCourse = {
             title: "Cobbs Creek (MOVE bombing site, 1985), Philadelphia, Pennsylvania",
             color: "#6d28d9",
             description:
-              "A DIFFERENT West Philadelphia decision, plotted at an approximate point on the block rather than at a house number because the block is residential today. On 13 May 1985 Philadelphia police dropped an explosive from a helicopter onto a rowhouse on the 6200 block of Osage Avenue; the fire was allowed to burn, eleven people died including five children, and more than 60 homes were destroyed. The Philadelphia Special Investigation Commission called it 'unconscionable' in its 1986 report. This is municipal police power in a standoff, not university land assembly. Its own color keeps it from being filed under the Black Bottom clearance.",
+              "A DIFFERENT West Philadelphia decision, plotted at an approximate point on the block rather than at a house number because the block is residential today. On 13 May 1985 Philadelphia police dropped an explosive from a helicopter onto a rowhouse on the 6200 block of Osage Avenue; the fire was allowed to burn, eleven people died including five children, and by the commission's own count sixty-one families, some 250 people, were left homeless. The Philadelphia Special Investigation Commission called dropping the bomb 'unconscionable' in its 1986 report. This is municipal police power in a standoff, not university land assembly. Its own color keeps it from being filed under the Black Bottom clearance.",
           },
           {
             id: "pa-indiana-avenue",
@@ -1047,11 +1049,11 @@ export const PHILADELPHIA_UNIVERSITY_COURSE: AuthoredCourse = {
       recallContent: [
         {
           prompt: "State the documented facts of 13 May 1985, once and plainly.",
-          answer: "Philadelphia police dropped an explosive device from a helicopter onto the roof of 6221 Osage Avenue, the MOVE headquarters, in the Cobbs Creek neighborhood. The resulting fire was allowed to burn. Eleven people died, six adults and five children; more than 60 homes were destroyed and more than 250 people left homeless.",
+          answer: "Philadelphia police dropped an explosive device from a helicopter onto the roof of 6221 Osage Avenue, the MOVE headquarters, in the Cobbs Creek neighborhood. The resulting fire was allowed to burn. Eleven people died, six adults and five children. The commission's report says sixty-one families, some 250 men, women and children, were left homeless; the courts and the state marker count 61 houses.",
         },
         {
           prompt: "What official record exists, and what did it conclude?",
-          answer: "The Philadelphia Special Investigation Commission (the MOVE Commission) issued its report on 6 March 1986, concluding that dropping a bomb on an occupied rowhouse was 'unconscionable' and the tactics 'grossly negligent.' Because there is a report, the event is documentable rather than only remembered.",
+          answer: "The Philadelphia Special Investigation Commission (the MOVE Commission) issued its report on 6 March 1986, concluding that dropping a bomb on an occupied rowhouse was 'unconscionable' (Finding 24) and that the Mayor, the Managing Director and the Police Commissioner were 'grossly negligent' about the children in the house (Findings 15 and 16). Because there is a report, the event is documentable rather than only remembered.",
         },
         {
           prompt: "Why must the MOVE bombing not be collapsed into the Black Bottom story?",
@@ -1177,8 +1179,8 @@ export const PHILADELPHIA_UNIVERSITY_COURSE: AuthoredCourse = {
           {
             prompt: "The MOVE Commission concluded that dropping a bomb on an occupied rowhouse was ___ (one word it used).",
             answer: "unconscionable",
-            accept: ["unconscionable", "grossly negligent"],
-            explanation: "The Philadelphia Special Investigation Commission report of 6 March 1986. Because there is a report, the event is documentable rather than only remembered.",
+            accept: ["unconscionable"],
+            explanation: "Finding 24 of the Philadelphia Special Investigation Commission's report of 6 March 1986. The report uses 'grossly negligent' for something else: the decision to go ahead with children in the house (Findings 15 and 16). Because there is a report, the event is documentable rather than only remembered.",
           },
           {
             prompt: "A Pennsylvania blight certification expires after ___ years unless renewed.",

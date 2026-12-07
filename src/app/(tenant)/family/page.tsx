@@ -20,7 +20,7 @@ interface ChildView {
   quizAvg: number;
   credentials: { courseTitle: string; completedAt: Date }[];
   /** EARNED specializations only (every course complete), never partial progress. */
-  specializations: { title: string; earnedAt: Date }[];
+  specializations: { title: string; earnedAt: Date; badgeIcon: string | null }[];
   attendance: { cohortName: string; days: string[] }[];
 }
 
@@ -70,7 +70,7 @@ export default async function FamilyPage() {
       getLearnerDashboard(sdb.tenantId, child.userId),
       getLearnerStats(sdb.tenantId, child.userId),
       listAttendanceForChild(sdb.tenantId, child.userId),
-      getSpecializations(sdb.tenantId, child.userId),
+      getSpecializations(sdb.tenantId, child.userId, sdb.tenant.flags.gamification ?? "light"),
     ]);
 
     views.push({
@@ -83,7 +83,7 @@ export default async function FamilyPage() {
       // Earned only: a parent report must never imply a credential the child does not have.
       specializations: specializations
         .filter((s) => s.earned && s.earnedAt)
-        .map((s) => ({ title: s.title, earnedAt: s.earnedAt as Date })),
+        .map((s) => ({ title: s.title, earnedAt: s.earnedAt as Date, badgeIcon: s.badge?.icon ?? null })),
       attendance: attendance.map((a) => ({ cohortName: a.cohortName, days: a.days })),
     });
   }
@@ -187,6 +187,7 @@ export default async function FamilyPage() {
                     <ul className="mt-1 space-y-1 text-sm">
                       {child.specializations.map((s) => (
                         <li key={s.title}>
+                          {s.badgeIcon ? <span aria-hidden="true">{s.badgeIcon} </span> : null}
                           {s.title}, earned {new Date(s.earnedAt).toLocaleDateString()}
                         </li>
                       ))}
