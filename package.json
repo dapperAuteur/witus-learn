@@ -169,7 +169,7 @@
     "unified": "^11.0.5",
     "us-atlas": "^3.0.1",
     "world-atlas": "^2.0.2",
-    "ws": "^8.20.0",
+    "ws": "^8.23.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
