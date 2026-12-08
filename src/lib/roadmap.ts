@@ -5,6 +5,13 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **One "BVC Taster" track on the Better Vice Club home page** (\`fix/bvc-taster-track-label\`, no migration;
+  production SQL in task 441). "Browse by track" showed "BVC Sommelier (3 courses)" and "BVC Taster (0 courses)": the
+  2026-08-03 rename changed the seeder's category name, but a course's category is written on first insert only, so
+  the three courses kept the old one and the seeder added an empty Taster row beside it. \`seed:sommelier\` now
+  retires the old name the way an admin rename does (only courses filed under exactly "BVC Sommelier" move, then
+  the old row is deleted, or renamed when no Taster row exists). \`scripts/lib/legacy-category.ts\`, guarded by
+  \`tests/legacy-category.test.ts\`.
 - 🔧 **Path certificates, and a badge for finishing a set of courses** (\`feat/path-certificate\`, migration
   \`0087_path_certificates\`, applied by \`migrate-production.yml\`). BAM, 2026-10-06: knot-tying and the fiber courses
   should "link to each other and let students know about the connection", with "a badge for those that complete both
