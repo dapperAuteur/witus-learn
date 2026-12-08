@@ -1108,7 +1108,9 @@ pnpm seed:faa        # FAA Part 107 → Learn.WitUS (14 collapsible modules, a q
                      #   click-to-reveal quick checks). `pnpm seed:faa --dry-run` prints the
                      #   module → lesson/quiz breakdown WITHOUT touching the database.
 pnpm seed:bvc:real   # real 21-episode BVC content → Better Vice Club
-pnpm seed:sommelier  # BVC Sommelier series → Better Vice Club. Tasting-skills sequels to the BVC
+pnpm seed:sommelier  # BVC Taster series (named Sommelier until 2026-08-03; the seeder moves any
+                     #   course still filed under "BVC Sommelier" to "BVC Taster" and removes the
+                     #   old track) → Better Vice Club. Tasting-skills sequels to the BVC
                      #   episodes: Wine (Ep 9, age-gated 21+), Coffee (Ep 1) and Chocolate (Ep 3),
                      #   both un-gated. Every flight carries a parallel drill for non-consumers.
                      #   3 free preview lessons each; price + vetted state are set in the admin UI
