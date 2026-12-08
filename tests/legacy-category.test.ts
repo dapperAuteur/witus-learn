@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { planLegacyCategory } from "../scripts/lib/legacy-category";
+import { planLegacyCategory, type LegacyCategoryState } from "../scripts/lib/legacy-category";
 import { courseCategoryNames } from "@/lib/course-categories";
 
 // The BVC Taster track label (scripts/seed-sommelier.ts, scripts/lib/legacy-category.ts). Production on
@@ -12,7 +12,7 @@ const LEGACY = "BVC Sommelier";
 const CURRENT = "BVC Taster";
 
 // The production state, as read on 2026-12-08.
-const production = {
+const production: LegacyCategoryState = {
   categoryRows: [
     { id: "8a7e1de1-1e70-44bc-b8ff-6fbe51063243", name: "BVC Sommelier" },
     { id: "10230bec-b92c-4b1a-861f-eba6817f3788", name: "BVC Taster" },
@@ -26,14 +26,14 @@ const production = {
 };
 
 /** What the home page's "Browse by track" shows: each category row with the courses it counts. */
-function trackCards(state: typeof production): string[] {
+function trackCards(state: LegacyCategoryState): string[] {
   return state.categoryRows.map((r) => {
     const n = state.courses.filter((c) => courseCategoryNames(c).includes(r.name)).length;
     return `${r.name} (${n})`;
   });
 }
 
-function apply(state: typeof production): typeof production {
+function apply(state: LegacyCategoryState): LegacyCategoryState {
   const plan = planLegacyCategory(state, LEGACY, CURRENT);
   const courses = state.courses.map((c) => ({
     ...c,
