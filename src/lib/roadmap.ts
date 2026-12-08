@@ -5,6 +5,17 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **A shared Season 1 copy is never more open than the Better Vice Club original, and a white-label copy does
+  not name the club** (\`fix/bvc-emba-coffee-close\`, no migration; production SQL in task 441). Found 2026-12-08:
+  ElementaryMBA's copy of the coffee episode served all 17 lessons to anyone while the same episode was "Coming soon"
+  on bettervice.club and learn.witus.online. The review gate was fine; the copy's own row carried a \`vetted_at\`
+  stamped on 2026-11-10, hours after the teacher and admin test accounts were added to ElementaryMBA (who stamped
+  it is not recorded), while the original was never vetted. \`seed:bvc:real\` now closes any copy whose original is unvetted (it only ever closes, never stamps or
+  opens), and replaces "Better Vice Club" and "BVC" in a white-label copy's lesson text, quiz options and
+  explanations with the collection's name ("Origin Stories"), leaving Sources sections, Reference lines,
+  blockquotes, code, links and quiz prompts exactly as written and reporting any mention left there.
+  \`scripts/lib/bvc-share.ts\`, guarded by \`tests/bvc-share.test.ts\`. Not built: an audit row for vetting (the
+  visibility switch has one).
 - 🔧 **Path certificates, and a badge for finishing a set of courses** (\`feat/path-certificate\`, migration
   \`0087_path_certificates\`, applied by \`migrate-production.yml\`). BAM, 2026-10-06: knot-tying and the fiber courses
   should "link to each other and let students know about the connection", with "a badge for those that complete both
