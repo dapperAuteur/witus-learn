@@ -15,6 +15,7 @@ import { ReportProblem } from "@/components/report-problem";
 import { EcosystemFooter } from "@/components/ecosystem-footer";
 import { AgeGate } from "@/components/age-gate";
 import { OfflinePrivacyGuard } from "@/components/offline-privacy-guard";
+import { hasSupportPage } from "@/lib/support-resources";
 
 // Wraps every tenant-facing surface. Resolves the brand from the host (404 on an
 // unknown host), applies the accent token, gates content behind the age-gate when
@@ -28,7 +29,7 @@ export default async function TenantLayout({ children }: { children: React.React
   if (!(await hasAcknowledgedAge(tenant))) {
     return (
       <div style={style}>
-        <AgeGate brand={brandName(tenant)} hasSafety={Boolean(tenant.legal.safetyUrl)} />
+        <AgeGate brand={brandName(tenant)} hasSafety={Boolean(tenant.legal.safetyUrl)} support={hasSupportPage(tenant.slug)} />
       </div>
     );
   }

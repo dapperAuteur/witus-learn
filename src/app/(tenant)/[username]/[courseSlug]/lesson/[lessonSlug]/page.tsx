@@ -47,6 +47,8 @@ import { LessonObjectivesBox } from "@/components/lesson-objectives-box";
 import { LessonVerdictForm, type VerdictNeed } from "@/components/lesson-verdict-form";
 import { displayTourTitle, isEmptyTourSlot } from "@/lib/field-log-tour";
 import { liveToursForCourse } from "@/lib/lesson-tours";
+import { CourseSupportNotice } from "@/components/support-notice";
+import { hasSupportPage } from "@/lib/support-resources";
 
 // Reported 2026-08-26: "pages don't maintain complete status when I revisit page to review."
 // The completion IS persisted (lesson_progress.completed_at was set in prod for the reported
@@ -104,7 +106,13 @@ export default async function LessonPage({ params }: Params) {
 
   // Per-course (per-season) age gate. Editors bypass.
   if (view.course.requiresAgeGate && !view.isEditor && !(await hasAgeConsentCookie(view.tenant.slug))) {
-    return <AgeGate brand={brandName(view.tenant)} hasSafety={Boolean(view.tenant.legal.safetyUrl)} />;
+    return (
+      <AgeGate
+        brand={brandName(view.tenant)}
+        hasSafety={Boolean(view.tenant.legal.safetyUrl)}
+        support={hasSupportPage(view.tenant.slug)}
+      />
+    );
   }
 
   const access = lessonAccess(view.course, lesson, {
@@ -411,6 +419,9 @@ export default async function LessonPage({ params }: Params) {
               <ShareButton title={`${lessonTitle}, ${view.course.title}`} label="Share" courseId={view.course.id} lessonId={lesson.id} />
             ) : null}
           </div>
+          {/* Help lines above the lesson on the alcohol, tobacco and drug courses and kava (the
+              standard notice sits below the lesson on the school's other courses). */}
+          <CourseSupportNotice tenantSlug={view.tenant.slug} course={view.course} placement="top" />
 
           <div className="mt-6">
             {access.open ? (
@@ -608,6 +619,8 @@ export default async function LessonPage({ params }: Params) {
           {/* After the last lesson of a course this school shows only as a series preview: where the
               rest of the series lives. Renders nothing for every other course. */}
           {next ? null : <SeriesContinuesNotice tenantSlug={view.tenant.slug} courseSlug={view.course.slug} />}
+
+          <CourseSupportNotice tenantSlug={view.tenant.slug} course={view.course} placement="bottom" />
 
           <nav className="mt-10 flex items-center justify-between gap-3 border-t border-neutral-200 pt-5 dark:border-neutral-800">
             {prev ? (

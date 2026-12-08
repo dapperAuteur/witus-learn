@@ -66,6 +66,8 @@ import { getReplacementCourse } from "@/db/queries/catalog";
 import { cachedArchivedEditionsOf } from "@/lib/public-cache";
 import { coursePagePath } from "@/lib/course-href";
 import { ArchivedEditionBanner } from "@/components/archived-edition-banner";
+import { CourseSupportNotice } from "@/components/support-notice";
+import { hasSupportPage } from "@/lib/support-resources";
 
 type Params = { params: Promise<{ username: string; courseSlug: string }> };
 
@@ -121,6 +123,8 @@ export default async function CourseBySlugPage({ params }: Params) {
         defaultEmail={view.session?.user.email}
         defaultName={view.session?.user.name ?? undefined}
         quizIntegrity={quizIntegrity}
+        supportTop={<CourseSupportNotice tenantSlug={view.tenant.slug} course={course} placement="top" />}
+        supportBottom={<CourseSupportNotice tenantSlug={view.tenant.slug} course={course} placement="bottom" />}
       />
     );
   }
@@ -151,7 +155,13 @@ export default async function CourseBySlugPage({ params }: Params) {
   // Per-course (per-season) age gate: gate a course flagged requiresAgeGate even when
   // the brand itself is open (BVC S1 open, S2/S3 gated). Editors bypass.
   if (course.requiresAgeGate && !isEditor && !(await hasAgeConsentCookie(view.tenant.slug))) {
-    return <AgeGate brand={brandName(view.tenant)} hasSafety={Boolean(view.tenant.legal.safetyUrl)} />;
+    return (
+      <AgeGate
+        brand={brandName(view.tenant)}
+        hasSafety={Boolean(view.tenant.legal.safetyUrl)}
+        support={hasSupportPage(view.tenant.slug)}
+      />
+    );
   }
 
   const sdb = await getScopedDb();
@@ -450,6 +460,10 @@ export default async function CourseBySlugPage({ params }: Params) {
           </p>
         </div>
       ) : null}
+      {/* Help lines (src/lib/support-resources.ts): the strong notice sits ABOVE the content on the
+          alcohol, tobacco and drug courses and kava; every other course on the school gets the
+          standard one at the bottom. Renders nothing on a school without a support page. */}
+      <CourseSupportNotice tenantSlug={view.tenant.slug} course={course} placement="top" />
       {course.description ? (
         <p className="mt-4 text-neutral-700 dark:text-neutral-300">{course.description}</p>
       ) : null}
@@ -888,6 +902,8 @@ export default async function CourseBySlugPage({ params }: Params) {
       ) : null}
 
       {showCourseChat ? <CourseChat courseId={course.id} courseTitle={course.title} saved={savedSourceChats} /> : null}
+
+      <CourseSupportNotice tenantSlug={view.tenant.slug} course={course} placement="bottom" />
 
       {view.isEditor ? (
         <CourseAdminTools

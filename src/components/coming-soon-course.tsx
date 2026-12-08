@@ -124,6 +124,8 @@ export function ComingSoonCourseFace({
   defaultEmail,
   defaultName,
   quizIntegrity = null,
+  supportTop = null,
+  supportBottom = null,
 }: {
   courseId: string;
   title: string;
@@ -136,6 +138,10 @@ export function ComingSoonCourseFace({
   defaultName?: string;
   /** Counts from a scoped query that never returns question text; null renders nothing. */
   quizIntegrity?: QuizIntegritySummary | null;
+  /** The help-lines notice (src/components/support-notice.tsx) above the description, and below the
+   *  panel. Each renders nothing on a school without a support page or a course that takes the other. */
+  supportTop?: React.ReactNode;
+  supportBottom?: React.ReactNode;
 }) {
   const summary = description ?? `${title}, a course on ${brand}.`;
   return (
@@ -170,6 +176,7 @@ export function ComingSoonCourseFace({
           {username}
         </Link>
       </p>
+      {supportTop}
       {description ? (
         <p className="mt-4 text-neutral-700 dark:text-neutral-300">{description}</p>
       ) : null}
@@ -181,6 +188,7 @@ export function ComingSoonCourseFace({
         defaultEmail={defaultEmail}
         defaultName={defaultName}
       />
+      {supportBottom}
     </main>
   );
 }
