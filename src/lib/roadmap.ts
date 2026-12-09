@@ -41,6 +41,23 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   the tenant accent, so its contrast does not depend on a school's color. The status chips on the **/teach** catalog
   had the same fault and share the helper (\`src/lib/filter-chip.ts\`). Chips also get a 44px target on touch screens
   and a focus outline with its own color. Guarded by \`tests/filter-chip.test.ts\`.
+- 🔧 **Help lines page for Better Vice Club** (\`feat/bvc-help-resources\`, no migration). BAM, 2026-12-08: "add a
+  page and link from landing page(s) and courses to addiction help and hot lines for BVC pages, especially alcohol,
+  drug related content", and "link to each organization's site". New **/support** on Better Vice Club and, by
+  BAM's word of the same day ("add /support to Learn.WitUS too"), Learn.WitUS (404 elsewhere, ElementaryMBA
+  included): in danger now (911 with the CDC's overdose steps, NIAAA's alcohol overdose signs, CDC on naloxone,
+  Poison Help), talk to someone today (988, SAMHSA's National Helpline, Crisis Text Line, Veterans Crisis Line), find
+  treatment (FindTreatment.gov, NIAAA's Navigator), peer support (A.A., NA, SMART Recovery), family and friends
+  (Al-Anon, Alateen, Nar-Anon) and outside the United States (Canada's 9-8-8, Kids Help Phone, Shout, Text About It,
+  IASP, Al-Anon worldwide). Every entry links to its organization's own page with the address in text, tel: and sms:
+  links for each line, a "Checked 2026-12-08" line, and a source comment per value
+  (\`src/lib/support-resources.ts\`). samhsa.gov, poisonhelp.hrsa.gov, 911.gov and fcc.gov refused automated reads
+  that day, so those values come from USA.gov, America's Poison Centers, NIMH and CDC, text-to-911 is not claimed, and
+  task 442 asks BAM to confirm them in a browser. Linked from the footer, the home page, a notice on every course and
+  lesson page (the strong one above the content on Seasons 2 and 3, the wine Taster and kava, also on their Coming
+  soon face) and the age gate. On Learn.WitUS the notice shows only on its copies of the seven Season 1 episodes,
+  by the same rules (kava strong, the other six standard); its home page, its other courses and its shared
+  ecosystem footer carry nothing. Guarded by \`tests/support-resources.test.ts\`.
 - 🔧 **Request an existing course; a school admin's assignment is an offer the teacher accepts**
   (\`feat/course-requests-existing-and-accept\`, migration \`0084_course_offers_and_existing_requests\`, applied by
   \`migrate-production.yml\`). BAM, 2026-11-10: "request a course should allow teacher to choose from list of
