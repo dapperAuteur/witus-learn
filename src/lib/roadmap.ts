@@ -64,7 +64,7 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   and "full", absent on "off"). Course pages of the set say what finishing earns. Past finishers get theirs from
   \`backfill-path-certificates.yml\`, with no email. Help: "Path certificates and set badges". Not built: a school
   admin making a set (sets are code), a drawn badge image, and a revoke button.
-- 🔧 **Path certificate follow-ups** (\`feat/path-certificate-follow-ups\`, no migration; BAM 2026-12-09, "build the
+- ✅ **Path certificate follow-ups** (\`feat/path-certificate-follow-ups\`, no migration, live 2026-12-09 in \`main\` \`2622828f\`; BAM 2026-12-09, "build the
   recommendations for all four"). The **series page** now carries the same badge line as the course pages, and the
   **course certificate email** adds "1 of 3 courses toward the badge" with a link to the next unfinished course of
   the set (left out the day the set is finished, when the path certificate email says it). \`pnpm set:draft
