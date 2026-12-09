@@ -449,6 +449,16 @@ describe("the links on a gated course", () => {
     });
   });
 
+  it("the safety page the age gate links to points to the help lines where they exist", async () => {
+    const mod = await import("@/app/(tenant)/safety/page");
+    tenantSlug = "better-vice-club";
+    expect(renderToStaticMarkup(await mod.default())).toContain(`href="${SUPPORT_PATH}"`);
+    // A school with a safety page but no help-lines page gets no link to a 404.
+    tenantSlug = "elementary-mba";
+    expect(renderToStaticMarkup(await mod.default())).not.toContain(SUPPORT_PATH);
+    tenantSlug = "better-vice-club";
+  });
+
   it("the home page carries the school-wide notice, so Learn.WitUS's home page stays without one", () => {
     const home = readFileSync("src/app/(tenant)/page.tsx", "utf-8");
     expect(home.match(/<SchoolSupportNotice tenantSlug=\{tenant\.slug\} \/>/g)).toHaveLength(2);
