@@ -56,6 +56,7 @@ export const OPERATOR_COMMANDS: CommandGroup[] = [
       { cmd: "pnpm reports:list", desc: "In-app 'Report a problem' submissions (bug/feedback/idea) for triage. Flags: --tenant <slug> · --status new|triaged|closed · --limit N.", impact: "read" },
       { cmd: "pnpm tracker:show", desc: "Print the Documentarian program build tracker (checkboxes + notes + comments) from /admin/documentarian. Flags: --tenant <slug>.", impact: "read" },
       { cmd: "pnpm future:list", desc: "Print the notes left on Future classes & features items at /admin/future, the feedback channel Claude reads instead of copy-paste. Flags: --tenant <slug> · --status open|done|all (default open) · --item <key> · --limit N.", impact: "read" },
+      { cmd: "pnpm rebuild:notes  ·  pnpm rebuild:notes:prod", desc: "Print the notes left under each row of the course rebuild roadmap at /admin/rebuild, beside the row they belong to, plus any orphaned note whose row has gone. Read-only; Claude reads these before rebuild work.", impact: "read" },
     ],
   },
   {

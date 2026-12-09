@@ -73,6 +73,8 @@
     "research:list:prod": "tsx --env-file=.env.prod scripts/research-list.ts",
     "follow-ups:list": "tsx --env-file=.env.local scripts/follow-ups-list.ts",
     "follow-ups:list:prod": "tsx --env-file=.env.prod scripts/follow-ups-list.ts",
+    "rebuild:notes": "tsx --env-file=.env.local scripts/rebuild-notes-list.ts",
+    "rebuild:notes:prod": "tsx --env-file=.env.prod scripts/rebuild-notes-list.ts",
     "reveal:audit": "tsx scripts/reveal-audit.ts",
     "reveal:convert": "tsx scripts/reveal-convert.ts",
     "seed:bundles": "tsx --env-file=.env.local scripts/seed-bundles.ts",

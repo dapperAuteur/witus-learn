@@ -5,6 +5,21 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **Course rebuild roadmap at /admin/rebuild** (\`feat/admin-rebuild-roadmap\`, migration 0088, task 451). BAM,
+  2026-12-09: "is there a roadmap on rewriting courses to meet new rubric? if not create it and publish on Learn admin
+  page". Owner-only page listing every rebuild wave in BAM's order of the same day ("make BVC 1-3 a higher priority and
+  should be 1. Then Two Racetracks. Then Coop. Then the rest"): 1 to 3 the BVC waves, 4 Two Racetracks, 5 How a
+  Business Is Formed (with Cooperatives), 6 the rest of Wave 1, 7 state civics, with the Speedway pilot under way
+  outside the order. Each row shows the course's stage (queued, packet sent, packet approved, brief approved, building,
+  in review, shipped), what BAM does next, what Claude does next, and who waits on whom (BAM's ask: "a column for what
+  I need to do and what you need to do and who depends on whom"), from the committed module
+  \`src/lib/rebuild-roadmap.ts\`. Under every row, wave and series is a note field for BAM ("an editable field for
+  each row for me to make comments and notes that I want to share with you and my future self"), saved in
+  \`rebuild_roadmap_notes\` (migration 0088) through an owner-only API that accepts only the roadmap's own row keys;
+  \`pnpm rebuild:notes\` prints them for a Claude session. Before the migration runs the page loads with the fields off.
+  The program plan and packets stay in gitignored \`plans/\`. Tests keep every slug registered on the school named,
+  the state civics count equal to the registry, every note key unique, and the order as BAM set it. In the admin nav
+  as "Course rebuilds".
 - 🔧 **Better Vice Club episodes keep their lessons on a re-seed, and come under lint** (\`feat/bvc-episodes-step2\`,
   no migration; production SQL and steps in task 445). Step 2 of the BVC rebuild handoff (plan 101 section 4b). Until
   now \`seed:bvc:real\` passed \`replaceLessons: true\`, which deleted every lesson of all 21 episodes on three schools

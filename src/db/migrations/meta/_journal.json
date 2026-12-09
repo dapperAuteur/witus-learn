@@ -617,6 +617,13 @@
       "when": 1796594581195,
       "tag": "0087_path_certificates",
       "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1796842619510,
+      "tag": "0088_rebuild_roadmap_notes",
+      "breakpoints": true
     }
   ]
 }

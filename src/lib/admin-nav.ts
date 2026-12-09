@@ -93,6 +93,7 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { href: "/admin/school-billing", title: "School billing", desc: "Sell each white-label school at its own price, a subscription or a one-time lifetime payment.", icon: "🏫", ownerOnly: true },
   { href: "/admin/library", title: "Library", desc: "Private ebooks synced from local markdown. Your reading room, invisible to schools.", icon: "📖", ownerOnly: true },
   { href: "/admin/roadmap", title: "Roadmap", desc: "Internal progress tracker.", icon: "🗺️", ownerOnly: true },
+  { href: "/admin/rebuild", title: "Course rebuilds", desc: "Every pre-method course rebuilt to rubric v1.7, in your order: stage, what you do, what Claude does, who waits on whom, and your notes.", icon: "🏗️", ownerOnly: true },
   { href: "/admin/commands", title: "Commands", desc: "CLI reference, migrations, seeds, feedback:list…", icon: "⌨️", ownerOnly: true },
   { href: "/admin/source-chat", title: "Course chat", desc: "Course chat config + test (per course): who may use it, agents, grounding.", icon: "💬", ownerOnly: true },
   {
