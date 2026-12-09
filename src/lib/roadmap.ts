@@ -39,6 +39,15 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   and "full", absent on "off"). Course pages of the set say what finishing earns. Past finishers get theirs from
   \`backfill-path-certificates.yml\`, with no email. Help: "Path certificates and set badges". Not built: a school
   admin making a set (sets are code), a drawn badge image, and a revoke button.
+- 🔧 **Path certificate follow-ups** (\`feat/path-certificate-follow-ups\`, no migration; BAM 2026-12-09, "build the
+  recommendations for all four"). The **series page** now carries the same badge line as the course pages, and the
+  **course certificate email** adds "1 of 3 courses toward the badge" with a link to the next unfinished course of
+  the set (left out the day the set is finished, when the path certificate email says it). \`pnpm set:draft
+  <series-slug>\` drafts a new set from a series' registered courses with what to check first; OPERATING.md §3e is
+  the by-hand fix for a wrong certificate (fix the cause, keep the row, delete, with a rollback); and the release
+  follow-up \`fleece-to-fabric-set\` registers a second, five-course set, **Fleece to Fabric** 🐑, once all five
+  fiber courses are live. Still not built: a school admin making a set, a withdraw command (idea 2A, when the first
+  real mistake appears).
 - 🔧 **One "BVC Taster" track on the Better Vice Club home page** (\`fix/bvc-taster-track-label\`, no migration;
   production SQL in task 441). "Browse by track" showed "BVC Sommelier (3 courses)" and "BVC Taster (0 courses)": the
   2026-08-03 rename changed the seeder's category name, but a course's category is written on first insert only, so

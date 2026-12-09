@@ -981,6 +981,12 @@ certification or a license, and the page and the email both say so.
 
 - On the **course page** of each course in a set that has a badge: one line saying that finishing
   all of the courses earns the badge and the certificate, with links to the other courses.
+- On the **series page** (\`/series/[slug]\`) of a series with a course in such a set: the same line,
+  naming and linking every course of the set.
+- In the **course certificate email**, when the course they just finished is part of such a set and
+  the set is not yet done: "1 of 3 courses toward the badge", and a link to the next course of the
+  set they have not finished. The day they finish the last one, the path certificate email says it
+  instead.
 - On the **Dashboard**, once they have finished one course of the set: the set with "1 of 3 courses",
   a mark beside each finished course, and after the last one **Open your path certificate**.
 
@@ -1000,7 +1006,9 @@ certification or a license, and the page and the email both say so.
   platform owner. A set needs at least three courses, all published and public on your school.
 - **Take a certificate back.** There is no revoke button. A certificate is a record of the day it was
   earned: it still opens if a course in it is later unpublished or archived. It is deleted only with
-  the learner's account.
+  the learner's account. If one was awarded by mistake, tell the platform owner: it is corrected by
+  hand, after the cause (for example a course marked finished in error) is fixed, or it would be
+  awarded again.
 
 A set never changes after someone has earned it. When a course joins a series, the larger set is a
 new badge with its own certificate, and the earlier one stands.`,
