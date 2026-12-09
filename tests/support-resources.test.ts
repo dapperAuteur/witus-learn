@@ -161,8 +161,8 @@ describe("every entry", () => {
 describe("the text buttons prefill the keyword the label shows (BAM, 2026-12-08)", () => {
   // Each organization's keyword and its own button's form were read on its page on 2026-12-08
   // (src/lib/support-resources.ts quotes each). One form for every keyword button,
-  // sms:<number>?&body=<KEYWORD>, the one Crisis Text Line's own buttons use: iOS reads the body
-  // after "&", Android after "?".
+  // sms:<number>?&body=<KEYWORD>, the one Crisis Text Line's own buttons use. The "?&" is meant for
+  // both iOS (body after "&") and Android (after "?"); a phone check is task 444, step 3.
   const texts = contacts.filter((c) => c.kind === "text");
   const parse = (href: string) => {
     const m = href.match(/^sms:(\d+)(?:\?&body=([A-Z]+))?$/);

@@ -50,8 +50,10 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   treatment (FindTreatment.gov, NIAAA's Navigator), peer support (A.A., NA, SMART Recovery), family and friends
   (Al-Anon, Alateen, Nar-Anon) and outside the United States (Canada's 9-8-8, Kids Help Phone, Shout, Text About It,
   IASP, Al-Anon worldwide). Every entry links to its organization's own page with the address in text, tel: and sms:
-  links for each line (each text button prefills the keyword its organization asks for, as the organizations' own
-  buttons do: HOME and, in Spanish, AYUDA to 741741, AYUDA to 988, CONNECT, SHOUT; \`fix/bvc-help-sms-keywords\`),
+  links for each line (a text button prefills the keyword its organization's page names: HOME and, in Spanish, AYUDA
+  to 741741, AYUDA to 988, CONNECT and SHOUT, in the \`sms:741741?&body=HOME\` form Crisis Text Line's own buttons
+  use; 988, the Veterans Crisis Line, Canada's 9-8-8 and SAMHSA's ZIP-code line stay bare, and Text About It waits on
+  BAM's choice of TALK or HELLO; \`fix/bvc-help-sms-keywords\`),
   a "Checked 2026-12-08" line, and a source comment per value
   (\`src/lib/support-resources.ts\`). samhsa.gov, poisonhelp.hrsa.gov, 911.gov and fcc.gov refused automated reads
   that day, so those values come from USA.gov, America's Poison Centers, NIMH and CDC, text-to-911 is not claimed, and

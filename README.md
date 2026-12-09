@@ -11,8 +11,9 @@ surface is the **Commodity Map**, an interactive world map, not a generic catalo
 BVC also carries a **Help lines** page at `/support` (help lines, treatment finders, peer support and
 family resources, each linked to the organization's own site, values in
 [src/lib/support-resources.ts](src/lib/support-resources.ts) with the page each was read on). Its text
-buttons prefill the keyword each organization asks for, the way the organizations' own buttons do
-(`sms:741741?&body=HOME`). It is
+buttons prefill the keyword an organization's page names (HOME, CONNECT, SHOUT, and AYUDA in Spanish), in the
+form Crisis Text Line's own buttons use (`sms:741741?&body=HOME`). Lines with no keyword stay plain `sms:` links,
+and Text About It's stays plain until its keyword is settled. It is
 linked from the footer and the home page, from a notice on every BVC course, lesson and episode page
 (above the content on the alcohol, tobacco and drug courses and kava), and from the age gate and the
 safety page.

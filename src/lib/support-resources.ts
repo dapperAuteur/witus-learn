@@ -17,8 +17,10 @@
 //
 // TEXT KEYWORDS (BAM, 2026-12-08: the text buttons prefill the keyword, the way the organizations'
 // own buttons do). A text line whose organization asks for a keyword gets it in the link's body, in
-// the form Crisis Text Line's own buttons use, `sms:741741?&body=HOME`: iOS reads the body after
-// `&`, Android after `?`, so the one link fills the message on both. Each keyword below is the one
+// the form Crisis Text Line's own buttons use, `sms:741741?&body=HOME` (Kids Help Phone's use the
+// same `?&body=` query). The `?&` is meant to put the body where both iOS (after `&`) and Android
+// (after `?`) look for it; that rests on those two organizations' use of the form and has not been
+// tried on a phone here yet (witus-learn task 444, step 3). Each keyword below is the one
 // the organization's own page names (read 2026-12-08, quoted in the comment beside it). A line
 // with no keyword (988, the Veterans Crisis Line, Canada's 9-8-8) keeps a bare `sms:` link, as
 // its own site's buttons do. SAMHSA's keyword is the texter's own ZIP code, so nothing is
@@ -93,8 +95,8 @@ export interface SupportContact {
   kind: ContactKind;
   /** What the button says, e.g. "Call 988". */
   label: string;
-  /** tel:, sms: or https:. A text line with a keyword carries it as `sms:<number>?&body=<KEYWORD>`,
-   *  and the label names the same keyword ("Text HOME to 741741"). */
+  /** tel:, sms: or https:. A text line whose keyword is prefilled carries it as
+   *  `sms:<number>?&body=<KEYWORD>`, and the label names the same keyword ("Text HOME to 741741"). */
   href: string;
 }
 
