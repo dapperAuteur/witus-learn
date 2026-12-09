@@ -61,6 +61,7 @@ import { VetCourseCta } from "@/components/vet-course-cta";
 import { displayTourTitle } from "@/lib/field-log-tour";
 import { liveToursForCourse } from "@/lib/lesson-tours";
 import { bibliographyAccess } from "@/lib/course-bibliography";
+import { AI_SOURCES_RULE_SHORT } from "@/lib/ai-sources-disclosure";
 import { archivedEnrollmentMessage, isArchived } from "@/lib/archived-edition";
 import { getReplacementCourse } from "@/db/queries/catalog";
 import { cachedArchivedEditionsOf } from "@/lib/public-cache";
@@ -540,6 +541,7 @@ export default async function CourseBySlugPage({ params }: Params) {
           >
             Sources and bibliography: every source, and where each lesson uses it
           </Link>
+          <span className="block text-xs text-neutral-600 dark:text-neutral-400">{AI_SOURCES_RULE_SHORT}</span>
         </p>
       ) : null}
 

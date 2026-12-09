@@ -25,6 +25,7 @@
 import { CITATION_URL_RE, extractCitations, normalizeCitationEntry } from "@/lib/citation-entries";
 import { apaSignals, stripSourcesBlock } from "@/lib/lesson-excerpt";
 import { courseStage, type CourseStageInput } from "@/lib/release-followups";
+import { stripFoundWithAi } from "@/lib/ai-sources-disclosure";
 
 export interface BibliographyLessonInput {
   slug: string | null;
@@ -58,6 +59,8 @@ export interface BibliographyEntry {
   /** The entry as written in the first lesson that lists it, without any "Locator:" clause. */
   text: string;
   url: string | null;
+  /** True when any lesson's Sources line for this work carries the "[Found with AI]" tag. */
+  foundWithAi: boolean;
   uses: BibliographyUse[];
 }
 
@@ -206,13 +209,17 @@ export function buildCourseBibliography(lessons: readonly BibliographyLessonInpu
   const listedIn = new Map<string, Map<number, string[]>>();
   const abbreviations = groupAbbreviations(ordered.map((l) => l.body));
   for (const l of ordered) {
-    for (const raw of extractCitations(l.body ?? "")) {
+    for (const tagged of extractCitations(l.body ?? "")) {
+      // The tag may sit after the Locator clause too, so it comes off before the clause is split.
+      const { text: raw, foundWithAi } = stripFoundWithAi(tagged);
       const { text, locator } = splitLocatorClause(raw);
       const key = normalizeCitationEntry(text);
       if (!byKey.has(key)) {
         const url = text.match(CITATION_URL_RE)?.[1] ?? null;
-        byKey.set(key, { key, text, url, uses: [] });
+        byKey.set(key, { key, text, url, foundWithAi, uses: [] });
         listedIn.set(key, new Map());
+      } else if (foundWithAi) {
+        byKey.get(key)!.foundWithAi = true;
       }
       const here = listedIn.get(key)!;
       const locs = here.get(l.position) ?? [];

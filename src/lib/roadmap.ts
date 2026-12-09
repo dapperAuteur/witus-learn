@@ -5,6 +5,31 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **Sources found with AI are labeled, and each course says whether it cites AI** (\`feat/sources-found-with-ai\`, no
+  migration). BAM, 2026-12-09: "label sources found using ai and communicate that no ai sources were used. make this
+  clear to all users." A \`[Found with AI]\` tag on a lesson's Sources line shows as a **Found with AI** label on the
+  course's sources page (the tag never changes the citation's registry key). The page opens with "How these sources were
+  found" and ends with a line computed on load by the same matcher and reviewed allowlist as \`pnpm check:no-ai-sources\`
+  (moved to \`src/lib\`): "no AI tool is cited" only when the course's published lessons pass, otherwise "this course is
+  being corrected", with the lessons listed for its editors. The course page shows the one-line rule beside its sources
+  link; new help article "Sources found with AI, and why no AI is ever a source". The matcher now keeps a Sources block
+  open across blank lines. Speedway's two AI-encyclopedia citations (Episodes 3 and 5) are filed as research checks.
+  Rule in CLAUDE.md, "Found-with-AI rule".
+- 🔧 **Course rebuild roadmap at /admin/rebuild** (\`feat/admin-rebuild-roadmap\`, migration 0088, task 451). BAM,
+  2026-12-09: "is there a roadmap on rewriting courses to meet new rubric? if not create it and publish on Learn admin
+  page". Owner-only page listing every rebuild wave in BAM's order of the same day ("make BVC 1-3 a higher priority and
+  should be 1. Then Two Racetracks. Then Coop. Then the rest"): 1 to 3 the BVC waves, 4 Two Racetracks, 5 How a
+  Business Is Formed (with Cooperatives), 6 the rest of Wave 1, 7 state civics, with the Speedway pilot under way
+  outside the order. Each row shows the course's stage (queued, packet sent, packet approved, brief approved, building,
+  in review, shipped), what BAM does next, what Claude does next, and who waits on whom (BAM's ask: "a column for what
+  I need to do and what you need to do and who depends on whom"), from the committed module
+  \`src/lib/rebuild-roadmap.ts\`. Under every row, wave and series is a note field for BAM ("an editable field for
+  each row for me to make comments and notes that I want to share with you and my future self"), saved in
+  \`rebuild_roadmap_notes\` (migration 0088) through an owner-only API that accepts only the roadmap's own row keys;
+  \`pnpm rebuild:notes\` prints them for a Claude session. Before the migration runs the page loads with the fields off.
+  The program plan and packets stay in gitignored \`plans/\`. Tests keep every slug registered on the school named,
+  the state civics count equal to the registry, every note key unique, and the order as BAM set it. In the admin nav
+  as "Course rebuilds".
 - 🔧 **Better Vice Club episodes keep their lessons on a re-seed, and come under lint** (\`feat/bvc-episodes-step2\`,
   no migration; production SQL and steps in task 445). Step 2 of the BVC rebuild handoff (plan 101 section 4b). Until
   now \`seed:bvc:real\` passed \`replaceLessons: true\`, which deleted every lesson of all 21 episodes on three schools
