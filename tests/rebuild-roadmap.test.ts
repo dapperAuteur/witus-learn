@@ -5,8 +5,15 @@ import {
   REBUILD_STAGES,
   REBUILD_STAGE_LABEL,
   REBUILD_WAVES,
+  WAITING_ON_LABEL,
+  courseRowKey,
   rebuildCourseTotal,
+  rebuildRowKeys,
   rebuildStageCounts,
+  rowActions,
+  seriesRowKey,
+  stageActions,
+  waveRowKey,
 } from "@/lib/rebuild-roadmap";
 
 // The rebuild roadmap renders at /admin/rebuild from committed data. These keep it honest: every
@@ -61,5 +68,43 @@ describe("the rebuild roadmap", () => {
       expect(w.status.trim(), w.id).not.toBe("");
       expect(w.why.trim(), w.id).not.toBe("");
     }
+  });
+
+  it("gives every row a unique note key, and the API accepts exactly those", () => {
+    const keys = REBUILD_WAVES.flatMap((w) => [
+      waveRowKey(w.id),
+      ...w.courses.map(courseRowKey),
+      ...(w.series ? [seriesRowKey(w.series.slugPrefix)] : []),
+    ]);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(rebuildRowKeys()).toEqual(new Set(keys));
+    expect(rebuildRowKeys().has("course:nowhere/not-a-course")).toBe(false);
+  });
+
+  it("says what each side does next and who waits, on every row", () => {
+    const rows = REBUILD_WAVES.flatMap((w) => [...w.courses, ...(w.series ? [w.series] : [])]);
+    for (const r of rows) {
+      const a = rowActions(r);
+      expect(a.bam.trim()).not.toBe("");
+      expect(a.claude.trim()).not.toBe("");
+      expect(WAITING_ON_LABEL[a.waitingOn]).toBeDefined();
+    }
+    for (const s of REBUILD_STAGES) expect(WAITING_ON_LABEL[stageActions(s).waitingOn]).toBeDefined();
+  });
+
+  it("lets a row override its stage's defaults, field by field", () => {
+    const d = stageActions("packet-sent", "task 449");
+    expect(d.bam).toContain("task 449");
+    expect(d.waitingOn).toBe("bam");
+    const a = rowActions({ stage: "packet-sent", task: "task 449", claude: "Open 13 rows" });
+    expect(a.claude).toBe("Open 13 rows");
+    expect(a.bam).toBe(d.bam);
+    expect(a.dependsOn).toBeNull();
+  });
+
+  it("numbers the waves in BAM's order: BVC 1 to 3, Two Racetracks, then the entity wave", () => {
+    const ordered = REBUILD_WAVES.filter((w) => w.priority).sort((a, b) => a.priority! - b.priority!);
+    expect(ordered.map((w) => w.priority)).toEqual(ordered.map((_, i) => i + 1));
+    expect(ordered.slice(0, 5).map((w) => w.id)).toEqual(["bvc-1", "bvc-2", "bvc-3", "two-racetracks", "entity"]);
   });
 });
