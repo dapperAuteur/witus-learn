@@ -220,6 +220,71 @@ export const RELEASE_FOLLOW_UPS: ReleaseFollowUp[] = [
       "Five courses: Making String, Knot-Tying, Crocheting, Braiding Hair and Yarn, and Raising Animals for Yarn. Check Braiding is built and live too (it is not in this list until it is registered). Then add a NEW set in src/lib/specializations.ts (never add legs to from-fiber-to-fabric): `pnpm set:draft from-fiber-to-fabric` prints the series legs; add the Raising Animals for Yarn leg by hand, since it sits in The Calorie Loop. Slug fleece-to-fabric, badge 🐑 \"Fleece to Fabric\". Merging it runs the path certificate backfill, which mints the set without email for everyone who already finished all five.",
     ref: "plans/app-improvements/path-certificate-follow-ups-3-ideas.md, idea 3A",
   },
+
+  // ── Old curriculum against new: BVC (#243) and Speedway (#244), drafted 2026-12-09 ─────────────
+  // BAM asked for both posts, each closing with a call for course reviewers. Both may go out while
+  // the courses are held, since they describe rebuilds in progress, so they fall due once seeded;
+  // each gets a "live" follow-up because each says its new edition is not out yet. The 21 BVC
+  // episodes are seeded from gitignored CSVs and are not in the seed registry, so the three Tasters
+  // (registered) stand in for the whole school with `match: "any"`.
+  {
+    key: "bvc-blog-243-coffee-sources",
+    tenant: "better-vice-club",
+    courses: ["bvc-taster-coffee", "bvc-taster-chocolate", "bvc-taster-wine"],
+    match: "any",
+    when: "seeded",
+    kind: "blog-post",
+    title: "Publish the BVC old-versus-new curriculum post",
+    detail:
+      "Covers all 24 BVC courses through the coffee episode's sources. Gated on witus-learn task 450 question 9 (where a volunteer reviewer goes; the draft sends them to /partner) and on bam-landing-page task 131's partner form working. Re-read against task 449 (the coffee packet) on the day. The post must never mention money, membership or a co-op.",
+    blogPost: {
+      blog: "bam",
+      slug: "seven-of-eighteen-sources-could-not-be-found",
+      postTitle: "My Coffee Course Cited 18 Sources. Seven Could Not Be Found.",
+      ledger: 243,
+    },
+    ref: "bam-landing-page task 134",
+  },
+  {
+    key: "bvc-blog-243-first-rebuilt-course-live",
+    tenant: "better-vice-club",
+    courses: ["bvc-taster-coffee", "bvc-taster-chocolate", "bvc-taster-wine"],
+    match: "any",
+    when: "live",
+    kind: "task",
+    title: "Update the BVC old-versus-new post: a BVC course is live",
+    detail:
+      "Post #243 says every BVC course shows \"Coming soon\" until it is rebuilt and reviewed. When the first one goes live (a Taster here, or an episode, which this registry cannot name), update the published post or write a release post, and add that post here.",
+    ref: "bam-landing-page task 134",
+  },
+  {
+    key: "speedway-blog-244-second-edition",
+    tenant: "elementary-mba",
+    courses: ["speedway"],
+    when: "seeded",
+    kind: "blog-post",
+    title: "Publish the Speedway first-and-second-edition post",
+    detail:
+      "Same gate as #243 (task 450 question 9; task 131's partner form). After #203 if #203 is ready; it links nothing. Re-read against witus-learn task 418 on the day: if any second-edition episode is written or the sources packet is answered, change \"None of the second edition is written yet\"; follow plan 100 decisions 2 and 3 as decided.",
+    blogPost: {
+      blog: "bam",
+      slug: "the-speedway-course-first-edition-and-second",
+      postTitle: "My Indy 500 Course Was Written at a Sixth-Grade Level. The Second Edition Is for High School.",
+      ledger: 244,
+    },
+    ref: "bam-landing-page task 135",
+  },
+  {
+    key: "speedway-blog-244-second-edition-live",
+    tenant: "elementary-mba",
+    courses: ["speedway"],
+    when: "live",
+    kind: "task",
+    title: "Update the Speedway post when the second edition is live",
+    detail:
+      "Post #244 describes the second edition (high school rigor, the town episode, careers boxes) as planned and unwritten. This falls due whenever the course is live, so first check that what learners see IS the second edition; then update the published post or write a release post, and add that post here.",
+    ref: "bam-landing-page task 135",
+  },
 ];
 
 // ── Due state ─────────────────────────────────────────────────────────────────────────────────────
