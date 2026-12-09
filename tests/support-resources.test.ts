@@ -62,6 +62,17 @@ describe("the required lines", () => {
   it("911", () => {
     expect(hrefs.has("tel:911")).toBe(true);
   });
+  it("Crisis Text Line in Spanish uses the word its own Spanish page gives (AYUDA, not HOLA)", () => {
+    // crisistextline.org/es/, read 2026-12-08: "Envía un mensaje de texto con la palabra AYUDA al 741741".
+    const ctl = all.find((r) => r.id === "crisis-text-line")!;
+    expect(ctl.description).toContain("Spanish: text AYUDA to 741741.");
+    expect(ctl.description).not.toContain("HOLA");
+  });
+  it("links go to each page's own address, not one that redirects (checked 2026-12-08)", () => {
+    // Each of these answered 301 on 2026-12-08; the entry links to where the redirect lands.
+    const redirected = ["https://kidshelpphone.ca/text", "https://www.na.org/meetingsearch/", "https://www.nar-anon.org/find-a-meeting"];
+    for (const r of all) expect(redirected).not.toContain(r.url);
+  });
   it("is checked as of 2026-12-08", () => {
     expect(SUPPORT_CHECKED).toBe("2026-12-08");
   });

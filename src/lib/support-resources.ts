@@ -127,21 +127,28 @@ const VETERANS: SupportResource = {
 };
 
 /** Source: https://www.crisistextline.org/ (read 2026-12-08): "Text HOME to 741741 to connect with a
- *  live volunteer Crisis Counselor", "from anywhere in the United States", "Free, 24/7,
- *  confidential", "text HOME or HOLA to 741741", "Message & data rates may apply." */
+ *  live volunteer Crisis Counselor", "Text HOME to 741741 from anywhere in the United States", "24/7,
+ *  free, confidential". https://www.crisistextline.org/text-us/ (read 2026-12-08): "Message frequency
+ *  varies. Message & data rates may apply." (the home page does not carry that line).
+ *  Spanish, from Crisis Text Line's own Spanish page https://www.crisistextline.org/es/ (read
+ *  2026-12-08): "Envía un mensaje de texto con la palabra AYUDA al 741741 para comunicarte de manera
+ *  gratuita con un Consejero de Crisis voluntario." Review of 2026-12-08: the first draft said "text
+ *  HOLA" for Spanish. The English pages say "text HOME or HOLA to 741741 to reach a live volunteer
+ *  Crisis Counselor" without tying HOLA to Spanish, so the Spanish line uses the Spanish page's word. */
 const CRISIS_TEXT_LINE: SupportResource = {
   id: "crisis-text-line",
   org: "Crisis Text Line",
   url: "https://www.crisistextline.org/",
   site: "crisistextline.org",
   description:
-    "Text with a live volunteer crisis counselor from anywhere in the United States, 24/7, free and confidential. Spanish: text HOLA to 741741. Message and data rates may apply.",
+    "Text with a live volunteer crisis counselor from anywhere in the United States, 24/7, free and confidential. Spanish: text AYUDA to 741741. Message and data rates may apply.",
   contacts: [{ kind: "text", label: "Text HOME to 741741", href: "sms:741741" }],
 };
 
 /** Source: https://www.usa.gov/substance-abuse (read 2026-12-08): "Search for a treatment facility
  *  near you at FindTreatment.gov." and https://www.nimh.nih.gov/health/find-help (read 2026-12-08),
- *  which lists it as "FindTreatment.gov (SAMHSA)". findtreatment.gov itself opened (HTTP 200) but its
+ *  which links findtreatment.gov as the "Substance Abuse and Mental Health Services Administration
+ *  (SAMHSA) helpline and online locator". findtreatment.gov itself opened (HTTP 200) but its
  *  text renders in the browser, so the description is from those two pages. */
 const FIND_TREATMENT: SupportResource = {
   id: "findtreatment",
@@ -166,8 +173,8 @@ const NIAAA_NAVIGATOR: SupportResource = {
 };
 
 /** Source: https://www.poisonhelp.org/ (read 2026-12-08): "Call 1-800-222-1222 and speak with a live
- *  poison expert", "Get Fast, Free and Confidential Poison Help", "Your call is confidential and
- *  free", available "las 24 horas del día, los 7 días de la semana" (the page's Spanish text), "If an
+ *  poison expert", "Get Fast, Free and Confidential Poison Help", available "las 24 horas del día,
+ *  los 7 días de la semana" (the page's Spanish text), "If an
  *  individual has collapsed, had a seizure, has trouble breathing,
  *  or can't be awakened, call 911 immediately", "The official site of America's Poison Centers".
  *  Also https://poisoncenters.org/ (read 2026-12-08): "Poison Help line (1-800-222-1222)",
@@ -247,12 +254,13 @@ const AA: SupportResource = {
   contacts: [],
 };
 
-/** Source: https://www.na.org/meetingsearch/ (read 2026-12-08): "Find local NA websites and
- *  phonelines for in-person meetings or search for virtual NA meetings." */
+/** Source: https://na.org/meetingsearch/ (read 2026-12-08; www.na.org answers with a permanent
+ *  redirect to this address): "Find local NA websites and phonelines for in-person meetings or search
+ *  for virtual NA meetings." */
 const NA: SupportResource = {
   id: "na",
   org: "Narcotics Anonymous",
-  url: "https://www.na.org/meetingsearch/",
+  url: "https://na.org/meetingsearch/",
   site: "na.org/meetingsearch",
   description: "Find local NA websites and phone lines for in-person meetings, or search for virtual NA meetings.",
   contacts: [],
@@ -298,26 +306,27 @@ const ALATEEN: SupportResource = {
   contacts: [],
 };
 
-/** Source: https://www.nar-anon.org/find-a-meeting (read 2026-12-08): "A 12-Step Program for Family
- *  & Friends of Addicts", in-person and virtual meetings, Narateen for teens. */
+/** Source: https://nar-anon.org/find-a-meeting/ (read 2026-12-08; www.nar-anon.org/find-a-meeting
+ *  answers with a permanent redirect to this address): "A 12-Step Program for Family & Friends of
+ *  Addicts", "In Person Nar-Anon Meetings", "Virtual Nar-Anon Meetings", "Narateen Meetings". */
 const NAR_ANON: SupportResource = {
   id: "nar-anon",
   org: "Nar-Anon",
-  url: "https://www.nar-anon.org/find-a-meeting",
+  url: "https://nar-anon.org/find-a-meeting/",
   site: "nar-anon.org",
   description: "A 12-step program for family and friends of addicts, with in-person and virtual meetings, and Narateen for teens.",
   contacts: [],
 };
 
 /** Source: https://988.ca/ (read 2026-12-08): "9-8-8: Suicide Crisis Helpline", "Call 9-8-8", "Text
- *  9-8-8", "A safe space to talk, 24 hours a day, every day of the year", "call 9-1-1 right away" if
- *  someone's safety is at risk. */
+ *  9-8-8", "A safe space to talk, 24 hours a day, every day of the year", "If your safety is at risk,
+ *  call 9-1-1 right away." The page's own words, kept as written. */
 const CANADA_988: SupportResource = {
   id: "988-canada",
   org: "9-8-8: Suicide Crisis Helpline",
   url: "https://988.ca/",
   site: "988.ca",
-  description: "A safe space to talk, 24 hours a day, every day of the year. If someone's safety is at risk, call 9-1-1 right away.",
+  description: "A safe space to talk, 24 hours a day, every day of the year. If your safety is at risk, call 9-1-1 right away.",
   contacts: [
     { kind: "call", label: "Call 9-8-8", href: "tel:988" },
     { kind: "text", label: "Text 9-8-8", href: "sms:988" },
@@ -325,23 +334,26 @@ const CANADA_988: SupportResource = {
   region: "Canada",
 };
 
-/** Source: https://kidshelpphone.ca/text (read 2026-12-08): "Get support right now by texting
- *  CONNECT to 686868", "available across Canada 24/7 in English and French", "The texting service is
- *  free", "for kids, teens and young adults". Also listed on
- *  https://www.crisistextline.org/where-we-are/ (read 2026-12-08). */
+/** Source: https://kidshelpphone.ca/need-help-now-text-us/ (read 2026-12-08; kidshelpphone.ca/text
+ *  answers with a permanent redirect to this address): "Get support right now by texting CONNECT to
+ *  686868", "Kids Help Phone's texting service is free and available in English and French across
+ *  Canada 24/7", "we're here for kids, teens and young adults". Also listed on
+ *  https://www.crisistextline.org/about-us/where-we-are/ (read 2026-12-08): "Canada, Text CONNECT to
+ *  686868". */
 const KIDS_HELP_PHONE: SupportResource = {
   id: "kids-help-phone",
   org: "Kids Help Phone",
-  url: "https://kidshelpphone.ca/text",
+  url: "https://kidshelpphone.ca/need-help-now-text-us/",
   site: "kidshelpphone.ca",
   description: "Free texting support across Canada, 24/7, in English and French, for kids, teens and young adults.",
   contacts: [{ kind: "text", label: "Text CONNECT to 686868", href: "sms:686868" }],
   region: "Canada",
 };
 
-/** Source: https://giveusashout.org/ (read 2026-12-08): "The UK's free, confidential, 24/7 mental
- *  health text service", "Shout 85258". The keyword is from https://www.crisistextline.org/where-we-are/
- *  (read 2026-12-08): "United Kingdom, Text SHOUT to 85258". */
+/** Source: https://giveusashout.org/ (read 2026-12-08): "Shout: The UK's free, confidential, 24/7
+ *  mental health text service", "Text 'Shout' to 85258 for free, confidential" support. Also
+ *  https://www.crisistextline.org/about-us/where-we-are/ (read 2026-12-08): "United Kingdom, Text
+ *  SHOUT to 85258". */
 const SHOUT: SupportResource = {
   id: "shout",
   org: "Shout",
