@@ -24,8 +24,14 @@
 // the organization's own page names (read 2026-12-08, quoted in the comment beside it). A line
 // with no keyword (988, the Veterans Crisis Line, Canada's 9-8-8) keeps a bare `sms:` link, as
 // its own site's buttons do. SAMHSA's keyword is the texter's own ZIP code, so nothing is
-// prefilled. Text About It is left bare too: its page says "Text TALK" while its own buttons send
-// HELLO (task 444 asks BAM which to show).
+// prefilled.
+//
+// PHONE CHECK (BAM, 2026-12-09, task 444 step 3): every keyword button prefilled except two. Shout's
+// `sms:85258?&body=SHOUT` opened an empty message although the same form prefilled for 741741 and
+// 686868; the cause is not known, so Shout's button now copies Shout's own button exactly (below).
+// Text About It's button was bare on purpose, waiting on BAM's choice of word; it now sends HELLO,
+// the word every button on the service's own page sends (BAM's rule of 2026-12-08: prefill the way
+// the organizations' own buttons do).
 //
 // When a number changes: fetch the organization's page, change the value, change SUPPORT_CHECKED,
 // and update the comment. The tests pin the required lines so a typo fails the build.
@@ -432,15 +438,18 @@ const KIDS_HELP_PHONE: SupportResource = {
  *  https://www.crisistextline.org/about-us/where-we-are/ (read 2026-12-08): "United Kingdom, Text
  *  SHOUT to 85258". Keyword: https://giveusashout.org/about-us/faq/ (read 2026-12-08): "An individual
  *  will text 'SHOUT' or another partner keyword to '85258' when in need of support." Shout's home page
- *  and FAQ carry no sms: link, so the button uses the form of Crisis Text Line's own buttons (Shout is
- *  in its network, per the where-we-are page above). */
+ *  and FAQ carry no sms: link. Its "Text us" button on https://giveusashout.org/get-help/ (read
+ *  2026-12-09) does: `href="sms://85258"`, which the page swaps on a phone for its
+ *  `data-sms-href="sms://85258?&body=SHOUT"`. The button below is that link, exactly. It was
+ *  `sms:85258?&body=SHOUT` (no slashes) until BAM's phone check of 2026-12-09 found it opened an empty
+ *  message; whether the slashes are what fixes it is for the next phone check to show (task 448). */
 const SHOUT: SupportResource = {
   id: "shout",
   org: "Shout",
   url: "https://giveusashout.org/",
   site: "giveusashout.org",
   description: "The UK's free, confidential, 24/7 mental health text service.",
-  contacts: [{ kind: "text", label: "Text SHOUT to 85258", href: "sms:85258?&body=SHOUT" }],
+  contacts: [{ kind: "text", label: "Text SHOUT to 85258", href: "sms://85258?&body=SHOUT" }],
   region: "United Kingdom",
 };
 
@@ -448,18 +457,19 @@ const SHOUT: SupportResource = {
  *  anonymous and here for you 24/7", "completely free on all major networks", "Funded by the Health
  *  Service Executive". (Crisis Text Line's partner page says HOME; the service's own page says TALK,
  *  and its own page wins.)
- *  NO KEYWORD PREFILLED, on purpose (read again 2026-12-08): the page's text still says "Text TALK to
- *  50808 to begin", but its own buttons are `sms:50808;?&body=HELLO`, its meta description says "Text
- *  Hello to 50808 to begin", and https://www.textaboutit.ie/faq/ says "texting HELLO to 0861800280"
- *  for networks the short code does not reach. The page disagrees with itself, so the button stays a
- *  bare `sms:50808` and the label keeps the page's printed word until BAM chooses (task 444). */
+ *  KEYWORD HELLO (read again 2026-12-09): one sentence on the page says "Text TALK to 50808 to begin",
+ *  but every button the page carries sends HELLO (`sms:50808;?&body=HELLO`, the same for its second
+ *  number 0861800280, and WhatsApp's `?text=HELLO`), its meta description says "Text Hello to 50808 to
+ *  begin", and https://www.textaboutit.ie/faq/ says "texting HELLO to 0861800280". The link was a bare
+ *  `sms:50808` until BAM's phone check of 2026-12-09 (no word in the message); it now prefills HELLO,
+ *  following the service's own buttons, in the `?&body=` form that prefilled on that phone. */
 const TEXT_ABOUT_IT: SupportResource = {
   id: "text-about-it",
   org: "Text About It",
   url: "https://www.textaboutit.ie/",
   site: "textaboutit.ie",
   description: "Free, anonymous text support 24/7, funded by Ireland's Health Service Executive.",
-  contacts: [{ kind: "text", label: "Text TALK to 50808", href: "sms:50808" }],
+  contacts: [{ kind: "text", label: "Text HELLO to 50808", href: "sms:50808?&body=HELLO" }],
   region: "Ireland",
 };
 

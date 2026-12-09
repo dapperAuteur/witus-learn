@@ -486,9 +486,10 @@ export default async function CourseBySlugPage({ params }: Params) {
         </p>
       ) : null}
 
-      {/* Finishing this course counts toward a badge (BAM, 2026-12-06: "I like this"). It is the
-          only place a learner hears about the badge before earning it, so it names the other
-          courses and links them. The certificate behind it is src/lib/path-certificates.ts. */}
+      {/* Finishing this course counts toward a badge (BAM, 2026-12-06: "I like this"). It names the
+          other courses and links them. The series page says the same, and the completion email
+          counts progress toward the set (follow-ups idea 4, 2026-12-09). The certificate behind it
+          is src/lib/path-certificates.ts. */}
       {badgeSets.map((set) => (
         <p
           key={set.slug}

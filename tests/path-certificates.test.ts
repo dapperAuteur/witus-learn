@@ -11,7 +11,15 @@ import {
   type AnySpecializationDef,
   type SpecializationStatus,
 } from "@/lib/specializations";
-import { badgeForDose, certificateSnapshot, certificatesToMint, joinTitles } from "@/lib/path-certificates";
+import {
+  badgeForDose,
+  certificateSnapshot,
+  certificatesToMint,
+  joinTitles,
+  setProgressEmailText,
+  setProgressFor,
+  type BadgeSetRef,
+} from "@/lib/path-certificates";
 
 // Path certificates (plans/app-improvements/path-completion-badge-3-options.md, option C on option
 // A). The rule file src/lib/specializations.ts says which sets exist and whether one is earned;
@@ -280,5 +288,67 @@ describe("backfill-path-certificates.yml", () => {
     expect(store).not.toMatch(/^import "server-only";/m);
     // An import statement, not the header comment that explains who passes the client in.
     expect(store).not.toMatch(/^import .*from "@\/db\/client";/m);
+  });
+});
+
+// Follow-ups idea 4 (2026-12-09): the series page and the completion email tell a learner about a
+// set before they finish it. The progress is a pure function, tested here; the wiring is read as text.
+describe("progress toward a set, for the completion email", () => {
+  const fiber: BadgeSetRef = {
+    title: "From Fiber to Fabric",
+    badge: { icon: "🧶", label: "Fiber to Fabric" },
+    courses: [
+      { id: "c-string", title: "Making String", path: "/bam/making-string" },
+      { id: "c-knots", title: "Knot-Tying", path: "/bam/knot-tying" },
+      { id: "c-crochet", title: "Crocheting", path: "/bam/crochet" },
+    ],
+  };
+
+  it("counts the finished courses and names the first unfinished one, in the set's order", () => {
+    const [p] = setProgressFor([fiber], new Set(["c-knots"]));
+    expect(p).toMatchObject({ title: "From Fiber to Fabric", done: 1, total: 3 });
+    expect(p.next?.title).toBe("Making String");
+  });
+
+  it("leaves out a set the learner has just finished: the path certificate email covers that day", () => {
+    expect(setProgressFor([fiber], new Set(["c-string", "c-knots", "c-crochet"]))).toEqual([]);
+  });
+
+  it("ignores completions of courses outside the set", () => {
+    const [p] = setProgressFor([fiber], new Set(["c-string", "c-other"]));
+    expect(p.done).toBe(1);
+    expect(p.next?.title).toBe("Knot-Tying");
+  });
+
+  it("writes one line with the badge, the count and the next course, then its address", () => {
+    const [p] = setProgressFor([fiber], new Set(["c-string"]));
+    expect(setProgressEmailText(p, "https://learn.witus.online")).toBe(
+      "🧶 1 of 3 courses toward the Fiber to Fabric badge (From Fiber to Fabric). Next: Knot-Tying\n" +
+        "https://learn.witus.online/bam/knot-tying",
+    );
+  });
+});
+
+describe("where the set is said before it is earned", () => {
+  const read = (rel: string) => readFileSync(join(process.cwd(), rel), "utf-8");
+
+  it("the series page reads the same live, dose-gated sets the course page reads", () => {
+    const page = read("src/app/(tenant)/series/[slug]/page.tsx");
+    expect(page).toMatch(/listBadgeSetsForCourses\(\s*sdb\.tenantId,/);
+    expect(page).toContain('sdb.tenant.flags.gamification ?? "light"');
+  });
+
+  it("the completion route adds progress only to a first completion, and a failure never blocks the email", () => {
+    const route = read("src/app/api/courses/[id]/complete/route.ts");
+    const created = route.indexOf("if (created) {");
+    const progress = route.indexOf("setProgressFor(");
+    const send = route.indexOf("await sendCompletionEmail(");
+    expect(created).toBeGreaterThan(-1);
+    expect(progress).toBeGreaterThan(created);
+    expect(send).toBeGreaterThan(progress);
+    // The progress lookup sits in its own try, closed before the email is sent.
+    const between = route.slice(created, send);
+    expect(between).toMatch(/try \{[\s\S]*\} catch \(err\) \{[\s\S]*\}\s*$/);
+    expect(route).toContain("listBadgeSetsForCourse(sdb.tenantId, course.slug,");
   });
 });

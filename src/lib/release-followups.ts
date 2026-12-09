@@ -203,6 +203,23 @@ export const RELEASE_FOLLOW_UPS: ReleaseFollowUp[] = [
       ref: "bam-landing-page task 80, step 4",
     }),
   ),
+
+  // ── Fleece to Fabric 🐑 (follow-ups idea 3A, BAM 2026-12-09) ────────────────────────────────────
+  // The badge set "From Fiber to Fabric" 🧶 keeps its three courses forever (add, never rewrite), so
+  // the five-course path becomes a SECOND set. Braiding Hair and Yarn is briefed, not built, so it
+  // cannot be named here yet (the tests require registered courses): when it is seeded, ADD
+  // "braiding-hair-and-yarn" to `courses`, so this falls due only when all five are live.
+  {
+    key: "fleece-to-fabric-set",
+    tenant: LEARN,
+    courses: ["making-string", "knot-tying", "crochet", "raising-animals-for-yarn"],
+    when: "live",
+    kind: "task",
+    title: "Register the Fleece to Fabric 🐑 badge set once all five courses are live",
+    detail:
+      "Five courses: Making String, Knot-Tying, Crocheting, Braiding Hair and Yarn, and Raising Animals for Yarn. Check Braiding is built and live too (it is not in this list until it is registered). Then add a NEW set in src/lib/specializations.ts (never add legs to from-fiber-to-fabric): `pnpm set:draft from-fiber-to-fabric` prints the series legs; add the Raising Animals for Yarn leg by hand, since it sits in The Calorie Loop. Slug fleece-to-fabric, badge 🐑 \"Fleece to Fabric\". Merging it runs the path certificate backfill, which mints the set without email for everyone who already finished all five.",
+    ref: "plans/app-improvements/path-certificate-follow-ups-3-ideas.md, idea 3A",
+  },
 ];
 
 // ── Due state ─────────────────────────────────────────────────────────────────────────────────────

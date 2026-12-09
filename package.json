@@ -54,6 +54,7 @@
     "locate:research-checks:prod": "tsx --env-file=.env.prod scripts/locate-research-checks.ts",
     "certificates:backfill": "tsx --env-file=.env.local scripts/backfill-path-certificates.ts",
     "certificates:backfill:prod": "tsx --env-file=.env.prod scripts/backfill-path-certificates.ts",
+    "set:draft": "tsx scripts/draft-set.ts",
     "cyoa:index": "tsx --env-file=.env.local scripts/cyoa-index.ts",
     "cyoa:index:prod": "tsx --env-file=.env.prod scripts/cyoa-index.ts",
     "rag:index": "tsx --env-file=.env.local scripts/rag-index.ts",

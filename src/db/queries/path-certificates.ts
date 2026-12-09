@@ -101,9 +101,22 @@ export async function listBadgeSetsForCourse(
   courseSlug: string | null,
   dose: GamificationDose,
 ): Promise<CourseBadgeSet[]> {
-  if (!courseSlug) return [];
+  return courseSlug ? listBadgeSetsForCourses(tenantId, [courseSlug], dose) : [];
+}
+
+/**
+ * The same, for any of several courses: the series page asks for every course it lists, and gets
+ * each live set that holds at least one of them, once.
+ */
+export async function listBadgeSetsForCourses(
+  tenantId: string,
+  courseSlugs: readonly (string | null)[],
+  dose: GamificationDose,
+): Promise<CourseBadgeSet[]> {
+  const wanted = new Set(courseSlugs.filter((s): s is string => Boolean(s)));
+  if (wanted.size === 0) return [];
   const defs = specializationsForDose(dose).filter(
-    (d) => d.badge && legsOf(d).some((l) => l.courseSlug === courseSlug),
+    (d) => d.badge && legsOf(d).some((l) => wanted.has(l.courseSlug)),
   );
   if (defs.length === 0) return [];
 
@@ -138,4 +151,18 @@ export async function listBadgeSetsForCourse(
     });
   }
   return out;
+}
+
+/**
+ * Which of these courses this learner has finished. The course ids come from a tenant-scoped
+ * read (listBadgeSetsForCourses), and course_completions has no tenant column of its own, so the
+ * ids are what keep this to one school.
+ */
+export async function completedCourseIdsAmong(userId: string, courseIds: readonly string[]): Promise<Set<string>> {
+  if (courseIds.length === 0) return new Set();
+  const rows = await db
+    .select({ courseId: courseCompletions.courseId })
+    .from(courseCompletions)
+    .where(and(eq(courseCompletions.userId, userId), inArray(courseCompletions.courseId, [...courseIds])));
+  return new Set(rows.map((r) => r.courseId));
 }

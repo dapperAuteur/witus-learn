@@ -1,8 +1,9 @@
 import { apiContext, auditorReadOnlyBlock, canAccessCourse, canEditCourse, errorJson, json } from "@/lib/api";
 import { createCompletion, hasCompletedAllLessons, isEnrolled } from "@/db/queries/enrollment";
 import { sendCompletionEmail, sendPathCertificateEmail } from "@/lib/emails";
-import { mintPathCertificates } from "@/db/queries/path-certificates";
-import { badgeForDose } from "@/lib/path-certificates";
+import { completedCourseIdsAmong, listBadgeSetsForCourse, mintPathCertificates } from "@/db/queries/path-certificates";
+import { badgeForDose, setProgressFor, type SetProgress } from "@/lib/path-certificates";
+import { coursePagePath } from "@/lib/course-href";
 import { getSiteUrl } from "@/lib/site-url";
 import { getActiveLearner } from "@/lib/active-learner";
 
@@ -45,6 +46,29 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
   const { completion, created } = await createCompletion(learner.id, id);
 
   if (created) {
+    // "1 of 3 courses toward the badge, next: ..." for each live set this course belongs to
+    // (follow-ups idea 4C, 2026-12-09). Best effort: a failure here drops the lines, never the
+    // certificate email. A set this completion finishes is left out; its own email follows below.
+    let setProgress: SetProgress[] = [];
+    try {
+      const sets = await listBadgeSetsForCourse(sdb.tenantId, course.slug, sdb.tenant.flags.gamification ?? "light");
+      if (sets.length > 0) {
+        const done = await completedCourseIdsAmong(
+          learner.id,
+          sets.flatMap((set) => set.courses.map((c) => c.id)),
+        );
+        setProgress = setProgressFor(
+          sets.map((set) => ({
+            title: set.title,
+            badge: set.badge,
+            courses: set.courses.map((c) => ({ id: c.id, title: c.title, path: coursePagePath(c, c.username) })),
+          })),
+          done,
+        );
+      }
+    } catch (err) {
+      console.error("[complete] set progress for the certificate email failed; sending it without.", err);
+    }
     await sendCompletionEmail({
       tenant: sdb.tenant,
       course,
@@ -52,6 +76,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
       studentName: learner.name ?? session.user.name ?? null,
       token: completion.verificationToken,
       siteUrl: await getSiteUrl(),
+      setProgress,
     });
   }
 
