@@ -564,7 +564,9 @@ is replaced, or the claim that needed it is cut.
    length, no sources of its own, a domain registered recently: one is a flag, two or more fail
    the check.
 8. **Not an AI.** Not a chatbot transcript or a chat link, not an AI-written summary, and not a
-   page whose only source for the fact is an AI. An AI tool is never a source here.
+   page whose only source for the fact is an AI. An AI tool is never a source here. Finding a
+   source with an AI search tool is fine, and is labeled (see **Sources found with AI, and why no AI is
+   ever a source**).
 
 ## "How do you test whether a source is AI generated?"
 
@@ -605,6 +607,74 @@ Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltýnek, T., Guerrero-Dib
 Šigut, P., & Waddington, L. (2023). Testing of detection tools for AI-generated text.
 *International Journal for Educational Integrity, 19*, Article 26.
 https://doi.org/10.1007/s40979-023-00146-z`,
+  },
+  {
+    slug: "sources-found-with-ai",
+    title: "Sources found with AI, and why no AI is ever a source",
+    category: "Courses",
+    keywords: [
+      "found with ai",
+      "ai",
+      "artificial intelligence",
+      "chatgpt",
+      "claude",
+      "ai search",
+      "ai sources",
+      "no ai sources",
+      "label",
+      "sources",
+      "bibliography",
+      "citation",
+      "how sources were found",
+      "trust",
+      "learner",
+    ],
+    body: `# Sources found with AI, and why no AI is ever a source
+
+Two things are true of the courses here, and they are kept apart on purpose.
+
+## 1. AI tools help find sources, and that is labeled
+
+AI search tools are used to look for sources: to find the report, the court opinion, the archive
+record or the book that a lesson needs. When a course records how each of its sources was found,
+an entry first found that way carries the label **Found with AI** on the course's **Sources and
+bibliography** page. Finding is where the AI's part ends: the source itself is then opened and
+read, held to the checks in **Sources approval before writing**, and approved by the course's owner
+before a lesson cites it.
+
+Courses built before December 2026 did not record how each source was found. In those courses an
+entry with no label may have been found with AI too, and the sources page says so rather than
+letting a missing label read as "found by a person".
+
+## 2. No AI tool is ever cited as a source
+
+A fact in a lesson traces to a document, book, article, record or dataset that people wrote or
+published. It never traces to a chatbot's answer, a chat link, an AI-written summary, or a page
+written by AI (an AI-generated encyclopedia counts). This holds whether or not the source was found
+with AI.
+
+Two checks enforce it:
+
+- **When the platform's own courses are built,** the build fails on any lesson that cites an AI
+  tool, in the text or in its Sources block. A lesson may still name an AI tool when it is the subject (the AI courses do),
+  and may quote a bad citation to show what not to do.
+- **When you open a course's sources page,** the same check runs on the lessons as they stand at
+  that moment, including lessons a teacher wrote in the app. If it passes, the page says "no AI tool
+  is cited as a source in this course's lessons". If it finds a citation that breaks the rule, the
+  page says the course is being corrected instead, and the course's editors see which lessons.
+
+## For teachers writing a course
+
+- Use AI to search if it helps, then open and read every source yourself. Cite the source, never
+  the tool that found it.
+- If you record how you found a source, add \`[Found with AI]\` at the end of its line in the
+  lesson's \`## Sources\` block. The label shows on the sources page; it does not change the
+  citation or its verification record.
+- Never write "(ChatGPT, 2026)", "Source: Gemini", "according to Claude", or a chat link as a
+  citation. If the only place a fact appears is an AI's answer, it is not a fact yet: find the
+  document, or cut the claim.
+
+See **Sources approval before writing** for the eight checks a source passes before a lesson cites it.`,
   },
   {
     slug: "tours-from-field-log",

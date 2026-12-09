@@ -19,6 +19,7 @@ import {
   type BibliographyEntry,
 } from "@/lib/course-bibliography";
 import { parseReleaseMarkers } from "@/lib/lesson-review";
+import { AI_SOURCES_HELP_SLUG, courseAiSourceViolations, type AiSourceViolation } from "@/lib/ai-sources-disclosure";
 
 type Params = { params: Promise<{ username: string; courseSlug: string }> };
 
@@ -35,6 +36,12 @@ type Params = { params: Promise<{ username: string; courseSlug: string }> };
 //
 // Only lesson numbers, titles and locators are shown; never the lesson prose, so a paid lesson's
 // text cannot leak through its bibliography.
+//
+// HOW THE SOURCES WERE FOUND (BAM, 2026-12-09, src/lib/ai-sources-disclosure.ts): an entry tagged
+// "[Found with AI]" shows a label, and the "How these sources were found" box says what that means
+// and that no AI tool is ever cited. Its last line is computed here, on every load, by the same
+// matcher and allowlist as `pnpm check:no-ai-sources`: "no AI tool is cited" only when the course's
+// published lessons pass; otherwise a correction notice, with the lessons named for its editors.
 const loadSources = cache(async function loadSources(username: string, courseSlug: string) {
   const tenant = await requireTenant();
   const session = await getSession();
@@ -57,7 +64,7 @@ const loadSources = cache(async function loadSources(username: string, courseSlu
       : false;
   const access: BibliographyAccess = bibliographyAccess(course, { isEditor, isAuditor });
   if (access === "not-found") return null;
-  return { tenant, course, sdb, access };
+  return { tenant, course, sdb, access, isEditor };
 });
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -82,19 +89,20 @@ export default async function CourseSourcesPage({ params }: Params) {
   const { username, courseSlug } = await params;
   const loaded = await loadSources(username, courseSlug);
   if (!loaded) notFound();
-  const { course, sdb, access } = loaded;
+  const { course, sdb, access, isEditor } = loaded;
 
   const rows = await sdb.listPublishedLessonSearchRows(course.id);
-  const entries = buildCourseBibliography(
-    rows.map((r, i) => ({
-      slug: r.slug,
-      title: r.title,
-      position: i + 1,
-      // The "Before release" marker lines are stored stripped already; parsing again is a no-op
-      // for them and keeps an unseeded marker from reading as prose.
-      body: parseReleaseMarkers(r.body).body,
-    })),
-  );
+  const lessons = rows.map((r, i) => ({
+    slug: r.slug,
+    title: r.title,
+    position: i + 1,
+    // The "Before release" marker lines are stored stripped already; parsing again is a no-op
+    // for them and keeps an unseeded marker from reading as prose.
+    body: parseReleaseMarkers(r.body).body,
+  }));
+  const entries = buildCourseBibliography(lessons);
+  const aiViolations = courseAiSourceViolations(course.slug ?? courseSlug, lessons);
+  const labeled = entries.filter((e) => e.foundWithAi).length;
   const courseHref = `/${username}/${courseSlug}`;
 
   return (
@@ -123,6 +131,13 @@ export default async function CourseSourcesPage({ params }: Params) {
         lesson listed with no location cites the work as a whole.
       </p>
 
+      <HowFound
+        labeled={labeled}
+        hasEntries={entries.length > 0}
+        violations={aiViolations}
+        showLessons={isEditor}
+      />
+
       {entries.length === 0 ? (
         <p className="mt-8 rounded-md border border-neutral-200 p-4 text-sm dark:border-neutral-800">
           This course does not list any sources yet.
@@ -140,6 +155,74 @@ export default async function CourseSourcesPage({ params }: Params) {
         </>
       )}
     </main>
+  );
+}
+
+function HowFound({
+  labeled,
+  hasEntries,
+  violations,
+  showLessons,
+}: {
+  labeled: number;
+  hasEntries: boolean;
+  violations: AiSourceViolation[];
+  showLessons: boolean;
+}) {
+  const n = violations.length;
+  return (
+    <section
+      id="how-found"
+      aria-labelledby="how-found-heading"
+      className="mt-4 scroll-mt-4 rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-sm dark:border-neutral-800 dark:bg-neutral-900"
+    >
+      <h2 id="how-found-heading" className="font-semibold">
+        How these sources were found
+      </h2>
+      <p className="mt-2 text-neutral-700 dark:text-neutral-300">
+        AI search tools help find sources for the courses here. A source marked <strong>Found with AI</strong> was first
+        found that way{labeled > 0 ? ` (${labeled} in this course)` : ""}, and is cited only after the source itself was
+        opened and read. Courses built before December 2026 did not record how each source was found, so an unmarked source
+        in an older course may have been found with AI too.
+      </p>
+      <p className="mt-2 text-neutral-700 dark:text-neutral-300">
+        Finding a source with AI is not citing AI. <strong>No AI tool, chatbot answer or AI-written page is ever cited as a
+        source here</strong>: a fact traces to a document, book, article, record or dataset that people wrote or published.
+      </p>
+      {!hasEntries ? null : n === 0 ? (
+        <p className="mt-2 font-medium text-emerald-800 dark:text-emerald-300">
+          <span aria-hidden="true">✓ </span>Checked when this page loaded: no AI tool is cited as a source in this
+          course&apos;s lessons.
+        </p>
+      ) : (
+        <div className="mt-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+          <p className="font-medium">
+            This course is being corrected: {n} {n === 1 ? "citation" : "citations"} in its lessons{" "}
+            {n === 1 ? "points" : "point"} to an AI tool or an AI-written page, which the rule above does not allow.{" "}
+            {n === 1 ? "It is" : "They are"} being replaced.
+          </p>
+          {showLessons ? (
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {violations.map((v, i) => (
+                <li key={i} className="break-words">
+                  Lesson {v.lessonNumber}: {v.lessonTitle} ({v.inSources ? "Sources block" : "lesson text"}): &ldquo;
+                  {v.match}&rdquo;, {v.what}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      )}
+      <p className="mt-2">
+        <Link
+          href={`/help/${AI_SOURCES_HELP_SLUG}`}
+          className="inline-flex min-h-11 items-center underline hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2"
+          style={{ color: "var(--accent)" }}
+        >
+          More on how sources are found and checked
+        </Link>
+      </p>
+    </section>
   );
 }
 
@@ -165,6 +248,18 @@ function SourceItem({ entry, lessonHref }: { entry: BibliographyEntry; lessonHre
             <span key={i}>{s.value}</span>
           ),
         )}
+        {entry.foundWithAi ? (
+          <>
+            {" "}
+            <a
+              href="#how-found"
+              className="inline-block rounded-full border border-neutral-300 px-2 py-0.5 align-middle text-xs font-medium text-neutral-700 no-underline hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
+              aria-label="Found with AI: what this label means"
+            >
+              Found with AI
+            </a>
+          </>
+        ) : null}
       </p>
       {entry.uses.length > 0 ? (
         <div className="mt-2">

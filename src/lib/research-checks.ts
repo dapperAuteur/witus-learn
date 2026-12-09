@@ -10318,6 +10318,52 @@ export const RESEARCH_CHECKS: ResearchCheck[] = [
     needs: ["The printed page number, read from the page image of the scan"],
     where: ["https://archive.org/details/sim_automotive-industries_1906-12-27_15_26 (page images)"],
   },
+  {
+    key: "speedway-e3-grokipedia-2025-broadcast-crew",
+    course: "speedway",
+    lesson: "e3-voices-in-the-air",
+    quote: "In 2025, the IMS Radio Network team alone had more than twenty on-air contributors.",
+    title: "Episode 3 cites an AI-written encyclopedia for the 2025 broadcast crew",
+    severity: "high",
+    question:
+      "What human-authored source (IMS's own 2025 broadcast-team announcement, FOX Sports' production notes, or a dated news report) documents the size of the 2025 IMS Radio Network on-air team and the FOX broadcast's cameras, telemetry, drones and helicopter?",
+    claim:
+      "Episode 3 says that in 2025 the IMS Radio Network had more than twenty on-air contributors, that FOX had more, with dozens of camera operators, in-car telemetry, drone, in-car and pit lane cameras and a helicopter, cited to (Grokipedia, IMS Radio Network, 2026). Grokipedia is an AI-written encyclopedia, which the No-AI-sources rule never allows; `pnpm check:no-ai-sources` flags it and the course's sources page says the course is being corrected until it is gone.",
+    stakes:
+      "High for the rule, low for the facts: the claims are probably right, but the course's sources page cannot say no AI tool is cited until this citation is replaced or the sentences are cut. Speedway is the museum-reviewed pilot course.",
+    needs: [
+      "A dated IMS or FOX page naming the 2025 radio crew (count) and the TV production elements, read in full",
+      "Owner approval of that source (sources-approval rule: a source added during writing waits on the owner), then a corrections entry in scripts/lib/speedway-corrections.ts that swaps the citation and drops the Grokipedia line from the Sources block",
+      "If no source is found: cut the sentences, or keep only what the IMS (2020) page already cited in the lesson supports",
+    ],
+    where: [
+      "https://www.indianapolismotorspeedway.com/news-multimedia/news (2025 broadcast-team announcements, April and May 2025)",
+      "FOX Sports press pages for the 2025 Indianapolis 500 broadcast",
+    ],
+  },
+  {
+    key: "speedway-e5-grokipedia-2007-indy-500",
+    course: "speedway",
+    lesson: "e5-fuel-for-thought",
+    quote: "Every Indy car has an 18.5-gallon fuel tank (Wikipedia, 2026).",
+    title: "Episode 5 cites a Wikipedia article retrieved through an AI-written encyclopedia for its fuel facts",
+    severity: "high",
+    question:
+      "What primary or official sources document (a) USAC's switch of the Indianapolis 500 to methanol for 1965, (b) the fuel tank shrinking from 30 to 22 gallons when IndyCar moved to ethanol in 2007, and (c) today's 18.5-gallon Indy car fuel cell?",
+    claim:
+      "Episode 5 cites \"(Wikipedia, 2026)\" three times, for the 1965 methanol mandate, the 30-to-22-gallon tank change in 2007, and the 18.5-gallon tank, and its Sources block lists that entry as \"Wikipedia. (2026). 2007 Indianapolis 500. Retrieved via Grokipedia from https://grokipedia.com/page/2007_Indianapolis_500\". Grokipedia is an AI-written encyclopedia, and rubric Part H makes Wikipedia a pointer, never a citation.",
+    stakes:
+      "High: three numbers a learner will repeat rest on a citation the rule forbids, and the course's sources page says the course is being corrected until it is replaced.",
+    needs: [
+      "For each of the three facts, a dated official or primary source (the USAC or IndyCar rulebook, an IMS history page, a contemporary report), read in full, with the page or section",
+      "Owner approval of the new sources, then a corrections entry in scripts/lib/speedway-corrections.ts swapping each in-text citation and the Sources line",
+    ],
+    where: [
+      "IndyCar rulebook (current), fuel cell capacity section",
+      "IMS Museum and indianapolismotorspeedway.com history pages on the 1964 fire and the 1965 methanol rule",
+      "IndyCar and Indy Racing League releases from 2006 and 2007 on the switch to ethanol",
+    ],
+  },
 ];
 
 export function getResearchCheck(key: string): ResearchCheck | undefined {

@@ -1,5 +1,5 @@
 import type { AuthoredCourse, AuthoredLesson } from "../data/authored-course";
-import { scanText, type AiSourceHit } from "@/lib/no-ai-sources";
+import { scanText, type AiSourceHit, type AllowedAiMention } from "@/lib/no-ai-sources";
 
 // The pure matcher (patterns, scanText, the hit types) moved to src/lib/no-ai-sources.ts on
 // 2026-12-09 so the app can run it on a course's lessons; it is re-exported here unchanged, and this
@@ -39,19 +39,6 @@ export function scanCourse(slug: string, course: AuthoredCourse): AiSourceHit[] 
     }
   }
   return hits;
-}
-
-/** A reviewed exception: this exact matched text, in this lesson of this course, with the reason. */
-export interface AllowedAiMention {
-  course: string;
-  lesson: string;
-  /** The hit's `match`, exactly. A different phrase in the same lesson is still a violation. */
-  match: string;
-  reason: string;
-}
-
-export function isAllowed(hit: AiSourceHit, allowlist: readonly AllowedAiMention[]): AllowedAiMention | null {
-  return allowlist.find((a) => a.course === hit.course && a.lesson === hit.lesson && a.match === hit.match) ?? null;
 }
 
 /** Allowlist entries no hit used: fixed content, or a typo in the entry. Either way the entry goes. */

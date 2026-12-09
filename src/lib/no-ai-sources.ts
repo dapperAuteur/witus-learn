@@ -208,8 +208,10 @@ export function scanText(text: string, where: TextLocation): AiSourceHit[] {
       inFence = !inFence;
       continue;
     }
+    // A Sources block runs to the next heading, as src/lib/citation-entries.ts reads it. A blank line
+    // does not end it: house style puts one after the heading and between unbulleted entries.
     if (SOURCES_HEADING.test(line)) inSources = true;
-    else if (inSources && (ANY_HEADING.test(line) || line.trim() === "")) inSources = false;
+    else if (inSources && ANY_HEADING.test(line)) inSources = false;
 
     const referenceShaped = inSources || REFERENCE_LINE.test(line);
     const quoted = quotedRanges(line);
@@ -236,4 +238,17 @@ export function scanText(text: string, where: TextLocation): AiSourceHit[] {
     }
   }
   return hits;
+}
+
+/** A reviewed exception: this exact matched text, in this lesson of this course, with the reason. */
+export interface AllowedAiMention {
+  course: string;
+  lesson: string;
+  /** The hit's `match`, exactly. A different phrase in the same lesson is still a violation. */
+  match: string;
+  reason: string;
+}
+
+export function isAllowed(hit: AiSourceHit, allowlist: readonly AllowedAiMention[]): AllowedAiMention | null {
+  return allowlist.find((a) => a.course === hit.course && a.lesson === hit.lesson && a.match === hit.match) ?? null;
 }

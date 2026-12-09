@@ -28,7 +28,7 @@ import { episodeFile } from "./lib/csv-quiz-balance";
  * WHAT COUNTS AS A HIT is in scripts/lib/no-ai-sources.ts: citation and attribution shapes, never a
  * bare name, so the AI courses can keep teaching about ChatGPT. Text inside quotation marks, a
  * blockquote or a code fence is protected and reported, not failed. A reviewed exception lives in
- * scripts/lib/no-ai-sources-allowlist.ts with course, lesson, the exact phrase and a reason; a stale
+ * src/lib/no-ai-sources-allowlist.ts with course, lesson, the exact phrase and a reason; a stale
  * entry fails the run so the list cannot rot.
  *
  * WHY: the CREW research agents (2026-10-26) kept finding brief facts that came from an AI chat and
@@ -176,7 +176,7 @@ async function main(): Promise<number> {
       for (const h of protectedHits) console.log(formatHit(h));
     }
     if (allowed.length) {
-      console.log("\nAllowed by scripts/lib/no-ai-sources-allowlist.ts:");
+      console.log("\nAllowed by src/lib/no-ai-sources-allowlist.ts:");
       for (const h of allowed) console.log(`${formatHit(h)}\n      reason: ${isAllowed(h, ALLOWED_AI_MENTIONS)?.reason}`);
     }
     if (unreadable.length) console.log(`\nUnreadable here: ${unreadable.join(", ")}`);
@@ -186,7 +186,7 @@ async function main(): Promise<number> {
 
   if (stale.length) {
     failed = true;
-    console.error("\nAllowlist entries that match nothing any more (fixed content, or a typo). Delete them from scripts/lib/no-ai-sources-allowlist.ts:");
+    console.error("\nAllowlist entries that match nothing any more (fixed content, or a typo). Delete them from src/lib/no-ai-sources-allowlist.ts:");
     for (const a of stale) console.error(`  ${a.course} / ${a.lesson}: "${a.match}"`);
   }
 
@@ -198,7 +198,7 @@ async function main(): Promise<number> {
       "\nFix the lesson: trace the fact to a fetched, human-authored source (a primary document, a book, an\n" +
         "article, a dataset, an official page) and cite that in APA 7, or drop the fact. If the line is a\n" +
         "quotation or an example of what not to do, put it in quotation marks or a blockquote. Only a reviewed\n" +
-        "mention that is not a citation goes in scripts/lib/no-ai-sources-allowlist.ts, with the reason.\n" +
+        "mention that is not a citation goes in src/lib/no-ai-sources-allowlist.ts, with the reason.\n" +
         "Rule: CLAUDE.md, \"No-AI-sources rule\".",
     );
   }
