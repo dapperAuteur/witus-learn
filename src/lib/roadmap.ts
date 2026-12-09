@@ -16,8 +16,9 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   blockquotes, code, links and quiz prompts exactly as written and reporting any mention left there.
   \`scripts/lib/bvc-share.ts\`, guarded by \`tests/bvc-share.test.ts\`. Not built: an audit row for vetting (the
   visibility switch has one).
-- 🔧 **Path certificates, and a badge for finishing a set of courses** (\`feat/path-certificate\`, migration
-  \`0087_path_certificates\`, applied by \`migrate-production.yml\`). BAM, 2026-10-06: knot-tying and the fiber courses
+- ✅ **Path certificates, and a badge for finishing a set of courses** (\`feat/path-certificate\`, migration
+  \`0087_path_certificates\`, applied by \`migrate-production.yml\`; live 2026-12-07: migration, backfill and the
+  production deploy all green). BAM, 2026-10-06: knot-tying and the fiber courses
   should "link to each other and let students know about the connection", with "a badge for those that complete both
   paths"; his answers of 2026-12-06 chose the series as it stands, an emoji badge, the Specializations heading, a line
   on the course pages, and "public page and an email". A set in \`src/lib/specializations.ts\` may now carry a badge;

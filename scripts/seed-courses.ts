@@ -1879,9 +1879,11 @@ async function main() {
 
   // ── From Fiber to Fabric (Trade Skills) ───────────────────────────────────────
   // BAM's briefs of 2026-10-05, answered 2026-10-06 (plans/future-courses/trade-skills/): making
-  // string, then crocheting; braiding and raising animals for yarn follow. knot-tying stays separate
-  // (BAM: "keep separate, but link to each other"), so it carries no FIBRE code. Public and free, like
-  // knots. Dossiers beside the briefs; every lesson asserts only their VERIFIED lines.
+  // string, then crocheting; braiding and raising animals for yarn follow. knot-tying was first kept
+  // separate (BAM, 2026-10-06: "keep separate, but link to each other") and joined the series on
+  // 2026-10-08 as FIBRE-01, below. Finishing all three earns the From Fiber to Fabric badge and path
+  // certificate (src/lib/specializations.ts). Public and free, like knots. Dossiers beside the briefs;
+  // every lesson asserts only their VERIFIED lines.
   await seedAuthoredCourse(db, {
     tenantId: learnWitus,
     instructorId,
