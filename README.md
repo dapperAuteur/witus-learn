@@ -12,7 +12,8 @@ BVC also carries a **Help lines** page at `/support` (help lines, treatment find
 family resources, each linked to the organization's own site, values in
 [src/lib/support-resources.ts](src/lib/support-resources.ts) with the page each was read on). It is
 linked from the footer and the home page, from a notice on every BVC course, lesson and episode page
-(above the content on the alcohol, tobacco and drug courses and kava), and from the age gate.
+(above the content on the alcohol, tobacco and drug courses and kava), and from the age gate and the
+safety page.
 Learn.WitUS has the same page; there the notice shows only on its copies of the seven Season 1
 episodes and their map pins (kava with the strong one), not on its home page or its other courses, and
 its shared ecosystem footer carries no link. ElementaryMBA (white label) and every other school do not get it.
