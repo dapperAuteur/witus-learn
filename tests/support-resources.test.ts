@@ -46,6 +46,35 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("@/app/(tenant)/age-gate-actions", () => ({ confirmAge: async () => {} }));
 
+// The episode page (the map pin's landing page) reads a commodity and its course; these stand in for
+// the database so the page renders offline. Each test sets `episode` before rendering.
+type EpisodeCourse = { id: string; slug: string | null; seasonNumber: number | null; description: string | null };
+let episode: {
+  commodity: { name: string; seasonNumber: number | null; color: string | null; courseId: string | null; summary: string };
+  course: EpisodeCourse | null;
+} = { commodity: { name: "Coffee", seasonNumber: 1, color: null, courseId: null, summary: "" }, course: null };
+vi.mock("@/db/scoped", () => ({
+  getScopedDb: async () => ({
+    tenantId: "t",
+    tenant: { id: "t", slug: tenantSlug },
+    getCourseById: async () => episode.course,
+  }),
+}));
+vi.mock("@/db/queries/map", () => ({
+  getCommodityById: async () => ({
+    id: "pin",
+    tenantId: "t",
+    episodeLabel: null,
+    geo: null,
+    lat: 0,
+    lon: 0,
+    isHome: false,
+    sortOrder: 0,
+    ...episode.commodity,
+  }),
+}));
+vi.mock("@/db/queries/pedagogy", () => ({ listSources: async () => [] }));
+
 const all: SupportResource[] = SUPPORT_GROUPS.flatMap((g) => g.resources);
 const contacts = all.flatMap((r) => r.contacts);
 const hrefs = new Set(contacts.map((c) => c.href));
@@ -354,6 +383,70 @@ describe("the links on a gated course", () => {
     expect(lesson).toMatch(/support=\{supportEmphasis\(view\.tenant\.slug, view\.course\) !== null\}/);
     expect(layout).toMatch(/support=\{hasSchoolWideNotice\(tenant\.slug\)\}/);
     for (const src of [course, lesson, layout]) expect(src).not.toMatch(/support=\{hasSupportPage\(/);
+  });
+
+  describe("the episode page (the map pin's landing page)", () => {
+    const renderEpisode = async (school: string, e: typeof episode) => {
+      tenantSlug = school;
+      episode = e;
+      const mod = await import("@/app/(tenant)/episode/[id]/page");
+      const html = renderToStaticMarkup(await mod.default({ params: Promise.resolve({ id: "pin" }) }));
+      tenantSlug = "better-vice-club";
+      return html;
+    };
+    const STRONG = "Call SAMHSA";
+    const HELP = 'aria-label="Help lines"';
+
+    it("a Season 3 episode on Better Vice Club gets the strong notice under the hero, in the school's colors", async () => {
+      const html = await renderEpisode("better-vice-club", {
+        commodity: { name: "Opioids", seasonNumber: 3, color: "#E1A100", courseId: null, summary: "Opium and its trade." },
+        course: null,
+      });
+      expect(html).toContain(STRONG);
+      expect(html.match(new RegExp(HELP, "g"))).toHaveLength(1);
+      // Below the hero, above the story, and outside the commodity's color (a light commodity color
+      // under white button text would fail contrast).
+      expect(html.indexOf(STRONG)).toBeGreaterThan(html.indexOf("</header>"));
+      expect(html.indexOf(STRONG)).toBeLessThan(html.indexOf("Opium and its trade."));
+      expect(html.startsWith("<main>")).toBe(true);
+      const scoped = html.indexOf('style="--accent:#E1A100"');
+      expect(scoped).toBeGreaterThan(html.indexOf(STRONG));
+    });
+
+    it("a Season 1 episode on Better Vice Club gets the standard notice after the call to action", async () => {
+      const html = await renderEpisode("better-vice-club", {
+        commodity: { name: "Coffee", seasonNumber: 1, color: "#6F4E37", courseId: "c", summary: "Coffee story." },
+        course: { id: "c", slug: "coffee", seasonNumber: 1, description: null },
+      });
+      expect(html).not.toContain(STRONG);
+      expect(html.match(new RegExp(HELP, "g"))).toHaveLength(1);
+      expect(html.indexOf(HELP)).toBeGreaterThan(html.indexOf("Start this episode"));
+      expect(html).toContain(`href="${SUPPORT_PATH}"`);
+    });
+
+    it("kava's episode follows its course: strong, on Better Vice Club and on Learn.WitUS's copy", async () => {
+      for (const school of ["better-vice-club", "learn-witus"]) {
+        const html = await renderEpisode(school, {
+          commodity: { name: "Kava", seasonNumber: 1, color: "#3FA7A7", courseId: "k", summary: "Kava story." },
+          course: { id: "k", slug: "kava", seasonNumber: 1, description: null },
+        });
+        expect(html).toContain(STRONG);
+      }
+    });
+
+    it("nothing on a Learn.WitUS pin that is not a Season 1 copy, or on ElementaryMBA's copy", async () => {
+      const unrelated = await renderEpisode("learn-witus", {
+        commodity: { name: "Cotton", seasonNumber: 1, color: null, courseId: null, summary: "Cotton story." },
+        course: null,
+      });
+      expect(unrelated).not.toContain(HELP);
+      const emba = await renderEpisode("elementary-mba", {
+        commodity: { name: "Kava", seasonNumber: 1, color: "#3FA7A7", courseId: "k", summary: "Kava story." },
+        course: { id: "k", slug: "kava", seasonNumber: 1, description: null },
+      });
+      expect(emba).not.toContain(HELP);
+      expect(emba).not.toContain(SUPPORT_PATH);
+    });
   });
 
   it("the home page carries the school-wide notice, so Learn.WitUS's home page stays without one", () => {

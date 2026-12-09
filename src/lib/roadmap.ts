@@ -55,9 +55,10 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   that day, so those values come from USA.gov, America's Poison Centers, NIMH and CDC, text-to-911 is not claimed, and
   task 442 asks BAM to confirm them in a browser. Linked from the footer, the home page, a notice on every course and
   lesson page (the strong one above the content on Seasons 2 and 3, the wine Taster and kava, also on their Coming
-  soon face) and the age gate. On Learn.WitUS the notice shows only on its copies of the seven Season 1 episodes,
-  by the same rules (kava strong, the other six standard); its home page, its other courses and its shared
-  ecosystem footer carry nothing. Guarded by \`tests/support-resources.test.ts\`.
+  soon face), every episode page the Commodity Map's pins open (strong on Seasons 2 and 3 even before the episode
+  has a course) and the age gate. On Learn.WitUS the notice shows only on its copies of the seven Season 1 episodes
+  and their pins, by the same rules (kava strong, the other six standard); its home page, its other courses and its
+  shared ecosystem footer carry nothing. Guarded by \`tests/support-resources.test.ts\`.
 - 🔧 **Request an existing course; a school admin's assignment is an offer the teacher accepts**
   (\`feat/course-requests-existing-and-accept\`, migration \`0084_course_offers_and_existing_requests\`, applied by
   \`migrate-production.yml\`). BAM, 2026-11-10: "request a course should allow teacher to choose from list of

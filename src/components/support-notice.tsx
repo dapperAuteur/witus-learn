@@ -17,7 +17,7 @@ import {
 //              and lesson page and its home page, and on Learn.WitUS's copies of the other six
 //              Season 1 episodes.
 //
-// Callers pick the notice through CourseSupportNotice (a course or lesson page) or
+// Callers pick the notice through CourseSupportNotice (a course, lesson or episode page) or
 // SchoolSupportNotice (a home page), never by checking the school themselves.
 //
 // Colors: the accent is used for the border and the button fill only. Text stays neutral, so its
