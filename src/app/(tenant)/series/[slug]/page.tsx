@@ -9,6 +9,8 @@ import { describePosition, formatCourseCode, groupSeries } from "@/lib/series-co
 import { splitSeriesEditions } from "@/lib/archived-edition";
 import { ArchivedBadge } from "@/components/archived-edition-banner";
 import type { Course } from "@/db/schema";
+import { listBadgeSetsForCourses } from "@/db/queries/path-certificates";
+import { coursePagePath } from "@/lib/course-href";
 
 // A series landing page: the whole curriculum, in order, in one place.
 //
@@ -65,7 +67,15 @@ async function loadSeries(slug: string) {
   const groups = groupSeries(ordered);
   const trackCount = groups.filter((g) => g.kind === "track").length;
   const first = ordered[0] ?? earlierOrdered[0];
-  return { title: first.seriesTitle ?? slug, courses: ordered, earlier: earlierOrdered, groups, trackCount };
+  // The badge-faced sets any current course here belongs to, live in this school at its dose
+  // (follow-ups idea 4A, 2026-12-09). The same query the course page uses, so a set with a held or
+  // private course is not shown here either. Archived editions do not count toward a set.
+  const badgeSets = await listBadgeSetsForCourses(
+    sdb.tenantId,
+    ordered.map((c) => c.slug),
+    sdb.tenant.flags.gamification ?? "light",
+  );
+  return { title: first.seriesTitle ?? slug, courses: ordered, earlier: earlierOrdered, groups, trackCount, badgeSets };
 }
 
 export async function generateMetadata({
@@ -105,6 +115,31 @@ export default async function SeriesPage({ params }: { params: Promise<{ slug: s
             ? `${series.courses.length} courses. Start with the first one, then take whichever of the ${series.trackCount} tracks you want: they run in parallel, and none of them needs another.`
             : `${series.courses.length} courses, in the order they are meant to be taken. You can start anywhere, and they build.`}
       </p>
+
+      {/* A badge for finishing a set of courses, said on the series page as well as on each course
+          page (follow-ups idea 4A). The set can reach outside this series, so its courses are
+          named and linked rather than assumed to be the ones below. */}
+      {series.badgeSets.map((set) => (
+        <p
+          key={set.slug}
+          className="mt-4 rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-sm text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300"
+        >
+          <span aria-hidden="true" className="mr-1.5 text-base">
+            {set.badge.icon}
+          </span>
+          Finish all {set.courses.length} courses of {set.title} to earn the <strong>{set.badge.label}</strong>{" "}
+          badge and a path certificate you can share:{" "}
+          {set.courses.map((c, i) => (
+            <span key={c.slug}>
+              {i > 0 ? (i === set.courses.length - 1 ? " and " : ", ") : ""}
+              <Link href={coursePagePath(c, c.username)} className="underline underline-offset-2">
+                {c.title}
+              </Link>
+            </span>
+          ))}
+          .
+        </p>
+      ))}
 
       {/* How to read a course code, stated once rather than assumed. It is two lines, and without
           it the badge is a mystery string that a learner has to reverse-engineer from examples. */}
