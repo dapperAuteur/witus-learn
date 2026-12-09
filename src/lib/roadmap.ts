@@ -5,6 +5,17 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **A shared Season 1 copy is never more open than the Better Vice Club original, and a white-label copy does
+  not name the club** (\`fix/bvc-emba-coffee-close\`, no migration; production SQL in task 441). Found 2026-12-08:
+  ElementaryMBA's copy of the coffee episode served all 17 lessons to anyone while the same episode was "Coming soon"
+  on bettervice.club and learn.witus.online. The review gate was fine; the copy's own row carried a \`vetted_at\`
+  stamped on 2026-11-10, hours after the teacher and admin test accounts were added to ElementaryMBA (who stamped
+  it is not recorded), while the original was never vetted. \`seed:bvc:real\` now closes any copy whose original is unvetted (it only ever closes, never stamps or
+  opens), and replaces "Better Vice Club" and "BVC" in a white-label copy's lesson text, quiz options and
+  explanations with the collection's name ("Origin Stories"), leaving Sources sections, Reference lines,
+  blockquotes, code, links and quiz prompts exactly as written and reporting any mention left there.
+  \`scripts/lib/bvc-share.ts\`, guarded by \`tests/bvc-share.test.ts\`. Not built: an audit row for vetting (the
+  visibility switch has one).
 - 🔧 **Path certificates, and a badge for finishing a set of courses** (\`feat/path-certificate\`, migration
   \`0087_path_certificates\`, applied by \`migrate-production.yml\`). BAM, 2026-10-06: knot-tying and the fiber courses
   should "link to each other and let students know about the connection", with "a badge for those that complete both
@@ -16,6 +27,13 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   and "full", absent on "off"). Course pages of the set say what finishing earns. Past finishers get theirs from
   \`backfill-path-certificates.yml\`, with no email. Help: "Path certificates and set badges". Not built: a school
   admin making a set (sets are code), a drawn badge image, and a revoke button.
+- 🔧 **One "BVC Taster" track on the Better Vice Club home page** (\`fix/bvc-taster-track-label\`, no migration;
+  production SQL in task 441). "Browse by track" showed "BVC Sommelier (3 courses)" and "BVC Taster (0 courses)": the
+  2026-08-03 rename changed the seeder's category name, but a course's category is written on first insert only, so
+  the three courses kept the old one and the seeder added an empty Taster row beside it. \`seed:sommelier\` now
+  retires the old name the way an admin rename does (only courses filed under exactly "BVC Sommelier" move, then
+  the old row is deleted, or renamed when no Taster row exists). \`scripts/lib/legacy-category.ts\`, guarded by
+  \`tests/legacy-category.test.ts\`.
 - ✅ **The chosen filter chip looks chosen** (\`fix/selected-category-pill\`, no migration; live 2026-12-06). BAM, 2026-12-05:
   "sorting classes should make category chosen obvious, its hard to see because the pill looks like all others after
   being chosen". On **/courses** the chosen category chip (and "All" and "Archived editions") differed from the rest
@@ -23,6 +41,24 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   the tenant accent, so its contrast does not depend on a school's color. The status chips on the **/teach** catalog
   had the same fault and share the helper (\`src/lib/filter-chip.ts\`). Chips also get a 44px target on touch screens
   and a focus outline with its own color. Guarded by \`tests/filter-chip.test.ts\`.
+- 🔧 **Help lines page for Better Vice Club** (\`feat/bvc-help-resources\`, no migration). BAM, 2026-12-08: "add a
+  page and link from landing page(s) and courses to addiction help and hot lines for BVC pages, especially alcohol,
+  drug related content", and "link to each organization's site". New **/support** on Better Vice Club and, by
+  BAM's word of the same day ("add /support to Learn.WitUS too"), Learn.WitUS (404 elsewhere, ElementaryMBA
+  included): in danger now (911 with the CDC's overdose steps, NIAAA's alcohol overdose signs, CDC on naloxone,
+  Poison Help), talk to someone today (988, SAMHSA's National Helpline, Crisis Text Line, Veterans Crisis Line), find
+  treatment (FindTreatment.gov, NIAAA's Navigator), peer support (A.A., NA, SMART Recovery), family and friends
+  (Al-Anon, Alateen, Nar-Anon) and outside the United States (Canada's 9-8-8, Kids Help Phone, Shout, Text About It,
+  IASP, Al-Anon worldwide). Every entry links to its organization's own page with the address in text, tel: and sms:
+  links for each line, a "Checked 2026-12-08" line, and a source comment per value
+  (\`src/lib/support-resources.ts\`). samhsa.gov, poisonhelp.hrsa.gov, 911.gov and fcc.gov refused automated reads
+  that day, so those values come from USA.gov, America's Poison Centers, NIMH and CDC, text-to-911 is not claimed, and
+  task 442 asks BAM to confirm them in a browser. Linked from the footer, the home page, a notice on every course and
+  lesson page (the strong one above the content on Seasons 2 and 3, the wine Taster and kava, also on their Coming
+  soon face), every episode page the Commodity Map's pins open (strong on Seasons 2 and 3 even before the episode
+  has a course), the age gate and the safety page. On Learn.WitUS the notice shows only on its copies of the seven
+  Season 1 episodes and their pins, by the same rules (kava strong, the other six standard); its home page, its
+  other courses and its shared ecosystem footer carry nothing. Guarded by \`tests/support-resources.test.ts\`.
 - 🔧 **Request an existing course; a school admin's assignment is an offer the teacher accepts**
   (\`feat/course-requests-existing-and-accept\`, migration \`0084_course_offers_and_existing_requests\`, applied by
   \`migrate-production.yml\`). BAM, 2026-11-10: "request a course should allow teacher to choose from list of

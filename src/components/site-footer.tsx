@@ -3,6 +3,7 @@ import type { TenantRecord } from "@/lib/tenant";
 import { brandName } from "@/lib/branding";
 import { DISCLAIMER_SHORT } from "@/lib/disclaimer";
 import { SchoolDisclaimerNotice } from "@/components/school-disclaimer-notice";
+import { hasSupportPage } from "@/lib/support-resources";
 
 // Per-tenant footer. Legal links come from tenants.legal — no cross-app footer
 // ("your account also works on …"); each brand stands alone.
@@ -51,6 +52,15 @@ export function SiteFooter({ tenant }: { tenant: TenantRecord }) {
             <li>
               <Link className="hover:underline" href="/safety">
                 Safety
+              </Link>
+            </li>
+          ) : null}
+          {/* Help lines (src/lib/support-resources.ts): only on a school with a support page, so the
+              link is never a dead 404 on another school. */}
+          {hasSupportPage(tenant.slug) ? (
+            <li>
+              <Link className="font-medium hover:underline" href="/support">
+                Help lines
               </Link>
             </li>
           ) : null}

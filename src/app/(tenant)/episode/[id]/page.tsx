@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getScopedDb } from "@/db/scoped";
 import { getCommodityById } from "@/db/queries/map";
 import { listSources } from "@/db/queries/pedagogy";
+import { CourseSupportNotice } from "@/components/support-notice";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -28,10 +29,21 @@ export default async function EpisodePage({ params }: Params) {
   const verified = sources.filter((s) => s.verified).length;
   const accent = commodity.color ?? "var(--accent)";
   const style = { "--accent": accent } as CSSProperties;
+  // Help lines (src/lib/support-resources.ts), by the same rules as the episode's course page: the
+  // course when the pin links one (its slug gives kava the strong notice), else the pin's own season,
+  // so a Season 2 or 3 episode that is still "coming soon" gets the strong notice too. Nothing on a
+  // school without a support page, or on a Learn.WitUS pin that is not one of its Season 1 copies.
+  const supportCourse = {
+    slug: course?.slug ?? null,
+    seasonNumber: course?.seasonNumber ?? commodity.seasonNumber ?? null,
+  };
 
+  // The commodity's color is the accent of the hero and the content below it, not of the main element:
+  // the strong notice fills its buttons with the SCHOOL's accent (the contrast it was checked against),
+  // and a commodity color such as #E1A100 would put its white button text near 2:1.
   return (
-    <main style={style}>
-      <header className="px-4 py-12 text-white" style={{ backgroundColor: accent }}>
+    <main>
+      <header className="px-4 py-12 text-white" style={{ ...style, backgroundColor: accent }}>
         <div className="mx-auto max-w-3xl">
           <Link href="/explore" className="text-sm text-white/80 hover:underline">
             ← The Commodity Map
@@ -45,7 +57,11 @@ export default async function EpisodePage({ params }: Params) {
         </div>
       </header>
 
-      <div className="mx-auto max-w-3xl px-4 py-10">
+      <div className="mx-auto max-w-3xl px-4">
+        <CourseSupportNotice tenantSlug={sdb.tenant.slug} course={supportCourse} placement="top" />
+      </div>
+
+      <div className="mx-auto max-w-3xl px-4 py-10" style={style}>
         {commodity.summary ? (
           <p className="text-lg leading-relaxed text-neutral-800 dark:text-neutral-200">
             {commodity.summary}
@@ -76,6 +92,8 @@ export default async function EpisodePage({ params }: Params) {
             <p className="text-neutral-600">This episode is coming soon.</p>
           )}
         </div>
+
+        <CourseSupportNotice tenantSlug={sdb.tenant.slug} course={supportCourse} placement="bottom" />
       </div>
     </main>
   );

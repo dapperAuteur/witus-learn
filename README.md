@@ -8,6 +8,16 @@ The launch tenant is **Better Vice Club (BVC)**: a cited, audio-first vice/drug-
 curriculum (21 commodity "episodes" across 3 seasons, coffee → khat) whose signature discovery
 surface is the **Commodity Map**, an interactive world map, not a generic catalog.
 
+BVC also carries a **Help lines** page at `/support` (help lines, treatment finders, peer support and
+family resources, each linked to the organization's own site, values in
+[src/lib/support-resources.ts](src/lib/support-resources.ts) with the page each was read on). It is
+linked from the footer and the home page, from a notice on every BVC course, lesson and episode page
+(above the content on the alcohol, tobacco and drug courses and kava), and from the age gate and the
+safety page.
+Learn.WitUS has the same page; there the notice shows only on its copies of the seven Season 1
+episodes and their map pins (kava with the strong one), not on its home page or its other courses, and
+its shared ecosystem footer carries no link. ElementaryMBA (white label) and every other school do not get it.
+
 ## Status
 
 Live and in active development. For a plain-language view of what's shipped and what's coming, see
@@ -1108,7 +1118,9 @@ pnpm seed:faa        # FAA Part 107 → Learn.WitUS (14 collapsible modules, a q
                      #   click-to-reveal quick checks). `pnpm seed:faa --dry-run` prints the
                      #   module → lesson/quiz breakdown WITHOUT touching the database.
 pnpm seed:bvc:real   # real 21-episode BVC content → Better Vice Club
-pnpm seed:sommelier  # BVC Sommelier series → Better Vice Club. Tasting-skills sequels to the BVC
+pnpm seed:sommelier  # BVC Taster series (named Sommelier until 2026-08-03; the seeder moves any
+                     #   course still filed under "BVC Sommelier" to "BVC Taster" and removes the
+                     #   old track) → Better Vice Club. Tasting-skills sequels to the BVC
                      #   episodes: Wine (Ep 9, age-gated 21+), Coffee (Ep 1) and Chocolate (Ep 3),
                      #   both un-gated. Every flight carries a parallel drill for non-consumers.
                      #   3 free preview lessons each; price + vetted state are set in the admin UI
