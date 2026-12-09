@@ -5,6 +5,16 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **Sources found with AI are labeled, and each course says whether it cites AI** (\`feat/sources-found-with-ai\`, no
+  migration). BAM, 2026-12-09: "label sources found using ai and communicate that no ai sources were used. make this
+  clear to all users." A \`[Found with AI]\` tag on a lesson's Sources line shows as a **Found with AI** label on the
+  course's sources page (the tag never changes the citation's registry key). The page opens with "How these sources were
+  found" and ends with a line computed on load by the same matcher and reviewed allowlist as \`pnpm check:no-ai-sources\`
+  (moved to \`src/lib\`): "no AI tool is cited" only when the course's published lessons pass, otherwise "this course is
+  being corrected", with the lessons listed for its editors. The course page shows the one-line rule beside its sources
+  link; new help article "Sources found with AI, and why no AI is ever a source". The matcher now keeps a Sources block
+  open across blank lines. Speedway's two AI-encyclopedia citations (Episodes 3 and 5) are filed as research checks.
+  Rule in CLAUDE.md, "Found-with-AI rule".
 - 🔧 **Course rebuild roadmap at /admin/rebuild** (\`feat/admin-rebuild-roadmap\`, migration 0088, task 451). BAM,
   2026-12-09: "is there a roadmap on rewriting courses to meet new rubric? if not create it and publish on Learn admin
   page". Owner-only page listing every rebuild wave in BAM's order of the same day ("make BVC 1-3 a higher priority and

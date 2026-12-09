@@ -10,6 +10,9 @@
 /** A citation entry, normalized for hashing and de-duplication: emphasis stripped, whitespace collapsed, lowercased. */
 export function normalizeCitationEntry(entry: string): string {
   return entry
+    // The "[Found with AI]" label (src/lib/ai-sources-disclosure.ts) says how a source was found, not
+    // which source it is: adding it to an entry later must not change the entry's key.
+    .replace(/\s*\[\s*found\s+with\s+ai\s*\]/gi, "")
     .replace(/\*+/g, "")
     .replace(/\s+/g, " ")
     .trim()
