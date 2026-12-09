@@ -388,6 +388,11 @@ export const FULL_SHARE_TO_ELEMENTARY_MBA: ReadonlySet<string> = new Set([
  *     linking to the rest (so Learn.WitUS shows FIRM-01 and points to ElementaryMBA for FIRM-02 on).
  * So nobody can copy a whole series across by accident.
  *
+ * The one other named exception: Better Vice Club Season 1, all seven episodes on Learn.WitUS and on
+ * ElementaryMBA (for grades 9-12 there), BAM 2026-12-09, task 447. Those copies are seeded from CSVs
+ * in a loop this registry cannot read, so the rule below never sees them; the decision is recorded at
+ * S1_SHARES in scripts/lib/bvc-share.ts.
+ *
  * "Position 01" means at least one registration says `seriesPosition: "01"` and none says anything
  * else. The preview copy may carry no series fields at all, because the series may not exist on the
  * school that only previews it; a registration that names another position is a different course

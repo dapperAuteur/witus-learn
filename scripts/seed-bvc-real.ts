@@ -29,7 +29,8 @@ import {
 // lesson CSVs in content/bvc/ (lessons + an embedded quiz), strips stage tags, converts
 // the quiz schema, attaches the episode assignment if present, and seeds each episode as
 // a course — Season 1 OPEN, Seasons 2-3 age-gated. Season 1 is also copied to Learn.WitUS and
-// ElementaryMBA (scripts/lib/bvc-share.ts).
+// ElementaryMBA, for grades 9-12 there (a named exception to the sharing rule, BAM 2026-12-09, task 447;
+// scripts/lib/bvc-share.ts).
 //
 //   pnpm seed:bvc:real                   # local database
 //   pnpm seed:bvc:real:prod              # production, from the machine that holds the CSVs
