@@ -10,6 +10,7 @@ import { BVC_SOMMELIER_WINE_COURSE } from "./data/bvc-sommelier-wine-course";
 import { BVC_SOMMELIER_COFFEE_COURSE } from "./data/bvc-sommelier-coffee-course";
 import { BVC_SOMMELIER_CHOCOLATE_COURSE } from "./data/bvc-sommelier-chocolate-course";
 import { planLegacyCategory } from "./lib/legacy-category";
+import { preMethodHoldReason } from "./lib/bvc-episodes";
 
 // Seeds the BVC Taster series (named Sommelier until 2026-08-03; plans/53-bvc-sommelier-series-wine.md)
 // onto the BVC tenant.
@@ -191,6 +192,9 @@ async function main() {
     tenantId: bvc,
     instructorId,
     slug: "bvc-taster-wine",
+    // Insert-only (a re-seed never rewrites a hold); the existing row gets it from
+    // plans/sql/2026-12-08-bvc-episode-holds/. Rebuild wave from plan 101 section 4b.
+    publishHoldReason: preMethodHoldReason("BVC-2"),
     seriesOrder: 1,
     seriesCode: "TASTE",
     seriesPosition: "01",
@@ -210,6 +214,9 @@ async function main() {
     tenantId: bvc,
     instructorId,
     slug: "bvc-taster-coffee",
+    // Insert-only (a re-seed never rewrites a hold); the existing row gets it from
+    // plans/sql/2026-12-08-bvc-episode-holds/. Rebuild wave from plan 101 section 4b.
+    publishHoldReason: preMethodHoldReason("BVC-1"),
     seriesOrder: 2,
     seriesCode: "TASTE",
     seriesPosition: "02",
@@ -226,6 +233,9 @@ async function main() {
     tenantId: bvc,
     instructorId,
     slug: "bvc-taster-chocolate",
+    // Insert-only (a re-seed never rewrites a hold); the existing row gets it from
+    // plans/sql/2026-12-08-bvc-episode-holds/. Rebuild wave from plan 101 section 4b.
+    publishHoldReason: preMethodHoldReason("BVC-1"),
     seriesOrder: 3,
     seriesCode: "TASTE",
     seriesPosition: "03",

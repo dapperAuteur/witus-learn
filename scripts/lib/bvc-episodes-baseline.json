@@ -1,0 +1,190 @@
+{
+  "asOf": "2026-12-08",
+  "note": "Starting line for the BVC episode CSVs, measured the day they came under lint (2026-12-08). Numbers only go down: scripts/check-bvc-episodes.ts.",
+  "episodes": {
+    "beer": {
+      "emDashes": 0,
+      "aiTells": 1,
+      "quiz": {
+        "longest": 1,
+        "shortest": 0,
+        "balance": 1
+      }
+    },
+    "cannabis": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 0.9333333333333332,
+        "shortest": 0.03333333333333333,
+        "balance": 0.9333333333333332
+      }
+    },
+    "chocolate": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 0.85,
+        "shortest": 0.05,
+        "balance": 0.85
+      }
+    },
+    "coca": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 1,
+        "shortest": 0,
+        "balance": 1
+      }
+    },
+    "coffee": {
+      "emDashes": 0,
+      "aiTells": 0
+    },
+    "forest-wisdom": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 0.85,
+        "shortest": 0.05,
+        "balance": 0.85
+      }
+    },
+    "full-spectrum": {
+      "emDashes": 0,
+      "aiTells": 1,
+      "quiz": {
+        "longest": 0.95,
+        "shortest": 0,
+        "balance": 0.95
+      }
+    },
+    "kava": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 0.95,
+        "shortest": 0,
+        "balance": 0.95
+      }
+    },
+    "khat": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 0.9333333333333332,
+        "shortest": 0,
+        "balance": 0.9333333333333332
+      }
+    },
+    "opioids": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 1,
+        "shortest": 0,
+        "balance": 1
+      }
+    },
+    "psychedelics": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 1,
+        "shortest": 0,
+        "balance": 1
+      }
+    },
+    "rum": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 1,
+        "shortest": 0,
+        "balance": 1
+      }
+    },
+    "sake": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 1,
+        "shortest": 0,
+        "balance": 1
+      }
+    },
+    "sugar": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 0.7583333333333333,
+        "shortest": 0.09166666666666666,
+        "balance": 0.7583333333333333
+      }
+    },
+    "synthesis": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 0.7666666666666666,
+        "shortest": 0.03333333333333333,
+        "balance": 0.7666666666666666
+      }
+    },
+    "tea": {
+      "emDashes": 0,
+      "aiTells": 7,
+      "quiz": {
+        "longest": 0.7833333333333334,
+        "shortest": 0.05,
+        "balance": 0.7833333333333334
+      }
+    },
+    "tequila-mezcal": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 0.925,
+        "shortest": 0.025,
+        "balance": 0.925
+      }
+    },
+    "the-toast": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 1,
+        "shortest": 0,
+        "balance": 1
+      }
+    },
+    "tobacco": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 0.95,
+        "shortest": 0,
+        "balance": 0.95
+      }
+    },
+    "whiskey": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 1,
+        "shortest": 0,
+        "balance": 1
+      }
+    },
+    "wine": {
+      "emDashes": 0,
+      "aiTells": 0,
+      "quiz": {
+        "longest": 1,
+        "shortest": 0,
+        "balance": 1
+      }
+    }
+  }
+}

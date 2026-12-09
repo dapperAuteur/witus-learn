@@ -22,7 +22,10 @@ import { SHARED_SEASONS, banksFromCsv, episodeFile, formatBank, pct, positionNam
  *   pnpm check:csv-quiz-balance --detail coffee   # per question: where the correct option sits
  *   pnpm check:csv-quiz-balance --dir <folder>    # CSVs elsewhere than ./content/bvc
  *
- * Not part of `pnpm lint`: the CSVs are not in the repository, so CI has nothing to read.
+ * The detailed view. The lint gate is scripts/check-bvc-episodes.ts (in `pnpm lint` since 2026-12-08,
+ * on the machine that holds the CSVs; CI has none): it ratchets each episode's seeded-bank verdict
+ * against scripts/lib/bvc-episodes-baseline.json, so a failing bank may not get worse and a fixed one
+ * stays fixed. Run this script to see which questions to fix.
  */
 
 const argv = process.argv.slice(2);

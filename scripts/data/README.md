@@ -424,6 +424,16 @@
 - [`the-mark-and-the-star`](./the-mark-and-the-star-course.ts) The Mark and the Star: Judith Leyster, a Monogram Misread, and the Twin That Was Tampered With · series credit · private · listed here as an extra category; primary: Culture & History
 - [`whose-names-the-payroll-kept`](./whose-names-the-payroll-kept-course.ts) Whose Names the Payroll Kept: the Central Pacific's Chinese Workers and a Form That Cannot Hold a Person · series credit · private · listed here as an extra category; primary: Culture & History
 
+### Better Vice Club: Origin Stories
+
+- [`chocolate`](../lib/bvc-episodes.ts) Chocolate: Food of the Gods (course data not in git: generated, or kept outside the repository) · BVC-03 (better-vice-club)
+- [`coffee`](../lib/bvc-episodes.ts) Coffee: The Daily Global Connection (course data not in git: generated, or kept outside the repository) · BVC-01 (better-vice-club)
+- [`forest-wisdom`](../lib/bvc-episodes.ts) Guayusa & Kola Nut: Forest Wisdom (course data not in git: generated, or kept outside the repository) · BVC-05 (better-vice-club)
+- [`kava`](../lib/bvc-episodes.ts) Kava: The Root of Peace (course data not in git: generated, or kept outside the repository) · BVC-06 (better-vice-club)
+- [`sugar`](../lib/bvc-episodes.ts) Sugar: The Sweet Revolution (course data not in git: generated, or kept outside the repository) · BVC-04 (better-vice-club)
+- [`synthesis`](../lib/bvc-episodes.ts) My Daily Altar: Season Synthesis (course data not in git: generated, or kept outside the repository) · BVC-07 (better-vice-club)
+- [`tea`](../lib/bvc-episodes.ts) Tea: The Way of Tea (course data not in git: generated, or kept outside the repository) · BVC-02 (better-vice-club)
+
 ### Dental Health
 
 - [`dental-health-101`](./dental-health-course.ts) Dental Health 101: What the Science Actually Says
@@ -457,20 +467,41 @@
 
 ## Better Vice Club
 
-### Daily Rituals
-
-- [`coffee`](../seed-bvc.ts) Coffee
-- [`tea`](../seed-bvc.ts) Tea
-
-### The Forbidden Leaf
-
-- [`cannabis`](../seed-bvc.ts) Cannabis
-
 ### BVC Taster
 
 - [`bvc-taster-chocolate`](./bvc-sommelier-chocolate-course.ts) BVC Taster: Chocolate · TASTE-03 (bvc-taster)
 - [`bvc-taster-coffee`](./bvc-sommelier-coffee-course.ts) BVC Taster: Coffee · TASTE-02 (bvc-taster)
 - [`bvc-taster-wine`](./bvc-sommelier-wine-course.ts) BVC Taster: Wine · TASTE-01 (bvc-taster)
+
+### Season 1
+
+- [`chocolate`](../lib/bvc-episodes.ts) Chocolate: Food of the Gods (course data not in git: generated, or kept outside the repository) · BVC-03 (better-vice-club)
+- [`coffee`](../lib/bvc-episodes.ts) Coffee: The Daily Global Connection (course data not in git: generated, or kept outside the repository) · BVC-01 (better-vice-club)
+- [`forest-wisdom`](../lib/bvc-episodes.ts) Guayusa & Kola Nut: Forest Wisdom (course data not in git: generated, or kept outside the repository) · BVC-05 (better-vice-club)
+- [`kava`](../lib/bvc-episodes.ts) Kava: The Root of Peace (course data not in git: generated, or kept outside the repository) · BVC-06 (better-vice-club)
+- [`sugar`](../lib/bvc-episodes.ts) Sugar: The Sweet Revolution (course data not in git: generated, or kept outside the repository) · BVC-04 (better-vice-club)
+- [`synthesis`](../lib/bvc-episodes.ts) My Daily Altar: Season Synthesis (course data not in git: generated, or kept outside the repository) · BVC-07 (better-vice-club)
+- [`tea`](../lib/bvc-episodes.ts) Tea: The Way of Tea (course data not in git: generated, or kept outside the repository) · BVC-02 (better-vice-club)
+
+### Season 2
+
+- [`beer`](../lib/bvc-episodes.ts) Beer: Liquid Bread (course data not in git: generated, or kept outside the repository) · BVC-08 (better-vice-club)
+- [`rum`](../lib/bvc-episodes.ts) Rum: Sweet Poison (course data not in git: generated, or kept outside the repository) · BVC-11 (better-vice-club)
+- [`sake`](../lib/bvc-episodes.ts) Sake: The Koji Path (course data not in git: generated, or kept outside the repository) · BVC-13 (better-vice-club)
+- [`tequila-mezcal`](../lib/bvc-episodes.ts) Tequila & Mezcal: Heart of the Agave (course data not in git: generated, or kept outside the repository) · BVC-12 (better-vice-club)
+- [`the-toast`](../lib/bvc-episodes.ts) The Toast: Season Synthesis (course data not in git: generated, or kept outside the repository) · BVC-14 (better-vice-club)
+- [`whiskey`](../lib/bvc-episodes.ts) Whiskey: Fire Water (course data not in git: generated, or kept outside the repository) · BVC-10 (better-vice-club)
+- [`wine`](../lib/bvc-episodes.ts) Wine: Blood of the Earth (course data not in git: generated, or kept outside the repository) · BVC-09 (better-vice-club)
+
+### Season 3
+
+- [`cannabis`](../lib/bvc-episodes.ts) Cannabis: The Green Revolution (course data not in git: generated, or kept outside the repository) · BVC-16 (better-vice-club)
+- [`coca`](../lib/bvc-episodes.ts) Coca: White Lines (course data not in git: generated, or kept outside the repository) · BVC-18 (better-vice-club)
+- [`full-spectrum`](../lib/bvc-episodes.ts) The Full Spectrum: Who Draws the Line? (course data not in git: generated, or kept outside the repository) · BVC-21 (better-vice-club)
+- [`khat`](../lib/bvc-episodes.ts) Khat: The Afternoon Leaf (course data not in git: generated, or kept outside the repository) · BVC-20 (better-vice-club)
+- [`opioids`](../lib/bvc-episodes.ts) Opioids: The Poppy's Promise (course data not in git: generated, or kept outside the repository) · BVC-17 (better-vice-club)
+- [`psychedelics`](../lib/bvc-episodes.ts) Psychedelics: The Mushroom's Message (course data not in git: generated, or kept outside the repository) · BVC-19 (better-vice-club)
+- [`tobacco`](../lib/bvc-episodes.ts) Tobacco: Sacred Smoke (course data not in git: generated, or kept outside the repository) · BVC-15 (better-vice-club)
 
 ## ElementaryMBA
 
@@ -513,6 +544,16 @@
 
 - [`read-the-statements`](./read-the-statements-course.ts) Read the Statements · FIRM-01 (how-a-firm-works)
 
+### Commodity: Origin Stories. Canon Events.
+
+- [`chocolate`](../lib/bvc-episodes.ts) Chocolate: Food of the Gods (course data not in git: generated, or kept outside the repository) · ORIGIN-03 (origin-stories)
+- [`coffee`](../lib/bvc-episodes.ts) Coffee: The Daily Global Connection (course data not in git: generated, or kept outside the repository) · ORIGIN-01 (origin-stories)
+- [`forest-wisdom`](../lib/bvc-episodes.ts) Guayusa & Kola Nut: Forest Wisdom (course data not in git: generated, or kept outside the repository) · ORIGIN-05 (origin-stories)
+- [`kava`](../lib/bvc-episodes.ts) Kava: The Root of Peace (course data not in git: generated, or kept outside the repository) · ORIGIN-06 (origin-stories)
+- [`sugar`](../lib/bvc-episodes.ts) Sugar: The Sweet Revolution (course data not in git: generated, or kept outside the repository) · ORIGIN-04 (origin-stories)
+- [`synthesis`](../lib/bvc-episodes.ts) My Daily Altar: Season Synthesis (course data not in git: generated, or kept outside the repository) · ORIGIN-07 (origin-stories)
+- [`tea`](../lib/bvc-episodes.ts) Tea: The Way of Tea (course data not in git: generated, or kept outside the repository) · ORIGIN-02 (origin-stories)
+
 ## Acme Academy (the isolation-test school)
 
 ### General
@@ -521,7 +562,7 @@
 
 ## Not listed here
 
-- **Better Vice Club episodes** (`scripts/seed-bvc-real.ts`): seeded from the episode CSVs in the
-  gitignored `content/bvc/`, so their slugs are not in any tracked file.
+- **Better Vice Club episode text** (`scripts/seed-bvc-real.ts`): the episodes are listed above from
+  their registration (`scripts/lib/bvc-episodes.ts`); their lessons live in the gitignored `content/bvc/` CSVs.
 - **Local private courses** (`content/private-courses/*.json`, `scripts/seed-local-private.ts`):
   their text must never enter git, so this index does not name them either.

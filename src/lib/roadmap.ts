@@ -5,6 +5,17 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **Better Vice Club episodes keep their lessons on a re-seed, and come under lint** (\`feat/bvc-episodes-step2\`,
+  no migration; production SQL and steps in task 445). Step 2 of the BVC rebuild handoff (plan 101 section 4b). Until
+  now \`seed:bvc:real\` passed \`replaceLessons: true\`, which deleted every lesson of all 21 episodes on three schools
+  on every run, so any fix (task 406's quiz edit) cut learner progress loose. It now upserts by slug, and stops before
+  writing when a published lesson would be left over (\`--allow-retire\` unpublishes it; nothing is deleted). A tracked
+  registration (\`scripts/lib/bvc-episodes.ts\`) gives each episode its title (no em dash, no "BVC:" prefix), a series
+  code (BVC-01 to BVC-21 on Better Vice Club and Learn.WitUS, ORIGIN-01 to 07 on ElementaryMBA) and an insert-only hold
+  reason naming its rebuild wave and any community review (E3); the three Tasters get the same hold. BAM, 2026-12-08:
+  the CSV checks run "in pnpm lint on your machine only": \`check-bvc-episodes.ts\` checks the registration everywhere
+  and, where \`content/bvc/\` exists, ratchets em dashes (0), AI-tell phrases (9) and failing seeded quiz banks (20)
+  against a 2026-12-08 baseline. The course index now lists the episodes. Guarded by \`tests/bvc-episodes.test.ts\`.
 - 🔧 **A shared Season 1 copy is never more open than the Better Vice Club original, and a white-label copy does
   not name the club** (\`fix/bvc-emba-coffee-close\`, no migration; production SQL in task 441). Found 2026-12-08:
   ElementaryMBA's copy of the coffee episode served all 17 lessons to anyone while the same episode was "Coming soon"
@@ -16,8 +27,9 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   blockquotes, code, links and quiz prompts exactly as written and reporting any mention left there.
   \`scripts/lib/bvc-share.ts\`, guarded by \`tests/bvc-share.test.ts\`. Not built: an audit row for vetting (the
   visibility switch has one).
-- 🔧 **Path certificates, and a badge for finishing a set of courses** (\`feat/path-certificate\`, migration
-  \`0087_path_certificates\`, applied by \`migrate-production.yml\`). BAM, 2026-10-06: knot-tying and the fiber courses
+- ✅ **Path certificates, and a badge for finishing a set of courses** (\`feat/path-certificate\`, migration
+  \`0087_path_certificates\`, applied by \`migrate-production.yml\`; live 2026-12-07: migration, backfill and the
+  production deploy all green). BAM, 2026-10-06: knot-tying and the fiber courses
   should "link to each other and let students know about the connection", with "a badge for those that complete both
   paths"; his answers of 2026-12-06 chose the series as it stands, an emoji badge, the Specializations heading, a line
   on the course pages, and "public page and an email". A set in \`src/lib/specializations.ts\` may now carry a badge;

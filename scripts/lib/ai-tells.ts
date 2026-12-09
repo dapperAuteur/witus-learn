@@ -75,9 +75,13 @@ function ownWords(line: string): string {
   return line.replace(BLANKED, (m) => " ".repeat(m.length));
 }
 
-/** Every tell phrase in one text, line by line, skipping what the course did not write. */
-export function scanTellText(text: string, where: TextLocation): TellHit[] {
-  const hits: TellHit[] = [];
+/**
+ * The lines of a text the course wrote itself (1-based line numbers), with quoted, code and URL spans
+ * blanked: fences, blockquotes and a Sources block are dropped. Shared with the local BVC episode
+ * check (scripts/check-bvc-episodes.ts), which counts em dashes on exactly these lines.
+ */
+export function ownTextLines(text: string): Array<{ line: number; text: string }> {
+  const out: Array<{ line: number; text: string }> = [];
   const lines = text.split("\n");
   let inFence = false;
   let inSources = false;
@@ -94,10 +98,18 @@ export function scanTellText(text: string, where: TextLocation): TellHit[] {
     }
     if (inSources && ANY_HEADING.test(line)) inSources = false;
     if (inSources || BLOCKQUOTE.test(line)) continue;
-    const own = ownWords(line);
+    out.push({ line: i + 1, text: ownWords(line) });
+  }
+  return out;
+}
+
+/** Every tell phrase in one text, line by line, skipping what the course did not write. */
+export function scanTellText(text: string, where: TextLocation): TellHit[] {
+  const hits: TellHit[] = [];
+  for (const { line, text: own } of ownTextLines(text)) {
     for (const p of PHRASES) {
       const n = own.match(p.regex)?.length ?? 0;
-      for (let k = 0; k < n; k++) hits.push({ ...where, line: i + 1, phrase: p.phrase, tier: p.tier });
+      for (let k = 0; k < n; k++) hits.push({ ...where, line, phrase: p.phrase, tier: p.tier });
     }
   }
   return hits;
