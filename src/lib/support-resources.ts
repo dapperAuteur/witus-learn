@@ -15,6 +15,16 @@
 // out because no page that could be opened confirmed where it works. witus-learn task 442 asks
 // BAM to open those pages in a browser and confirm.
 //
+// TEXT KEYWORDS (BAM, 2026-12-08: the text buttons prefill the keyword, the way the organizations'
+// own buttons do). A text line whose organization asks for a keyword gets it in the link's body, in
+// the form Crisis Text Line's own buttons use, `sms:741741?&body=HOME`: iOS reads the body after
+// `&`, Android after `?`, so the one link fills the message on both. Each keyword below is the one
+// the organization's own page names (read 2026-12-08, quoted in the comment beside it). A line
+// with no keyword (988, the Veterans Crisis Line, Canada's 9-8-8) keeps a bare `sms:` link, as
+// its own site's buttons do. SAMHSA's keyword is the texter's own ZIP code, so nothing is
+// prefilled. Text About It is left bare too: its page says "Text TALK" while its own buttons send
+// HELLO (task 444 asks BAM which to show).
+//
 // When a number changes: fetch the organization's page, change the value, change SUPPORT_CHECKED,
 // and update the comment. The tests pin the required lines so a typo fails the build.
 
@@ -83,7 +93,8 @@ export interface SupportContact {
   kind: ContactKind;
   /** What the button says, e.g. "Call 988". */
   label: string;
-  /** tel:, sms: or https: */
+  /** tel:, sms: or https:. A text line with a keyword carries it as `sms:<number>?&body=<KEYWORD>`,
+   *  and the label names the same keyword ("Text HOME to 741741"). */
   href: string;
 }
 
@@ -117,7 +128,12 @@ export interface SupportGroup {
  *  "Call: 988", "Text: 988", chat at https://chat.988lifeline.org, "available 24/7/365", "free and
  *  confidential", "alcohol or drug use concerns", "People do not have to be suicidal to call.
  *  Reasons to call include: substance use disorder", "dial 988 and then press 2" and "text AYUDA to
- *  988" for Spanish, "For TTY Users: Use your preferred relay service or dial 711 then 988." */
+ *  988" for Spanish, "For TTY Users: Use your preferred relay service or dial 711 then 988."
+ *  Text keywords: https://988lifeline.org/get-help/ (read 2026-12-08): "To text with a
+ *  Spanish-speaking counselor, text AYUDA to 988." The English line has no keyword: every text link
+ *  on 988lifeline.org, its get-help page and its Spanish pages is a bare `sms:988`, so "Text 988"
+ *  stays bare and the Spanish button carries AYUDA. The notices and the age gate use the first text
+ *  contact, so the English one stays first. */
 const LIFELINE: SupportResource = {
   id: "988",
   org: "988 Suicide & Crisis Lifeline",
@@ -128,6 +144,7 @@ const LIFELINE: SupportResource = {
   contacts: [
     { kind: "call", label: "Call 988", href: "tel:988" },
     { kind: "text", label: "Text 988", href: "sms:988" },
+    { kind: "text", label: "Text AYUDA to 988 (Spanish)", href: "sms:988?&body=AYUDA" },
     { kind: "chat", label: "Chat online", href: "https://chat.988lifeline.org/" },
   ],
 };
@@ -138,7 +155,9 @@ const LIFELINE: SupportResource = {
  *  confidential help for people facing substance abuse issues." Link target is
  *  the href USA.gov gives: https://www.samhsa.gov/find-help/national-helpline. samhsa.gov itself
  *  answered 403 to automated requests on 2026-12-08, so its hours and languages are not stated here
- *  (task 442). */
+ *  (task 442). The text link stays a bare `sms:435748`: the keyword is the texter's own ZIP code,
+ *  so there is nothing to prefill, and samhsa.gov answered 403 to WebFetch again on 2026-12-08, so
+ *  its own button's form was not read. */
 const SAMHSA_HELPLINE: SupportResource = {
   id: "samhsa-helpline",
   org: "SAMHSA",
@@ -156,7 +175,9 @@ const SAMHSA_HELPLINE: SupportResource = {
 /** Source: https://www.veteranscrisisline.net/ (read 2026-12-08): "Dial 988 then Press 1", "Text
  *  838255", chat at /get-help-now/chat/, "serves Veterans, service members, National Guard and
  *  Reserve members, and those who support them", "free, confidential support 24/7, 365 days a year",
- *  "You don't have to be enrolled in VA benefits or health care to connect." */
+ *  "You don't have to be enrolled in VA benefits or health care to connect." Every text link on the
+ *  page is a bare `sms:838255` and the page names no keyword (read again 2026-12-08), so none is
+ *  prefilled. */
 const VETERANS: SupportResource = {
   id: "veterans-crisis-line",
   org: "Veterans Crisis Line",
@@ -179,7 +200,10 @@ const VETERANS: SupportResource = {
  *  2026-12-08): "Envía un mensaje de texto con la palabra AYUDA al 741741 para comunicarte de manera
  *  gratuita con un Consejero de Crisis voluntario." Review of 2026-12-08: the first draft said "text
  *  HOLA" for Spanish. The English pages say "text HOME or HOLA to 741741 to reach a live volunteer
- *  Crisis Counselor" without tying HOLA to Spanish, so the Spanish line uses the Spanish page's word. */
+ *  Crisis Counselor" without tying HOLA to Spanish, so the Spanish line uses the Spanish page's word.
+ *  Text links (read again 2026-12-08): the home page's own "Text Us" buttons are
+ *  `sms:741741?&body=HOME`, the form every keyword button here copies. The Spanish page's buttons are
+ *  a bare `sms:741741`; its text asks for AYUDA, so the Spanish button carries AYUDA in that form. */
 const CRISIS_TEXT_LINE: SupportResource = {
   id: "crisis-text-line",
   org: "Crisis Text Line",
@@ -187,7 +211,10 @@ const CRISIS_TEXT_LINE: SupportResource = {
   site: "crisistextline.org",
   description:
     "Text with a live volunteer crisis counselor from anywhere in the United States, 24/7, free and confidential. Spanish: text AYUDA to 741741. Message and data rates may apply.",
-  contacts: [{ kind: "text", label: "Text HOME to 741741", href: "sms:741741" }],
+  contacts: [
+    { kind: "text", label: "Text HOME to 741741", href: "sms:741741?&body=HOME" },
+    { kind: "text", label: "Text AYUDA to 741741 (Spanish)", href: "sms:741741?&body=AYUDA" },
+  ],
 };
 
 /** Source: https://www.usa.gov/substance-abuse (read 2026-12-08): "Search for a treatment facility
@@ -365,7 +392,8 @@ const NAR_ANON: SupportResource = {
 
 /** Source: https://988.ca/ (read 2026-12-08): "9-8-8: Suicide Crisis Helpline", "Call 9-8-8", "Text
  *  9-8-8", "A safe space to talk, 24 hours a day, every day of the year", "If your safety is at risk,
- *  call 9-1-1 right away." The page's own words, kept as written. */
+ *  call 9-1-1 right away." The page's own words, kept as written. Its text links are a bare
+ *  `sms:9-8-8` and `sms:988` and it names no keyword (read again 2026-12-08), so none is prefilled. */
 const CANADA_988: SupportResource = {
   id: "988-canada",
   org: "9-8-8: Suicide Crisis Helpline",
@@ -384,35 +412,45 @@ const CANADA_988: SupportResource = {
  *  686868", "Kids Help Phone's texting service is free and available in English and French across
  *  Canada 24/7", "we're here for kids, teens and young adults". Also listed on
  *  https://www.crisistextline.org/about-us/where-we-are/ (read 2026-12-08): "Canada, Text CONNECT to
- *  686868". */
+ *  686868". Text links (read again 2026-12-08): the page's own buttons are
+ *  `sms://686868?&body=CONNECT`. Same number, keyword and `?&body=` query here, written without the
+ *  `//` in the form Crisis Text Line's buttons use, so every keyword button on the page has one form. */
 const KIDS_HELP_PHONE: SupportResource = {
   id: "kids-help-phone",
   org: "Kids Help Phone",
   url: "https://kidshelpphone.ca/need-help-now-text-us/",
   site: "kidshelpphone.ca",
   description: "Free texting support across Canada, 24/7, in English and French, for kids, teens and young adults.",
-  contacts: [{ kind: "text", label: "Text CONNECT to 686868", href: "sms:686868" }],
+  contacts: [{ kind: "text", label: "Text CONNECT to 686868", href: "sms:686868?&body=CONNECT" }],
   region: "Canada",
 };
 
 /** Source: https://giveusashout.org/ (read 2026-12-08): "Shout: The UK's free, confidential, 24/7
  *  mental health text service", "Text 'Shout' to 85258 for free, confidential" support. Also
  *  https://www.crisistextline.org/about-us/where-we-are/ (read 2026-12-08): "United Kingdom, Text
- *  SHOUT to 85258". */
+ *  SHOUT to 85258". Keyword: https://giveusashout.org/about-us/faq/ (read 2026-12-08): "An individual
+ *  will text 'SHOUT' or another partner keyword to '85258' when in need of support." Shout's home page
+ *  and FAQ carry no sms: link, so the button uses the form of Crisis Text Line's own buttons (Shout is
+ *  in its network, per the where-we-are page above). */
 const SHOUT: SupportResource = {
   id: "shout",
   org: "Shout",
   url: "https://giveusashout.org/",
   site: "giveusashout.org",
   description: "The UK's free, confidential, 24/7 mental health text service.",
-  contacts: [{ kind: "text", label: "Text SHOUT to 85258", href: "sms:85258" }],
+  contacts: [{ kind: "text", label: "Text SHOUT to 85258", href: "sms:85258?&body=SHOUT" }],
   region: "United Kingdom",
 };
 
 /** Source: https://www.textaboutit.ie/ (read 2026-12-08): "Text TALK to 50808 to begin", "free,
  *  anonymous and here for you 24/7", "completely free on all major networks", "Funded by the Health
  *  Service Executive". (Crisis Text Line's partner page says HOME; the service's own page says TALK,
- *  and its own page wins.) */
+ *  and its own page wins.)
+ *  NO KEYWORD PREFILLED, on purpose (read again 2026-12-08): the page's text still says "Text TALK to
+ *  50808 to begin", but its own buttons are `sms:50808;?&body=HELLO`, its meta description says "Text
+ *  Hello to 50808 to begin", and https://www.textaboutit.ie/faq/ says "texting HELLO to 0861800280"
+ *  for networks the short code does not reach. The page disagrees with itself, so the button stays a
+ *  bare `sms:50808` and the label keeps the page's printed word until BAM chooses (task 444). */
 const TEXT_ABOUT_IT: SupportResource = {
   id: "text-about-it",
   org: "Text About It",

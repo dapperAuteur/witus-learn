@@ -133,8 +133,9 @@ describe("every entry", () => {
         expect(c.href).toMatch(/^tel:\+?\d+$/);
         expect(labelDigits).toContain(c.href.replace(/\D/g, ""));
       } else if (c.kind === "text") {
-        expect(c.href).toMatch(/^sms:\d+$/);
-        expect(labelDigits).toContain(c.href.replace(/\D/g, ""));
+        // A bare number, or a number with the organization's keyword prefilled (see "the text buttons").
+        expect(c.href).toMatch(/^sms:\d+(\?&body=[A-Z]+)?$/);
+        expect(labelDigits).toContain(c.href.replace(/^sms:(\d+).*$/, "$1"));
       } else {
         expect(c.href).toMatch(/^https:\/\//);
       }
@@ -154,6 +155,80 @@ describe("every entry", () => {
     for (const t of shown) {
       expect(t).not.toMatch(/[–—!]/);
     }
+  });
+});
+
+describe("the text buttons prefill the keyword the label shows (BAM, 2026-12-08)", () => {
+  // Each organization's keyword and its own button's form were read on its page on 2026-12-08
+  // (src/lib/support-resources.ts quotes each). One form for every keyword button,
+  // sms:<number>?&body=<KEYWORD>, the one Crisis Text Line's own buttons use: iOS reads the body
+  // after "&", Android after "?".
+  const texts = contacts.filter((c) => c.kind === "text");
+  const parse = (href: string) => {
+    const m = href.match(/^sms:(\d+)(?:\?&body=([A-Z]+))?$/);
+    expect(m, href).not.toBeNull();
+    return { number: m![1], body: m![2] ?? null };
+  };
+  // A label that names a keyword: "Text HOME to 741741", "Text AYUDA to 988 (Spanish)".
+  const labelKeyword = (label: string) => label.match(/^Text ([A-Z]{2,}) to (\d+)\b/);
+
+  it("pins each keyword to its line", () => {
+    for (const href of [
+      "sms:741741?&body=HOME",
+      "sms:741741?&body=AYUDA",
+      "sms:988?&body=AYUDA",
+      "sms:686868?&body=CONNECT",
+      "sms:85258?&body=SHOUT",
+    ]) {
+      expect(hrefs.has(href), href).toBe(true);
+    }
+    const ctl = all.find((r) => r.id === "crisis-text-line")!;
+    expect(ctl.contacts.map((c) => c.href)).toEqual(["sms:741741?&body=HOME", "sms:741741?&body=AYUDA"]);
+    expect(JSON.stringify(ctl.contacts)).not.toContain("HOLA");
+  });
+
+  it("a button with a body names that keyword and number in its label", () => {
+    for (const c of texts) {
+      const { number, body } = parse(c.href);
+      if (body == null) continue;
+      const named = labelKeyword(c.label);
+      expect(named, c.label).not.toBeNull();
+      expect(named![1]).toBe(body);
+      expect(named![2]).toBe(number);
+    }
+  });
+
+  it("a label that names a keyword prefills it, except Text About It (its page says TALK, its buttons send HELLO; task 444)", () => {
+    for (const c of texts) {
+      const named = labelKeyword(c.label);
+      if (!named) continue;
+      const { number, body } = parse(c.href);
+      expect(named[2]).toBe(number);
+      if (c.href === "sms:50808") {
+        expect(c.label).toBe("Text TALK to 50808");
+        continue;
+      }
+      expect(body, c.label).toBe(named[1]);
+    }
+  });
+
+  it("lines with no keyword stay bare, as their own sites' buttons are (988, Veterans Crisis Line, Canada's 9-8-8, SAMHSA's ZIP code)", () => {
+    for (const href of ["sms:988", "sms:838255", "sms:435748"]) expect(hrefs.has(href), href).toBe(true);
+    // A bare link names no keyword in its label, Text About It aside (see above).
+    for (const c of texts) {
+      if (parse(c.href).body == null && labelKeyword(c.label)) expect(c.href).toBe("sms:50808");
+    }
+    // The notices and the age gate use the Lifeline's first text contact: the bare English line.
+    const lifeline = all.find((r) => r.id === "988")!;
+    expect(lifeline.contacts.find((c) => c.kind === "text")!.href).toBe("sms:988");
+  });
+
+  it("renders the body in the page's links, & escaped as HTML requires", () => {
+    const html = renderToStaticMarkup(createElement(SupportResourcesView, { brand: "Better Vice Club" }));
+    expect(html).toContain('href="sms:741741?&amp;body=HOME"');
+    expect(html).toContain('href="sms:741741?&amp;body=AYUDA"');
+    expect(html).toContain('href="sms:686868?&amp;body=CONNECT"');
+    expect(html).toContain(">Text HOME to 741741</a>");
   });
 });
 

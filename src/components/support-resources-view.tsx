@@ -3,7 +3,9 @@ import { SUPPORT_CHECKED, SUPPORT_GROUPS, type SupportContact, type SupportResou
 // The /support page body (src/app/(tenant)/support/page.tsx). Pure and server-rendered so the tests
 // render it directly. Every entry links to its organization's own page, shows the address in text
 // (a printed page still says where to go), and gives each phone number a tel: link and each text
-// line an sms: link. Values and their sources: src/lib/support-resources.ts.
+// line an sms: link. A text line whose organization asks for a keyword prefills it
+// (sms:741741?&body=HOME; React writes the & as &amp; in the attribute, which the browser reads back
+// as &). Values and their sources: src/lib/support-resources.ts.
 
 export const SUPPORT_TITLE = "Help and hotlines";
 
