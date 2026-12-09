@@ -138,7 +138,10 @@ export const SPECIALIZATIONS: readonly AnySpecializationDef[] = [
   // The series From Fiber to Fabric as it stood on 2026-12-06 (FIBRE-00, 01, 02; BAM's answer 1 in
   // plans/app-improvements/path-completion-badge-3-options.md). When a fourth course joins the
   // series (Braiding is briefed, not built), ADD a second, larger set: editing these legs would
-  // take the badge away from everyone who earned it with three.
+  // take the badge away from everyone who earned it with three. The planned one (follow-ups idea
+  // 3A, BAM 2026-12-09) is "Fleece to Fabric" 🐑: these three, Braiding Hair and Yarn and Raising
+  // Animals for Yarn, registered when the last of the five is live. The release follow-up
+  // `fleece-to-fabric-set` (src/lib/release-followups.ts) says when; `pnpm set:draft from-fiber-to-fabric` drafts the series part.
   {
     slug: "from-fiber-to-fabric",
     title: "From Fiber to Fabric",

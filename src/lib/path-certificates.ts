@@ -79,3 +79,62 @@ export function joinTitles(titles: readonly string[]): string {
   if (titles.length <= 1) return titles[0] ?? "";
   return `${titles.slice(0, -1).join(", ")} and ${titles[titles.length - 1]}`;
 }
+
+// ── Telling a learner about a set before they finish it (2026-12-09, follow-ups idea 4) ──────────
+// plans/app-improvements/path-certificate-follow-ups-3-ideas.md, BAM: "build the recommendations".
+// Two places a learner hears about a set besides the course-page line: the series page, and the
+// course-completion email they already receive. Both read the same live, dose-gated sets the course
+// page reads (listBadgeSetsForCourses), so none of them can promise a badge nobody can earn. The
+// series page renders its line in JSX beside the course page's; the email's text is built here.
+
+/** One course of a badge set as the series page and the email see it (a subset of CourseBadgeSet). */
+export interface BadgeSetCourseRef {
+  id: string;
+  title: string;
+  /** Path of the course page on this school (coursePagePath), for a link. */
+  path: string;
+}
+
+export interface BadgeSetRef {
+  title: string;
+  badge: SpecializationBadge;
+  courses: BadgeSetCourseRef[];
+}
+
+/** Where a learner stands in one set after finishing a course, for the completion email. */
+export interface SetProgress {
+  title: string;
+  badge: SpecializationBadge;
+  done: number;
+  total: number;
+  /** The first course of the set, in its order, the learner has not finished; null when none. */
+  next: BadgeSetCourseRef | null;
+}
+
+/**
+ * Progress in each set, given the courses this learner has finished in this school. A set the
+ * learner has just completed is left out: the path certificate email covers that day, and two emails
+ * saying the same thing is one too many.
+ */
+export function setProgressFor(
+  sets: readonly BadgeSetRef[],
+  completedCourseIds: ReadonlySet<string>,
+): SetProgress[] {
+  const out: SetProgress[] = [];
+  for (const set of sets) {
+    const done = set.courses.filter((c) => completedCourseIds.has(c.id)).length;
+    if (done >= set.courses.length) continue;
+    const next = set.courses.find((c) => !completedCourseIds.has(c.id)) ?? null;
+    out.push({ title: set.title, badge: set.badge, done, total: set.courses.length, next });
+  }
+  return out;
+}
+
+/**
+ * The completion email's lines for one set: "🧶 1 of 3 courses toward the Fiber to Fabric badge
+ * (From Fiber to Fabric). Next: Knot-Tying", then the next course's address on its own line.
+ */
+export function setProgressEmailText(p: SetProgress, siteUrl: string): string {
+  const head = `${p.badge.icon} ${p.done} of ${p.total} courses toward the ${p.badge.label} badge (${p.title}).`;
+  return p.next ? `${head} Next: ${p.next.title}\n${siteUrl}${p.next.path}` : head;
+}

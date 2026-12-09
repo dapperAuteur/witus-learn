@@ -5,7 +5,7 @@ import { brandName } from "@/lib/branding";
 import { sendEmail } from "@/lib/mailer";
 import { env } from "@/lib/env";
 import { schoolDisclaimerFor } from "@/lib/school-disclaimer";
-import { joinTitles } from "@/lib/path-certificates";
+import { joinTitles, setProgressEmailText, type SetProgress } from "@/lib/path-certificates";
 
 // Per-tenant completion certificate email. The sender + brand come from the
 // tenant row, so a BVC certificate never says Learn.WitUS / CentenarianOS.
@@ -16,10 +16,13 @@ export async function sendCompletionEmail(opts: {
   studentName: string | null;
   token: string;
   siteUrl: string;
+  /** Progress toward each live badge set this course belongs to (setProgressFor); none by default. */
+  setProgress?: readonly SetProgress[];
 }): Promise<void> {
   const brand = brandName(opts.tenant);
   const verifyUrl = `${opts.siteUrl}/verify/${opts.token}`;
   const who = opts.studentName ? `${opts.studentName}, ` : "";
+  const progress = (opts.setProgress ?? []).map((p) => setProgressEmailText(p, opts.siteUrl));
   // A certificate is a completion artifact, so a school whose name could read as a degree says what
   // it is not (src/lib/school-disclaimer.ts), here as on the /verify page.
   const schoolNote = schoolDisclaimerFor(opts.tenant.slug);
@@ -30,6 +33,7 @@ export async function sendCompletionEmail(opts: {
     subject: `Your ${brand} certificate: ${opts.course.title}`,
     text:
       `${who}congratulations on completing "${opts.course.title}" with ${brand}.\n\nVerify your certificate:\n${verifyUrl}\n` +
+      (progress.length > 0 ? `\n${progress.join("\n\n")}\n` : "") +
       (schoolNote ? `\n${schoolNote.text}\n` : ""),
     // `/verify/<token>` is PUBLIC by design (a stranger is meant to be able to open it and check
     // the certificate), so it survives the Inbox mirror's redaction — see email-redact.ts.

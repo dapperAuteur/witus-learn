@@ -50,6 +50,8 @@ export interface SeedEntry {
   /** Extra categories the course also lists under (`additionalCategories: [...]`), up to five. */
   additionalCategories: string[];
   seriesSlug: string | null;
+  /** The series' display title (`seriesTitle:`), e.g. "From Fiber to Fabric". */
+  seriesTitle: string | null;
   seriesCode: string | null;
   seriesPosition: string | null;
   seriesTrack: string | null;
@@ -266,6 +268,7 @@ export function extractSeedEntries(file: string, src: string = readFileSync(file
       category: field("category"),
       additionalCategories: listField(body, "additionalCategories"),
       seriesSlug: field("seriesSlug"),
+      seriesTitle: field("seriesTitle"),
       seriesCode: field("seriesCode"),
       seriesPosition: field("seriesPosition"),
       seriesTrack: field("seriesTrack"),
@@ -324,6 +327,7 @@ export function extractSeedEntries(file: string, src: string = readFileSync(file
         category: str("category") ?? (call ? (/\bcategory:\s*"([^"]*)"/.exec(call.body)?.[1] ?? null) : null),
         additionalCategories: listField(around, "additionalCategories"),
         seriesSlug: str("seriesSlug"),
+        seriesTitle: str("seriesTitle"),
         seriesCode: str("seriesCode"),
         seriesPosition: str("seriesPosition"),
         seriesTrack: str("seriesTrack"),
