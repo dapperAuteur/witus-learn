@@ -180,6 +180,7 @@ describe("the text buttons prefill the keyword the label shows (BAM, 2026-12-08)
       "sms:741741?&body=AYUDA",
       "sms:988?&body=AYUDA",
       "sms:686868?&body=CONNECT",
+      "sms:686868?&body=PARLER",
       "sms://85258?&body=SHOUT",
       "sms:50808?&body=HELLO",
     ]) {
@@ -232,6 +233,7 @@ describe("the text buttons prefill the keyword the label shows (BAM, 2026-12-08)
     expect(html).toContain('href="sms:741741?&amp;body=HOME"');
     expect(html).toContain('href="sms:741741?&amp;body=AYUDA"');
     expect(html).toContain('href="sms:686868?&amp;body=CONNECT"');
+    expect(html).toContain('href="sms:686868?&amp;body=PARLER"');
     expect(html).toContain('href="sms://85258?&amp;body=SHOUT"');
     expect(html).toContain('href="sms:50808?&amp;body=HELLO"');
     expect(html).toContain(">Text HOME to 741741</a>");

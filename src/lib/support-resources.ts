@@ -422,14 +422,24 @@ const CANADA_988: SupportResource = {
  *  https://www.crisistextline.org/about-us/where-we-are/ (read 2026-12-08): "Canada, Text CONNECT to
  *  686868". Text links (read again 2026-12-08): the page's own buttons are
  *  `sms://686868?&body=CONNECT`. Same number, keyword and `?&body=` query here, written without the
- *  `//` in the form Crisis Text Line's buttons use, so every keyword button on the page has one form. */
+ *  `//` in the form Crisis Text Line's buttons use, so the keyword buttons share one form (Shout's,
+ *  below, is the one exception).
+ *  FRENCH (BAM, 2026-12-09, task 448: add it): https://jeunessejecoute.ca/besoin-daide-maintenant-envoie-nous-un-texto/
+ *  (read 2026-12-09; it refuses a browser user agent and answers curl's): "Obtiens un soutien immédiat en
+ *  textant le mot PARLER au 686868", "offert partout au Canada, 24 h/24, 7 j/7, en français et en anglais".
+ *  Its own buttons are `sms://686868?&body=PARLER`; the button here keeps the `sms:686868?&body=` form the
+ *  CONNECT button uses, which prefilled on BAM's phone (2026-12-09).
+ */
 const KIDS_HELP_PHONE: SupportResource = {
   id: "kids-help-phone",
   org: "Kids Help Phone",
   url: "https://kidshelpphone.ca/need-help-now-text-us/",
   site: "kidshelpphone.ca",
   description: "Free texting support across Canada, 24/7, in English and French, for kids, teens and young adults.",
-  contacts: [{ kind: "text", label: "Text CONNECT to 686868", href: "sms:686868?&body=CONNECT" }],
+  contacts: [
+    { kind: "text", label: "Text CONNECT to 686868", href: "sms:686868?&body=CONNECT" },
+    { kind: "text", label: "Text PARLER to 686868 (French)", href: "sms:686868?&body=PARLER" },
+  ],
   region: "Canada",
 };
 

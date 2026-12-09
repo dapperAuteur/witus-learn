@@ -72,10 +72,10 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   (Al-Anon, Alateen, Nar-Anon) and outside the United States (Canada's 9-8-8, Kids Help Phone, Shout, Text About It,
   IASP, Al-Anon worldwide). Every entry links to its organization's own page with the address in text, tel: and sms:
   links for each line (a text button prefills the keyword its organization's page names: HOME and, in Spanish, AYUDA
-  to 741741, AYUDA to 988, CONNECT, SHOUT and HELLO (Text About It, as its own buttons send), in the
-  \`sms:741741?&body=HOME\` form Crisis Text Line's own buttons use, Shout's in Shout's own \`sms://\` form after BAM's
-  phone check of 2026-12-09; 988, the Veterans Crisis Line, Canada's 9-8-8 and SAMHSA's ZIP-code line stay bare;
-  \`fix/bvc-help-sms-keywords\`, \`fix/support-text-shout-text-about-it\`),
+  to 741741, AYUDA to 988, CONNECT and, in French, PARLER to 686868, SHOUT and HELLO (Text About It, as its own buttons
+  send), in the \`sms:741741?&body=HOME\` form Crisis Text Line's own buttons use, Shout's in Shout's own \`sms://\`
+  form after BAM's phone check of 2026-12-09; 988, the Veterans Crisis Line, Canada's 9-8-8 and SAMHSA's ZIP-code line stay bare;
+  \`fix/bvc-help-sms-keywords\`, \`fix/support-text-shout-text-about-it\`, \`fix/support-kids-help-phone-french\`),
   a "Checked 2026-12-08" line, and a source comment per value
   (\`src/lib/support-resources.ts\`). samhsa.gov, poisonhelp.hrsa.gov, 911.gov and fcc.gov refused automated reads
   that day, so those values come from USA.gov, America's Poison Centers, NIMH and CDC, text-to-911 is not claimed, and
