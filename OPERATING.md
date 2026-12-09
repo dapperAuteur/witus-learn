@@ -248,6 +248,95 @@ pnpm certificates:backfill:prod          # mint them
 Same secret as the migrate workflow (`NEON_DIRECT_URL`, §3a); nothing new to set. A school whose
 gamification setting is "off" gets no certificate for a set that has a badge, by design.
 
+**To add a set,** run `pnpm set:draft <series-slug>`: it prints a definition from the series' registered
+courses, in series order, to paste into `SPECIALIZATIONS`, and lists what to settle first (an emoji, the
+description, a private leg, parallel tracks, a slug already taken). Add, never rewrite: a set people
+have earned keeps its legs. Merging the paste runs the backfill above.
+
+### 3e. Correcting a path certificate by hand
+
+There is no admin "revoke" on purpose (`src/lib/path-certificates.ts`, rule 2): a wrong award is a bug
+to fix in code and data, not a button. Until a first real mistake shows that a withdraw command is worth building
+(follow-ups idea 2A: `withdrawn_at` and a reason shown on the public page), this is the by-hand fix.
+Copy the operator-task template at the end of this section into `plans/user-tasks/`, fill it in, and
+work through it there, so the saved row and the reason stay on record.
+
+**First, find the cause, and fix it before touching the certificate.** A path certificate is minted
+from `course_completions`, so deleting the certificate alone does not hold: the completion route
+re-mints it (and sends its email again) the next time that learner finishes any course in that school,
+and the backfill re-mints it silently on the next push that changes the rule file.
+
+| Cause | Fix the cause | Then the certificate |
+|---|---|---|
+| A course completion that should not exist (a test account, a progress bug) | Delete that `course_completions` row. It also takes away that course's own certificate, whose `/verify/<token>` page then 404s: decide that on purpose | Delete it (below) |
+| The learner asks for it to be removed | Their completions are real, so there is no bug | Deleting it alone does not last. The lasting ways are removing the completions behind it (the row above) or deleting the account: BAM decides |
+| A set definition with a wrong leg | A code fix, never an edit of the live set's legs (add, never rewrite). Talk to BAM first | Usually leave it: rules 1 and 3 keep a record as earned even when a set or its courses change |
+
+**SQL, run in the Neon console against production.** Replace `<token>` with the token at the end of the
+certificate's address, `/verify/path/<token>`. Run each step on its own and read the result before the
+next.
+
+```sql
+-- 1. Preview. Which certificate, whose, in which school, and the completions behind it.
+SELECT t.slug AS school, u.email, pc.specialization_slug, pc.title, pc.earned_at, pc.courses
+FROM path_certificates pc
+JOIN tenants t ON t.id = pc.tenant_id
+JOIN users u ON u.id = pc.user_id
+WHERE pc.verification_token = '<token>';
+
+SELECT c.slug, cc.completed_at, cc.verification_token AS course_certificate_token
+FROM path_certificates pc
+JOIN courses c ON c.tenant_id = pc.tenant_id
+  AND c.slug IN (SELECT jsonb_array_elements(pc.courses)->>'slug')
+JOIN course_completions cc ON cc.course_id = c.id AND cc.user_id = pc.user_id
+WHERE pc.verification_token = '<token>'
+ORDER BY cc.completed_at;
+
+-- 2. Keep the row. Copy the whole cell into the operator task: it is the rollback.
+SELECT row_to_json(pc) FROM path_certificates pc WHERE pc.verification_token = '<token>';
+
+-- 3. Apply. Expect exactly one row back.
+DELETE FROM path_certificates WHERE verification_token = '<token>' RETURNING specialization_slug, earned_at;
+
+-- 4. Rollback, only if step 3 was a mistake. Paste the saved JSON between the quotes.
+INSERT INTO path_certificates
+SELECT * FROM json_populate_record(NULL::path_certificates, '<saved row JSON>');
+```
+
+After step 3 the certificate's public page 404s, the same answer as a token that never existed. The
+dashboard's Credentials row is computed from completions, so it shows the set as earned again until the
+cause is fixed: that is the check that the cause really is fixed.
+
+**Operator-task template** (`plans/user-tasks/NN-correct-path-certificate-<short>.md`):
+
+```markdown
+# NN. Correct a path certificate: <set title>, <school>
+
+**Scope tag:** witus-learn · production data
+**Status:** open
+
+## What + why
+- Certificate: /verify/path/<token> (set <specialization_slug>, school <school>)
+- Why it is wrong: <what happened, and how it was found>
+- Cause fixed first: <the completion removed, or why there is nothing to fix>
+- Blocks: nothing; a wrong record stays public until this is done.
+
+## Steps
+1. Preview (OPERATING.md §3e step 1). Paste both results here.
+2. Keep the row (step 2). Paste the JSON here: <row JSON>
+3. Apply (step 3). Paste the one returned row here.
+4. Open /verify/path/<token>: it should 404.
+
+## What Claude will use
+Nothing: production data is changed by hand only.
+
+## How to mark done
+Step 4 shows a 404 and the saved row is in this file. Move it to `completed/`.
+
+## Related
+OPERATING.md §3e · src/lib/path-certificates.ts rules · follow-ups idea 2A (withdraw command)
+```
+
 ---
 
 ## 4. Which seed owns which course (so you know what to re-run)
