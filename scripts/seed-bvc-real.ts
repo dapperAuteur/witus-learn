@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { neonConfig, Pool } from "@neondatabase/serverless";
 import { parse } from "csv-parse/sync";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-serverless";
 import ws from "ws";
 import * as schema from "../src/db/schema";
@@ -12,6 +12,7 @@ import { cleanLessonMarkdown, convertCentosQuiz, type CentosQuiz } from "./lib/c
 import { ownerEmail } from "./lib/owner";
 import type { AuthoredCourse, AuthoredLesson } from "./data/authored-course";
 import { unmatchedFigureKeys, withFigures } from "../src/lib/course-figures";
+import { copyVettingPatch, framedForShare, S1_SHARES, type VettingState } from "./lib/bvc-share";
 
 // Migrates the REAL BVC content (CentOS) into the BVC tenant. Reads the per-episode
 // lesson CSVs in content/bvc/ (lessons + an embedded quiz), strips stage tags, converts
@@ -173,47 +174,52 @@ async function main() {
     console.log(`  episode ${ep.n} (${ep.slug}), S${season}${gated ? " [age-gated]" : ""}`);
   }
 
-  // ── Share Season 1 (the caffeine/commodity origin stories — NOT age-gated) with the
+  // ── Share Season 1 (the caffeine/commodity origin stories, NOT age-gated) with the
   // other schools. Same content, isolated per tenant (own course rows/enrollment/progress).
   // BVC keeps all 3 seasons untouched; only S1 (eps 1-7) goes out. Learn.WitUS keeps the BVC
-  // branding; ElementaryMBA gets the neutral collection name.
+  // branding; ElementaryMBA gets the neutral collection name and no club name in the lesson text.
+  // The targets and both rules (white-label text, a copy never more open than its original) live in
+  // scripts/lib/bvc-share.ts, where tests/bvc-share.test.ts covers them.
   const s1Files = files.filter((e) => e.n <= 7);
-  const shares = [
-    {
-      slug: "learn-witus",
-      instructor: { id: "bam", email: ownerEmail(), username: "bam", displayName: "BAM" },
-      collection: "Better Vice Club: Origin Stories",
-      keepBvcBranding: true,
-    },
-    {
-      slug: "elementary-mba",
-      // Same real account as everywhere else — a synthetic "emba-faculty" here would strand
-      // the shared S1 episodes under /emba-faculty/ on that tenant.
-      instructor: { id: "bam", email: ownerEmail(), username: "bam", displayName: "BAM" },
-      collection: "Commodity: Origin Stories. Canon Events.",
-      keepBvcBranding: false,
-    },
-  ];
-  for (const share of shares) {
+
+  // Each original's review state, read AFTER the originals were seeded above. A copy is closed to
+  // match an unvetted original (copyVettingPatch); this seeder never opens anything.
+  const originals = new Map<string, VettingState>();
+  for (const ep of s1Files) {
+    const [row] = await db
+      .select({ vettedAt: schema.courses.vettedAt, allowUnvettedPublic: schema.courses.allowUnvettedPublic })
+      .from(schema.courses)
+      .where(and(eq(schema.courses.tenantId, tenantId), eq(schema.courses.slug, ep.slug)))
+      .limit(1);
+    if (row) originals.set(ep.slug, row);
+  }
+
+  for (const share of S1_SHARES) {
     const shareTenant = await tenantBySlug(share.slug);
     if (!shareTenant) {
       console.log(`  skip S1 share → ${share.slug} (tenant missing)`);
       continue;
     }
-    const shareInstructor = await ensureInstructor(shareTenant, share.instructor);
+    // Same real account as everywhere else: a synthetic "emba-faculty" here would strand the shared
+    // S1 episodes under /emba-faculty/ on that tenant. A teacher the school has since assigned keeps
+    // the course (seedAuthoredCourse's insert-only instructor rule).
+    const shareInstructor = await ensureInstructor(shareTenant, {
+      id: "bam",
+      email: ownerEmail(),
+      username: "bam",
+      displayName: "BAM",
+    });
     await db.insert(schema.courseCategories).values({ tenantId: shareTenant, name: share.collection, sortOrder: 9 }).onConflictDoNothing();
     for (const ep of s1Files) {
-      const course = buildEpisode(ep.file, ep.slug, ep.slug);
-      if (!course) continue;
-      // ElementaryMBA drops the "BVC: " prefix + vice framing (neutral, kid-appropriate).
-      const framed = share.keepBvcBranding
-        ? course
-        : {
-            ...course,
-            title: course.title.replace(/^BVC[:—-]\s*/, ""),
-            description: course.description.replace(/^Better Vice Club: a cited/, "A cited"),
-          };
-      await seedAuthoredCourse(db, {
+      const built = buildEpisode(ep.file, ep.slug, ep.slug);
+      if (!built) continue;
+      const { course: framed, report } = framedForShare(built, share);
+      for (const hit of report.protectedHits) {
+        console.log(
+          `  ! ${share.slug}/${ep.slug}/${hit.lessonSlug}: ${hit.count} mention(s) of the club left in a citation, quotation, code, link or quiz prompt`,
+        );
+      }
+      const copyId = await seedAuthoredCourse(db, {
         tenantId: shareTenant,
         instructorId: shareInstructor,
         slug: ep.slug,
@@ -224,6 +230,16 @@ async function main() {
         requiresAgeGate: false,
         replaceLessons: true,
       });
+      const [copy] = await db
+        .select({ vettedAt: schema.courses.vettedAt, allowUnvettedPublic: schema.courses.allowUnvettedPublic })
+        .from(schema.courses)
+        .where(eq(schema.courses.id, copyId))
+        .limit(1);
+      const patch = copy ? copyVettingPatch(originals.get(ep.slug) ?? null, copy) : null;
+      if (patch) {
+        await db.update(schema.courses).set(patch).where(eq(schema.courses.id, copyId));
+        console.log(`  ~ ${share.slug}/${ep.slug}: closed to match the unvetted Better Vice Club original`);
+      }
     }
     console.log(`  shared S1 (${s1Files.length} eps) → ${share.slug} as "${share.collection}"`);
   }
