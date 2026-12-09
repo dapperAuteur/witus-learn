@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   NOTICE_LINES,
   SUPPORT_PATH,
+  hasSchoolWideNotice,
   hasSupportPage,
   supportEmphasis,
   type SupportEmphasis,
@@ -12,8 +13,12 @@ import {
 //
 //   strong   : above the content on the alcohol, tobacco and drug courses (and kava), with the 988,
 //              SAMHSA and 911 lines as buttons.
-//   standard : one boxed line with 988 and a link to the page, on every other course and lesson page
-//              and the home page.
+//   standard : one boxed line with 988 and a link to the page, on every other Better Vice Club course
+//              and lesson page and its home page, and on Learn.WitUS's copies of the other six
+//              Season 1 episodes.
+//
+// Callers pick the notice through CourseSupportNotice (a course or lesson page) or
+// SchoolSupportNotice (a home page), never by checking the school themselves.
 //
 // Colors: the accent is used for the border and the button fill only. Text stays neutral, so its
 // contrast does not depend on a school's accent; white on the BVC accent (#993C1D) is about 7:1.
@@ -96,10 +101,17 @@ export function SupportNotice({
   );
 }
 
+/** The standard notice on a school's home page: Better Vice Club only. Learn.WitUS has the page but
+ *  carries the notice only on its Season 1 copies, so its home page stays as it was. */
+export function SchoolSupportNotice({ tenantSlug }: { tenantSlug: string }) {
+  if (!hasSchoolWideNotice(tenantSlug)) return null;
+  return <SupportNotice tenantSlug={tenantSlug} variant="standard" />;
+}
+
 /**
  * The notice for one course or lesson page, at one place on it. A course gets exactly one: the strong
  * notice at the top (alcohol, tobacco, drugs, kava) or the standard one at the bottom. Nothing on a
- * school without a support page.
+ * school without a support page, and nothing on a Learn.WitUS course that is not a Season 1 copy.
  */
 export function CourseSupportNotice({
   tenantSlug,

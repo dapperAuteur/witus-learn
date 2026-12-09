@@ -67,7 +67,7 @@ import { cachedArchivedEditionsOf } from "@/lib/public-cache";
 import { coursePagePath } from "@/lib/course-href";
 import { ArchivedEditionBanner } from "@/components/archived-edition-banner";
 import { CourseSupportNotice } from "@/components/support-notice";
-import { hasSupportPage } from "@/lib/support-resources";
+import { supportEmphasis } from "@/lib/support-resources";
 
 type Params = { params: Promise<{ username: string; courseSlug: string }> };
 
@@ -159,7 +159,7 @@ export default async function CourseBySlugPage({ params }: Params) {
       <AgeGate
         brand={brandName(view.tenant)}
         hasSafety={Boolean(view.tenant.legal.safetyUrl)}
-        support={hasSupportPage(view.tenant.slug)}
+        support={supportEmphasis(view.tenant.slug, course) !== null}
       />
     );
   }
@@ -461,8 +461,9 @@ export default async function CourseBySlugPage({ params }: Params) {
         </div>
       ) : null}
       {/* Help lines (src/lib/support-resources.ts): the strong notice sits ABOVE the content on the
-          alcohol, tobacco and drug courses and kava; every other course on the school gets the
-          standard one at the bottom. Renders nothing on a school without a support page. */}
+          alcohol, tobacco and drug courses and kava; every other Better Vice Club course gets the
+          standard one at the bottom, and so do Learn.WitUS's copies of the other Season 1 episodes.
+          Renders nothing on any other course. */}
       <CourseSupportNotice tenantSlug={view.tenant.slug} course={course} placement="top" />
       {course.description ? (
         <p className="mt-4 text-neutral-700 dark:text-neutral-300">{course.description}</p>

@@ -9,9 +9,11 @@ import { NOTICE_LINES, SUPPORT_PATH } from "@/lib/support-resources";
 // Full-screen interstitial shown (server-side) before content for tenants with
 // requires_age_gate until the visitor confirms. Content is withheld by SSR until
 // the cookie is set, so it never ships pre-acknowledgment.
-// `support`: the school has a help-lines page (hasSupportPage in src/lib/support-resources.ts). The
+// `support`: the gate stands in front of something that carries the help-lines notice
+// (src/lib/support-resources.ts): a Better Vice Club course, or the whole of Better Vice Club. The
 // gate then shows 988 and 911 as links and points to /support BEFORE the enter button, because the
-// gate stands in front of the alcohol, tobacco and drug courses (BAM, 2026-12-08).
+// gate stands in front of the alcohol, tobacco and drug courses (BAM, 2026-12-08). A course page
+// passes supportEmphasis(...) !== null, so a gated Learn.WitUS course on another subject gets none.
 export function AgeGate({ brand, hasSafety, support = false }: { brand: string; hasSafety: boolean; support?: boolean }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();

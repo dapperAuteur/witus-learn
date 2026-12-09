@@ -10,7 +10,7 @@ import { ShareButton } from "@/components/share-button";
 import { LearnerDashboardView } from "@/components/learner-dashboard";
 import { ComingSoon } from "@/components/coming-soon";
 import { SchoolDisclaimerNotice } from "@/components/school-disclaimer-notice";
-import { SupportNotice } from "@/components/support-notice";
+import { SchoolSupportNotice } from "@/components/support-notice";
 import { cachedCategories, cachedListCourses, cachedMapDataExists } from "@/lib/public-cache";
 import { getUsernames } from "@/db/queries/authoring";
 import { coursePagePath } from "@/lib/course-href";
@@ -50,7 +50,7 @@ export default async function TenantHome({ searchParams }: { searchParams: Searc
             commodityMap={showMap}
           />
           <div className="mx-auto max-w-5xl px-4">
-            <SupportNotice tenantSlug={tenant.slug} variant="standard" />
+            <SchoolSupportNotice tenantSlug={tenant.slug} />
             <SchoolDisclaimerNotice tenantSlug={tenant.slug} />
           </div>
         </>
@@ -92,8 +92,9 @@ export default async function TenantHome({ searchParams }: { searchParams: Searc
             ← Your learning
           </Link>
         ) : null}
-        {/* Help lines (src/lib/support-resources.ts), on a school with a support page only. */}
-        <SupportNotice tenantSlug={tenant.slug} variant="standard" />
+        {/* Help lines (src/lib/support-resources.ts), on a school whose every course carries them (Better
+            Vice Club). Learn.WitUS carries them on its Season 1 copies only, not here. */}
+        <SchoolSupportNotice tenantSlug={tenant.slug} />
         <SchoolDisclaimerNotice tenantSlug={tenant.slug} />
       </header>
 

@@ -6,24 +6,34 @@ import {
   SUPPORT_CHECKED,
   SUPPORT_GROUPS,
   SUPPORT_PATH,
+  BVC_SEASON_1_SLUGS,
+  hasSchoolWideNotice,
   hasSupportPage,
+  isBvcSeason1Copy,
   supportEmphasis,
   type SupportResource,
 } from "@/lib/support-resources";
 import { SupportResourcesView } from "@/components/support-resources-view";
-import { CourseSupportNotice, SupportNotice } from "@/components/support-notice";
+import { CourseSupportNotice, SchoolSupportNotice, SupportNotice } from "@/components/support-notice";
 
-// The help-lines page and notices for Better Vice Club (BAM, 2026-12-08). Values were read on each
-// organization's page that day (src/lib/support-resources.ts names every source); these tests pin the
-// required lines so a typo or a dropped entry fails the build, and check the links reach the pages.
+// The help-lines page and notices for Better Vice Club, and on Learn.WitUS for its copies of the
+// Season 1 episodes (BAM, 2026-12-08). Values were read on each organization's page that day
+// (src/lib/support-resources.ts names every source); these tests pin the required lines so a typo or
+// a dropped entry fails the build, and check the links reach the pages.
 
+const SCHOOL_NAMES: Record<string, string> = {
+  "better-vice-club": "Better Vice Club",
+  "learn-witus": "Learn.WitUS",
+  "elementary-mba": "ElementaryMBA",
+  "acme-academy": "Acme Academy",
+};
 let tenantSlug = "better-vice-club";
 vi.mock("@/lib/tenant", () => ({
   requireTenant: async () => ({
     id: "t",
     slug: tenantSlug,
-    name: "Better Vice Club",
-    theme: { name: "Better Vice Club", shortName: "BVC" },
+    name: SCHOOL_NAMES[tenantSlug] ?? tenantSlug,
+    theme: { name: SCHOOL_NAMES[tenantSlug] ?? tenantSlug },
     legal: { safetyUrl: "/safety" },
     flags: {},
   }),
@@ -119,10 +129,18 @@ describe("every entry", () => {
 });
 
 describe("which school and which notice", () => {
-  it("only Better Vice Club has the page", () => {
+  it("Better Vice Club and Learn.WitUS have the page; ElementaryMBA and every other school do not", () => {
     expect(hasSupportPage("better-vice-club")).toBe(true);
-    expect(hasSupportPage("learn-witus")).toBe(false);
-    expect(hasSupportPage("elementary-mba")).toBe(false);
+    expect(hasSupportPage("learn-witus")).toBe(true);
+    for (const slug of ["elementary-mba", "acme-academy", "trade-school", "hip-hop-axiom", "sex-with-the-lights-on"]) {
+      expect(hasSupportPage(slug)).toBe(false);
+    }
+  });
+
+  it("only Better Vice Club carries the notice school-wide (home page, school-wide age gate)", () => {
+    expect(hasSchoolWideNotice("better-vice-club")).toBe(true);
+    expect(hasSchoolWideNotice("learn-witus")).toBe(false);
+    expect(hasSchoolWideNotice("elementary-mba")).toBe(false);
   });
 
   it("the alcohol (Season 2), tobacco and drug (Season 3) courses, the wine Taster and kava get the strong notice", () => {
@@ -138,9 +156,46 @@ describe("which school and which notice", () => {
     expect(supportEmphasis("better-vice-club", { slug: "bvc-taster-coffee", seasonNumber: null })).toBe("standard");
   });
 
-  it("no notice on another school, even for the same course", () => {
-    expect(supportEmphasis("learn-witus", { slug: "kava", seasonNumber: 1 })).toBeNull();
-    expect(renderToStaticMarkup(createElement(SupportNotice, { tenantSlug: "learn-witus", variant: "strong" }))).toBe("");
+  it("on Learn.WitUS, its copies of the seven Season 1 episodes follow the Better Vice Club rules", () => {
+    expect([...BVC_SEASON_1_SLUGS]).toEqual(["coffee", "tea", "chocolate", "sugar", "forest-wisdom", "kava", "synthesis"]);
+    expect(supportEmphasis("learn-witus", { slug: "kava", seasonNumber: 1 })).toBe("strong");
+    for (const slug of ["coffee", "tea", "chocolate", "sugar", "forest-wisdom", "synthesis"]) {
+      expect(supportEmphasis("learn-witus", { slug, seasonNumber: 1 })).toBe("standard");
+      // Same answer as the Better Vice Club original.
+      expect(supportEmphasis("learn-witus", { slug, seasonNumber: 1 })).toBe(
+        supportEmphasis("better-vice-club", { slug, seasonNumber: 1 }),
+      );
+    }
+  });
+
+  it("on Learn.WitUS, no notice on any other course", () => {
+    // Unrelated courses.
+    expect(supportEmphasis("learn-witus", { slug: "how-a-bill-becomes-law", seasonNumber: null })).toBeNull();
+    expect(supportEmphasis("learn-witus", { slug: "great-migration", seasonNumber: 1 })).toBeNull();
+    expect(supportEmphasis("learn-witus", { slug: null, seasonNumber: 1 })).toBeNull();
+    // An episode slug that is not numbered as Season 1 is not taken for the copy.
+    expect(supportEmphasis("learn-witus", { slug: "tea", seasonNumber: null })).toBeNull();
+    expect(supportEmphasis("learn-witus", { slug: "kava", seasonNumber: 2 })).toBeNull();
+    expect(isBvcSeason1Copy({ slug: "tea", seasonNumber: null })).toBe(false);
+    // Only Season 1 is shared, so the strong-notice courses of Better Vice Club are not Learn.WitUS's.
+    expect(supportEmphasis("learn-witus", { slug: "wine", seasonNumber: 2 })).toBeNull();
+    expect(supportEmphasis("learn-witus", { slug: "opioids", seasonNumber: 3 })).toBeNull();
+    expect(supportEmphasis("learn-witus", { slug: "bvc-taster-wine", seasonNumber: null })).toBeNull();
+  });
+
+  it("no notice on ElementaryMBA or another school, even for the same course", () => {
+    for (const school of ["elementary-mba", "acme-academy"]) {
+      expect(supportEmphasis(school, { slug: "kava", seasonNumber: 1 })).toBeNull();
+      expect(supportEmphasis(school, { slug: "coffee", seasonNumber: 1 })).toBeNull();
+      expect(renderToStaticMarkup(createElement(SupportNotice, { tenantSlug: school, variant: "strong" }))).toBe("");
+    }
+  });
+
+  it("the home page notice shows on Better Vice Club only", () => {
+    const bvc = renderToStaticMarkup(createElement(SchoolSupportNotice, { tenantSlug: "better-vice-club" }));
+    expect(bvc).toContain(`href="${SUPPORT_PATH}"`);
+    expect(renderToStaticMarkup(createElement(SchoolSupportNotice, { tenantSlug: "learn-witus" }))).toBe("");
+    expect(renderToStaticMarkup(createElement(SchoolSupportNotice, { tenantSlug: "elementary-mba" }))).toBe("");
   });
 });
 
@@ -198,10 +253,26 @@ describe("the route", () => {
     expect(html).toContain('href="tel:988"');
   });
 
-  it("is not found on any other school", async () => {
-    tenantSlug = "elementary-mba";
+  it("renders on Learn.WitUS with the same content, under its own name", async () => {
+    tenantSlug = "learn-witus";
     const mod = await import("@/app/(tenant)/support/page");
-    await expect(mod.default()).rejects.toThrow("NEXT_NOT_FOUND");
+    const meta = await mod.generateMetadata();
+    expect(meta.title).toBe("Help and hotlines");
+    const html = renderToStaticMarkup(await mod.default());
+    expect(html).toContain("Learn.WitUS");
+    // Same body as Better Vice Club's, bar the school name at the top.
+    const bvc = renderToStaticMarkup(createElement(SupportResourcesView, { brand: "Better Vice Club" }));
+    expect(html.replace("Learn.WitUS", "Better Vice Club")).toBe(bvc);
+    tenantSlug = "better-vice-club";
+  });
+
+  it("is not found on ElementaryMBA or any other school", async () => {
+    const mod = await import("@/app/(tenant)/support/page");
+    for (const school of ["elementary-mba", "acme-academy"]) {
+      tenantSlug = school;
+      await expect(mod.default()).rejects.toThrow("NEXT_NOT_FOUND");
+      expect((await mod.generateMetadata()).title).toBe("Page not found");
+    }
     tenantSlug = "better-vice-club";
   });
 });
@@ -237,6 +308,36 @@ describe("the links on a gated course", () => {
     expect(plain).not.toContain(SUPPORT_PATH);
   });
 
+  it("Learn.WitUS's copy of kava carries the strong notice at the top, the other copies the standard one at the bottom", () => {
+    const on = (course: { slug: string | null; seasonNumber: number | null }, placement: "top" | "bottom") =>
+      renderToStaticMarkup(createElement(CourseSupportNotice, { tenantSlug: "learn-witus", course, placement }));
+    const kavaTop = on({ slug: "kava", seasonNumber: 1 }, "top");
+    for (const href of ["tel:988", "sms:988", "tel:+18006624357", "tel:911", SUPPORT_PATH]) {
+      expect(kavaTop).toContain(`href="${href}"`);
+    }
+    expect(on({ slug: "kava", seasonNumber: 1 }, "bottom")).toBe("");
+    for (const slug of ["coffee", "tea", "chocolate", "sugar", "forest-wisdom", "synthesis"]) {
+      expect(on({ slug, seasonNumber: 1 }, "top")).toBe("");
+      const bottom = on({ slug, seasonNumber: 1 }, "bottom");
+      expect(bottom).toContain(`href="${SUPPORT_PATH}"`);
+      expect(bottom).toContain('href="tel:988"');
+    }
+    // An unrelated Learn.WitUS course carries nothing, top or bottom.
+    expect(on({ slug: "how-a-bill-becomes-law", seasonNumber: null }, "top")).toBe("");
+    expect(on({ slug: "how-a-bill-becomes-law", seasonNumber: null }, "bottom")).toBe("");
+  });
+
+  it("ElementaryMBA's copies carry nothing (white label: no links to the club or its help page)", () => {
+    for (const slug of BVC_SEASON_1_SLUGS) {
+      for (const placement of ["top", "bottom"] as const) {
+        const html = renderToStaticMarkup(
+          createElement(CourseSupportNotice, { tenantSlug: "elementary-mba", course: { slug, seasonNumber: 1 }, placement }),
+        );
+        expect(html).toBe("");
+      }
+    }
+  });
+
   it("the course page, its Coming soon face, the lesson page and every age gate wire the notice in", () => {
     const course = readFileSync("src/app/(tenant)/[username]/[courseSlug]/page.tsx", "utf-8");
     const lesson = readFileSync("src/app/(tenant)/[username]/[courseSlug]/lesson/[lessonSlug]/page.tsx", "utf-8");
@@ -246,13 +347,31 @@ describe("the links on a gated course", () => {
     expect(course.match(/<CourseSupportNotice[^>]*placement="bottom"/g)).toHaveLength(2);
     expect(lesson.match(/<CourseSupportNotice[^>]*placement="top"/g)).toHaveLength(1);
     expect(lesson.match(/<CourseSupportNotice[^>]*placement="bottom"/g)).toHaveLength(1);
-    for (const src of [course, lesson, layout]) {
-      expect(src).toMatch(/support=\{hasSupportPage\([^)]*\)\}/);
-    }
+    // A course's own age gate shows the help lines when that course carries the notice (every
+    // Better Vice Club course, Learn.WitUS's Season 1 copies); the school-wide gate on Better Vice
+    // Club only. A gated Learn.WitUS course on another subject gets none.
+    expect(course).toMatch(/support=\{supportEmphasis\(view\.tenant\.slug, course\) !== null\}/);
+    expect(lesson).toMatch(/support=\{supportEmphasis\(view\.tenant\.slug, view\.course\) !== null\}/);
+    expect(layout).toMatch(/support=\{hasSchoolWideNotice\(tenant\.slug\)\}/);
+    for (const src of [course, lesson, layout]) expect(src).not.toMatch(/support=\{hasSupportPage\(/);
+  });
+
+  it("the home page carries the school-wide notice, so Learn.WitUS's home page stays without one", () => {
+    const home = readFileSync("src/app/(tenant)/page.tsx", "utf-8");
+    expect(home.match(/<SchoolSupportNotice tenantSlug=\{tenant\.slug\} \/>/g)).toHaveLength(2);
+    expect(home).not.toMatch(/<SupportNotice /);
   });
 
   it("the footer links the page only where it exists", () => {
     const footer = readFileSync("src/components/site-footer.tsx", "utf-8");
     expect(footer).toMatch(/hasSupportPage\(tenant\.slug\) \? \(\s*<li>\s*<Link[^>]*href="\/support"/);
+  });
+
+  it("Learn.WitUS's footer is the shared ecosystem footer, not a per-school one, so it gets no link", () => {
+    // learn.witus.online renders EcosystemFooter (src/app/(tenant)/layout.tsx, usesEcosystemFooter),
+    // the cross-product footer every WitUS-branded surface shares. The Help lines link is the
+    // per-school SiteFooter pattern Better Vice Club uses, so it is not added there.
+    const eco = readFileSync("src/components/ecosystem-footer.tsx", "utf-8");
+    expect(eco).not.toContain("/support");
   });
 });

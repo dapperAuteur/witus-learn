@@ -21,15 +21,60 @@
 /** The day every entry below was last read on its source page. Shown on the page. */
 export const SUPPORT_CHECKED = "2026-12-08";
 
-/** Schools that get the support page, the footer link and the course notices. Only Better Vice
- *  Club today: its courses are the ones about alcohol, tobacco and drugs. Keyed by tenant slug, the
- *  same way school-disclaimer.ts is, so another school is one line. */
-const SUPPORT_SCHOOLS = new Set(["better-vice-club"]);
+/** How far a school's help-lines notices reach.
+ *
+ *    every-course : the whole school is about alcohol, tobacco and drugs. The home page, the
+ *                   school-wide age gate and every course and lesson page carry a notice.
+ *    bvc-season-1 : the school carries copies of Better Vice Club Season 1 beside courses on other
+ *                   subjects. Only those copies carry a notice; the home page and every other course
+ *                   carry nothing. */
+export type SupportScope = "every-course" | "bvc-season-1";
+
+/** Schools that get the support page, and the reach of their notices. Keyed by tenant slug
+ *  (scripts/seed-tenants.ts), the same way school-disclaimer.ts is, so another school is one line.
+ *
+ *    better-vice-club : its courses are the ones about alcohol, tobacco and drugs.
+ *    learn-witus      : BAM, 2026-12-08: "add /support to Learn.WitUS too". It carries the seven
+ *                       Season 1 episodes under "Better Vice Club: Origin Stories" (the S1 share in
+ *                       scripts/seed-bvc-real.ts).
+ *
+ *  ElementaryMBA also carries the Season 1 episodes, but it is a white-label school that does not
+ *  link to Better Vice Club, so it stays out: no page, no notice, no footer link. */
+const SUPPORT_SCHOOLS: ReadonlyMap<string, SupportScope> = new Map<string, SupportScope>([
+  ["better-vice-club", "every-course"],
+  ["learn-witus", "bvc-season-1"],
+]);
 
 export const SUPPORT_PATH = "/support";
 
+/** The /support page renders (and the sitemap and the per-school footer list it). */
 export function hasSupportPage(tenantSlug: string): boolean {
   return SUPPORT_SCHOOLS.has(tenantSlug);
+}
+
+/** The school's home page and its school-wide age gate carry the notice: Better Vice Club only. */
+export function hasSchoolWideNotice(tenantSlug: string): boolean {
+  return SUPPORT_SCHOOLS.get(tenantSlug) === "every-course";
+}
+
+/** The seven Better Vice Club Season 1 episodes, by slug: episodes 1 to 7 of content/bvc
+ *  (bvc-episode-<n>-<slug>-lessons.csv), the ones scripts/seed-bvc-real.ts shares to other schools
+ *  with seasonNumber 1. tests/isolation/standards.test.ts names the same seven. */
+export const BVC_SEASON_1_SLUGS: ReadonlySet<string> = new Set([
+  "coffee",
+  "tea",
+  "chocolate",
+  "sugar",
+  "forest-wisdom",
+  "kava",
+  "synthesis",
+]);
+
+/** A school's copy of a Better Vice Club Season 1 episode: one of the seven slugs, seeded as
+ *  Season 1. Both are required, so another course that happens to be called "tea" on a school with
+ *  other subjects is not mistaken for the episode unless it is also numbered as Season 1. */
+export function isBvcSeason1Copy(course: { slug: string | null; seasonNumber: number | null }): boolean {
+  return course.slug != null && BVC_SEASON_1_SLUGS.has(course.slug) && course.seasonNumber === 1;
 }
 
 export type ContactKind = "call" | "text" | "chat";
@@ -455,12 +500,16 @@ export const STRONG_NOTICE_SLUGS: ReadonlySet<string> = new Set(["bvc-taster-win
 
 export type SupportEmphasis = "strong" | "standard";
 
-/** Which notice a course gets on a school with a support page, or null on any other school. */
+/** Which notice a course gets, or null for none. On Better Vice Club every course gets one. On a
+ *  school that carries the Season 1 copies (Learn.WitUS) only those copies do, by the same rules as
+ *  on Better Vice Club: kava strong, the other six standard. Null on any other school. */
 export function supportEmphasis(
   tenantSlug: string,
   course: { slug: string | null; seasonNumber: number | null },
 ): SupportEmphasis | null {
-  if (!hasSupportPage(tenantSlug)) return null;
+  const scope = SUPPORT_SCHOOLS.get(tenantSlug);
+  if (!scope) return null;
+  if (scope === "bvc-season-1" && !isBvcSeason1Copy(course)) return null;
   if ((course.seasonNumber ?? 0) >= 2) return "strong";
   if (course.slug && STRONG_NOTICE_SLUGS.has(course.slug)) return "strong";
   return "standard";

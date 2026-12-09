@@ -48,7 +48,7 @@ import { LessonVerdictForm, type VerdictNeed } from "@/components/lesson-verdict
 import { displayTourTitle, isEmptyTourSlot } from "@/lib/field-log-tour";
 import { liveToursForCourse } from "@/lib/lesson-tours";
 import { CourseSupportNotice } from "@/components/support-notice";
-import { hasSupportPage } from "@/lib/support-resources";
+import { supportEmphasis } from "@/lib/support-resources";
 
 // Reported 2026-08-26: "pages don't maintain complete status when I revisit page to review."
 // The completion IS persisted (lesson_progress.completed_at was set in prod for the reported
@@ -110,7 +110,7 @@ export default async function LessonPage({ params }: Params) {
       <AgeGate
         brand={brandName(view.tenant)}
         hasSafety={Boolean(view.tenant.legal.safetyUrl)}
-        support={hasSupportPage(view.tenant.slug)}
+        support={supportEmphasis(view.tenant.slug, view.course) !== null}
       />
     );
   }
