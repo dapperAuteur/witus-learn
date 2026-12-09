@@ -41,6 +41,15 @@ export interface ShareTarget {
   series: { slug: string; title: string; code: string };
 }
 
+// A NAMED EXCEPTION to the sharing rule (scripts/lib/seed-registry.ts, schoolShareViolations: a course
+// reaches a second school only as its series' position-01 preview). BAM, 2026-12-09 (task 447 question 3,
+// closing task 355): all seven Season 1 episodes stay on ElementaryMBA, for GRADES 9-12, the band the
+// standards Season 1 claims already name (src/lib/standards/claims.ts). Each Season 1 brief names that
+// band, shows a sample quiz question and project judged against a 9-12 standard, and a 9-12 teacher
+// confirms the level (rubric A9). Kava's health facts are written for that band from current agency
+// sources, or kava leaves the ElementaryMBA copy if its community reviewer prefers. The registry cannot
+// see these copies (the episodes are seeded from CSVs in a loop), so no test enforces the exception;
+// this comment and the one beside the rule are its record.
 export const S1_SHARES: ShareTarget[] = [
   {
     slug: "learn-witus",
