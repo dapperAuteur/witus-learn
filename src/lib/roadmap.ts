@@ -5,6 +5,13 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **Course rebuild roadmap at /admin/rebuild** (\`feat/admin-rebuild-roadmap\`, no migration). BAM, 2026-12-09: "is there
+  a roadmap on rewriting courses to meet new rubric? if not create it and publish on Learn admin page". Owner-only page
+  listing every rebuild wave (the Speedway pilot, Wave 1, BVC-1, a proposed How a Business Is Formed wave with
+  Cooperatives, state civics, BVC-2, BVC-3), each course's stage (queued, packet sent, packet approved, brief approved,
+  building, in review, shipped) and the task that moves it on, from the committed module \`src/lib/rebuild-roadmap.ts\`;
+  the program plan and packets stay in gitignored \`plans/\`. Tests keep every slug registered on the school named and
+  the state civics count equal to the registry. In the admin nav as "Course rebuilds".
 - 🔧 **Better Vice Club episodes keep their lessons on a re-seed, and come under lint** (\`feat/bvc-episodes-step2\`,
   no migration; production SQL and steps in task 445). Step 2 of the BVC rebuild handoff (plan 101 section 4b). Until
   now \`seed:bvc:real\` passed \`replaceLessons: true\`, which deleted every lesson of all 21 episodes on three schools
