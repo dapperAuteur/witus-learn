@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, or, sql } from "drizzle-orm";
 import { neonConfig, Pool } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-serverless";
 import ws from "ws";
@@ -9,8 +9,10 @@ import { ownerEmail } from "./lib/owner";
 import { BVC_SOMMELIER_WINE_COURSE } from "./data/bvc-sommelier-wine-course";
 import { BVC_SOMMELIER_COFFEE_COURSE } from "./data/bvc-sommelier-coffee-course";
 import { BVC_SOMMELIER_CHOCOLATE_COURSE } from "./data/bvc-sommelier-chocolate-course";
+import { planLegacyCategory } from "./lib/legacy-category";
 
-// Seeds the BVC Sommelier series (plans/53-bvc-sommelier-series-wine.md) onto the BVC tenant.
+// Seeds the BVC Taster series (named Sommelier until 2026-08-03; plans/53-bvc-sommelier-series-wine.md)
+// onto the BVC tenant.
 // Wine is course #1; chocolate, coffee, tea, beer, whiskey, rum and cannabis follow, and each one
 // registers here alongside it. Idempotent: seedAuthoredCourse upserts lessons by (courseId, slug)
 // so lesson IDs, embeddings and learner progress survive a re-seed.
@@ -39,6 +41,9 @@ const db = drizzle(pool, { schema, casing: "snake_case" });
 const SERIES_SLUG = "bvc-taster";
 const SERIES_TITLE = "BVC Taster";
 const CATEGORY = "BVC Taster";
+/** The category this seeder created before the 2026-08-03 rename. Never inserted: it is only read, so
+ *  retireLegacyCategory can move its courses and remove its row (scripts/lib/legacy-category.ts). */
+const LEGACY_CATEGORY = "BVC Sommelier";
 
 async function tenantBySlug(slug: string): Promise<string | undefined> {
   const r = await db
@@ -112,6 +117,54 @@ async function renameLegacySlugs(tenantId: string): Promise<void> {
   }
 }
 
+// The rename above changed the slugs, but not the CATEGORY the courses were filed under: `category`
+// is insert-only in seedAuthoredCourse, so the three courses kept "BVC Sommelier" and this seeder then
+// inserted an empty "BVC Taster" row beside it. The home page's "Browse by track" read "BVC Sommelier
+// (3 courses)" and "BVC Taster (0 courses)" until 2026-12-08. Move the courses whose category is
+// exactly the old name and remove (or rename) the old row, the way an admin rename would.
+async function retireLegacyCategory(tenantId: string): Promise<void> {
+  const categoryRows = await db
+    .select({ id: schema.courseCategories.id, name: schema.courseCategories.name })
+    .from(schema.courseCategories)
+    .where(eq(schema.courseCategories.tenantId, tenantId));
+  const courses = await db
+    .select({
+      id: schema.courses.id,
+      category: schema.courses.category,
+      additionalCategories: schema.courses.additionalCategories,
+    })
+    .from(schema.courses)
+    .where(
+      and(
+        eq(schema.courses.tenantId, tenantId),
+        or(
+          eq(schema.courses.category, LEGACY_CATEGORY),
+          sql`${LEGACY_CATEGORY} = ANY(${schema.courses.additionalCategories})`,
+        ),
+      ),
+    );
+  const plan = planLegacyCategory({ categoryRows, courses }, LEGACY_CATEGORY, CATEGORY);
+  for (const id of plan.movePrimary) {
+    await db.update(schema.courses).set({ category: CATEGORY }).where(and(eq(schema.courses.tenantId, tenantId), eq(schema.courses.id, id)));
+  }
+  for (const r of plan.rewriteAdditional) {
+    await db
+      .update(schema.courses)
+      .set({ additionalCategories: r.additionalCategories })
+      .where(and(eq(schema.courses.tenantId, tenantId), eq(schema.courses.id, r.id)));
+  }
+  if (plan.categoryRow.action === "delete") {
+    await db.delete(schema.courseCategories).where(and(eq(schema.courseCategories.tenantId, tenantId), eq(schema.courseCategories.id, plan.categoryRow.id)));
+  } else if (plan.categoryRow.action === "rename") {
+    await db.update(schema.courseCategories).set({ name: CATEGORY }).where(and(eq(schema.courseCategories.tenantId, tenantId), eq(schema.courseCategories.id, plan.categoryRow.id)));
+  }
+  if (plan.movePrimary.length || plan.rewriteAdditional.length || plan.categoryRow.action !== "none") {
+    console.log(
+      `~ "${LEGACY_CATEGORY}" retired: ${plan.movePrimary.length} course(s) moved to "${CATEGORY}", category row ${plan.categoryRow.action === "none" ? "absent" : plan.categoryRow.action + "d"}`,
+    );
+  }
+}
+
 async function main() {
   // The tenant slug is "better-vice-club", NOT "bvc". `bvc` is only the content directory name
   // (content/bvc/) and the informal name in comments; seed-tenants.ts is the authority, and
@@ -123,6 +176,7 @@ async function main() {
   }
 
   await renameLegacySlugs(bvc);
+  await retireLegacyCategory(bvc);
 
   const instructorId = await ensureInstructor(bvc);
 
@@ -131,7 +185,7 @@ async function main() {
     .values({ tenantId: bvc, name: CATEGORY, sortOrder: 4 })
     .onConflictDoNothing();
 
-  console.log("BVC Sommelier series:");
+  console.log("BVC Taster series:");
 
   await seedAuthoredCourse(db, {
     tenantId: bvc,

@@ -16,6 +16,13 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   and "full", absent on "off"). Course pages of the set say what finishing earns. Past finishers get theirs from
   \`backfill-path-certificates.yml\`, with no email. Help: "Path certificates and set badges". Not built: a school
   admin making a set (sets are code), a drawn badge image, and a revoke button.
+- 🔧 **One "BVC Taster" track on the Better Vice Club home page** (\`fix/bvc-taster-track-label\`, no migration;
+  production SQL in task 441). "Browse by track" showed "BVC Sommelier (3 courses)" and "BVC Taster (0 courses)": the
+  2026-08-03 rename changed the seeder's category name, but a course's category is written on first insert only, so
+  the three courses kept the old one and the seeder added an empty Taster row beside it. \`seed:sommelier\` now
+  retires the old name the way an admin rename does (only courses filed under exactly "BVC Sommelier" move, then
+  the old row is deleted, or renamed when no Taster row exists). \`scripts/lib/legacy-category.ts\`, guarded by
+  \`tests/legacy-category.test.ts\`.
 - ✅ **The chosen filter chip looks chosen** (\`fix/selected-category-pill\`, no migration; live 2026-12-06). BAM, 2026-12-05:
   "sorting classes should make category chosen obvious, its hard to see because the pill looks like all others after
   being chosen". On **/courses** the chosen category chip (and "All" and "Archived editions") differed from the rest
