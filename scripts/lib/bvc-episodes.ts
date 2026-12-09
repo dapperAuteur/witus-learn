@@ -77,13 +77,21 @@ export const rebuildWaveOf = (episode: number): string => `BVC-${seasonOfEpisode
  */
 export function holdReasonFor(reg: EpisodeRegistration, opts: { whiteLabel?: boolean } = {}): string {
   // A white-label school's editors read this too, so its copy never names the club (bvc-share.ts rule 2).
-  const wave = opts.whiteLabel ? "" : `, wave ${rebuildWaveOf(reg.episode)}`;
+  return preMethodHoldReason(opts.whiteLabel ? null : rebuildWaveOf(reg.episode), reg.communityReview);
+}
+
+/**
+ * The hold text itself, shared with the three BVC Tasters (scripts/seed-sommelier.ts), which the same
+ * audit found and which ride in the same waves (Taster Coffee and Chocolate in BVC-1, Wine in BVC-2).
+ * `wave` null leaves the wave out (a white-label copy).
+ */
+export function preMethodHoldReason(wave: string | null, communityReview?: string): string {
   const base =
-    `Pre-method edition, held for its rebuild (plan 101${wave}). ` +
+    `Pre-method edition, held for its rebuild (plan 101${wave ? `, wave ${wave}` : ""}). ` +
     "The 2026-12-08 audit found that it meets none of the course rubric v1.7 gates. Do not vet or " +
     "publish this edition: the edition rebuilt from an approved sources packet replaces it.";
-  return reg.communityReview
-    ? `${base} Before release, a reviewer from the community concerned signs off on ${reg.communityReview} (rubric E3).`
+  return communityReview
+    ? `${base} Before release, a reviewer from the community concerned signs off on ${communityReview} (rubric E3).`
     : base;
 }
 

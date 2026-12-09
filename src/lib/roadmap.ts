@@ -5,6 +5,17 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **Better Vice Club episodes keep their lessons on a re-seed, and come under lint** (\`feat/bvc-episodes-step2\`,
+  no migration; production SQL and steps in task 445). Step 2 of the BVC rebuild handoff (plan 101 section 4b). Until
+  now \`seed:bvc:real\` passed \`replaceLessons: true\`, which deleted every lesson of all 21 episodes on three schools
+  on every run, so any fix (task 406's quiz edit) cut learner progress loose. It now upserts by slug, and stops before
+  writing when a published lesson would be left over (\`--allow-retire\` unpublishes it; nothing is deleted). A tracked
+  registration (\`scripts/lib/bvc-episodes.ts\`) gives each episode its title (no em dash, no "BVC:" prefix), a series
+  code (BVC-01 to BVC-21 on Better Vice Club and Learn.WitUS, ORIGIN-01 to 07 on ElementaryMBA) and an insert-only hold
+  reason naming its rebuild wave and any community review (E3); the three Tasters get the same hold. BAM, 2026-12-08:
+  the CSV checks run "in pnpm lint on your machine only": \`check-bvc-episodes.ts\` checks the registration everywhere
+  and, where \`content/bvc/\` exists, ratchets em dashes (0), AI-tell phrases (9) and failing seeded quiz banks (20)
+  against a 2026-12-08 baseline. The course index now lists the episodes. Guarded by \`tests/bvc-episodes.test.ts\`.
 - 🔧 **A shared Season 1 copy is never more open than the Better Vice Club original, and a white-label copy does
   not name the club** (\`fix/bvc-emba-coffee-close\`, no migration; production SQL in task 441). Found 2026-12-08:
   ElementaryMBA's copy of the coffee episode served all 17 lessons to anyone while the same episode was "Coming soon"

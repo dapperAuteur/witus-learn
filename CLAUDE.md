@@ -194,6 +194,13 @@ answer actually match the lesson it sits in? — is the advisory **"Audit reveal
 instructor tools (`/api/courses/[id]/audit-reveals`), deliberately NOT a build gate: an LLM verdict is
 non-deterministic and must never be able to block a commit.
 
+**The BVC episodes are checked where their CSVs live.** The 21 Better Vice Club episodes are seeded from
+gitignored CSVs (`content/bvc/`), so the guards above never read them. `check-bvc-episodes.ts` (in `pnpm lint`)
+checks their tracked registration (`scripts/lib/bvc-episodes.ts`: title, series code, hold) everywhere, and on the
+machine with the CSVs ratchets em dashes, AI-tell phrases and the seeded quiz bank's length balance against
+`scripts/lib/bvc-episodes-baseline.json` (BAM's choice, 2026-12-08: local, not tracked course files). In CI it
+says the content was skipped and passes. `pnpm check:csv-quiz-balance --detail <slug>` shows which questions to fix.
+
 **And the widget itself must fit the content.** `check-assessment-fit.ts` (in `pnpm lint`, a ratchet;
 rules as pure predicates in `src/lib/assessment-fit.ts`) is the fourth guard, aimed at the mismatch
 learners kept reporting one course at a time: a typed fill-in on a civics date where multiple-choice
