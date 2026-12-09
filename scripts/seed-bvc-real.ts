@@ -1,24 +1,55 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { neonConfig, Pool } from "@neondatabase/serverless";
-import { parse } from "csv-parse/sync";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-serverless";
 import ws from "ws";
 import * as schema from "../src/db/schema";
 import { resolveDbUrl } from "./db-url";
 import { seedAuthoredCourse } from "./lib/seed-authored-course";
-import { cleanLessonMarkdown, convertCentosQuiz, type CentosQuiz } from "./lib/centos-content";
 import { ownerEmail } from "./lib/owner";
-import type { AuthoredCourse, AuthoredLesson } from "./data/authored-course";
-import { unmatchedFigureKeys, withFigures } from "../src/lib/course-figures";
+import type { AuthoredCourse } from "./data/authored-course";
+import { unmatchedFigureKeys } from "../src/lib/course-figures";
 import { copyVettingPatch, framedForShare, S1_SHARES, type VettingState } from "./lib/bvc-share";
+import {
+  BVC_EPISODES,
+  BVC_SERIES,
+  buildEpisodeFromCsv,
+  episodeCsvFile,
+  holdReasonFor,
+  isAgeGated,
+  registrationFor,
+  registrationProblems,
+  seasonOfEpisode,
+  seriesPositionOf,
+  type EpisodeRegistration,
+} from "./lib/bvc-episodes";
 
 // Migrates the REAL BVC content (CentOS) into the BVC tenant. Reads the per-episode
 // lesson CSVs in content/bvc/ (lessons + an embedded quiz), strips stage tags, converts
 // the quiz schema, attaches the episode assignment if present, and seeds each episode as
-// a course — Season 1 OPEN, Seasons 2-3 age-gated. Replaces the sample seed's content.
-// Run: pnpm seed:bvc:real
+// a course — Season 1 OPEN, Seasons 2-3 age-gated. Season 1 is also copied to Learn.WitUS and
+// ElementaryMBA (scripts/lib/bvc-share.ts).
+//
+//   pnpm seed:bvc:real                   # local database
+//   pnpm seed:bvc:real:prod              # production, from the machine that holds the CSVs
+//   ... -- --allow-retire                # also unpublish lessons the CSVs no longer contain
+//
+// LESSONS ARE UPSERTED BY SLUG (2026-12-08, the BVC audit's Part F finding). Until then every run
+// passed `replaceLessons: true`, which DELETED every lesson of every episode on all three schools and
+// inserted them again: new lesson ids, so every learner's progress, quiz attempts and notes on those
+// lessons were cut loose by any fix, even a one-word quiz edit (task 406). Now a lesson keeps its row
+// and id across runs, and a lesson edited in the app is left alone and reported (src/lib/seed-drift.ts).
+//
+// THE RETIRE CHECK. A lesson slug carries its order and title (lessonSlugFor), so inserting a lesson
+// mid-episode or rewording a title gives a lesson a NEW slug, and its old row would stay published
+// beside the new one. Before writing anything, the seeder compares each course's published lessons with
+// the CSV. If any would be left over it prints them and stops; run again with --allow-retire to
+// unpublish them (rows, progress and attempts are kept, never deleted). A plain re-run of unchanged
+// CSVs never needs the flag.
+//
+// Titles, the series code (BVC-01 to BVC-21) and the hold reason come from the tracked registration in
+// scripts/lib/bvc-episodes.ts, not from the CSV. The hold reason is insert-only, like every hold.
 
 neonConfig.webSocketConstructor = ws;
 const connectionString = resolveDbUrl(true);
@@ -30,10 +61,7 @@ const pool = new Pool({ connectionString });
 const db = drizzle(pool, { schema, casing: "snake_case" });
 
 const CONTENT = join(process.cwd(), "content", "bvc");
-
-function slugify(s: string): string {
-  return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 50);
-}
+const ALLOW_RETIRE = process.argv.includes("--allow-retire");
 
 async function tenantBySlug(slug: string): Promise<string | undefined> {
   const r = await db.select({ id: schema.tenants.id }).from(schema.tenants).where(eq(schema.tenants.slug, slug)).limit(1);
@@ -55,193 +83,210 @@ async function ensureInstructor(
   return userId;
 }
 
-interface Row {
-  module_title: string;
-  lesson_order: string;
-  title: string;
-  lesson_type: string;
-  text_content: string;
-  is_free_preview: string;
-  quiz_content: string;
-  map_content: string;
+const OWNER = { id: "bam", email: ownerEmail(), username: "bam", displayName: "BAM" };
+
+/** One course this run writes: an original on Better Vice Club, or a Season 1 copy on another school. */
+interface Planned {
+  tenantId: string;
+  school: string;
+  reg: EpisodeRegistration;
+  course: AuthoredCourse;
+  category: string;
+  series: { slug: string; title: string; code: string };
+  gated: boolean;
+  /** A copy on a school that does not carry the club's name: its hold reason does not name it either. */
+  whiteLabel: boolean;
 }
 
-// `courseSlug` is the slug the episode is REGISTERED under, which is what the figure sidecar keys
-// on. It is passed in rather than derived here so the sidecar can never disagree with registration.
-function buildEpisode(file: string, episodeSlug: string, courseSlug: string): AuthoredCourse | null {
-  const rows = parse(readFileSync(join(CONTENT, file), "utf-8"), {
-    columns: true,
-    skip_empty_lines: true,
-    relax_column_count: true,
-  }) as Row[];
-  if (rows.length === 0) return null;
+/** Published lessons of an existing course that this run's CSV no longer contains. */
+async function leftoverLessons(p: Planned): Promise<{ courseId: string; slugs: string[] } | null> {
+  const [row] = await db
+    .select({ id: schema.courses.id })
+    .from(schema.courses)
+    .where(and(eq(schema.courses.tenantId, p.tenantId), eq(schema.courses.slug, p.reg.slug)))
+    .limit(1);
+  if (!row) return null;
+  const wanted = new Set(p.course.lessons.map((l) => l.slug));
+  const published = await db
+    .select({ slug: schema.lessons.slug })
+    .from(schema.lessons)
+    .where(and(eq(schema.lessons.courseId, row.id), eq(schema.lessons.isPublished, true)));
+  const slugs = published.map((l) => l.slug).filter((s): s is string => s != null && !wanted.has(s));
+  return slugs.length ? { courseId: row.id, slugs } : null;
+}
 
-  const ordered = [...rows].sort((a, b) => Number(a.lesson_order) - Number(b.lesson_order));
-  const lessons: AuthoredLesson[] = ordered.map((r) => {
-    if (r.lesson_type === "quiz" && r.quiz_content?.trim()) {
-      return {
-        slug: `quiz-${r.lesson_order}`,
-        title: r.title || "Knowledge Check",
-        quiz: convertCentosQuiz(JSON.parse(r.quiz_content) as CentosQuiz),
-      };
-    }
-    // Figures for these lessons are declared in src/lib/course-figures.ts rather than inline,
-    // because the body comes from a gitignored CSV and a credit written there would never reach
-    // git. See that file's header and plans/63 §4c.
-    const slug = `l${r.lesson_order}-${slugify(r.title)}`.slice(0, 90);
-    const base: AuthoredLesson = {
-      slug,
-      title: r.title,
-      body: withFigures(courseSlug, slug, cleanLessonMarkdown(r.text_content)),
-    };
-    // A lesson with map_content becomes a MAP lesson (producer markers + trade-route
-    // lines + production polygons), keeping its script as the context text.
-    if (r.map_content?.trim()) {
-      try {
-        return { ...base, mapContent: JSON.parse(r.map_content) };
-      } catch {
-        return base;
-      }
-    }
-    return base;
+async function seedPlanned(p: Planned, instructorId: string, leftovers: Map<string, { courseId: string; slugs: string[] }>) {
+  const id = await seedAuthoredCourse(db, {
+    tenantId: p.tenantId,
+    instructorId,
+    slug: p.reg.slug,
+    course: p.course,
+    category: p.category,
+    navigationMode: "linear",
+    seasonNumber: seasonOfEpisode(p.reg.episode),
+    requiresAgeGate: p.gated,
+    seriesSlug: p.series.slug,
+    seriesTitle: p.series.title,
+    seriesOrder: p.reg.episode,
+    seriesCode: p.series.code,
+    seriesPosition: seriesPositionOf(p.reg.episode),
+    // Insert-only: lands on a new row; existing rows get it from plans/sql/2026-12-08-bvc-episode-holds/.
+    publishHoldReason: holdReasonFor(p.reg, { whiteLabel: p.whiteLabel }),
   });
-
-  // Attach the episode assignment if a {slug}-ASSIGNMENT.md exists.
-  const assignFile = join(CONTENT, `${episodeSlug}-ASSIGNMENT.md`);
-  if (existsSync(assignFile)) {
-    lessons.push({
-      slug: "assignment",
-      title: "Assignment",
-      body: readFileSync(assignFile, "utf-8"),
-    });
+  const left = leftovers.get(`${p.school}/${p.reg.slug}`);
+  if (left) {
+    await db
+      .update(schema.lessons)
+      .set({ isPublished: false, updatedAt: new Date() })
+      .where(and(eq(schema.lessons.courseId, left.courseId), inArray(schema.lessons.slug, left.slugs)));
+    console.log(`  - ${p.school}/${p.reg.slug}: unpublished ${left.slugs.length} lesson(s) the CSV no longer has: ${left.slugs.join(", ")}`);
   }
-
-  const title = ordered[0]?.module_title?.replace(/^Episode\s*\d+:\s*/, "").trim() || episodeSlug;
-  return {
-    title: `BVC: ${title}`,
-    description: `Better Vice Club: a cited, audio-first history of ${title}.`,
-    lessons,
-  };
+  return id;
 }
 
 async function main() {
-  const t = await db.select({ id: schema.tenants.id }).from(schema.tenants).where(eq(schema.tenants.slug, "better-vice-club")).limit(1);
-  const tenantId = t[0]?.id;
+  const tenantId = await tenantBySlug("better-vice-club");
   if (!tenantId) {
     console.error("BVC tenant missing, run `pnpm seed:tenants` first.");
     process.exit(1);
   }
 
-  // BAM instructs every course on every tenant. The synthetic "bvc-faculty" account put the
-  // BVC episodes under /bvc-faculty/... (course URLs are /{instructor-username}/{slug}) and
-  // regressed reassign:instructor on every re-seed.
-  const instructorId = await ensureInstructor(tenantId, {
-    id: "bam",
-    email: ownerEmail(),
-    username: "bam",
-    displayName: "BAM",
-  });
-
+  // Every CSV must be registered (title, series code, hold reason live in scripts/lib/bvc-episodes.ts).
   const files = readdirSync(CONTENT)
-    .filter((f) => /^bvc-episode-\d+-.+-lessons\.csv$/.test(f))
-    .map((f) => {
-      const m = f.match(/^bvc-episode-(\d+)-(.+)-lessons\.csv$/)!;
-      return { file: f, n: Number(m[1]), slug: m[2] };
-    })
-    .sort((a, b) => a.n - b.n);
+    .map(episodeCsvFile)
+    .filter((f): f is NonNullable<typeof f> => f !== null)
+    .sort((a, b) => a.episode - b.episode);
+  const problems = registrationProblems(files);
+  if (problems.length) {
+    for (const p of problems) console.error(`  ✗ ${p}`);
+    process.exit(1);
+  }
+  const missing = BVC_EPISODES.filter((e) => !files.some((f) => f.slug === e.slug));
+  for (const e of missing) console.log(`  ! episode ${e.episode} (${e.slug}) is registered but has no CSV here; skipped`);
 
-  for (const ep of files) {
-    const season = Math.ceil(ep.n / 7); // 1-7 -> S1, 8-14 -> S2, 15-21 -> S3
-    const gated = season >= 2;
-    const course = buildEpisode(ep.file, ep.slug, ep.slug);
+  // Build every course first, so the retire check can run before anything is written.
+  const built = new Map<string, AuthoredCourse>();
+  for (const f of files) {
+    const reg = registrationFor(f.slug)!;
+    const assignFile = join(CONTENT, `${reg.slug}-ASSIGNMENT.md`);
+    const assignment = existsSync(assignFile) ? readFileSync(assignFile, "utf-8") : null;
+    const course = buildEpisodeFromCsv(readFileSync(join(CONTENT, f.file), "utf-8"), reg, assignment);
     if (!course) continue;
     // A figure declared against a lesson slug that no longer exists does not error, it simply never
     // renders, which looks identical to never having added the image. Say so out loud.
-    for (const key of unmatchedFigureKeys(ep.slug, course.lessons.map((l) => l.slug))) {
+    for (const key of unmatchedFigureKeys(reg.slug, course.lessons.map((l) => l.slug))) {
       console.log(`  ! figure declared for a lesson that does not exist: ${key}`);
     }
-    await seedAuthoredCourse(db, {
+    built.set(reg.slug, course);
+  }
+
+  const originals: Planned[] = [...built].map(([slug, course]) => {
+    const reg = registrationFor(slug)!;
+    return {
       tenantId,
-      instructorId,
-      slug: ep.slug,
+      school: "better-vice-club",
+      reg,
       course,
-      category: `Season ${season}`,
-      navigationMode: "linear",
-      seasonNumber: season,
-      requiresAgeGate: gated,
-      replaceLessons: true,
-    });
-    console.log(`  episode ${ep.n} (${ep.slug}), S${season}${gated ? " [age-gated]" : ""}`);
-  }
+      category: `Season ${seasonOfEpisode(reg.episode)}`,
+      series: BVC_SERIES,
+      gated: isAgeGated(reg.episode),
+      whiteLabel: false,
+    };
+  });
 
-  // ── Share Season 1 (the caffeine/commodity origin stories, NOT age-gated) with the
-  // other schools. Same content, isolated per tenant (own course rows/enrollment/progress).
-  // BVC keeps all 3 seasons untouched; only S1 (eps 1-7) goes out. Learn.WitUS keeps the BVC
-  // branding; ElementaryMBA gets the neutral collection name and no club name in the lesson text.
-  // The targets and both rules (white-label text, a copy never more open than its original) live in
+  // ── Season 1 (the caffeine/commodity origin stories, NOT age-gated) goes to the other schools too.
+  // Same content, isolated per tenant (own course rows/enrollment/progress). Learn.WitUS keeps the BVC
+  // branding; ElementaryMBA gets the neutral collection name and no club name in the lesson text. The
+  // targets and both rules (white-label text, a copy never more open than its original) live in
   // scripts/lib/bvc-share.ts, where tests/bvc-share.test.ts covers them.
-  const s1Files = files.filter((e) => e.n <= 7);
-
-  // Each original's review state, read AFTER the originals were seeded above. A copy is closed to
-  // match an unvetted original (copyVettingPatch); this seeder never opens anything.
-  const originals = new Map<string, VettingState>();
-  for (const ep of s1Files) {
-    const [row] = await db
-      .select({ vettedAt: schema.courses.vettedAt, allowUnvettedPublic: schema.courses.allowUnvettedPublic })
-      .from(schema.courses)
-      .where(and(eq(schema.courses.tenantId, tenantId), eq(schema.courses.slug, ep.slug)))
-      .limit(1);
-    if (row) originals.set(ep.slug, row);
-  }
-
+  const copies: (Planned & { share: (typeof S1_SHARES)[number] })[] = [];
   for (const share of S1_SHARES) {
     const shareTenant = await tenantBySlug(share.slug);
     if (!shareTenant) {
       console.log(`  skip S1 share → ${share.slug} (tenant missing)`);
       continue;
     }
+    for (const o of originals.filter((p) => seasonOfEpisode(p.reg.episode) === 1)) {
+      const { course, report } = framedForShare(o.course, share);
+      for (const hit of report.protectedHits) {
+        console.log(
+          `  ! ${share.slug}/${o.reg.slug}/${hit.lessonSlug}: ${hit.count} mention(s) of the club left in a citation, quotation, code, link or quiz prompt`,
+        );
+      }
+      copies.push({
+        tenantId: shareTenant,
+        school: share.slug,
+        reg: o.reg,
+        course,
+        category: share.collection,
+        series: share.series,
+        gated: false,
+        whiteLabel: !share.keepBvcBranding,
+        share,
+      });
+    }
+  }
+
+  // ── The retire check, before any write.
+  const leftovers = new Map<string, { courseId: string; slugs: string[] }>();
+  for (const p of [...originals, ...copies]) {
+    const left = await leftoverLessons(p);
+    if (left) leftovers.set(`${p.school}/${p.reg.slug}`, left);
+  }
+  if (leftovers.size && !ALLOW_RETIRE) {
+    console.error("\nThese published lessons are not in the CSVs any more (a lesson was renamed, moved or cut):");
+    for (const [key, left] of leftovers) console.error(`  ${key}: ${left.slugs.join(", ")}`);
+    console.error(
+      "\nNothing was written. If the change is intended, run again with --allow-retire: those lessons are\n" +
+        "unpublished, never deleted, so their progress and quiz attempts are kept. Otherwise fix the CSV.",
+    );
+    await pool.end();
+    process.exit(1);
+  }
+
+  // BAM instructs every course on every tenant. The synthetic "bvc-faculty" account put the
+  // BVC episodes under /bvc-faculty/... (course URLs are /{instructor-username}/{slug}) and
+  // regressed reassign:instructor on every re-seed.
+  const instructorId = await ensureInstructor(tenantId, OWNER);
+  for (const p of originals) {
+    await seedPlanned(p, instructorId, leftovers);
+    console.log(`  episode ${p.reg.episode} (${p.reg.slug}), S${seasonOfEpisode(p.reg.episode)}${p.gated ? " [age-gated]" : ""}`);
+  }
+
+  // Each original's review state, read AFTER the originals were seeded above. A copy is closed to
+  // match an unvetted original (copyVettingPatch); this seeder never opens anything.
+  const vetting = new Map<string, VettingState>();
+  for (const p of originals.filter((o) => seasonOfEpisode(o.reg.episode) === 1)) {
+    const [row] = await db
+      .select({ vettedAt: schema.courses.vettedAt, allowUnvettedPublic: schema.courses.allowUnvettedPublic })
+      .from(schema.courses)
+      .where(and(eq(schema.courses.tenantId, tenantId), eq(schema.courses.slug, p.reg.slug)))
+      .limit(1);
+    if (row) vetting.set(p.reg.slug, row);
+  }
+
+  for (const share of S1_SHARES) {
+    const mine = copies.filter((c) => c.share === share);
+    if (!mine.length) continue;
     // Same real account as everywhere else: a synthetic "emba-faculty" here would strand the shared
     // S1 episodes under /emba-faculty/ on that tenant. A teacher the school has since assigned keeps
     // the course (seedAuthoredCourse's insert-only instructor rule).
-    const shareInstructor = await ensureInstructor(shareTenant, {
-      id: "bam",
-      email: ownerEmail(),
-      username: "bam",
-      displayName: "BAM",
-    });
-    await db.insert(schema.courseCategories).values({ tenantId: shareTenant, name: share.collection, sortOrder: 9 }).onConflictDoNothing();
-    for (const ep of s1Files) {
-      const built = buildEpisode(ep.file, ep.slug, ep.slug);
-      if (!built) continue;
-      const { course: framed, report } = framedForShare(built, share);
-      for (const hit of report.protectedHits) {
-        console.log(
-          `  ! ${share.slug}/${ep.slug}/${hit.lessonSlug}: ${hit.count} mention(s) of the club left in a citation, quotation, code, link or quiz prompt`,
-        );
-      }
-      const copyId = await seedAuthoredCourse(db, {
-        tenantId: shareTenant,
-        instructorId: shareInstructor,
-        slug: ep.slug,
-        course: framed,
-        category: share.collection,
-        navigationMode: "linear",
-        seasonNumber: 1,
-        requiresAgeGate: false,
-        replaceLessons: true,
-      });
+    const shareInstructor = await ensureInstructor(mine[0].tenantId, OWNER);
+    await db.insert(schema.courseCategories).values({ tenantId: mine[0].tenantId, name: share.collection, sortOrder: 9 }).onConflictDoNothing();
+    for (const c of mine) {
+      const copyId = await seedPlanned(c, shareInstructor, leftovers);
       const [copy] = await db
         .select({ vettedAt: schema.courses.vettedAt, allowUnvettedPublic: schema.courses.allowUnvettedPublic })
         .from(schema.courses)
         .where(eq(schema.courses.id, copyId))
         .limit(1);
-      const patch = copy ? copyVettingPatch(originals.get(ep.slug) ?? null, copy) : null;
+      const patch = copy ? copyVettingPatch(vetting.get(c.reg.slug) ?? null, copy) : null;
       if (patch) {
         await db.update(schema.courses).set(patch).where(eq(schema.courses.id, copyId));
-        console.log(`  ~ ${share.slug}/${ep.slug}: closed to match the unvetted Better Vice Club original`);
+        console.log(`  ~ ${share.slug}/${c.reg.slug}: closed to match the unvetted Better Vice Club original`);
       }
     }
-    console.log(`  shared S1 (${s1Files.length} eps) → ${share.slug} as "${share.collection}"`);
+    console.log(`  shared S1 (${mine.length} eps) → ${share.slug} as "${share.collection}"`);
   }
 
   await pool.end();

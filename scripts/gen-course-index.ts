@@ -24,6 +24,9 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { allSeedEntries, type SeedEntry } from "./lib/seed-registry";
+import { BVC_EPISODES, BVC_SERIES, registrationFor, seasonOfEpisode, seriesPositionOf } from "./lib/bvc-episodes";
+import { S1_SHARES } from "./lib/bvc-share";
+import { formatCourseCode } from "../src/lib/series-code";
 
 const OUT = "scripts/data/README.md";
 const CHECK = process.argv.includes("--check");
@@ -207,6 +210,33 @@ function bvcDemo(): Row[] {
 }
 
 /**
+ * The 21 Better Vice Club episodes (scripts/seed-bvc-real.ts), listed from their tracked registration
+ * (scripts/lib/bvc-episodes.ts) since 2026-12-08: titles, seasons and codes are in git, the lesson text
+ * is not (gitignored CSVs in content/bvc/). Season 1 is also listed on the two schools it is copied to.
+ */
+function bvcEpisodes(): Row[] {
+  const rows: Row[] = [];
+  const row = (tenant: string, e: (typeof BVC_EPISODES)[number], category: string, series: { slug: string; code: string }): Row => ({
+    tenant,
+    slug: e.slug,
+    title: e.title,
+    category,
+    additionalCategories: [],
+    file: "scripts/lib/bvc-episodes.ts",
+    inGit: false,
+    series: series.slug,
+    code: formatCourseCode(series.code, seriesPositionOf(e.episode)),
+    isPrivate: false,
+  });
+  for (const e of BVC_EPISODES) {
+    const season = seasonOfEpisode(e.episode);
+    rows.push(row("better-vice-club", e, `Season ${season}`, BVC_SERIES));
+    if (season === 1) for (const s of S1_SHARES) rows.push(row(s.slug, e, s.collection, s.series));
+  }
+  return rows;
+}
+
+/**
  * The category order each school declares in its seed scripts: the lowest literal `sortOrder` seen
  * for that name (`.values({ name, sortOrder })`, loop arrays, and `ensureCategory(tenant, name, n)`).
  * The app sorts by the DATABASE's sortOrder, then name; that is set on first insert and editable at
@@ -252,7 +282,10 @@ function build(): string {
     ...registry.filter((e) => !NOT_INDEXED_SEEDERS.has(e.file)).map(fromRegistry),
     ...languages(),
     ...langchain(),
-    ...bvcDemo(),
+    // The sample seed-bvc.ts writes coffee, tea and cannabis under the same slugs the real episodes
+    // use; the episodes replace them, so the index lists the episodes and not the sample.
+    ...bvcDemo().filter((r) => !(r.tenant === "better-vice-club" && registrationFor(r.slug))),
+    ...bvcEpisodes(),
   ];
   const dupes = rows.map((r) => `${r.tenant}/${r.slug}`).filter((k, i, all) => all.indexOf(k) !== i);
   if (dupes.length) throw new Error(`Course registered twice on one school: ${[...new Set(dupes)].join(", ")}`);
@@ -296,8 +329,8 @@ function build(): string {
   out.push(
     "## Not listed here",
     "",
-    "- **Better Vice Club episodes** (`scripts/seed-bvc-real.ts`): seeded from the episode CSVs in the",
-    "  gitignored `content/bvc/`, so their slugs are not in any tracked file.",
+    "- **Better Vice Club episode text** (`scripts/seed-bvc-real.ts`): the episodes are listed above from",
+    "  their registration (`scripts/lib/bvc-episodes.ts`); their lessons live in the gitignored `content/bvc/` CSVs.",
     "- **Local private courses** (`content/private-courses/*.json`, `scripts/seed-local-private.ts`):",
     "  their text must never enter git, so this index does not name them either.",
     "",

@@ -185,8 +185,8 @@ describe("whiteLabelText edge cases", () => {
 describe("the seeder uses both rules", () => {
   const src = readFileSync("scripts/seed-bvc-real.ts", "utf-8");
   it("frames every share through framedForShare and closes copies with copyVettingPatch", () => {
-    expect(src).toMatch(/framedForShare\(built, share\)/);
-    expect(src).toMatch(/copyVettingPatch\(originals\.get\(ep\.slug\) \?\? null, copy\)/);
+    expect(src).toMatch(/framedForShare\(o\.course, share\)/);
+    expect(src).toMatch(/copyVettingPatch\(vetting\.get\(c\.reg\.slug\) \?\? null, copy\)/);
     expect(src).toMatch(/for \(const share of S1_SHARES\)/);
   });
 

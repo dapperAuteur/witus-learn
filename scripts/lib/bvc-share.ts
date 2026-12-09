@@ -36,6 +36,9 @@ export interface ShareTarget {
   /** What a white-label copy calls the series where the lesson text names the club. Required when
    *  keepBvcBranding is false. */
   seriesName?: string;
+  /** The series the copies join on that school (rubric gate D7): slug, title and course-code prefix.
+   *  A white-label school gets a neutral code, never BVC, because the badge shows on every card. */
+  series: { slug: string; title: string; code: string };
 }
 
 export const S1_SHARES: ShareTarget[] = [
@@ -43,6 +46,7 @@ export const S1_SHARES: ShareTarget[] = [
     slug: "learn-witus",
     collection: "Better Vice Club: Origin Stories",
     keepBvcBranding: true,
+    series: { slug: "better-vice-club", title: "Better Vice Club", code: "BVC" },
   },
   {
     slug: "elementary-mba",
@@ -50,6 +54,7 @@ export const S1_SHARES: ShareTarget[] = [
     keepBvcBranding: false,
     // Taken from the collection name above, so the lesson text and the catalog agree.
     seriesName: "Origin Stories",
+    series: { slug: "origin-stories", title: "Origin Stories", code: "ORIGIN" },
   },
 ];
 
