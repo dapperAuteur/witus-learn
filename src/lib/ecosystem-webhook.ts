@@ -1,5 +1,8 @@
 import "server-only";
 import { createHmac } from "node:crypto";
+import { toInboxContract, type InboxSubmission } from "./inbox-contract";
+
+export type { InboxSubmission };
 
 // Signed-webhook client for the WitUS ecosystem services (witus-inbox + witus-outbox). Both
 // accept POST /api/ingest with headers X-Witus-Source / X-Witus-Timestamp / X-Witus-Signature,
@@ -46,19 +49,14 @@ async function post(target: Target, body: unknown, label: string): Promise<void>
   }
 }
 
-export interface InboxSubmission {
-  /** kebab identifier for which form fired, e.g. "learn-witus-lead". Stable across UI versions. */
-  form_type: string;
-  submitter_email?: string;
-  submitter_name?: string;
-  priority?: "normal" | "high";
-  /** Raw form fields; keep keys snake_case for the triage UI. */
-  payload: Record<string, unknown>;
-}
-
-/** Forward a form submission to the central WitUS Inbox triage. No-op if unconfigured. */
+/**
+ * Forward a form submission to the central WitUS Inbox triage. No-op if unconfigured. Every
+ * submission is shaped to the Inbox's own limits first (src/lib/inbox-contract.ts), because the
+ * Inbox rejects the whole submission over one bad field, such as the empty name Better Auth gives
+ * a magic-link account.
+ */
 export function sendToInbox(submission: InboxSubmission): Promise<void> {
-  return post(INBOX, submission, "inbox");
+  return post(INBOX, toInboxContract(submission), "inbox");
 }
 
 /**
