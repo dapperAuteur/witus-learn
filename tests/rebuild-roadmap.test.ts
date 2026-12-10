@@ -114,4 +114,13 @@ describe("the rebuild roadmap", () => {
     expect(backlog.courses.map((c) => c.slug).sort()).toEqual(["bvc-taster-chocolate", "bvc-taster-coffee"]);
     expect(REBUILD_WAVES.find((w) => w.id === "sommelier")!.courses.map((c) => c.slug)).toEqual(["bvc-taster-wine"]);
   });
+
+  it("puts the tasting backlog after Two Racetracks, and Two Racetracks waits on no Speedway pilot (BAM, 2026-12-10)", () => {
+    const racetracks = REBUILD_WAVES.find((w) => w.id === "two-racetracks")!;
+    for (const c of racetracks.courses) expect(c.dependsOn ?? "").not.toMatch(/speedway/i);
+    expect(racetracks.status).not.toMatch(/speedway|2027/i);
+    const backlog = REBUILD_WAVES.find((w) => w.id === "tasting-backlog")!;
+    expect(backlog.status).toMatch(/after Two Racetracks/);
+    for (const c of backlog.courses) expect(c.dependsOn).toMatch(/^Two Racetracks/);
+  });
 });

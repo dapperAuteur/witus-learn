@@ -29,9 +29,10 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   page". Owner-only page listing every rebuild wave in BAM's order of the same day ("make BVC 1-3 a higher priority and
   should be 1. Then Two Racetracks. Then Coop. Then the rest", then "add sommelier course to after BVC, add beer and
   other tasting courses to backlog, consider after Indy 500 2 race tracks"): 1 to 3 the BVC waves, 4 the Wine Taster
-  (plan 53's sommelier course), 5 Two Racetracks (after the Speedway pilot), 6 How a Business Is Formed (with
+  (plan 53's sommelier course), 5 Two Racetracks, 6 How a Business Is Formed (with
   Cooperatives), 7 the rest of Wave 1, 8 state civics, with the Speedway pilot under way and the other tasting courses
-  in a backlog wave, both outside the order. Each row shows the course's stage (queued, packet sent, packet approved, brief approved, building,
+  in a backlog wave to consider after Two Racetracks (BAM, 2026-12-10: "I was referencing the 2 Race Tracks
+  curriculum"), both outside the order. Each row shows the course's stage (queued, packet sent, packet approved, brief approved, building,
   in review, shipped), what BAM does next, what Claude does next, and who waits on whom (BAM's ask: "a column for what
   I need to do and what you need to do and who depends on whom"), from the committed module
   \`src/lib/rebuild-roadmap.ts\`. Under every row, wave and series is a note field for BAM ("an editable field for
