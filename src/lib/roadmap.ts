@@ -15,7 +15,16 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   link; new help article "Sources found with AI, and why no AI is ever a source". The matcher now keeps a Sources block
   open across blank lines. Speedway's two AI-encyclopedia citations (Episodes 3 and 5) are filed as research checks.
   Rule in CLAUDE.md, "Found-with-AI rule".
-- 🔧 **Course rebuild roadmap at /admin/rebuild** (\`feat/admin-rebuild-roadmap\`, migration 0088, task 451). BAM,
+- 🔧 **Owner link to Stream.WitUS's library cards page** (\`feat/admin-link-stream-library-cards\`, no migration). BAM,
+  2026-12-09: "research how to get more library cards in places free and easy when not living in the area and libraries
+  with reciprocity offers and apps like libby for movies, music, and other media, put in stream wit us admin and put link
+  to it in learn for me, to help find and track content for streamwitus". The research and the page live in stream-witus
+  (its admin, \`/dashboard/admin/library-cards\`: 39 entries, Indiana first, each read on the institution's own page or
+  marked REPORTED, with a per-entry Want it / Applied / Have it / Expired status for the owner). Learn's admin nav gains
+  one owner-only item that opens it in a new tab, the first external item the nav has, so \`AdminNavItem.external\` is
+  new and the sidebar and the landing grid render such an item as a plain link with an "opens in a new tab" label.
+- ✅ **Course rebuild roadmap at /admin/rebuild** (\`feat/admin-rebuild-roadmap\`, migration 0088, task 451; live
+  2026-12-09 in main 877570b7, migration applied by the workflow). BAM,
   2026-12-09: "is there a roadmap on rewriting courses to meet new rubric? if not create it and publish on Learn admin
   page". Owner-only page listing every rebuild wave in BAM's order of the same day ("make BVC 1-3 a higher priority and
   should be 1. Then Two Racetracks. Then Coop. Then the rest", then "add sommelier course to after BVC, add beer and
