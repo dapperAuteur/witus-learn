@@ -17,6 +17,12 @@
 // the pronunciation of Harroun's name. Everything else in that review waits on BAM's approval of
 // the plan and its sources packet.
 //
+// The four entries at the end, dated 2026-12-10, are cuts rather than corrections: BAM's decision that
+// day was to cut the two passages that rested on Grokipedia, an AI-written encyclopedia, instead of
+// sourcing them again (No-AI-sources rule, CLAUDE.md; research checks
+// speedway-e3-grokipedia-2025-broadcast-crew and speedway-e5-grokipedia-2007-indy-500, both removed with
+// these cuts).
+//
 // THE CONTRACT, so a correction can never silently stop applying: each `find` must appear in its
 // lesson exactly once, OR its `replace` must already be there (the generated text was fixed at the
 // source). Anything else throws, and the seed and the guards fail loudly instead of shipping the
@@ -156,6 +162,38 @@ export const SPEEDWAY_CORRECTIONS: SpeedwayCorrection[] = [
     find: "the aeroscreen from 2020 are all in the IMS Museum, but",
     replace: "the aeroscreen from 2020 are all part of the IMS Museum's collection, but",
     why: "In the collection, not necessarily on display (IMS Museum Director of Education, 2026-11-16).",
+  },
+  {
+    lesson: "e3-voices-in-the-air",
+    target: { kind: "body" },
+    find:
+      "In 2025, the IMS Radio Network team alone had more than twenty on-air contributors. The TV broadcast on FOX had even more. There were dozens of camera operators positioned around the track. There were sensors in the cars sending real-time telemetry to the broadcast graphics. There were drone cameras. There were in-car cameras. There were pit lane cameras. There was a helicopter (Grokipedia, IMS Radio Network, 2026).\n\nThe whole thing was being pushed to:",
+    replace: "In 2025 the broadcast went out on:",
+    why: "Cut, not re-sourced (BAM, 2026-12-10): the 2025 crew size and the FOX production list were cited only to Grokipedia, an AI-written encyclopedia. The lead-in to the distribution list keeps the original's year and adds no claim.",
+  },
+  {
+    lesson: "e3-voices-in-the-air",
+    target: { kind: "body" },
+    find:
+      "https://fox59.com/news/now-stay-tuned-ims-museum-unveils-exhibit-on-indy-500-broadcast-legends/\n\nGrokipedia. (2026, January 17). *Indianapolis Motor Speedway Radio Network*. https://grokipedia.com/page/Indianapolis_Motor_Speedway_Radio_Network\n\n",
+    replace: "https://fox59.com/news/now-stay-tuned-ims-museum-unveils-exhibit-on-indy-500-broadcast-legends/\n\n",
+    why: "The Grokipedia entry leaves the Sources block with the paragraph it supported (BAM, 2026-12-10).",
+  },
+  {
+    lesson: "e5-fuel-for-thought",
+    target: { kind: "body" },
+    find:
+      "a gallon of ethanol releases more energy than a gallon of methanol. That is why, when IndyCar switched from methanol to ethanol in 2007, the fuel tank size could shrink from 30 gallons to 22 gallons (Wikipedia, 2026). The cars needed less fuel to go the same distance.",
+    replace: "a gallon of ethanol releases more energy than a gallon of methanol.",
+    why: "Cut, not re-sourced (BAM, 2026-12-10): the 30-to-22-gallon tank change rested on a Wikipedia article read through Grokipedia, an AI-written encyclopedia. No quiz, recall card or other lesson uses the number.",
+  },
+  {
+    lesson: "e5-fuel-for-thought",
+    target: { kind: "body" },
+    find:
+      "https://en.wikipedia.org/wiki/IndyCar_Series\n\n**Wikipedia. (2026).** *2007 Indianapolis 500*. Retrieved via Grokipedia from https://grokipedia.com/page/2007_Indianapolis_500\n\n",
+    replace: "https://en.wikipedia.org/wiki/IndyCar_Series\n\n",
+    why: "The Grokipedia-retrieved entry leaves the Sources block with the sentence it supported (BAM, 2026-12-10).",
   },
 ];
 
