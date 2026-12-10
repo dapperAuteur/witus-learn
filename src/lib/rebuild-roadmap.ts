@@ -177,30 +177,31 @@ const bvcEpisode = (slug: string, title: string, extra: Partial<RebuildCourse> =
 });
 
 // BAM's order, 2026-12-09: "make BVC 1-3 a higher priority and should be 1. Then Two Racetracks. Then Coop. Then
-// the rest." The Speedway pilot is already under way, so it is listed last, outside the order.
+// the rest." Later the same day: "add sommelier course to after BVC, add beer and other tasting courses to backlog,
+// consider after Indy 500 2 race tracks." So the Wine Taster (plan 53's sommelier course) is wave 4, right after BVC-3;
+// Two Racetracks follows the Speedway (Indy 500) pilot; the other tasting courses sit in a backlog wave with no number.
+// The Speedway pilot is already under way, so it and the backlog are listed last, outside the order.
 export const REBUILD_WAVES: RebuildWave[] = [
   {
     priority: 1,
     id: "bvc-1",
     title: "Better Vice Club, Season 1 (BVC-1)",
-    status: "Coffee's packet sent (23 sources). Plan 105 (task 453) proposes building every course from documented stories; the other six episodes follow once you answer it.",
+    status: "Coffee's packet sent (23 sources) and its brief sent (task 454), built from plan 105's five stories (its eight decisions answered yes, 2026-12-09); the other six episodes follow in story form.",
     why: "Season 1 is the BVC season other schools carry, and its pages claimed standards the lessons cannot show; Better Vice Club has nothing it can vet until it is rebuilt.",
     courses: [
       bvcEpisode("coffee", "Coffee: The Daily Global Connection", {
         stage: "packet-sent",
         task: "task 449",
-        bam: "Approve, change or drop entries 1 to 23 (task 449); answer plan 105 (task 453), whose section 4 is the five-story coffee pilot",
-        claude: "Write the coffee brief from plan 105 section 4 once you answer; open the 13 still-to-open rows meanwhile",
+        bam: "Approve, change or drop entries 1 to 23 (task 449); approve the coffee brief and answer its eight questions (task 454)",
+        claude: "Open the 13 still-to-open rows and the careers pages for a short second approval; then the build, once the brief and the entries are approved",
         note: "Community review (lesson 12, the Ethiopian coffee ceremony).",
       }),
-      bvcEpisode("tea", "Tea: The Way of Tea", { bam: "Answer plan 105 (task 453); plan 104's terms rule (task 450, Q2) sets how the Shennong story is named", claude: "Sources packet next, organized by story (plan 105)", waitingOn: "bam" }),
-      bvcEpisode("chocolate", "Chocolate: Food of the Gods", { bam: "Answer plan 105 (task 453); invite the Maya and Aztec cacao reviewers (you hold the contacts)", claude: "Sources packet after tea", waitingOn: "bam", note: "Community review (lessons 6 and 12, Maya and Aztec cacao practice)." }),
-      bvcEpisode("sugar", "Sugar: The Sweet Revolution", { claude: "Sources packet after chocolate", dependsOn: "your answers to plan 105" }),
+      bvcEpisode("tea", "Tea: The Way of Tea", { bam: "Read plan 104 (task 450); its terms rule (Q2) sets how the Shennong story is named", claude: "Sources packet next, organized by story (plan 105)", waitingOn: "bam" }),
+      bvcEpisode("chocolate", "Chocolate: Food of the Gods", { bam: "Read plan 104 (task 450); invite the Maya and Aztec cacao reviewers (you hold the contacts)", claude: "Sources packet after tea", waitingOn: "bam", note: "Community review (lessons 6 and 12, Maya and Aztec cacao practice)." }),
+      bvcEpisode("sugar", "Sugar: The Sweet Revolution", { claude: "Sources packet after chocolate", dependsOn: "your reading of plan 104 (task 450)" }),
       bvcEpisode("forest-wisdom", "Guayusa & Kola Nut: Forest Wisdom", { bam: "Invite the Achuar and West African kola reviewers (you hold the contacts)", claude: "Sources packet after sugar", dependsOn: "the community reviewers, before the build", note: "Community review (Achuar guayusa practice, West African kola tradition)." }),
       bvcEpisode("kava", "Kava: The Root of Peace", { bam: "Invite the Pacific kava reviewers (you hold the contacts)", claude: "Sources packet after forest wisdom; trace or cut the two origin stories", dependsOn: "the community reviewers, before the build", note: "Community review (Fiji, Tonga, Vanuatu, Samoa)." }),
       bvcEpisode("synthesis", "My Daily Altar: Season Synthesis", { claude: "Sources packet last in BVC-1: it cites the other six", dependsOn: "the other six BVC-1 packets" }),
-      { slug: "bvc-taster-coffee", title: "BVC Taster: Coffee", school: BVC, stage: "queued", bam: "Answer plan 105 (task 453): under it the Tasters keep plan 53's scope and their own packets, so plan 104 Q3 falls away", claude: "Its own packet (sensory science, labeling law) after the Season 1 episodes", waitingOn: "bam" },
-      { slug: "bvc-taster-chocolate", title: "BVC Taster: Chocolate", school: BVC, stage: "queued", bam: "Answer plan 105 (task 453): under it the Tasters keep plan 53's scope and their own packets, so plan 104 Q3 falls away", claude: "Its own packet (sensory science, labeling law) after the Season 1 episodes", waitingOn: "bam" },
     ],
   },
   {
@@ -217,7 +218,6 @@ export const REBUILD_WAVES: RebuildWave[] = [
       bvcEpisode("tequila-mezcal", "Tequila & Mezcal: Heart of the Agave", { dependsOn: "BVC-1's packets" }),
       bvcEpisode("sake", "Sake: The Koji Path", { dependsOn: "BVC-1's packets" }),
       bvcEpisode("the-toast", "The Toast: Season Synthesis", { dependsOn: "BVC-1's packets" }),
-      { slug: "bvc-taster-wine", title: "BVC Taster: Wine", school: BVC, stage: "queued", claude: "A tasting addendum to wine's packet (if Q3 is yes) or its own", dependsOn: "BVC-1's packets" },
     ],
   },
   {
@@ -238,16 +238,26 @@ export const REBUILD_WAVES: RebuildWave[] = [
   },
   {
     priority: 4,
-    id: "two-racetracks",
-    title: "Two Racetracks",
-    status: "Packet sent; waiting on the owner's answers (task 427).",
-    why: "Speedway's sister course in the Indianapolis cluster; the museum reviewer's standards apply to it too, and it was the only Wave 1 course above 80 percent on the citation check.",
+    id: "sommelier",
+    title: "BVC Sommelier: the Wine Taster",
+    status: "After BVC-3 (BAM, 2026-12-09: \"add sommelier course to after BVC\").",
+    why: "Plan 53's sommelier course, the first of the tasting courses: WSET-2 depth, 21 and over with a no-alcohol sensory path in every drill, Tier 2 sources for every health fact. It assumes the Season 2 wine episode, so it follows the three BVC waves and takes its own packet (sensory science, appellation decrees and the EU register, labeling law).",
     courses: [
-      { slug: "two-racetracks", title: "Two Racetracks", school: LEARN, stage: "packet-sent", task: "task 427", bam: "Approve the packet and its draft brief; answer the 11 decisions (task 427)", claude: "The build, once you answer; its place comes after BVC-3" },
+      { slug: "bvc-taster-wine", title: "BVC Taster: Wine", school: BVC, stage: "queued", claude: "Its own sources packet, in story form where a document carries the lesson (an appellation decree, a label), after BVC-3", dependsOn: "BVC-3's packets and the Season 2 wine episode's rebuild" },
     ],
   },
   {
     priority: 5,
+    id: "two-racetracks",
+    title: "Two Racetracks",
+    status: "Packet sent; waiting on the owner's answers (task 427). Placed after the Indy 500 course (BAM, 2026-12-09: \"consider after Indy 500 2 race tracks\"), read as: the build starts once the Speedway pilot's second edition is in review. If you meant the race itself (May 2027), say so in the note below.",
+    why: "Speedway's sister course in the Indianapolis cluster; the museum reviewer's standards apply to it too, and it was the only Wave 1 course above 80 percent on the citation check.",
+    courses: [
+      { slug: "two-racetracks", title: "Two Racetracks", school: LEARN, stage: "packet-sent", task: "task 427", bam: "Approve the packet and its draft brief; answer the 11 decisions (task 427)", claude: "The build, once you answer and the Speedway pilot's second edition is in review", dependsOn: "the Speedway pilot (task 418) reaching review" },
+    ],
+  },
+  {
+    priority: 6,
     id: "entity",
     title: "How a Business Is Formed, with Cooperatives",
     status: "After Two Racetracks (BAM, 2026-12-09).",
@@ -264,23 +274,23 @@ export const REBUILD_WAVES: RebuildWave[] = [
     ],
   },
   {
-    priority: 6,
+    priority: 7,
     id: "wave-1-rest",
     title: "The rest of Wave 1",
-    status: "Five packets approved, two waiting; they follow BVC, Two Racetracks and the business wave (BAM, 2026-12-09).",
+    status: "Five packets approved, two waiting; they follow BVC, the Wine Taster, Two Racetracks and the business wave (BAM, 2026-12-09).",
     why: "One course from each of the most-used categories, the oldest and thinnest first.",
     courses: [
-      { slug: "search-craft", title: "Search Craft", school: LEARN, stage: "packet-approved", task: "task 424", bam: "Decide plan 101 steps 6 to 8: budget, later waves, staging (task 423)", claude: "Fold in your saved pages; brief and build after the higher waves", waitingOn: "bam", dependsOn: "BVC-1 to 3, Two Racetracks and the business wave first" },
-      { slug: "us-civics-101", title: "US Civics 101: How American Government Works", school: LEARN, stage: "packet-approved", task: "task 426", bam: "Decide plan 101 steps 6 to 8: budget, later waves, staging (task 423)", claude: "Fold in your saved pages; brief and build after the higher waves", waitingOn: "bam", dependsOn: "BVC-1 to 3, Two Racetracks and the business wave first" },
-      { slug: "how-to-read-a-number", title: "How to Read a Number: Statistics for Citizens", school: LEARN, stage: "packet-sent", task: "task 428", dependsOn: "BVC-1 to 3, Two Racetracks and the business wave first" },
-      { slug: "how-a-house-stands-up", title: "How a House Stands Up: The Load Path, the Parts, and What You Can See", school: LEARN, stage: "packet-sent", task: "task 429", dependsOn: "BVC-1 to 3, Two Racetracks and the business wave first" },
-      { slug: "cybersecurity-get-the-job", title: "Cybersecurity: Get the Job", school: LEARN, stage: "packet-approved", task: "task 430", bam: "Decide plan 101 steps 6 to 8: budget, later waves, staging (task 423)", claude: "Fold in your saved pages; brief and build after the higher waves", waitingOn: "bam", dependsOn: "BVC-1 to 3, Two Racetracks and the business wave first" },
-      { slug: "river-living-on-the-water", title: "Living on the Water", school: LEARN, stage: "packet-approved", task: "task 431", bam: "Decide plan 101 steps 6 to 8: budget, later waves, staging (task 423)", claude: "Fold in your saved pages; brief and build after the higher waves", waitingOn: "bam", dependsOn: "BVC-1 to 3, Two Racetracks and the business wave first" },
-      { slug: "education-leadership-doctoral-rigor", title: "Education Leadership: A Self-Study Program at Doctoral Rigor", school: LEARN, stage: "packet-approved", task: "task 432", bam: "Decide plan 101 steps 6 to 8: budget, later waves, staging (task 423)", claude: "Fold in your saved pages; brief and build after the higher waves", waitingOn: "bam", dependsOn: "BVC-1 to 3, Two Racetracks and the business wave first" },
+      { slug: "search-craft", title: "Search Craft", school: LEARN, stage: "packet-approved", task: "task 424", bam: "Decide plan 101 steps 6 to 8: budget, later waves, staging (task 423)", claude: "Fold in your saved pages; brief and build after the higher waves", waitingOn: "bam", dependsOn: "BVC-1 to 3, the Wine Taster, Two Racetracks and the business wave first" },
+      { slug: "us-civics-101", title: "US Civics 101: How American Government Works", school: LEARN, stage: "packet-approved", task: "task 426", bam: "Decide plan 101 steps 6 to 8: budget, later waves, staging (task 423)", claude: "Fold in your saved pages; brief and build after the higher waves", waitingOn: "bam", dependsOn: "BVC-1 to 3, the Wine Taster, Two Racetracks and the business wave first" },
+      { slug: "how-to-read-a-number", title: "How to Read a Number: Statistics for Citizens", school: LEARN, stage: "packet-sent", task: "task 428", dependsOn: "BVC-1 to 3, the Wine Taster, Two Racetracks and the business wave first" },
+      { slug: "how-a-house-stands-up", title: "How a House Stands Up: The Load Path, the Parts, and What You Can See", school: LEARN, stage: "packet-sent", task: "task 429", dependsOn: "BVC-1 to 3, the Wine Taster, Two Racetracks and the business wave first" },
+      { slug: "cybersecurity-get-the-job", title: "Cybersecurity: Get the Job", school: LEARN, stage: "packet-approved", task: "task 430", bam: "Decide plan 101 steps 6 to 8: budget, later waves, staging (task 423)", claude: "Fold in your saved pages; brief and build after the higher waves", waitingOn: "bam", dependsOn: "BVC-1 to 3, the Wine Taster, Two Racetracks and the business wave first" },
+      { slug: "river-living-on-the-water", title: "Living on the Water", school: LEARN, stage: "packet-approved", task: "task 431", bam: "Decide plan 101 steps 6 to 8: budget, later waves, staging (task 423)", claude: "Fold in your saved pages; brief and build after the higher waves", waitingOn: "bam", dependsOn: "BVC-1 to 3, the Wine Taster, Two Racetracks and the business wave first" },
+      { slug: "education-leadership-doctoral-rigor", title: "Education Leadership: A Self-Study Program at Doctoral Rigor", school: LEARN, stage: "packet-approved", task: "task 432", bam: "Decide plan 101 steps 6 to 8: budget, later waves, staging (task 423)", claude: "Fold in your saved pages; brief and build after the higher waves", waitingOn: "bam", dependsOn: "BVC-1 to 3, the Wine Taster, Two Racetracks and the business wave first" },
     ],
   },
   {
-    priority: 7,
+    priority: 8,
     id: "state-civics",
     title: "State civics, one series",
     status: "After the rest of Wave 1.",
@@ -313,6 +323,16 @@ export const REBUILD_WAVES: RebuildWave[] = [
         claude: "The Episode 1 rigor rewrite and the town of Speedway episode, once you answer",
         dependsOn: "the museum team's review of Episode 1 and the town draft",
       },
+    ],
+  },
+  {
+    id: "tasting-backlog",
+    title: "Backlog: the other tasting courses",
+    status: "Backlog, unscheduled (BAM, 2026-12-09: \"add beer and other tasting courses to backlog\"). The Wine Taster goes first (wave 4); these follow when you schedule them.",
+    why: "Plan 53's series scaffold names tasting courses for wine, chocolate, coffee, tea, rum, whiskey, beer and cannabis. The Coffee and Chocolate Tasters are registered and held, so they are rows here; beer, tea, whiskey, rum and cannabis have no course file yet and each gets a brief before anything is written (the course-brief rule), with the age and Tier 2 rules of its commodity.",
+    courses: [
+      { slug: "bvc-taster-coffee", title: "BVC Taster: Coffee", school: BVC, stage: "queued", bam: "Nothing until you schedule it", claude: "Its own packet (sensory science, labeling law), after the Wine Taster", waitingOn: "bam", dependsOn: "the Wine Taster (wave 4), and your call to schedule it" },
+      { slug: "bvc-taster-chocolate", title: "BVC Taster: Chocolate", school: BVC, stage: "queued", bam: "Nothing until you schedule it", claude: "Its own packet (sensory science, labeling law), after the Wine Taster", waitingOn: "bam", dependsOn: "the Wine Taster (wave 4), and your call to schedule it" },
     ],
   },
 ];
