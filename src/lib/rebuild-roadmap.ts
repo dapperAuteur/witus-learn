@@ -178,8 +178,10 @@ const bvcEpisode = (slug: string, title: string, extra: Partial<RebuildCourse> =
 
 // BAM's order, 2026-12-09: "make BVC 1-3 a higher priority and should be 1. Then Two Racetracks. Then Coop. Then
 // the rest." Later the same day: "add sommelier course to after BVC, add beer and other tasting courses to backlog,
-// consider after Indy 500 2 race tracks." So the Wine Taster (plan 53's sommelier course) is wave 4, right after BVC-3;
-// Two Racetracks follows the Speedway (Indy 500) pilot; the other tasting courses sit in a backlog wave with no number.
+// consider after Indy 500 2 race tracks." So the Wine Taster (plan 53's sommelier course) is wave 4, right after BVC-3,
+// and Two Racetracks is wave 5. The other tasting courses sit in a backlog wave with no number, to be considered after
+// Two Racetracks: "Indy 500 2 race tracks" is the Two Racetracks curriculum (BAM, 2026-12-10: "didnt mean after 2027
+// race, I was referencing the 2 Race Tracks curriculum"), so Two Racetracks does not wait on the Speedway pilot.
 // The Speedway pilot is already under way, so it and the backlog are listed last, outside the order.
 export const REBUILD_WAVES: RebuildWave[] = [
   {
@@ -250,10 +252,10 @@ export const REBUILD_WAVES: RebuildWave[] = [
     priority: 5,
     id: "two-racetracks",
     title: "Two Racetracks",
-    status: "Packet sent; waiting on the owner's answers (task 427). Placed after the Indy 500 course (BAM, 2026-12-09: \"consider after Indy 500 2 race tracks\"), read as: the build starts once the Speedway pilot's second edition is in review. If you meant the race itself (May 2027), say so in the note below.",
+    status: "Packet sent; waiting on the owner's answers (task 427). Next after the Wine Taster, in your order of 2026-12-09; the tasting backlog is considered once it is built.",
     why: "Speedway's sister course in the Indianapolis cluster; the museum reviewer's standards apply to it too, and it was the only Wave 1 course above 80 percent on the citation check.",
     courses: [
-      { slug: "two-racetracks", title: "Two Racetracks", school: LEARN, stage: "packet-sent", task: "task 427", bam: "Approve the packet and its draft brief; answer the 11 decisions (task 427)", claude: "The build, once you answer and the Speedway pilot's second edition is in review", dependsOn: "the Speedway pilot (task 418) reaching review" },
+      { slug: "two-racetracks", title: "Two Racetracks", school: LEARN, stage: "packet-sent", task: "task 427", bam: "Approve the packet and its draft brief; answer the 11 decisions (task 427)", claude: "The build, once you answer; its place comes after the Wine Taster" },
     ],
   },
   {
@@ -328,11 +330,11 @@ export const REBUILD_WAVES: RebuildWave[] = [
   {
     id: "tasting-backlog",
     title: "Backlog: the other tasting courses",
-    status: "Backlog, unscheduled (BAM, 2026-12-09: \"add beer and other tasting courses to backlog\"). The Wine Taster goes first (wave 4); these follow when you schedule them.",
+    status: "Backlog, to consider after Two Racetracks (BAM, 2026-12-09: \"add beer and other tasting courses to backlog, consider after Indy 500 2 race tracks\"; 2026-12-10: that is the Two Racetracks curriculum). The Wine Taster goes first (wave 4); these get a number when you schedule them.",
     why: "Plan 53's series scaffold names tasting courses for wine, chocolate, coffee, tea, rum, whiskey, beer and cannabis. The Coffee and Chocolate Tasters are registered and held, so they are rows here; beer, tea, whiskey, rum and cannabis have no course file yet and each gets a brief before anything is written (the course-brief rule), with the age and Tier 2 rules of its commodity.",
     courses: [
-      { slug: "bvc-taster-coffee", title: "BVC Taster: Coffee", school: BVC, stage: "queued", bam: "Nothing until you schedule it", claude: "Its own packet (sensory science, labeling law), after the Wine Taster", waitingOn: "bam", dependsOn: "the Wine Taster (wave 4), and your call to schedule it" },
-      { slug: "bvc-taster-chocolate", title: "BVC Taster: Chocolate", school: BVC, stage: "queued", bam: "Nothing until you schedule it", claude: "Its own packet (sensory science, labeling law), after the Wine Taster", waitingOn: "bam", dependsOn: "the Wine Taster (wave 4), and your call to schedule it" },
+      { slug: "bvc-taster-coffee", title: "BVC Taster: Coffee", school: BVC, stage: "queued", bam: "Decide whether to schedule it once Two Racetracks is built", claude: "Its own packet (sensory science, labeling law), once you schedule it", waitingOn: "bam", dependsOn: "Two Racetracks (wave 5), then your call to schedule it" },
+      { slug: "bvc-taster-chocolate", title: "BVC Taster: Chocolate", school: BVC, stage: "queued", bam: "Decide whether to schedule it once Two Racetracks is built", claude: "Its own packet (sensory science, labeling law), once you schedule it", waitingOn: "bam", dependsOn: "Two Racetracks (wave 5), then your call to schedule it" },
     ],
   },
 ];
