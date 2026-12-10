@@ -15,12 +15,23 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   link; new help article "Sources found with AI, and why no AI is ever a source". The matcher now keeps a Sources block
   open across blank lines. Speedway's two AI-encyclopedia citations (Episodes 3 and 5) are filed as research checks.
   Rule in CLAUDE.md, "Found-with-AI rule".
-- 🔧 **Course rebuild roadmap at /admin/rebuild** (\`feat/admin-rebuild-roadmap\`, migration 0088, task 451). BAM,
+- 🔧 **Owner link to Stream.WitUS's library cards page** (\`feat/admin-link-stream-library-cards\`, no migration). BAM,
+  2026-12-09: "research how to get more library cards in places free and easy when not living in the area and libraries
+  with reciprocity offers and apps like libby for movies, music, and other media, put in stream wit us admin and put link
+  to it in learn for me, to help find and track content for streamwitus". The research and the page live in stream-witus
+  (its admin, \`/dashboard/admin/library-cards\`: 39 entries, Indiana first, each read on the institution's own page or
+  marked REPORTED, with a per-entry Want it / Applied / Have it / Expired status for the owner). Learn's admin nav gains
+  one owner-only item that opens it in a new tab, the first external item the nav has, so \`AdminNavItem.external\` is
+  new and the sidebar and the landing grid render such an item as a plain link with an "opens in a new tab" label.
+- ✅ **Course rebuild roadmap at /admin/rebuild** (\`feat/admin-rebuild-roadmap\`, migration 0088, task 451; live
+  2026-12-09 in main 877570b7, migration applied by the workflow). BAM,
   2026-12-09: "is there a roadmap on rewriting courses to meet new rubric? if not create it and publish on Learn admin
   page". Owner-only page listing every rebuild wave in BAM's order of the same day ("make BVC 1-3 a higher priority and
-  should be 1. Then Two Racetracks. Then Coop. Then the rest"): 1 to 3 the BVC waves, 4 Two Racetracks, 5 How a
-  Business Is Formed (with Cooperatives), 6 the rest of Wave 1, 7 state civics, with the Speedway pilot under way
-  outside the order. Each row shows the course's stage (queued, packet sent, packet approved, brief approved, building,
+  should be 1. Then Two Racetracks. Then Coop. Then the rest", then "add sommelier course to after BVC, add beer and
+  other tasting courses to backlog, consider after Indy 500 2 race tracks"): 1 to 3 the BVC waves, 4 the Wine Taster
+  (plan 53's sommelier course), 5 Two Racetracks (after the Speedway pilot), 6 How a Business Is Formed (with
+  Cooperatives), 7 the rest of Wave 1, 8 state civics, with the Speedway pilot under way and the other tasting courses
+  in a backlog wave, both outside the order. Each row shows the course's stage (queued, packet sent, packet approved, brief approved, building,
   in review, shipped), what BAM does next, what Claude does next, and who waits on whom (BAM's ask: "a column for what
   I need to do and what you need to do and who depends on whom"), from the committed module
   \`src/lib/rebuild-roadmap.ts\`. Under every row, wave and series is a note field for BAM ("an editable field for
@@ -64,7 +75,7 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   and "full", absent on "off"). Course pages of the set say what finishing earns. Past finishers get theirs from
   \`backfill-path-certificates.yml\`, with no email. Help: "Path certificates and set badges". Not built: a school
   admin making a set (sets are code), a drawn badge image, and a revoke button.
-- 🔧 **Path certificate follow-ups** (\`feat/path-certificate-follow-ups\`, no migration; BAM 2026-12-09, "build the
+- ✅ **Path certificate follow-ups** (\`feat/path-certificate-follow-ups\`, no migration, live 2026-12-09 in \`main\` \`2622828f\`; BAM 2026-12-09, "build the
   recommendations for all four"). The **series page** now carries the same badge line as the course pages, and the
   **course certificate email** adds "1 of 3 courses toward the badge" with a link to the next unfinished course of
   the set (left out the day the set is finished, when the path certificate email says it). \`pnpm set:draft

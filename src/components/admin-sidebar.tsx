@@ -17,6 +17,23 @@ export function AdminSidebar({ items, heading }: { items: AdminNavItem[]; headin
   const nav = (
     <nav className="space-y-1">
       {items.map((i) => {
+        if (i.external) {
+          return (
+            <a
+              key={i.href}
+              href={i.href}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-neutral-600 transition hover:bg-neutral-50 dark:text-neutral-300 dark:hover:bg-neutral-800/60"
+            >
+              <span aria-hidden>{i.icon}</span>
+              <span className="truncate">{i.title}</span>
+              <span aria-hidden className="ml-auto text-xs text-neutral-400">↗</span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          );
+        }
         const active = isActive(i.href);
         return (
           <Link
