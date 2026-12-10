@@ -24,11 +24,23 @@ describe("adminNavFor", () => {
 
   it("every item has a title, a description, and an icon", () => {
     for (const i of ADMIN_NAV) {
-      expect(i.href.startsWith("/"), i.href).toBe(true);
+      // Internal pages are root-relative; the one external item is an https link into another WitUS app.
+      expect(i.href.startsWith("/") || (i.external === true && i.href.startsWith("https://")), i.href).toBe(true);
       expect(i.title.length, i.href).toBeGreaterThan(0);
       expect(i.desc.length, i.href).toBeGreaterThan(0);
       expect(i.icon.length, i.href).toBeGreaterThan(0);
     }
+  });
+
+  it("marks every external item owner-only and points it at a WitUS app over https", () => {
+    const external = ADMIN_NAV.filter((i) => i.external);
+    expect(external.length).toBeGreaterThan(0);
+    for (const i of external) {
+      expect(i.ownerOnly, i.href).toBe(true);
+      expect(i.href, i.href).toMatch(/^https:\/\/[a-z-]+\.witus\.online\//);
+    }
+    // Nothing internal pretends to be external, and nothing external is a bare path.
+    for (const i of ADMIN_NAV) if (!i.external) expect(i.href.startsWith("/"), i.href).toBe(true);
   });
 
   it("has no duplicate hrefs", () => {

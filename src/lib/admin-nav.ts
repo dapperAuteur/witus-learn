@@ -7,6 +7,9 @@ export interface AdminNavItem {
   /** Emoji marker shown in the sidebar. */
   icon: string;
   ownerOnly?: boolean;
+  /** An absolute https link into another WitUS app, rendered as a plain link that opens in a new tab
+   *  (the sidebar and the landing grid check this; the active-item match never fires for it). */
+  external?: boolean;
 }
 
 /**
@@ -92,6 +95,17 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { href: "/admin/bundles", title: "Bundles", desc: "Course bundles sold at one price; publish and price them.", icon: "📦", ownerOnly: true },
   { href: "/admin/school-billing", title: "School billing", desc: "Sell each white-label school at its own price, a subscription or a one-time lifetime payment.", icon: "🏫", ownerOnly: true },
   { href: "/admin/library", title: "Library", desc: "Private ebooks synced from local markdown. Your reading room, invisible to schools.", icon: "📖", ownerOnly: true },
+  {
+    // BAM, 2026-12-09: "put in stream wit us admin and put link to it in learn for me". The page and its data
+    // live in stream-witus (its admin), so this is the nav's one external item; stream.witus.online is that
+    // app's canonical base (its src/lib/env.ts).
+    href: "https://stream.witus.online/dashboard/admin/library-cards",
+    title: "Library cards & media apps",
+    desc: "On Stream.WitUS: library cards you can get from a distance, reciprocity programs, and the apps they unlock for movies and music, with your status per card. Opens in a new tab.",
+    icon: "🪪",
+    ownerOnly: true,
+    external: true,
+  },
   { href: "/admin/roadmap", title: "Roadmap", desc: "Internal progress tracker.", icon: "🗺️", ownerOnly: true },
   { href: "/admin/rebuild", title: "Course rebuilds", desc: "Every pre-method course rebuilt to rubric v1.7, in your order: stage, what you do, what Claude does, who waits on whom, and your notes.", icon: "🏗️", ownerOnly: true },
   { href: "/admin/commands", title: "Commands", desc: "CLI reference, migrations, seeds, feedback:list…", icon: "⌨️", ownerOnly: true },

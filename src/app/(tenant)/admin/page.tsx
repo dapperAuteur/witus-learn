@@ -120,18 +120,28 @@ export default async function AdminHome() {
           All tools
         </h2>
         <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {cards.map((c) => (
-            <Link
-              key={c.href}
-              href={c.href}
-              className="rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-neutral-300 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700"
-            >
-              <h3 className="font-semibold" style={{ color: "var(--accent)" }}>
-                <span aria-hidden>{c.icon}</span> {c.title}
-              </h3>
-              <p className="mt-1 text-sm text-neutral-600">{c.desc}</p>
-            </Link>
-          ))}
+          {cards.map((c) => {
+            const cls =
+              "rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-neutral-300 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700";
+            const body = (
+              <>
+                <h3 className="font-semibold" style={{ color: "var(--accent)" }}>
+                  <span aria-hidden>{c.icon}</span> {c.title}
+                  {c.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+                </h3>
+                <p className="mt-1 text-sm text-neutral-600">{c.desc}</p>
+              </>
+            );
+            return c.external ? (
+              <a key={c.href} href={c.href} target="_blank" rel="noreferrer" className={cls}>
+                {body}
+              </a>
+            ) : (
+              <Link key={c.href} href={c.href} className={cls}>
+                {body}
+              </Link>
+            );
+          })}
         </div>
       </section>
     </div>
