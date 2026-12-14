@@ -37,7 +37,7 @@ handoff, spell out the exact ordered list of new migrations + `pnpm db:migrate:p
 seed re-runs) BAM must run after merging. Name a seed as **`pnpm seed <course> --prod`**, which finds the
 seed that owns the course, refuses off `main`, and reads production back to say whether it landed; check
 any seed with the read-only **`pnpm seed status --prod`** (plans/106). `seed:courses`, `seed:well`,
-`seed:neuromatch` and `seed:langchain` run by themselves on merge. (General operator-task, branch-hygiene, and plans
+`seed:neuromatch`, `seed:langchain` and `seed:sommelier` (the BVC Tasters) run by themselves on merge. (General operator-task, branch-hygiene, and plans
 conventions are in the managed block below; durable committed planning lives in `docs/`, e.g.
 `docs/BUILD_PLAN.md`.)
 
