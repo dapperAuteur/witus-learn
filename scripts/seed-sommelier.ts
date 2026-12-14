@@ -4,7 +4,8 @@ import { drizzle } from "drizzle-orm/neon-serverless";
 import ws from "ws";
 import * as schema from "../src/db/schema";
 import { resolveDbUrl } from "./db-url";
-import { seedAuthoredCourse } from "./lib/seed-authored-course";
+import { seedAuthoredCourse, seedReport } from "./lib/seed-authored-course";
+import { writeSeedReport } from "./lib/seed-report";
 import { ownerEmail } from "./lib/owner";
 import { BVC_SOMMELIER_WINE_COURSE } from "./data/bvc-sommelier-wine-course";
 import { BVC_SOMMELIER_COFFEE_COURSE } from "./data/bvc-sommelier-coffee-course";
@@ -247,6 +248,8 @@ async function main() {
     freePreviewCount: 3,
   });
 
+  // The post-merge workflow reads the report to re-index the courses this run changed.
+  await writeSeedReport(db, seedReport());
   await pool.end();
   console.log("Done. Set the price and the vetted state in the admin UI.");
 }

@@ -77,7 +77,7 @@ export const SEEDERS: readonly Seeder[] = [
     needsLocal: "the episode CSVs in content/bvc/",
     about: "The 21 Better Vice Club episodes; Season 1 is also copied to Learn.WitUS and ElementaryMBA.",
   },
-  { name: "sommelier", script: "scripts/seed-sommelier.ts", command: "seed:sommelier", seedsCourses: true, about: "The BVC Taster courses (wine, coffee, chocolate) on Better Vice Club." },
+  { name: "sommelier", script: "scripts/seed-sommelier.ts", command: "seed:sommelier", seedsCourses: true, automatic: ON_MERGE, about: "The BVC Taster courses (wine, coffee, chocolate) on Better Vice Club." },
   {
     name: "health",
     script: "scripts/seed-health.ts",

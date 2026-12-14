@@ -14,8 +14,9 @@
 #      when the migrate job already did; it makes a manual run safe on its own);
 #   2. scripts/seed-courses.ts (what `pnpm seed:courses:prod` runs), writing a report of the courses
 #      whose content changed and the lessons it left alone;
-#   2b. the other seeders whose every input is in git: scripts/seed-well.ts, scripts/seed-neuromatch.ts
-#      and scripts/seed-langchain.ts (plans/106 step 4), each writing its own report. Which seeders may
+#   2b. the other seeders whose every input is in git: scripts/seed-well.ts, scripts/seed-neuromatch.ts,
+#      scripts/seed-langchain.ts and scripts/seed-sommelier.ts (the BVC Tasters; plans/106 step 4 and
+#      question 4), each writing its own report. Which seeders may
 #      run here is `automatic` in scripts/lib/seed-catalog.ts; tests/seed-catalog.test.ts walks each
 #      one's imports to prove a fresh checkout has everything it reads, and fails when this file and the
 #      catalog disagree;
@@ -32,8 +33,8 @@
 # migrate workflow reads), MISTRAL_API_KEY (embeddings) and PLATFORM_OWNER_EMAIL (the owner's address: the
 # seed matches or creates the instructor account by it through scripts/lib/owner.ts, since task 394 took the
 # address out of the scripts). Fails closed when any of the three is missing.
-# The other seeds (speedway, bvc-real, health, faa, languages, local-private, sommelier and the setup
-# seeds) stay manual: `pnpm seed <course> --prod` from BAM's machine, checked with the read-only
+# The other seeds (speedway, bvc-real, health, faa, languages, local-private and the setup seeds) stay
+# manual: `pnpm seed <course> --prod` from BAM's machine, checked with the read-only
 # `pnpm seed status --prod` (OPERATING.md section 4). Most read gitignored files the runner does not have.
 name: Seed production courses
 
@@ -46,6 +47,7 @@ on:
       - "scripts/seed-well.ts"
       - "scripts/seed-neuromatch.ts"
       - "scripts/seed-langchain.ts"
+      - "scripts/seed-sommelier.ts"
       - "scripts/lib/langchain-courses.ts"
       - "scripts/lib/seed-authored-course.ts"
       - "scripts/lib/seed-lesson-content.ts"
@@ -55,7 +57,7 @@ on:
   workflow_dispatch:
     inputs:
       seed:
-        description: "Run the seeders: courses, then WELL, Neuromatch and LangChain (each skips lessons edited in the app)"
+        description: "Run the seeders: courses, then WELL, Neuromatch, LangChain and the Tasters (each skips lessons edited in the app)"
         type: boolean
         default: true
       rag:
@@ -149,7 +151,7 @@ jobs:
             echo "Lessons edited in the app were left as they are; their authors see a warning on /teach."
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Seed WELL, Neuromatch and LangChain
+      - name: Seed WELL, Neuromatch, LangChain and the Tasters
         # Runs even when the main catalog's seed failed: these are separate courses, and each script
         # stands alone. A failure here still fails the job.
         if: ${{ !cancelled() && steps.migrate.outcome == 'success' && (github.event_name == 'push' || inputs.seed) }}
@@ -158,10 +160,10 @@ jobs:
           PLATFORM_OWNER_EMAIL: ${{ secrets.PLATFORM_OWNER_EMAIL }}
         run: |
           failed=""
-          echo "## Seed (WELL, Neuromatch, LangChain)" >> "$GITHUB_STEP_SUMMARY"
+          echo "## Seed (WELL, Neuromatch, LangChain, the Tasters)" >> "$GITHUB_STEP_SUMMARY"
           # Exactly the seeders marked `automatic` in scripts/lib/seed-catalog.ts besides seed-courses.ts
           # (tests/seed-catalog.test.ts compares the two).
-          for script in scripts/seed-well.ts scripts/seed-neuromatch.ts scripts/seed-langchain.ts; do
+          for script in scripts/seed-well.ts scripts/seed-neuromatch.ts scripts/seed-langchain.ts scripts/seed-sommelier.ts; do
             name=$(basename "$script" .ts); name=${name#seed-}
             log="$RUNNER_TEMP/seed-$name.log"
             if SEED_REPORT_PATH="$RUNNER_TEMP/seed-report-$name.json" pnpm exec tsx "$script" > "$log" 2>&1; then

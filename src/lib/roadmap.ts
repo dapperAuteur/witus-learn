@@ -5,8 +5,11 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
-- 🔧 **A merge also seeds WELL, Neuromatch and LangChain** (\`feat/ci-seeds-tracked-seeders\`, no migration; plans/106
-  step 4). BAM, 2026-12-14: "yes build step 4". The "Seed production courses" workflow runs these three after
+- 🔧 **A merge also seeds the BVC Tasters** (\`feat/ci-seeds-tasters\`, no migration; plans/106 question 4). BAM,
+  2026-12-14: "yes add the tasters too". The Taster seeder reads only tracked files, so the workflow runs it with the
+  three below.
+- ✅ **A merge also seeds WELL, Neuromatch and LangChain** (\`feat/ci-seeds-tracked-seeders\`, no migration; plans/106
+  step 4; live 2026-12-14, main 92f0d4b1, its first run green). BAM, 2026-12-14: "yes build step 4". The "Seed production courses" workflow runs these three after
   \`seed:courses\`, since everything they read is in git, and re-indexes the courses they changed. A new import walker
   (\`scripts/lib/seed-inputs.ts\`) lets the catalog test prove that, and keeps the catalog's "needs files on this
   machine" note true for every seeder (it caught Languages reading \`content/language/\` without saying so).

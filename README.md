@@ -1118,7 +1118,7 @@ pnpm dev                          # http://bvc.localhost:3040  /  http://acme.lo
 seed owns which course, `pnpm seed status [--prod]` compares every course file with the database
 (read-only), and `pnpm seed <course or seed> [--prod]` runs the right script and then says whether it
 landed. It refuses to seed production off `main`. A merge to `main` runs `seed:courses`, `seed:well`,
-`seed:neuromatch` and `seed:langchain` by itself (the "Seed production courses" workflow); the rest are
+`seed:neuromatch`, `seed:langchain` and `seed:sommelier` by itself (the "Seed production courses" workflow); the rest are
 run by hand. Details: [OPERATING.md](OPERATING.md) §3b and §4.
 
 Optional content seeds (each needs `seed:tenants` first; re-seedable, upsert by

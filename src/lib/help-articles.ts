@@ -1402,8 +1402,8 @@ Full runbook: **OPERATING.md** in the repo. The essentials:
 ## The golden rule
 Code alone doesn't change what learners see, courses render from the **database**. After a merge to
 main, two GitHub workflows do it for you: **Migrate production database** applies new migrations,
-then **Seed production courses** re-runs **seed:courses** and the WELL, Neuromatch and LangChain
-seeds, refreshes the course chat's source index for the courses whose files changed, and embeds any new or changed lesson of a CYOA course for
+then **Seed production courses** re-runs **seed:courses** and the WELL, Neuromatch, LangChain and
+BVC Taster seeds, refreshes the course chat's source index for the courses whose files changed, and embeds any new or changed lesson of a CYOA course for
 its crossroads (\`pnpm cyoa:index:prod --list\` shows what still needs it). Other seeds are still run by hand,
 through one command:
 

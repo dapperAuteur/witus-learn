@@ -45,7 +45,7 @@ describe("the post-merge seed workflow", () => {
   it("runs exactly the seeders the catalog marks automatic", () => {
     const run = new Set(code.match(/scripts\/seed-[\w-]+\.ts/g) ?? []);
     expect([...run].sort()).toEqual(automatic.map((s) => s.script).sort());
-    expect(automatic.map((s) => s.name).sort()).toEqual(["courses", "langchain", "neuromatch", "well"]);
+    expect(automatic.map((s) => s.name).sort()).toEqual(["courses", "langchain", "neuromatch", "sommelier", "well"]);
   });
 
   it("is triggered by a change to any automatic seeder's own script", () => {
