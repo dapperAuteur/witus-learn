@@ -279,6 +279,70 @@ export const RESEARCH_CHECKS: ResearchCheck[] = [
     where: ["norc.org, the cocoa child labor report", "US Department of Labor, which commissioned it"],
   },
 
+  // ── Better Vice Club, Episode 13: Sake (found by the Sake Taster brief, 2026-12-14) ──────────
+  {
+    key: "bvc-sake-polishing-ratio-label-law",
+    course: "sake",
+    quote: "The polishing ratio is required on the label by law.",
+    title: "Sake: is the polishing ratio required on every label?",
+    severity: "medium",
+    question:
+      "Does Japanese law require the rice polishing ratio on every sake label, or only on special designation sake (tokutei meishoshu)?",
+    claim: "Episode 13, \"The Polishing Ratio\": \"The polishing ratio is required on the label by law.\"",
+    stakes:
+      "The Sake Taster brief read the National Tax Agency's labeling standard: since the 2003 revision (in force 2004) the ratio is required next to the ingredients on special designation sake, and the NTA's list of items required on every sake does not include it. A learner told every bottle must show it will misread an ordinary bottle that lawfully does not.",
+    needs: ["The NTA labeling standard's passage on which sake must show the polishing ratio, with its section", "The corrected sentence for the episode's rebuild"],
+    where: [
+      "National Tax Agency, labeling standards for sake (seishu no hyoji kijun), English and Japanese pages",
+      "plans/future-courses/bvc-taster/2026-12-14-bvc-taster-sake-brief.md, section 4, and its research notes",
+    ],
+  },
+  {
+    key: "bvc-sake-table-sake-70-percent",
+    course: "sake",
+    quote: "Basic table sake leaves 70 percent or more of the grain.",
+    title: "Sake: is any grade defined by \"70 percent or more\"?",
+    severity: "medium",
+    question:
+      "Is any sake grade defined as keeping 70 percent or more of the grain, or does the standard set honjozo at 70 percent or less, with ordinary sake only described as about 70 percent?",
+    claim:
+      "Episode 13, \"The Polishing Ratio\": \"Basic table sake leaves 70 percent or more of the grain\", and its takeaway that the ratio \"defines the grades: table sake at 70 percent or more.\"",
+    stakes:
+      "The brief found no designation defined by \"70 percent or more\": honjozo must be 70 percent or less, the NTA's 2026 training text calls ordinary sake \"about 70 percent\" (p. 56), and the NTA overview says rice for sake is often milled to 75 percent or less. The episode states a threshold as a definition the law does not contain.",
+    needs: ["The NTA's designation table with the honjozo threshold", "The NTA training text's wording for ordinary sake, with its page", "The corrected sentence and takeaway"],
+    where: ["National Tax Agency, special designation sake standards", "National Tax Agency, 2026 sake training text, p. 56"],
+  },
+  {
+    key: "bvc-sake-daiginjo-twice-the-rice",
+    course: "sake",
+    quote: "So to make the same amount of daiginjo as basic sake, you need roughly twice the rice (Gauntner, 2002).",
+    title: "Sake: does daiginjo need \"roughly twice the rice\"?",
+    severity: "low",
+    question:
+      "Compared with an ordinary sake milled to about 70 percent, how much more brown rice does a daiginjo milled to 50 percent need for the same amount of milled rice, and what does Gauntner (2002) actually say?",
+    claim:
+      "Episode 13, \"The Polishing Ratio\" and \"The Toji Guild\": daiginjo needs \"roughly twice the rice\" of basic sake (Gauntner, 2002).",
+    stakes:
+      "From the verified ratios, the same weight of milled rice takes about 1.4 times the brown rice (70 / 50), not twice; it is twice only against unmilled rice. The real gap may be larger because ginjo brewing leaves more lees, but no source the brief opened gives \"twice\". Gauntner (2002) was not opened.",
+    needs: ["Gauntner (2002)'s passage, with the page", "Whether any primary source supports \"twice\" for the finished volume", "The corrected sentence in both lessons"],
+    where: ["Gauntner, J. (2002), the book the episode cites", "National Tax Agency, 2026 sake training text, on lees and yields"],
+  },
+  {
+    key: "bvc-sake-national-mold",
+    course: "sake",
+    quote: "It named a national mold.",
+    title: "Sake: did \"Japan\" name a national mold in 2006?",
+    severity: "medium",
+    question:
+      "Who named koji fungi \"the national fungi\" in 2006: the Japanese state, or the Brewing Society of Japan's scientific conference, and was it one species or koji fungi as a group?",
+    claim:
+      "Episode 13, \"Koji, the National Mold\": \"In 2006, Japan did something no other country has done. It named a national mold.\"",
+    stakes:
+      "The peer-reviewed account the brief read (Yamashita, 2021) says \"the Scientific Conference of Brewing Society of Japan deemed koji fungi 'the national fungi' in 2006\": a scientific society, not the state, and a group, not one species. The episode turns a society's declaration into a national act, the kind of overstatement the rebuild exists to remove.",
+    needs: ["The Brewing Society of Japan's own record of the 2006 declaration, or Yamashita (2021) with its page", "The corrected sentence"],
+    where: ["Brewing Society of Japan (Nihon Jozo Kyokai), its 2006 declaration", "Yamashita, H. (2021), the peer-reviewed account the Sake Taster brief cites"],
+  },
+
   // ── Storytelling / Documentarian ──────────────────────────────────────────────────────────────
   {
     key: "documenters-permission",
