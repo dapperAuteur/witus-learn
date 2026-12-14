@@ -30,14 +30,24 @@ export interface Seeder {
   command: string;
   /** False for the setup seeders (schools, the owner's account, bundles, map pins, sample data). */
   seedsCourses: boolean;
-  /** Set when a workflow already runs it after a merge to main: running it by hand is the fallback. */
+  /**
+   * Set when the post-merge workflow runs it (.github/workflows/seed-production.yml): running it by hand
+   * is the fallback. Only a seeder whose every input is in git can be (scripts/lib/seed-inputs.ts walks
+   * its imports; tests/seed-catalog.test.ts holds the two together).
+   */
   automatic?: string;
-  /** What must be on this machine to run it, when that is not in git. Absent: everything is in git. */
+  /**
+   * What must be on this machine to run it, when that is not in git. Absent: everything is in git, which
+   * the test proves by walking the seeder's imports.
+   */
   needsLocal?: string;
   about: string;
 }
 
 const LEARN = "learn-witus";
+
+const ON_MERGE =
+  'the "Seed production courses" workflow, on every merge to main that changes a course file or the seeding code (it also refreshes the search indexes)';
 
 /** In the order a fresh database needs them: schools and the owner first. */
 export const SEEDERS: readonly Seeder[] = [
@@ -48,7 +58,7 @@ export const SEEDERS: readonly Seeder[] = [
     script: "scripts/seed-courses.ts",
     command: "seed:courses",
     seedsCourses: true,
-    automatic: 'the "Seed production courses" workflow, on every merge to main that changes a course file (it also refreshes the search indexes)',
+    automatic: ON_MERGE,
     about: "The main catalog, almost all of it on Learn.WitUS.",
   },
   {
@@ -84,10 +94,17 @@ export const SEEDERS: readonly Seeder[] = [
     needsLocal: "content/drone-curriculum/academy-import/",
     about: "FAA Part 107 on Learn.WitUS.",
   },
-  { name: "languages", script: "scripts/seed-languages.ts", command: "seed:languages", seedsCourses: true, about: "Spanish, French, Portuguese and Italian on Learn.WitUS (glossaries from content/language/ when it is there)." },
-  { name: "langchain", script: "scripts/seed-langchain.ts", command: "seed:langchain", seedsCourses: true, about: "The three LangChain and LangGraph courses on Learn.WitUS." },
-  { name: "neuromatch", script: "scripts/seed-neuromatch.ts", command: "seed:neuromatch", seedsCourses: true, about: "The four Neuromatch companion foundations courses on Learn.WitUS." },
-  { name: "well", script: "scripts/seed-well.ts", command: "seed:well", seedsCourses: true, about: "The ten WELL wellness-coaching courses on Learn.WitUS." },
+  {
+    name: "languages",
+    script: "scripts/seed-languages.ts",
+    command: "seed:languages",
+    seedsCourses: true,
+    needsLocal: "the language CSVs in content/language/ (without them the lessons still seed and the glossaries are skipped)",
+    about: "Spanish, French, Portuguese and Italian on Learn.WitUS.",
+  },
+  { name: "langchain", script: "scripts/seed-langchain.ts", command: "seed:langchain", seedsCourses: true, automatic: ON_MERGE, about: "The three LangChain and LangGraph courses on Learn.WitUS." },
+  { name: "neuromatch", script: "scripts/seed-neuromatch.ts", command: "seed:neuromatch", seedsCourses: true, automatic: ON_MERGE, about: "The four Neuromatch companion foundations courses on Learn.WitUS." },
+  { name: "well", script: "scripts/seed-well.ts", command: "seed:well", seedsCourses: true, automatic: ON_MERGE, about: "The ten WELL wellness-coaching courses on Learn.WitUS." },
   {
     name: "local-private",
     script: "scripts/seed-local-private.ts",
