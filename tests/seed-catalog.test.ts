@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { allPlannedCourses, courseKey, resolveTargets, SEEDERS, seederByName } from "../scripts/lib/seed-catalog";
 import { seedScriptFiles } from "../scripts/lib/seed-registry";
 import { loadCourse as loadLangchainCourse } from "../scripts/lib/langchain-courses";
+import { runsFromGitAlone, seedInputs, stripComments } from "../scripts/lib/seed-inputs";
 
 // The catalog behind `pnpm seed` (plans/106) is only useful if it is complete: a seed script it does
 // not know is exactly how 2026-12-13's wrong command happened.
@@ -29,12 +30,61 @@ describe("SEEDERS", () => {
     expect(pkg.scripts.seed).toBe("tsx scripts/seed.ts");
   });
 
-  it("marks only the main catalog as seeded by the post-merge workflow", () => {
-    const wf = readFileSync(".github/workflows/seed-production.yml", "utf8");
-    for (const s of SEEDERS) {
-      if (s.automatic) expect(wf, s.script).toContain(s.script);
+});
+
+// plans/106 step 4: the post-merge workflow seeds every seeder marked `automatic`, on a fresh checkout,
+// so each of them must read nothing git does not track, and the workflow and the catalog must agree.
+describe("the post-merge seed workflow", () => {
+  const wf = readFileSync(".github/workflows/seed-production.yml", "utf8");
+  const code = wf
+    .split("\n")
+    .filter((line) => !line.trim().startsWith("#"))
+    .join("\n");
+  const automatic = SEEDERS.filter((s) => s.automatic);
+
+  it("runs exactly the seeders the catalog marks automatic", () => {
+    const run = new Set(code.match(/scripts\/seed-[\w-]+\.ts/g) ?? []);
+    expect([...run].sort()).toEqual(automatic.map((s) => s.script).sort());
+    expect(automatic.map((s) => s.name).sort()).toEqual(["courses", "langchain", "neuromatch", "well"]);
+  });
+
+  it("is triggered by a change to any automatic seeder's own script", () => {
+    const paths = wf.slice(wf.indexOf("paths:"), wf.indexOf("workflow_dispatch:"));
+    for (const s of automatic) expect(paths, s.script).toContain(`"${s.script}"`);
+    expect(paths).toContain('"scripts/data/**"');
+  });
+
+  it("runs only seeders whose every import is tracked and that read nothing under content/", () => {
+    for (const s of automatic) {
+      const inputs = seedInputs(s.script);
+      expect({ seeder: s.name, untracked: inputs.untracked, missing: inputs.missing, content: inputs.contentReaders }).toEqual({
+        seeder: s.name,
+        untracked: [],
+        missing: [],
+        content: [],
+      });
     }
-    expect(SEEDERS.filter((s) => s.automatic).map((s) => s.name)).toEqual(["courses"]);
+  });
+
+  it("says a seeder needs local files exactly when its imports show it does", () => {
+    const wrong = SEEDERS.filter((s) => !!s.needsLocal === runsFromGitAlone(seedInputs(s.script))).map((s) => s.name);
+    expect(wrong).toEqual([]);
+  });
+});
+
+describe("seedInputs", () => {
+  it("ignores imports written in comments and keeps strings that look like comments", () => {
+    const src = `// import { X } from "./data/x";\nconst u = "https://example.com"; /* from "./y" */ import { Z } from "./z";`;
+    const out = stripComments(src);
+    expect(out).not.toContain("./data/x");
+    expect(out).not.toContain("./y");
+    expect(out).toContain('"https://example.com"');
+    expect(out).toContain('from "./z"');
+  });
+
+  it("finds the gitignored inputs of a seeder that has them", () => {
+    expect(runsFromGitAlone(seedInputs("scripts/seed-local-private.ts"))).toBe(false);
+    expect(seedInputs("scripts/seed-local-private.ts").contentReaders).toContain("scripts/lib/local-private-courses.ts");
   });
 });
 

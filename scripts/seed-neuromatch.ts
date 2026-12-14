@@ -31,7 +31,8 @@ import { drizzle } from "drizzle-orm/neon-serverless";
 import ws from "ws";
 import * as schema from "../src/db/schema";
 import { resolveDbUrl } from "./db-url";
-import { seedAuthoredCourse } from "./lib/seed-authored-course";
+import { seedAuthoredCourse, seedReport } from "./lib/seed-authored-course";
+import { writeSeedReport } from "./lib/seed-report";
 import { ownerEmail } from "./lib/owner";
 import type { AuthoredCourse } from "./data/authored-course";
 import { NEUROMATCH_COMPNEURO_COURSE } from "./data/neuromatch-compneuro-course";
@@ -128,6 +129,8 @@ async function main() {
       );
     }
 
+    // The post-merge workflow reads the report to re-index the courses this run changed.
+    await writeSeedReport(db, seedReport());
     console.log(`Done. Seeded ${ENTRIES.length} Neuromatch companion course(s), private + free.`);
   } finally {
     await pool.end();

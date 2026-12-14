@@ -5,6 +5,18 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **A merge also seeds WELL, Neuromatch and LangChain** (\`feat/ci-seeds-tracked-seeders\`, no migration; plans/106
+  step 4). BAM, 2026-12-14: "yes build step 4". The "Seed production courses" workflow runs these three after
+  \`seed:courses\`, since everything they read is in git, and re-indexes the courses they changed. A new import walker
+  (\`scripts/lib/seed-inputs.ts\`) lets the catalog test prove that, and keeps the catalog's "needs files on this
+  machine" note true for every seeder (it caught Languages reading \`content/language/\` without saying so).
+- ✅ **One seed command, a read-only status check, and no seed deletes a lesson** (plans/106 steps 1 to 3; live
+  2026-12-14, main 9fb16bb8, task 456). BAM, 2026-12-13: "how can we cleanup the seed commands and make it simpler?"
+  \`pnpm seed list\` says which seed owns a course, \`pnpm seed status --prod\` compares every course file with production
+  in a read-only transaction, \`pnpm seed <course> --prod\` runs the owning seed and reads back whether it landed (and
+  refuses off main), and \`pnpm seed behind --prod\` runs every hand-run seed with a course behind. A lesson cut from
+  its file is now unpublished instead of deleted, so progress survives. Its first run found five courses behind their
+  files (seeded) and five orphaned lessons (unpublished, task 457).
 - 🔧 **Sources found with AI are labeled, and each course says whether it cites AI** (\`feat/sources-found-with-ai\`, no
   migration). BAM, 2026-12-09: "label sources found using ai and communicate that no ai sources were used. make this
   clear to all users." A \`[Found with AI]\` tag on a lesson's Sources line shows as a **Found with AI** label on the

@@ -14,7 +14,12 @@
 #      when the migrate job already did; it makes a manual run safe on its own);
 #   2. scripts/seed-courses.ts (what `pnpm seed:courses:prod` runs), writing a report of the courses
 #      whose content changed and the lessons it left alone;
-#   3. scripts/rag-index.ts --courses-file <that list> (what `pnpm rag:index:prod` runs), embedding
+#   2b. the other seeders whose every input is in git: scripts/seed-well.ts, scripts/seed-neuromatch.ts
+#      and scripts/seed-langchain.ts (plans/106 step 4), each writing its own report. Which seeders may
+#      run here is `automatic` in scripts/lib/seed-catalog.ts; tests/seed-catalog.test.ts walks each
+#      one's imports to prove a fresh checkout has everything it reads, and fails when this file and the
+#      catalog disagree;
+#   3. scripts/rag-index.ts --courses-file <the courses every report says changed> (what `pnpm rag:index:prod` runs), embedding
 #      with Mistral's mistral-embed, paced under 60 requests a minute and retrying on 429. Courses
 #      the seed did not change but whose index is stale (every course after the move from Gemini, in
 #      migration 0076) are listed on /admin/rag with Run and Run all, or use the "needing" input here;
@@ -27,8 +32,9 @@
 # migrate workflow reads), MISTRAL_API_KEY (embeddings) and PLATFORM_OWNER_EMAIL (the owner's address: the
 # seed matches or creates the instructor account by it through scripts/lib/owner.ts, since task 394 took the
 # address out of the scripts). Fails closed when any of the three is missing.
-# Other seeds (seed:health, seed:speedway, seed:langchain, seed:faa, ...) stay manual (OPERATING.md
-# section 4): some read gitignored content the runner does not have.
+# The other seeds (speedway, bvc-real, health, faa, languages, local-private, sommelier and the setup
+# seeds) stay manual: `pnpm seed <course> --prod` from BAM's machine, checked with the read-only
+# `pnpm seed status --prod` (OPERATING.md section 4). Most read gitignored files the runner does not have.
 name: Seed production courses
 
 on:
@@ -37,14 +43,19 @@ on:
     paths:
       - "scripts/data/**"
       - "scripts/seed-courses.ts"
+      - "scripts/seed-well.ts"
+      - "scripts/seed-neuromatch.ts"
+      - "scripts/seed-langchain.ts"
+      - "scripts/lib/langchain-courses.ts"
       - "scripts/lib/seed-authored-course.ts"
+      - "scripts/lib/seed-lesson-content.ts"
       - "scripts/lib/seed-report.ts"
       - "src/lib/seed-drift.ts"
       - "src/lib/lesson-review.ts"
   workflow_dispatch:
     inputs:
       seed:
-        description: "Run seed:courses (skips lessons edited in the app)"
+        description: "Run the seeders: courses, then WELL, Neuromatch and LangChain (each skips lessons edited in the app)"
         type: boolean
         default: true
       rag:
@@ -138,13 +149,54 @@ jobs:
             echo "Lessons edited in the app were left as they are; their authors see a warning on /teach."
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Seed WELL, Neuromatch and LangChain
+        # Runs even when the main catalog's seed failed: these are separate courses, and each script
+        # stands alone. A failure here still fails the job.
+        if: ${{ !cancelled() && steps.migrate.outcome == 'success' && (github.event_name == 'push' || inputs.seed) }}
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.NEON_DIRECT_URL }}
+          PLATFORM_OWNER_EMAIL: ${{ secrets.PLATFORM_OWNER_EMAIL }}
+        run: |
+          failed=""
+          echo "## Seed (WELL, Neuromatch, LangChain)" >> "$GITHUB_STEP_SUMMARY"
+          # Exactly the seeders marked `automatic` in scripts/lib/seed-catalog.ts besides seed-courses.ts
+          # (tests/seed-catalog.test.ts compares the two).
+          for script in scripts/seed-well.ts scripts/seed-neuromatch.ts scripts/seed-langchain.ts; do
+            name=$(basename "$script" .ts); name=${name#seed-}
+            log="$RUNNER_TEMP/seed-$name.log"
+            if SEED_REPORT_PATH="$RUNNER_TEMP/seed-report-$name.json" pnpm exec tsx "$script" > "$log" 2>&1; then
+              status="ok"
+            else
+              status="FAILED"; failed="$failed $name"
+            fi
+            cat "$log"
+            {
+              echo "**$name**: $status"
+              grep -E '^(Seed drift:|  edited in the app:|Unpublished |  unpublished:|  not in its file)' "$log" || echo "No drift summary printed."
+              echo
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
+          if [ -n "$failed" ]; then echo "::error::Seed failed:$failed (see the log above)."; exit 1; fi
+
       - name: Refresh the RAG index
+        # Indexes what did seed even when another seeder failed; the list holds only courses whose
+        # content a seed actually changed.
+        if: ${{ !cancelled() && steps.migrate.outcome == 'success' }}
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.NEON_DIRECT_URL }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           MODE: ${{ github.event_name == 'push' && 'seeded' || inputs.rag }}
         run: |
-          list="$RUNNER_TEMP/seed-report.courses.json"
+          # Every seeder above wrote seed-report*.courses.json; index their union, once per course.
+          list="$RUNNER_TEMP/seeded-courses.json"
+          node -e '
+            const fs = require("fs"), path = require("path");
+            const [dir, out] = process.argv.slice(1);
+            const seen = new Map();
+            for (const f of fs.readdirSync(dir).filter((f) => /^seed-report.*\.courses\.json$/.test(f)))
+              for (const c of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"))) seen.set(c.tenantSlug + "/" + c.courseSlug, c);
+            fs.writeFileSync(out, JSON.stringify([...seen.values()], null, 2));
+          ' "$RUNNER_TEMP" "$list"
           case "$MODE" in
             none) echo "RAG index: skipped (none)." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0 ;;
             changed-only) args="--needing --changed-only" ;;

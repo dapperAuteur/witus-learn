@@ -4,7 +4,8 @@ import { drizzle } from "drizzle-orm/neon-serverless";
 import ws from "ws";
 import * as schema from "../src/db/schema";
 import { resolveDbUrl } from "./db-url";
-import { seedAuthoredCourse } from "./lib/seed-authored-course";
+import { seedAuthoredCourse, seedReport } from "./lib/seed-authored-course";
+import { writeSeedReport } from "./lib/seed-report";
 import { ownerEmail } from "./lib/owner";
 import type { AuthoredCourse } from "./data/authored-course";
 import { ROOT, langchainCourseDirs, loadCourse } from "./lib/langchain-courses";
@@ -91,6 +92,8 @@ async function main() {
     console.log(`  ${manifest.slug}: ${course.lessons.length} lessons (${quizzes} quizzes) [${manifest.category}]`);
   }
 
+  // The post-merge workflow reads the report to re-index the courses this run changed.
+  await writeSeedReport(db, seedReport());
   await pool.end();
   console.log(`Done. Seeded ${dirs.length} LangChain course(s).`);
 }
