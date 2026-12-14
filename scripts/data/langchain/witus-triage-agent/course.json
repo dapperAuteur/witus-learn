@@ -14,7 +14,9 @@
       "section": "Module 1 · LangGraph Patterns",
       "slug": "m1-l1-chain-to-graph",
       "title": "From a chain to a graph",
-      "file": "01-chain-to-graph.md"
+      "file": "01-chain-to-graph.md",
+      "lessonType": "audio",
+      "contentUrl": "https://res.cloudinary.com/devdash54321/video/upload/v1783171368/witus-learn/lesson-b794883e-de0b-4427-93a3-e148c868dfbb_gywbzd.webm"
     },
     {
       "type": "text",
