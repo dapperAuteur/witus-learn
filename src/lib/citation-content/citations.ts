@@ -76270,6 +76270,16 @@ const part8: Citation[] = [
     url: "https://archive.org/details/artofdramaticwri00egririch",
   },
   {
+    key: "speedway:aba897732f8f",
+    courseSlug: "speedway",
+    courseTitle: "Speedway: The Greatest Spectacle in Learning",
+    lessonSlug: "e1-the-race-that-started-it-all-1911",
+    lessonTitle: "Episode 1: The Race That Started It All (1911)",
+    text: "Body work at Paris Salon. (1906, December 27). *The Automobile, 15*(26), 910-911. https://archive.org/details/sim_automotive-industries_1906-12-27_15_26",
+    url: "https://archive.org/details/sim_automotive-industries_1906-12-27_15_26",
+    excerpt: "And mirrors for watching the road behind were already being fitted to closed cars in 1906, five years before this race (\"Body Work at Paris Salon,\" 1906, pp. 910-911).",
+  },
+  {
     key: "speedway:cf3ee1dd2693",
     courseSlug: "speedway",
     courseTitle: "Speedway: The Greatest Spectacle in Learning",
@@ -76338,13 +76348,13 @@ const part8: Citation[] = [
     url: "https://fox59.com/news/now-stay-tuned-ims-museum-unveils-exhibit-on-indy-500-broadcast-legends/",
   },
   {
-    key: "speedway:7814e4e56012",
+    key: "speedway:8ba85b770058",
     courseSlug: "speedway",
     courseTitle: "Speedway: The Greatest Spectacle in Learning",
     lessonSlug: "e1-the-race-that-started-it-all-1911",
     lessonTitle: "Episode 1: The Race That Started It All (1911)",
-    text: "The Henry Ford. (n.d.). *Ray Harroun, #32 Marmon, 1911 Indianapolis 500*. https://www.thehenryford.org/collections-and-research/digital-collections/artifact/377208",
-    url: "https://www.thehenryford.org/collections-and-research/digital-collections/artifact/377208",
+    text: "The Henry Ford. (n.d.). *Ray Harroun, #32 Marmon, 1911 Indianapolis 500*. https://www.thehenryford.org/collections/explore/artifact/377208",
+    url: "https://www.thehenryford.org/collections/explore/artifact/377208",
     excerpt: "Eighty thousand spectators pack the grandstands (The Henry Ford, n.d.).",
   },
   {
@@ -76378,6 +76388,26 @@ const part8: Citation[] = [
     excerpt: "Harroun bolted a mirror onto brackets above his steering wheel so he could see behind him without a mechanic (IMS Museum, 2022).",
   },
   {
+    key: "speedway:c086055d7225",
+    courseSlug: "speedway",
+    courseTitle: "Speedway: The Greatest Spectacle in Learning",
+    lessonSlug: "e1-the-race-that-started-it-all-1911",
+    lessonTitle: "Episode 1: The Race That Started It All (1911)",
+    text: "IMS Museum. (n.d.-a). *Indianapolis Motor Speedway Museum* [Home page]. Retrieved November 16, 2026, from https://imsmuseum.org/",
+    url: "https://imsmuseum.org/",
+    excerpt: "The museum is open 363 days a year and closes only on Thanksgiving and Christmas Day (IMS Museum, n.d.-a).",
+  },
+  {
+    key: "speedway:403d668aff2e",
+    courseSlug: "speedway",
+    courseTitle: "Speedway: The Greatest Spectacle in Learning",
+    lessonSlug: "e1-the-race-that-started-it-all-1911",
+    lessonTitle: "Episode 1: The Race That Started It All (1911)",
+    text: "IMS Museum. (n.d.-b). *Current exhibitions*. Retrieved November 16, 2026, from https://imsmuseum.org/visit/current-exhibitions/",
+    url: "https://imsmuseum.org/visit/current-exhibitions/",
+    excerpt: "The museum is open 363 days a year and closes only on Thanksgiving and Christmas Day (IMS Museum, n.d.-a).",
+  },
+  {
     key: "speedway:95325a76b974",
     courseSlug: "speedway",
     courseTitle: "Speedway: The Greatest Spectacle in Learning",
@@ -76386,6 +76416,16 @@ const part8: Citation[] = [
     text: "Indianapolis Motor Speedway. (n.d.). *Historical stats: Race results 1911*. https://www.indianapolismotorspeedway.com/events/indy500/history/historical-stats/race-results/1911",
     url: "https://www.indianapolismotorspeedway.com/events/indy500/history/historical-stats/race-results/1911",
     excerpt: "Average speed: seventy-four point six miles per hour (Indianapolis Motor Speedway, n.d.).",
+  },
+  {
+    key: "speedway:d999f65e1383",
+    courseSlug: "speedway",
+    courseTitle: "Speedway: The Greatest Spectacle in Learning",
+    lessonSlug: "e1-the-race-that-started-it-all-1911",
+    lessonTitle: "Episode 1: The Race That Started It All (1911)",
+    text: "Levitt, D. (1909). *The woman and the car: A chatty little handbook for all women who motor or who want to motor*. John Lane. https://www.gutenberg.org/ebooks/58956",
+    url: "https://www.gutenberg.org/ebooks/58956",
+    excerpt: "A 1909 driving handbook told drivers of closed cars to have \"a mirror attached to the dash-board so that the chauffeur can see what is behind him\" (Levitt, 1909, p. 75).",
   },
   {
     key: "speedway:b1f8eae17957",
@@ -76512,16 +76552,6 @@ const part8: Citation[] = [
     text: "First Super Speedway. (n.d.). *IMS Radio History*. https://www.firstsuperspeedway.com/articles/ims-radio-history",
     url: "https://www.firstsuperspeedway.com/articles/ims-radio-history",
     excerpt: "It is the seed of everything that comes after (First Super Speedway, n.d.).",
-  },
-  {
-    key: "speedway:aa24adc934c9",
-    courseSlug: "speedway",
-    courseTitle: "Speedway: The Greatest Spectacle in Learning",
-    lessonSlug: "e3-voices-in-the-air",
-    lessonTitle: "Episode 3: Voices in the Air",
-    text: "Grokipedia. (2026, January 17). *Indianapolis Motor Speedway Radio Network*. https://grokipedia.com/page/Indianapolis_Motor_Speedway_Radio_Network",
-    url: "https://grokipedia.com/page/Indianapolis_Motor_Speedway_Radio_Network",
-    excerpt: "There was a helicopter (Grokipedia, IMS Radio Network, 2026).",
   },
   {
     key: "speedway:f65fb29ab698",
@@ -76886,16 +76916,6 @@ const part8: Citation[] = [
     lessonTitle: "Episode 5: Fuel for Thought",
     text: "**Wikipedia. (2026).** *IndyCar Series*. Retrieved from https://en.wikipedia.org/wiki/IndyCar_Series",
     url: "https://en.wikipedia.org/wiki/IndyCar_Series",
-    excerpt: "So in 1965, the next year, the United States Auto Club, which was running the Indy 500 at the time, mandated a switch to methanol (Wikipedia, 2026).",
-  },
-  {
-    key: "speedway:093ae8d5dd51",
-    courseSlug: "speedway",
-    courseTitle: "Speedway: The Greatest Spectacle in Learning",
-    lessonSlug: "e5-fuel-for-thought",
-    lessonTitle: "Episode 5: Fuel for Thought",
-    text: "**Wikipedia. (2026).** *2007 Indianapolis 500*. Retrieved via Grokipedia from https://grokipedia.com/page/2007_Indianapolis_500",
-    url: "https://grokipedia.com/page/2007_Indianapolis_500",
     excerpt: "So in 1965, the next year, the United States Auto Club, which was running the Indy 500 at the time, mandated a switch to methanol (Wikipedia, 2026).",
   },
   {
@@ -83564,6 +83584,9 @@ const part8: Citation[] = [
     url: "https://www.elections.virginia.gov/",
     excerpt: "National commentators watch Virginia's odd-year races as early signals (Virginia Department of Elections, n.d.).",
   },
+];
+
+const part9: Citation[] = [
   {
     key: "state-civics-va:865f5833158c",
     courseSlug: "state-civics-va",
@@ -83583,9 +83606,6 @@ const part8: Citation[] = [
     url: "https://sos.vermont.gov/",
     excerpt: "From 1777 to 1791, Vermont was an independent republic (with its own constitution, currency, and postal service) before joining the Union as the 14th state on March 4, 1791 (Vermont Secretary of State, n.d.).",
   },
-];
-
-const part9: Citation[] = [
   {
     key: "state-civics-vt:32769d3ac44c",
     courseSlug: "state-civics-vt",
@@ -92977,6 +92997,9 @@ const part9: Citation[] = [
     url: "https://vineyardgazette.com/news/2026/07/01/cottagers-celebrate-70-years-service",
     excerpt: "The Vineyard Gazette covered its sixtieth anniversary in 2016 and its seventieth in 2026 (Vineyard Gazette, 2016; Vineyard Gazette, 2026).",
   },
+];
+
+const part10: Citation[] = [
   {
     key: "where-we-rested:c1ced988fb77",
     courseSlug: "where-we-rested",
@@ -92997,9 +93020,6 @@ const part9: Citation[] = [
     url: "https://www.nps.gov/subjects/nationalhistoriclandmarks/upload/African-American-Outdoor-Recreation-National-Historic-Landmark-Theme-Study.pdf",
     excerpt: "American Beach: the Afro-American Life Insurance Company sold lots to a select group of Black buyers to raise revenue for its employee pension fund (Kahrl & Cammeron, 2022, p. 183).",
   },
-];
-
-const part10: Citation[] = [
   {
     key: "where-we-rested:3649332ea859",
     courseSlug: "where-we-rested",
