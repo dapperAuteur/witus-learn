@@ -44,6 +44,7 @@ import { getCourseIndexState } from "@/lib/rag/index-course";
 import { CourseAdminTools } from "@/components/course-admin-tools";
 import { getCrossroadsStatus } from "@/lib/cyoa/crossroads-index";
 import { hasAgeConsentCookie } from "@/lib/age-gate";
+import { toAgeGateMinAge } from "@/lib/age-gate-rules";
 import { AgeGate } from "@/components/age-gate";
 import { brandName } from "@/lib/branding";
 import { CourseStandards } from "@/components/course-standards";
@@ -155,12 +156,13 @@ export default async function CourseBySlugPage({ params }: Params) {
 
   // Per-course (per-season) age gate: gate a course flagged requiresAgeGate even when
   // the brand itself is open (BVC S1 open, S2/S3 gated). Editors bypass.
-  if (course.requiresAgeGate && !isEditor && !(await hasAgeConsentCookie(view.tenant.slug))) {
+  if (course.requiresAgeGate && !isEditor && !(await hasAgeConsentCookie(view.tenant.slug, toAgeGateMinAge(course.ageGateMinAge)))) {
     return (
       <AgeGate
         brand={brandName(view.tenant)}
         hasSafety={Boolean(view.tenant.legal.safetyUrl)}
         support={supportEmphasis(view.tenant.slug, course) !== null}
+        minAge={toAgeGateMinAge(course.ageGateMinAge)}
       />
     );
   }

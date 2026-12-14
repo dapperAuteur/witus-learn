@@ -227,7 +227,7 @@ export default async function ExplorePage() {
     tenant.requiresAgeGate
       ? {
           q: "Is there an age restriction?",
-          a: `${brand} asks visitors to confirm their age before entering, and some individual courses carry their own age gate as well.`,
+          a: `${brand} asks visitors to confirm their age before entering, and some individual courses carry their own age gate as well, at 18 or 21.`,
         }
       : null,
   ].filter((f): f is { q: string; a: string } => f !== null);

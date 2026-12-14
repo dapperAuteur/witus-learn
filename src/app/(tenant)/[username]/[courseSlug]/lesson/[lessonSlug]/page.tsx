@@ -27,6 +27,7 @@ import {
   type RelatedCourseLink,
 } from "@/lib/cross-links";
 import { hasAgeConsentCookie } from "@/lib/age-gate";
+import { toAgeGateMinAge } from "@/lib/age-gate-rules";
 import { AgeGate } from "@/components/age-gate";
 import { isArchived } from "@/lib/archived-edition";
 import { getReplacementCourse } from "@/db/queries/catalog";
@@ -105,12 +106,13 @@ export default async function LessonPage({ params }: Params) {
   const archivedReplacement = isArchived(view.course) ? await getReplacementCourse(view.tenant.id, view.course) : null;
 
   // Per-course (per-season) age gate. Editors bypass.
-  if (view.course.requiresAgeGate && !view.isEditor && !(await hasAgeConsentCookie(view.tenant.slug))) {
+  if (view.course.requiresAgeGate && !view.isEditor && !(await hasAgeConsentCookie(view.tenant.slug, toAgeGateMinAge(view.course.ageGateMinAge)))) {
     return (
       <AgeGate
         brand={brandName(view.tenant)}
         hasSafety={Boolean(view.tenant.legal.safetyUrl)}
         support={supportEmphasis(view.tenant.slug, view.course) !== null}
+        minAge={toAgeGateMinAge(view.course.ageGateMinAge)}
       />
     );
   }

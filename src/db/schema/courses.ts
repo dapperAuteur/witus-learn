@@ -122,6 +122,12 @@ export const courses = pgTable(
     trialPeriodDays: integer("trial_period_days"),
     // Per-course age-gate (enables gating e.g. BVC S2/S3 only; see plans/future).
     requiresAgeGate: boolean("requires_age_gate").notNull().default(false),
+    /** The age the per-course gate asks a visitor to confirm: 18, or 21 for a course whose drills
+     *  have a learner buy or taste a product sold only to adults 21 and over (the BVC Tasters).
+     *  Read only when requires_age_gate is true. The consent cookie records the highest age a
+     *  visitor confirmed, so a 21 course asks again of someone who confirmed only 18. The
+     *  school-wide gate (tenants.requires_age_gate) stays at 18. Migration 0089. */
+    ageGateMinAge: smallint("age_gate_min_age").notNull().default(18),
 
     // Social rollups (maintained by triggers in later phases)
     likeCount: integer("like_count").notNull().default(0),
@@ -204,6 +210,7 @@ export const courses = pgTable(
     check("courses_billing_interval_chk", sql`${t.billingInterval} is null or ${t.billingInterval} in ('month','year')`),
     check("courses_visibility_chk", sql`${t.visibility} in ('public','members','scheduled','private')`),
     check("courses_navigation_mode_chk", sql`${t.navigationMode} in ('linear','cyoa')`),
+    check("courses_age_gate_min_age_chk", sql`${t.ageGateMinAge} in (18, 21)`),
   ],
 );
 

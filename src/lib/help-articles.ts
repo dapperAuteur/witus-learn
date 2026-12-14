@@ -172,7 +172,7 @@ one). Categories power the catalog filter.`,
     slug: "publish-visibility-holds",
     title: "Publish, drafts, private, and holds",
     category: "Courses",
-    keywords: ["publish", "draft", "private", "hold", "visibility", "hide", "unpublish"],
+    keywords: ["publish", "draft", "private", "hold", "visibility", "hide", "unpublish", "age gate", "21", "adults"],
     body: `# Publish, drafts, private, and holds
 
 - **Draft** (unpublished), only you and other editors can see it.
@@ -190,6 +190,11 @@ courses and choosing **Publish / Unpublish**. The same selection can also switch
 
 When you schedule, publish or release a course from its own page under Teach, a warning first lists its
 open launch to-dos and how many quizzes do not pass the length check yet; it is never a block.
+
+**Age gate.** In **Course settings**, **Requires age gate** puts a gate in front of the course and its
+lessons, and **Minimum age** chooses what a visitor confirms: **18 and older**, or **21 and older** for a
+course whose drills have learners buy or taste alcohol or cannabis. A visitor who confirmed 18 on another
+course is asked again by a 21 course; confirming 21 covers both. Editors of the course skip the gate.
 
 See also **Vetting a course, and the "Coming soon" page**, for the separate review step that decides
 whether learners get the lessons or a coming-soon page.`,
@@ -1757,7 +1762,8 @@ Brand admins can change the school themselves, no code change and no support tic
 - **Gamification dose**: off, light (streaks and mastery), or full (adds XP, levels, badges).
 - **AI tutor**: turn the course chat and the sentence coach off for learners at this brand (instructors can
   still test them).
-- **Age gate**: require an age check before entering the site.
+- **Age gate**: require an age check (18 and older) before entering the site. A single course can carry
+  its own gate at 18 or 21 instead, from its course settings (see **Publish, drafts, private, and holds**).
 - **Coming soon**: show a launch holding page instead of the catalog. While it is on, the
   "notify me" form collects signups even if the lead funnel toggle is off.
 - **Commodity Map**: the interactive origins map at /explore (needs seeded map data).

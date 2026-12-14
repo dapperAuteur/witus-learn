@@ -49,6 +49,10 @@ export async function seedAuthoredCourse(
     navigationMode?: "linear" | "cyoa";
     seasonNumber?: number;
     requiresAgeGate?: boolean;
+    /** The age the course's gate asks for (courses.age_gate_min_age), 18 or 21. Applied on every
+     *  run, like requiresAgeGate, so the file is where a course's age is decided. Leave it out and
+     *  the column keeps its value (18 on a new row). */
+    ageGateMinAge?: 18 | 21;
     /** Track this course belongs to (courses.series_slug / series_title). A SEASON is BVC's
      *  broadcast ordering; a SERIES is a track that cuts across seasons, which is what the
      *  BVC Sommelier courses are. Set both or neither. */
@@ -107,6 +111,7 @@ export async function seedAuthoredCourse(
   const extra = {
     ...(opts.seasonNumber != null ? { seasonNumber: opts.seasonNumber } : {}),
     ...(opts.requiresAgeGate != null ? { requiresAgeGate: opts.requiresAgeGate } : {}),
+    ...(opts.ageGateMinAge != null ? { ageGateMinAge: opts.ageGateMinAge } : {}),
     ...(opts.seriesSlug != null ? { seriesSlug: opts.seriesSlug } : {}),
     ...(opts.seriesTitle != null ? { seriesTitle: opts.seriesTitle } : {}),
     ...(opts.seriesOrder != null ? { seriesOrder: opts.seriesOrder } : {}),

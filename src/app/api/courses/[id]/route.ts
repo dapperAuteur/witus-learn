@@ -42,6 +42,8 @@ const PatchSchema = z.object({
   isSequential: z.boolean().optional(),
   allowCrossCourseCyoa: z.boolean().optional(),
   requiresAgeGate: z.boolean().optional(),
+  // 18 or 21 (courses.age_gate_min_age); the database check refuses anything else too.
+  ageGateMinAge: z.union([z.literal(18), z.literal(21)]).optional(),
   seasonNumber: z.number().int().min(0).max(99).nullable().optional(),
   seriesSlug: z.string().max(120).nullable().optional(),
   seriesTitle: z.string().max(200).nullable().optional(),
