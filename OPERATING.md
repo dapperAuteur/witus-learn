@@ -18,15 +18,16 @@ in that file (§3b) and stop before writing anything when it is missing. `pnpm` 
 Migrations run **by themselves** after a merge to `main` that changes `src/db/migrations/`
 (GitHub Actions, "Migrate production database"; see §3a). `seed:courses` and the RAG index run **by
 themselves** after a merge that changes a course file (GitHub Actions, "Seed production courses"; see
-§3b). Check both runs went green. The other seeds (§4) are still run by hand:
+§3b). Check both runs went green. The other seeds (§4) are still run by hand, through `pnpm seed`:
 
 ```bash
+pnpm seed status --prod     # read-only: what differs from its file on production, and the command for each
+pnpm seed <course> --prod   # run the seed that owns that course, then check that it landed (§4)
 pnpm db:migrate:prod        # only if the automatic run failed or the secret is not set yet (§3a)
-pnpm seed:courses:prod      # only if the automatic seed run failed (§3b)
-pnpm seed:<another seed>    # seeds other than seed:courses (§4)
+pnpm seed courses --prod    # only if the automatic seed run failed (§3b)
 ```
 
-If you're not sure which seed owns a course, see the reference in §4.
+`pnpm seed` finds the seed that owns a course, so you never need to know which one it is.
 
 ---
 
@@ -339,20 +340,45 @@ OPERATING.md §3e · src/lib/path-certificates.ts rules · follow-ups idea 2A (w
 
 ---
 
-## 4. Which seed owns which course (so you know what to re-run)
+## 4. Which seed owns which course, and did the seed land? (`pnpm seed`, plans/106)
 
-| Seed | Owns |
-|---|---|
-| `seed:courses` | Civics (101, US Constitution, state-vs-federal, all `state-civics-*`), AI ladders (`ai-*`), Hoodoo, Ed.L.D., cyber, knots, survival, broadcasting, how-to-run, help-a-campaign, learning-how-to-learn, course-creation, robotics-steam, spotting-misleading-marketing, the Work.WitUS guides (`work-witus-*`, series WORK; born private, BAM opens each with Make public) |
-| `seed:languages` | Spanish, French, Portuguese, Italian |
-| `seed:langchain` | LangGraph: Triage Agent, Reflection Loops, Per-Agent RAG (auto-discovers `scripts/data/langchain/*`) |
-| `seed:health` | NASM CPT/CES/CNC, Read-Your-Body, ECS Foundations/Fitness/Nutrition/Neuroscience |
-| `seed:speedway` | ElementaryMBA: Speedway docuseries, Intro to Robotics & STEAM, Young Makers, AI for Entrepreneurs |
-| `seed:faa` | FAA Part 107 |
-| `seed:bvc:real` | Better Vice Club real episodes |
-| `seed:map` | Commodity Map, growing belts, languages atlas |
+There are 17 seed scripts; 11 of them seed courses. Nobody has to keep the map in their head, and this
+runbook no longer keeps a hand-written copy of it (the last one had gone stale): the catalog in
+`scripts/lib/seed-catalog.ts` is the map, and `tests/seed-catalog.test.ts` fails when a seed script is
+missing from it.
 
-Every seed in this table runs as the owner: it matches or creates the instructor account by
+```bash
+pnpm seed list                       # every seed, its courses, and what it needs on this machine
+pnpm seed list <course>              # which seed owns a course (a course on two schools can have two)
+pnpm seed status --prod              # read-only: every course compared with its file on production
+pnpm seed status --prod <course>     # just one course, or one seed: pnpm seed status --prod speedway
+pnpm seed <course or seed> --prod    # run it, then read production back: "Landed" or "Did not land"
+pnpm seed behind --prod              # run every hand-run seed that has a course behind its file
+pnpm seed bvc-real --prod -- --allow-retire   # arguments after -- go to the seed script
+```
+
+**How `status` decides.** It hashes each lesson of each course file exactly as the seeder does
+(`scripts/lib/seed-lesson-content.ts`, shared by both) and compares the hash with the lesson row, by the
+seeder's own rule (`decideSeedAction`, `src/lib/seed-drift.ts`): **behind** means the next seed would
+write the lesson, **edited in the app** means the next seed would keep a teacher's edit and report it.
+It also counts **published lessons the file no longer has** (a lesson cut or renamed), which no seed
+removes yet. It compares lesson content only, not course fields such as the description or series code.
+It runs in a read-only transaction, so Postgres refuses any write. A course whose file is not on this
+machine (Speedway's generated text, the BVC CSVs, the health modules, the FAA files, the private
+courses) is listed as "cannot compare here".
+
+**Production is refused off `main`.** Seeding production from a branch would put that branch's course
+text live before it merges, so `pnpm seed ... --prod` stops unless you are on `main` or add
+`--allow-branch`.
+
+**Only `courses` runs by itself** (§3b). The others run from a machine that has their files: Speedway
+(`scripts/data/speedway-course.ts`, generated), `bvc-real` (`content/bvc/`), `health` (the NASM and ECS
+modules), `faa` (`content/drone-curriculum/`) and `local-private` (`content/private-courses/`).
+`sommelier`, `languages`, `langchain`, `neuromatch` and `well` are fully in git.
+
+The old commands (`pnpm seed:speedway:prod` and the rest) still work and run the same scripts.
+
+Every course seed runs as the owner: it matches or creates the instructor account by
 `PLATFORM_OWNER_EMAIL` (§3b), so that variable must be in the env file the command loads.
 
 Course source lives in `scripts/data/<slug>-course.ts` (or `scripts/data/langchain/<repo>/` for the

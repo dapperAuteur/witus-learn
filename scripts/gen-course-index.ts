@@ -112,12 +112,14 @@ function fromRegistry(e: SeedEntry): Row {
   };
 }
 
-/** The four languages: registered in a loop over LANGUAGES, with variable slugs the registry skips. */
+/** The four languages: registered in a loop over LANGUAGES (scripts/lib/language-courses.ts, which
+ *  scripts/seed-languages.ts imports), with variable slugs the registry skips. */
 function languages(): Row[] {
-  const src = readFileSync("scripts/seed-languages.ts", "utf-8");
+  const src = readFileSync("scripts/lib/language-courses.ts", "utf-8");
   const imports = new Map<string, string>();
   for (const m of src.matchAll(/import\s*\{([^}]*)\}\s*from\s*"([^"]+)"/g)) {
-    for (const n of m[1].split(",").map((s) => s.trim()).filter(Boolean)) imports.set(n, m[2]);
+    // Paths there are relative to scripts/lib/; moduleFile wants them relative to scripts/.
+    for (const n of m[1].split(",").map((s) => s.trim()).filter(Boolean)) imports.set(n, m[2].replace(/^\.\.\//, "./"));
   }
   const rows: Row[] = [];
   for (const m of src.matchAll(/\{\s*name:\s*"([^"]+)",\s*slug:\s*"([a-z0-9-]+)"[^}]*?authored:\s*([A-Z_][A-Z0-9_]*)\s*\}/g)) {

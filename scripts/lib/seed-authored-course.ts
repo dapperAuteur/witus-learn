@@ -3,7 +3,7 @@ import type { NeonDatabase } from "drizzle-orm/neon-serverless";
 import * as schema from "../../src/db/schema";
 import type { AuthoredCourse } from "../data/authored-course";
 import { normalizeAdditionalCategories } from "../../src/lib/course-categories";
-import { parseReleaseMarkers } from "../../src/lib/lesson-review";
+import { authoredLessonContent } from "./seed-lesson-content";
 import { NEW_COURSE_STATE } from "../../src/lib/course-visibility";
 import { keepsCurrentInstructor } from "../../src/lib/course-instructor";
 import { toLessonObjectives } from "../../src/lib/lesson-objectives";
@@ -202,17 +202,14 @@ export async function seedAuthoredCourse(
   }
 
   const lessonRows = course.lessons.map((l, i) => {
-    // Reviewer sign-off (plans/93 section 1): the "> **Before release:**" lines become
-    // `review_needs` and leave the stored text, and the lesson page draws them back as a box that
-    // still begins "Before release". A body with no marker is returned unchanged. An explicit
-    // `reviewNeeds` on the lesson wins over the parse (an empty list means "none").
-    const parsed = parseReleaseMarkers(l.body);
-    const needs = l.reviewNeeds ?? parsed.needs;
+    // The content fields come from authoredLessonContent, which `pnpm seed status` also hashes, so the
+    // status check and the seeder can never disagree about what a lesson file says.
+    const c = authoredLessonContent(l);
     return {
       tenantId,
       courseId: courseId as string,
       moduleId: l.section ? moduleBySection.get(l.section) ?? null : null,
-      title: l.title,
+      title: c.title,
       slug: l.slug,
       // An explicit `lessonType` wins: it is the only way to author a MEDIA lesson (audio, video,
       // virtual_tour), whose payload is a `contentUrl` rather than its own content field, so it
@@ -221,15 +218,15 @@ export async function seedAuthoredCourse(
       lessonType:
         l.lessonType ?? (l.quiz ? "quiz" : l.exercise ? "exercise" : l.mapContent ? "map" : "text"),
       contentFormat: "markdown" as const,
-      contentUrl: l.contentUrl ?? null,
-      textContent: l.body == null ? null : parsed.body,
-      reviewNeeds: needs.length > 0 ? needs : null,
+      contentUrl: c.contentUrl,
+      textContent: c.textContent,
+      reviewNeeds: c.reviewNeeds.length > 0 ? c.reviewNeeds : null,
       // Rubric v1.7 gate D10 (migration 0085): written every seed, NULL when the lesson names none.
       objectives: toLessonObjectives(l),
-      quizContent: l.quiz ?? null,
-      exerciseContent: l.exercise ?? null,
-      mapContent: l.mapContent ?? null,
-      recallContent: l.recallContent ?? null,
+      quizContent: c.quizContent,
+      exerciseContent: c.exerciseContent,
+      mapContent: c.mapContent,
+      recallContent: c.recallContent,
       sortOrder: i + 1,
       isFreePreview: i < Math.max(1, opts.freePreviewCount ?? 1),
       isPublished: true,
