@@ -34,7 +34,10 @@ and improve it; never reduce it to a generic catalog.
 Any Drizzle migration must file a `./plans/user-tasks/NN-run-migration-<slug>.md` reminder to run
 `pnpm db:migrate:prod` — without it the next prod deploy 500s on the missing column. At bundle
 handoff, spell out the exact ordered list of new migrations + `pnpm db:migrate:prod` (plus any
-`seed:*` re-runs) BAM must run after merging. (General operator-task, branch-hygiene, and plans
+seed re-runs) BAM must run after merging. Name a seed as **`pnpm seed <course> --prod`**, which finds the
+seed that owns the course, refuses off `main`, and reads production back to say whether it landed; check
+any seed with the read-only **`pnpm seed status --prod`** (plans/106). `seed:courses` runs by itself on
+merge. (General operator-task, branch-hygiene, and plans
 conventions are in the managed block below; durable committed planning lives in `docs/`, e.g.
 `docs/BUILD_PLAN.md`.)
 

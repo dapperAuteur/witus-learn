@@ -29,7 +29,7 @@
 // The last one is the important one: the failure mode is not a wrong setting in the database, it is
 // a `git add -f` that puts a publisher's prose on GitHub.
 
-import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { neonConfig, Pool } from "@neondatabase/serverless";
@@ -40,29 +40,9 @@ import * as schema from "../src/db/schema";
 import { resolveDbUrl } from "./db-url";
 import { seedAuthoredCourse } from "./lib/seed-authored-course";
 import { ownerEmail } from "./lib/owner";
-import type { AuthoredCourse } from "./data/authored-course";
+import { DIR, load, localPrivateFiles } from "./lib/local-private-courses";
 
 neonConfig.webSocketConstructor = ws;
-
-const DIR = join(import.meta.dirname, "..", "content", "private-courses");
-
-/** One local course file: the course itself plus the few registration fields it is allowed to set. */
-interface LocalPrivateCourse {
-  slug: string;
-  category: string;
-  additionalCategories?: string[];
-  /** Must be "private". Present in the file so the intent is visible where the text is. */
-  visibility: "private";
-  /** Must be present and honest: it is what the owner reads on the course page. */
-  publishHoldReason: string;
-  price?: number;
-  priceType?: "free";
-  seriesSlug?: string;
-  seriesTitle?: string;
-  seriesOrder?: number;
-  navigationMode?: "linear" | "cyoa";
-  course: AuthoredCourse;
-}
 
 /** True when git tracks the path. A tracked file under this directory is the one failure that
  *  matters, so it is checked before anything is written. */
@@ -78,25 +58,12 @@ function isTracked(relPath: string): boolean {
   }
 }
 
-function load(file: string): LocalPrivateCourse {
-  const raw = JSON.parse(readFileSync(join(DIR, file), "utf-8")) as LocalPrivateCourse;
-  const fail = (why: string): never => {
-    throw new Error(`${file}: ${why}. Nothing was seeded.`);
-  };
-  if (raw.visibility !== "private") fail('visibility must be "private"');
-  if (!raw.publishHoldReason?.trim()) fail("publishHoldReason is required and must say why");
-  if (raw.price != null && raw.price !== 0) fail("a local private course is free");
-  if (raw.priceType != null && raw.priceType !== "free") fail("a local private course is free");
-  if (!raw.slug || !raw.category || !raw.course?.lessons?.length) fail("slug, category and lessons are required");
-  return raw;
-}
-
 async function main(): Promise<void> {
   if (!existsSync(DIR)) {
     console.log(`No ${DIR}. Nothing to do.`);
     return;
   }
-  const files = readdirSync(DIR).filter((f) => f.endsWith(".json"));
+  const files = localPrivateFiles();
   if (!files.length) {
     console.log("No local private courses found.");
     return;

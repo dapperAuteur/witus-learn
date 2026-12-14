@@ -99,7 +99,6 @@ async function main() {
     category: "Docuseries",
     navigationMode: "linear",
     seasonNumber: 1,
-    replaceLessons: true,
   });
 
   // Intro to Robotics & STEAM — cited, age-appropriate (grades 6-12) STEAM course on
@@ -116,7 +115,6 @@ async function main() {
     course: ROBOTICS_STEAM_COURSE,
     category: "STEAM",
     navigationMode: "linear",
-    replaceLessons: true,
   });
 
   // Young Makers: AI for Kids — F3, cited, kid-level (grades 3-8) AI literacy on the same
@@ -132,7 +130,6 @@ async function main() {
     course: AI_YOUNG_MAKERS_COURSE,
     category: "AI for Kids",
     navigationMode: "linear",
-    replaceLessons: true,
   });
   // Young-makers AI mastery ladder (builds on F3), same "AI for Kids" category:
   // Y1 Train Your Own Model, Y2 Robotics + AI, Y3 Creative AI, Y4 Science-Fair (capstone).
@@ -151,7 +148,6 @@ async function main() {
       course,
       category: "AI for Kids",
       navigationMode: "linear",
-      replaceLessons: true,
     });
   }
 
@@ -168,7 +164,6 @@ async function main() {
     course: AI_ENTREPRENEURS_COURSE,
     category: "Entrepreneurship",
     navigationMode: "linear",
-    replaceLessons: true,
   });
   // Entrepreneur AI mastery ladder (builds on F4), same "Entrepreneurship" category:
   // E1 Marketing & Content, E2 Operations & Automation, E3 Customer Research & Validation,
@@ -188,7 +183,6 @@ async function main() {
       course,
       category: "Entrepreneurship",
       navigationMode: "linear",
-      replaceLessons: true,
     });
   }
 

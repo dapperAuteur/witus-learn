@@ -1,5 +1,3 @@
-import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { join } from "node:path";
 import { neonConfig, Pool } from "@neondatabase/serverless";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-serverless";
@@ -8,8 +6,8 @@ import * as schema from "../src/db/schema";
 import { resolveDbUrl } from "./db-url";
 import { seedAuthoredCourse } from "./lib/seed-authored-course";
 import { ownerEmail } from "./lib/owner";
-import type { AuthoredCourse, AuthoredLesson } from "./data/authored-course";
-import type { QuizContent } from "../src/lib/quiz";
+import type { AuthoredCourse } from "./data/authored-course";
+import { ROOT, langchainCourseDirs, loadCourse } from "./lib/langchain-courses";
 
 // Seeds the LangChain / LangGraph courses (vetted + rewritten to the WitUS course
 // standard from the lang-chain source repos) onto Learn.WitUS, under the existing
@@ -25,53 +23,6 @@ if (!connectionString || connectionString.includes("placeholder")) {
 }
 const pool = new Pool({ connectionString });
 const db = drizzle(pool, { schema, casing: "snake_case" });
-
-const ROOT = join(process.cwd(), "scripts", "data", "langchain");
-
-// Manifest shapes (course.json). A lesson is either a text lesson backed by a .md
-// file, or a quiz carrying inline QuizContent.
-interface ManifestTextLesson {
-  type: "text";
-  section: string;
-  slug: string;
-  title: string;
-  file: string;
-  /** Active-recall cards (click-to-reveal). Keep the answer OUT of the .md body. */
-  recall?: { prompt: string; answer: string }[];
-}
-interface ManifestQuizLesson {
-  type: "quiz";
-  section: string;
-  slug: string;
-  title: string;
-  quiz: QuizContent;
-}
-type ManifestLesson = ManifestTextLesson | ManifestQuizLesson;
-interface CourseManifest {
-  slug: string;
-  title: string;
-  description: string;
-  category: string;
-  /** Ecosystem product slugs for the course's "Related WitUS tools" cross-promo card. */
-  relatedProducts?: string[];
-  lessons: ManifestLesson[];
-}
-
-function loadCourse(dir: string): { manifest: CourseManifest; course: AuthoredCourse } {
-  const manifestPath = join(ROOT, dir, "course.json");
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf-8")) as CourseManifest;
-  const lessons: AuthoredLesson[] = manifest.lessons.map((l) => {
-    if (l.type === "quiz") {
-      return { slug: l.slug, title: l.title, section: l.section, quiz: l.quiz };
-    }
-    const body = readFileSync(join(ROOT, dir, l.file), "utf-8").trim();
-    return { slug: l.slug, title: l.title, section: l.section, body, recallContent: l.recall };
-  });
-  return {
-    manifest,
-    course: { title: manifest.title, description: manifest.description, lessons },
-  };
-}
 
 // GUIDE-01 hard rule: no AI tells in published text. Guard against em/en-dashes
 // sneaking into a lesson body or quiz text (they read as machine-written).
@@ -113,10 +64,7 @@ async function main() {
     displayName: "BAM",
   });
 
-  const dirs = readdirSync(ROOT, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && existsSync(join(ROOT, d.name, "course.json")))
-    .map((d) => d.name)
-    .sort();
+  const dirs = langchainCourseDirs();
 
   if (dirs.length === 0) {
     console.error(`No course.json manifests found under ${ROOT}.`);

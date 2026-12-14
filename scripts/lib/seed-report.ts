@@ -20,6 +20,9 @@ export async function writeSeedReport(db: NeonDatabase<typeof schema>, report: S
       `, ${report.baselined} lesson(s) baselined.`,
   );
   for (const d of open) console.log(`  edited in the app: ${d.courseSlug}/${d.lessonSlug}`);
+  if (report.retired.length) console.log(`Unpublished ${report.retired.length} lesson(s) their files no longer have (kept, not deleted).`);
+  for (const r of report.retired) console.log(`  unpublished: ${r.courseSlug}/${r.lessonSlug}`);
+  for (const u of report.unclaimed) console.log(`  not in its file, no seed hash, left published: ${u.courseSlug}/${u.lessonSlug}`);
 
   const path = process.env.SEED_REPORT_PATH;
   if (!path) return;

@@ -10,11 +10,7 @@ import { resolveDbUrl } from "./db-url";
 import { NEW_COURSE_STATE } from "../src/lib/course-visibility";
 import { seedAuthoredCourse } from "./lib/seed-authored-course";
 import { ownerEmail } from "./lib/owner";
-import type { AuthoredCourse } from "./data/authored-course";
-import { SPANISH_COURSE } from "./data/spanish-course";
-import { FRENCH_COURSE } from "./data/french-course";
-import { PORTUGUESE_COURSE } from "./data/portuguese-course";
-import { ITALIAN_COURSE } from "./data/italian-course";
+import { LANGUAGES } from "./lib/language-courses";
 
 // Builds language courses on the Learn.WitUS school. Spanish uses an authored,
 // tense-progressive structure (scripts/data/spanish-course.ts); the others fall
@@ -38,31 +34,6 @@ const db = drizzle(pool, { schema, casing: "snake_case" });
 const CONTENT = join(process.cwd(), "content", "language", "foreign language");
 const SENTENCES_PER_LESSON = 15;
 const MAX_GLOSSARY = 120;
-
-interface Lang {
-  name: string;
-  slug: string;
-  /** Verb list for the glossary (optional — authored courses don't require it). */
-  verbsFile?: string;
-  /** Story sentences for CSV-chunked courses (optional — unused when `authored`). */
-  sentencesFile?: string;
-  /** Column index of the target language (the other column is English). The
-   *  files differ: Spanish is [target, English]; French is [English, target]. */
-  target: 0 | 1;
-  /** Authored tense-progressive lessons; when set, used instead of CSV chunking. */
-  authored?: AuthoredCourse;
-}
-
-// West African languages (Ewe/Twi/Igbo) and remaining content land here next.
-// Author a tense-progressive course (like Spanish) per language. The Romance
-// four are authored; verbsFile (glossary) is optional, sentencesFile only matters
-// for any CSV-chunked language.
-const LANGUAGES: Lang[] = [
-  { name: "Spanish", slug: "spanish", verbsFile: "spanishVerbs.csv", sentencesFile: "spanishSentences.csv", target: 0, authored: SPANISH_COURSE },
-  { name: "French", slug: "french", verbsFile: "frenchVerbs.csv", sentencesFile: "frenchSentences.csv", target: 1, authored: FRENCH_COURSE },
-  { name: "Portuguese", slug: "portuguese", target: 1, authored: PORTUGUESE_COURSE },
-  { name: "Italian", slug: "italian", target: 1, authored: ITALIAN_COURSE },
-];
 
 // Drop the header row(s) — these files have duplicate "Sentence (Spanish)" /
 // "... Sentence - ..." headers scattered mid-file — and blank rows.
@@ -281,18 +252,21 @@ async function main() {
       // removed the rows already there. They collide with the authored lessons on sortOrder
       // (both series start at 1), pollute search and the embeddings index, and scramble the
       // lesson numbering on the course page. Spanish carried 24 of them and opened at "37".
-      // Deleting here keeps the repair idempotent: re-running the seeder fixes any language
-      // that gets authored later.
+      // Unpublishing here keeps the repair idempotent: re-running the seeder fixes any language
+      // that gets authored later. It unpublishes rather than deletes (plans/106 step 3: no seed
+      // deletes a lesson), so any progress on them is kept; none were left on production 2026-12-14.
       const stale = await db
-        .delete(schema.lessons)
+        .update(schema.lessons)
+        .set({ isPublished: false, updatedAt: new Date() })
         .where(
           and(
             eq(schema.lessons.courseId, courseId),
+            eq(schema.lessons.isPublished, true),
             sql`${schema.lessons.slug} ~ '^part-[0-9]+$'`,
           ),
         )
         .returning({ id: schema.lessons.id });
-      if (stale.length) console.log(`  removed ${stale.length} stale CSV lesson(s)`);
+      if (stale.length) console.log(`  unpublished ${stale.length} stale CSV lesson(s) (kept, not deleted)`);
     }
   }
 

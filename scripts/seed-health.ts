@@ -119,7 +119,6 @@ async function main() {
       course: c.course,
       category: c.category,
       navigationMode: "linear",
-      replaceLessons: true,
     });
     const quizzes = c.course.lessons.filter((l) => l.quiz).length;
     console.log(`  ${c.slug}: ${c.course.lessons.length} lessons (${quizzes} quizzes) [${c.category}]`);

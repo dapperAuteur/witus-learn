@@ -19,7 +19,7 @@ const classifyChain = promptTemplate
 const classification = await classifyChain.invoke({ body: submission.body });
 ```
 
-That's good code. It's easy to read, easy to test, and a chain is the right tool here. If classification were the whole job, the lesson would end now. The [LangGraph documentation](https://langchain-ai.github.io/langgraphjs/concepts/high_level/) makes the same point: reach for the simplest abstraction that fits, and a chain is simpler than a graph (LangChain, n.d.-a).
+The 'classifyChain' function is easy to read, easy to test, and a chain is the right tool here. If classification were the whole job, the lesson would end now. The [LangGraph documentation](https://langchain-ai.github.io/langgraphjs/concepts/high_level/) makes the same point: reach for the simplest abstraction that fits, and a chain is simpler than a graph (LangChain, n.d.-a).
 
 ## Where the chain starts to strain
 

@@ -1114,8 +1114,13 @@ pnpm seed:tenants                 # creates BVC + a dummy "Acme Academy" test te
 pnpm dev                          # http://bvc.localhost:3040  /  http://acme.localhost:3040
 ```
 
+**`pnpm seed`** is the one entry point for every seed script (plans/106): `pnpm seed list` says which
+seed owns which course, `pnpm seed status [--prod]` compares every course file with the database
+(read-only), and `pnpm seed <course or seed> [--prod]` runs the right script and then says whether it
+landed. It refuses to seed production off `main`. Details: [OPERATING.md](OPERATING.md) §4.
+
 Optional content seeds (each needs `seed:tenants` first; re-seedable, upsert by
-`(courseId, slug)`):
+`(courseId, slug)`; each also runs as `pnpm seed <name>`):
 
 ```bash
 pnpm seed:faa        # FAA Part 107 → Learn.WitUS (14 collapsible modules, a quiz per module,
