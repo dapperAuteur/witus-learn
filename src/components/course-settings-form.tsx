@@ -25,6 +25,9 @@ export interface CourseSettings {
   /** Owner only (courses.owner_only): closed to the school's brand_admins. Platform-owner-set only. */
   ownerOnly: boolean;
   requiresAgeGate: boolean;
+  /** The age the gate asks a visitor to confirm (courses.age_gate_min_age): 18, or 21 for a course whose
+   *  drills involve alcohol or cannabis. Only read when requiresAgeGate is on. */
+  ageGateMinAge: 18 | 21;
   allowCrossCourseCyoa: boolean;
   isSequential: boolean;
   isFeatured: boolean;
@@ -464,7 +467,25 @@ export function CourseSettingsForm({
               ? " (a private course is published with the Make public control)"
               : ""}
         </label>
-        <label className="flex items-center gap-2"><input type="checkbox" checked={v.requiresAgeGate} onChange={(e) => set("requiresAgeGate", e.target.checked)} /> Requires age gate (18+)</label>
+        <label className="flex items-center gap-2"><input type="checkbox" checked={v.requiresAgeGate} onChange={(e) => set("requiresAgeGate", e.target.checked)} /> Requires age gate</label>
+        {v.requiresAgeGate ? (
+          <div className="ml-6 flex flex-col gap-1">
+            <label htmlFor="cs-age-min" className="font-medium">Minimum age</label>
+            <select
+              id="cs-age-min"
+              value={v.ageGateMinAge}
+              onChange={(e) => set("ageGateMinAge", Number(e.target.value) === 21 ? 21 : 18)}
+              className={field}
+              aria-describedby="cs-age-min-hint"
+            >
+              <option value={18}>18 and older</option>
+              <option value={21}>21 and older</option>
+            </select>
+            <p id="cs-age-min-hint" className="text-xs text-neutral-500">
+              Choose 21 when the course has learners buy or taste alcohol or cannabis. A visitor who confirmed only 18 is asked again.
+            </p>
+          </div>
+        ) : null}
         <label className="flex items-center gap-2"><input type="checkbox" checked={v.isSequential} onChange={(e) => set("isSequential", e.target.checked)} /> Sequential (lessons unlock in order)</label>
         <label className="flex items-center gap-2"><input type="checkbox" checked={v.allowCrossCourseCyoa} onChange={(e) => set("allowCrossCourseCyoa", e.target.checked)} /> Allow this course as a cross-course CYOA destination</label>
         {canFeature ? (

@@ -23,8 +23,10 @@ import { preMethodHoldReason } from "./lib/bvc-episodes";
 //
 // Two things about this series that are deliberate and load bearing:
 //   * requiresAgeGate is TRUE on every alcohol course here, matching how BVC Season 2 and 3 are
-//     handled. The no-alcohol path inside the content is a parallel drill, NOT a reason to drop
-//     the gate: the course still instructs a reader to buy and taste wine.
+//     handled, with ageGateMinAge 21 (BAM, 2026-12-14: a minimum age per course). The history
+//     episodes gate at 18; a Taster that has a reader buy and taste alcohol gates at 21. The
+//     no-alcohol path inside the content is a parallel drill, NOT a reason to drop the gate: the
+//     course still instructs a reader to buy and taste wine.
 //   * freePreviewCount is 3 rather than the default 1. Lesson 1 is housekeeping (what the course
 //     is, what it refuses to claim, how flights work), so previewing only that would put the
 //     paywall in front of every piece of actual teaching.
@@ -205,6 +207,7 @@ async function main() {
     seriesSlug: SERIES_SLUG,
     seriesTitle: SERIES_TITLE,
     requiresAgeGate: true,
+    ageGateMinAge: 21,
     freePreviewCount: 3,
   });
 

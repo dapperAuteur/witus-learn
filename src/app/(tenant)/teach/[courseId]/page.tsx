@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { toAgeGateMinAge } from "@/lib/age-gate-rules";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getScopedDb } from "@/db/scoped";
@@ -318,6 +319,7 @@ export default async function ManageCoursePage({ params }: { params: Promise<{ c
             ownerOnly: course.ownerOnly,
             billingInterval: course.billingInterval as "month" | "year" | null,
             requiresAgeGate: course.requiresAgeGate,
+            ageGateMinAge: toAgeGateMinAge(course.ageGateMinAge),
             allowCrossCourseCyoa: course.allowCrossCourseCyoa,
             isSequential: course.isSequential,
             isFeatured: course.isFeatured,

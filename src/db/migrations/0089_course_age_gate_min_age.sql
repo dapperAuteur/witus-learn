@@ -1,0 +1,2 @@
+ALTER TABLE "courses" ADD COLUMN "age_gate_min_age" smallint DEFAULT 18 NOT NULL;--> statement-breakpoint
+ALTER TABLE "courses" ADD CONSTRAINT "courses_age_gate_min_age_chk" CHECK ("courses"."age_gate_min_age" in (18, 21));

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { confirmAge } from "@/app/(tenant)/age-gate-actions";
 import { NOTICE_LINES, SUPPORT_PATH } from "@/lib/support-resources";
+import { DEFAULT_AGE_GATE_MIN_AGE, type AgeGateMinAge } from "@/lib/age-gate-rules";
 
 // Full-screen interstitial shown (server-side) before content for tenants with
 // requires_age_gate until the visitor confirms. Content is withheld by SSR until
@@ -14,13 +15,26 @@ import { NOTICE_LINES, SUPPORT_PATH } from "@/lib/support-resources";
 // gate then shows 988 and 911 as links and points to /support BEFORE the enter button, because the
 // gate stands in front of the alcohol, tobacco and drug courses (BAM, 2026-12-08). A course page
 // passes supportEmphasis(...) !== null, so a gated Learn.WitUS course on another subject gets none.
-export function AgeGate({ brand, hasSafety, support = false }: { brand: string; hasSafety: boolean; support?: boolean }) {
+// `minAge`: the age the visitor confirms, 18 (the school-wide gate and most gated courses) or 21 (a
+// course with courses.age_gate_min_age = 21, such as a BVC Taster). The cookie keeps the highest age
+// confirmed, so a 21 course shows this gate again to someone who confirmed only 18.
+export function AgeGate({
+  brand,
+  hasSafety,
+  support = false,
+  minAge = DEFAULT_AGE_GATE_MIN_AGE,
+}: {
+  brand: string;
+  hasSafety: boolean;
+  support?: boolean;
+  minAge?: AgeGateMinAge;
+}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
   const onConfirm = () =>
     startTransition(async () => {
-      await confirmAge();
+      await confirmAge(minAge);
       router.refresh();
     });
 
@@ -36,14 +50,21 @@ export function AgeGate({ brand, hasSafety, support = false }: { brand: string; 
           {brand}
         </p>
         <h1 id="age-gate-title" className="mt-2 text-3xl font-bold">
-          Adults only
+          {minAge === 21 ? "Adults 21 and older only" : "Adults only"}
         </h1>
       </div>
-      <p className="text-neutral-600 dark:text-neutral-300">
-        This site is a cited education resource about vices and drugs, intended for adults. By
-        entering you confirm you are 18 or older and understand this is educational content, not
-        medical, legal, or harm-avoidance advice.
-      </p>
+      {minAge === 21 ? (
+        <p className="text-neutral-600 dark:text-neutral-300">
+          This course is for adults 21 and older. By entering you confirm you are 21 or older and
+          understand this is educational content, not medical, legal, or harm-avoidance advice.
+        </p>
+      ) : (
+        <p className="text-neutral-600 dark:text-neutral-300">
+          This site is a cited education resource about vices and drugs, intended for adults. By
+          entering you confirm you are 18 or older and understand this is educational content, not
+          medical, legal, or harm-avoidance advice.
+        </p>
+      )}
       {support ? <AgeGateHelp /> : null}
       <div className="flex flex-col gap-3 sm:flex-row">
         <button
@@ -53,7 +74,7 @@ export function AgeGate({ brand, hasSafety, support = false }: { brand: string; 
           className="min-h-12 rounded-md px-5 font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60"
           style={{ backgroundColor: "var(--accent)" }}
         >
-          {pending ? "Entering…" : "I am 18 or older, enter"}
+          {pending ? "Entering…" : `I am ${minAge} or older, enter`}
         </button>
         <a
           href="https://www.google.com"

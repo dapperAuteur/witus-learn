@@ -31,6 +31,7 @@ export interface NewCourseInput {
   navigationMode?: "linear" | "cyoa";
   isSequential?: boolean;
   requiresAgeGate?: boolean;
+  ageGateMinAge?: 18 | 21;
 }
 
 export type CoursePatch = Partial<typeof courses.$inferInsert>;
@@ -81,6 +82,7 @@ export async function createCourse(
       navigationMode: input.navigationMode ?? "linear",
       isSequential: input.isSequential ?? false,
       requiresAgeGate: input.requiresAgeGate ?? false,
+      ageGateMinAge: input.ageGateMinAge ?? 18,
       // Born private and unpublished, whoever creates it (src/lib/course-visibility.ts). The platform
       // owner's Make public switch is the only way out of private.
       ...NEW_COURSE_STATE,

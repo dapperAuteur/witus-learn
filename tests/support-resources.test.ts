@@ -420,6 +420,17 @@ describe("the links on a gated course", () => {
     expect(plain).not.toContain(SUPPORT_PATH);
   });
 
+  it("a 21 course's gate asks for 21, never 18, and still links the help lines first", async () => {
+    const { AgeGate } = await import("@/components/age-gate");
+    const html = renderToStaticMarkup(
+      createElement(AgeGate, { brand: "Better Vice Club", hasSafety: true, support: true, minAge: 21 }),
+    );
+    expect(html).toContain("I am 21 or older, enter");
+    expect(html).toContain("confirm you are 21 or older");
+    expect(html).not.toContain("18 or older");
+    expect(html.indexOf('href="tel:988"')).toBeLessThan(html.indexOf("I am 21 or older"));
+  });
+
   it("Learn.WitUS's copy of kava carries the strong notice at the top, the other copies the standard one at the bottom", () => {
     const on = (course: { slug: string | null; seasonNumber: number | null }, placement: "top" | "bottom") =>
       renderToStaticMarkup(createElement(CourseSupportNotice, { tenantSlug: "learn-witus", course, placement }));

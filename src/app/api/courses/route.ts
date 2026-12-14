@@ -35,6 +35,8 @@ const CreateCourseSchema = z.object({
   navigationMode: z.enum(["linear", "cyoa"]).optional(),
   isSequential: z.boolean().optional(),
   requiresAgeGate: z.boolean().optional(),
+  // 18 or 21 (courses.age_gate_min_age); the database check refuses anything else too.
+  ageGateMinAge: z.union([z.literal(18), z.literal(21)]).optional(),
   // No `visibility`: every new course is born private and unpublished (src/lib/course-visibility.ts).
 });
 

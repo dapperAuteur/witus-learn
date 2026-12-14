@@ -11,6 +11,7 @@ import { ArchivedBadge } from "@/components/archived-edition-banner";
 import type { Course } from "@/db/schema";
 import { listBadgeSetsForCourses } from "@/db/queries/path-certificates";
 import { coursePagePath } from "@/lib/course-href";
+import { ageGateBadge, toAgeGateMinAge } from "@/lib/age-gate-rules";
 
 // A series landing page: the whole curriculum, in order, in one place.
 //
@@ -186,7 +187,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ slug: s
                     </span>
                     {course.requiresAgeGate ? (
                       <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900 dark:bg-amber-950 dark:text-amber-200">
-                        21+
+                        {ageGateBadge(toAgeGateMinAge(course.ageGateMinAge))}
                       </span>
                     ) : null}
                   </div>
