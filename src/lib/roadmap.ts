@@ -5,8 +5,14 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
-- 🔧 **A merge also seeds the BVC Tasters** (\`feat/ci-seeds-tasters\`, no migration; plans/106 question 4). BAM,
-  2026-12-14: "yes add the tasters too". The Taster seeder reads only tracked files, so the workflow runs it with the
+- 🔧 **A minimum age per course, 18 or 21** (\`feat/per-course-age-gate\`, migration 0089). BAM, 2026-12-14: "age gate
+  to per course". The only gate said "18 or older" while the series page badged every gated course "21+", and one consent
+  cookie let an 18-year-old into the Wine Taster. \`courses.age_gate_min_age\` now sets what the gate asks; the cookie
+  keeps the highest age confirmed, so a 21 course asks again of someone who confirmed 18; the badge shows the real age;
+  course settings carry a Minimum age choice. The Wine Taster gates at 21, the history episodes and the school-wide gate
+  at 18.
+- ✅ **A merge also seeds the BVC Tasters** (\`feat/ci-seeds-tasters\`, no migration; plans/106 question 4; live
+  2026-12-14, main bfe4bae2, its runs green). BAM, 2026-12-14: "yes add the tasters too". The Taster seeder reads only tracked files, so the workflow runs it with the
   three below.
 - ✅ **A merge also seeds WELL, Neuromatch and LangChain** (\`feat/ci-seeds-tracked-seeders\`, no migration; plans/106
   step 4; live 2026-12-14, main 92f0d4b1, its first run green). BAM, 2026-12-14: "yes build step 4". The "Seed production courses" workflow runs these three after

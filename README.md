@@ -55,6 +55,10 @@ Better Auth (magic-link) · Stripe · Mailgun · Mistral `mistral-embed` (the co
   tenant-scoped. An **isolation test suite** (Phase 2) gates every later phase.
 - Branding, legal pages, age-gate, Stripe descriptor, and email sender are all driven by the
   `tenants` row, never hardcoded, never client-supplied.
+- **Age gates at two levels.** A school can gate its whole site (always 18), and a course can carry its own
+  gate at **18 or 21** (`courses.age_gate_min_age`, migration 0089; set in course settings or by a seed's
+  `ageGateMinAge`). The consent cookie holds the highest age a visitor confirmed, so a 21 course asks again of
+  someone who confirmed only 18. The Wine Taster gates at 21; the BVC history episodes at 18.
 
 ## Public read API (`/api/v1`)
 
