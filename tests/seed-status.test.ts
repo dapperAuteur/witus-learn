@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { compareCourse, describe as describeStatus, lessonState, needsSeed, type DbLesson } from "../scripts/lib/seed-status";
 import { authoredLessonContent, authoredLessonHashes } from "../scripts/lib/seed-lesson-content";
-import { decideSeedAction, seedContentHash } from "@/lib/seed-drift";
+import { cutLessons, decideSeedAction, seedContentHash } from "@/lib/seed-drift";
+import { readFileSync, readdirSync } from "node:fs";
 import type { AuthoredCourse, AuthoredLesson } from "../scripts/data/authored-course";
 
 // `pnpm seed status` (plans/106): a lesson is BEHIND when the next seed would write it and EDITED when
@@ -75,11 +76,18 @@ describe("compareCourse", () => {
     expect(needsSeed(s)).toBe(false);
   });
 
-  it("reports a published lesson the file no longer has, without calling the course behind", () => {
+  it("counts a cut lesson a seed wrote as behind: the next seed unpublishes it", () => {
     const s = compareCourse("learn-witus/x", file, [seeded(a), seeded(b), seeded(lesson("cut", "Gone"))]);
-    expect(s).toMatchObject({ state: "up to date", stale: 1 });
+    expect(s).toMatchObject({ state: "behind", retire: 1, unclaimed: 0 });
+    expect(describeStatus(s)).toMatch(/the next seed unpublishes it/);
     const hidden = compareCourse("learn-witus/x", file, [seeded(a), seeded(b), seeded(lesson("cut", "Gone"), { isPublished: false })]);
-    expect(hidden.stale).toBe(0);
+    expect(hidden).toMatchObject({ state: "up to date", retire: 0 });
+  });
+
+  it("only reports a published lesson no seed wrote (maybe a teacher's own), and does not call it behind", () => {
+    const s = compareCourse("learn-witus/x", file, [seeded(a), seeded(b), seeded(lesson("teachers", "Mine"), { seedHash: null })]);
+    expect(s).toMatchObject({ state: "up to date", retire: 0, unclaimed: 1 });
+    expect(needsSeed(s)).toBe(false);
   });
 
   it("says not seeded when the database has no such course, and unreadable when the file is missing", () => {
@@ -100,5 +108,30 @@ describe("authoredLessonContent", () => {
   it("hashes a lesson the way the drift check hashes its row", () => {
     const l = lesson("a", "Alpha");
     expect(authoredLessonHashes(course(l))[0].hash).toBe(seedContentHash(seeded(l)));
+  });
+});
+
+describe("cutLessons (plans/106 step 3)", () => {
+  const row = (slug: string, seedHash: string | null, isPublished = true) => ({ slug, seedHash, isPublished });
+  it("retires a published lesson a seed wrote, reports one no seed hashed, ignores the rest", () => {
+    const { retire, unclaimed } = cutLessons(["a"], [row("a", "h"), row("cut", "h"), row("hidden", "h", false), row("teacher", null), row("x", null, false)]);
+    expect(retire.map((r) => r.slug)).toEqual(["cut"]);
+    expect(unclaimed.map((r) => r.slug)).toEqual(["teacher"]);
+  });
+});
+
+describe("no seed deletes a lesson (plans/106 step 3)", () => {
+  it("the shared seeder has no lesson delete and no replaceLessons option", () => {
+    const seeder = readFileSync("scripts/lib/seed-authored-course.ts", "utf8");
+    expect(seeder).not.toMatch(/delete\(schema\.lessons\)/);
+    expect(seeder).not.toMatch(/replaceLessons/);
+    expect(seeder).toContain("cutLessons(course.lessons.map((l) => l.slug), existingRows)");
+  });
+  it("no seed script passes replaceLessons or deletes lessons itself", () => {
+    for (const f of readdirSync("scripts").filter((n) => /^seed(-.*)?\.ts$/.test(n))) {
+      const src = readFileSync(`scripts/${f}`, "utf8");
+      expect(src, f).not.toMatch(/^\s+replaceLessons:/m);
+      expect(src, f).not.toMatch(/delete\(schema\.lessons\)/);
+    }
   });
 });

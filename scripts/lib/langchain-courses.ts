@@ -20,6 +20,11 @@ interface ManifestTextLesson {
   file: string;
   /** Active-recall cards (click-to-reveal). Keep the answer OUT of the .md body. */
   recall?: { prompt: string; answer: string }[];
+  /** A media lesson with the .md as its text, e.g. "audio" for a narration recorded in the app
+   *  (AuthoredLesson.lessonType). Without it the lesson is a text lesson, as before. */
+  lessonType?: AuthoredLesson["lessonType"];
+  /** The recording or media URL a media lesson plays (AuthoredLesson.contentUrl). */
+  contentUrl?: string;
 }
 interface ManifestQuizLesson {
   type: "quiz";
@@ -47,7 +52,15 @@ export function loadCourse(dir: string): { manifest: CourseManifest; course: Aut
       return { slug: l.slug, title: l.title, section: l.section, quiz: l.quiz };
     }
     const body = readFileSync(join(ROOT, dir, l.file), "utf-8").trim();
-    return { slug: l.slug, title: l.title, section: l.section, body, recallContent: l.recall };
+    return {
+      slug: l.slug,
+      title: l.title,
+      section: l.section,
+      body,
+      recallContent: l.recall,
+      ...(l.lessonType ? { lessonType: l.lessonType } : {}),
+      ...(l.contentUrl ? { contentUrl: l.contentUrl } : {}),
+    };
   });
   return {
     manifest,

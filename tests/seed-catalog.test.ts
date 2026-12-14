@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { allPlannedCourses, courseKey, resolveTargets, SEEDERS, seederByName } from "../scripts/lib/seed-catalog";
 import { seedScriptFiles } from "../scripts/lib/seed-registry";
+import { loadCourse as loadLangchainCourse } from "../scripts/lib/langchain-courses";
 
 // The catalog behind `pnpm seed` (plans/106) is only useful if it is complete: a seed script it does
 // not know is exactly how 2026-12-13's wrong command happened.
@@ -55,5 +56,15 @@ describe("resolveTargets", () => {
     expect(bvc).toContain("better-vice-club/coffee");
     expect(bvc).toContain("elementary-mba/coffee");
     expect(bvc).toContain("learn-witus/coffee");
+  });
+});
+
+describe("the LangChain course files", () => {
+  it("carry a lesson recorded in the app, so a seed keeps the recording (2026-12-14)", () => {
+    const { course } = loadLangchainCourse("witus-triage-agent");
+    const l = course.lessons.find((x) => x.slug === "m1-l1-chain-to-graph")!;
+    expect(l.lessonType).toBe("audio");
+    expect(l.contentUrl).toMatch(/^https:\/\/res\.cloudinary\.com\/.+\.webm$/);
+    expect(l.body).toContain("The 'classifyChain' function is easy to read");
   });
 });

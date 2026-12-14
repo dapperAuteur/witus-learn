@@ -7,7 +7,7 @@ import { authoredLessonContent } from "./seed-lesson-content";
 import { NEW_COURSE_STATE } from "../../src/lib/course-visibility";
 import { keepsCurrentInstructor } from "../../src/lib/course-instructor";
 import { toLessonObjectives } from "../../src/lib/lesson-objectives";
-import { decideSeedAction, seedContentHash, seedContentOf, type SeedContent } from "../../src/lib/seed-drift";
+import { cutLessons, decideSeedAction, seedContentHash, seedContentOf, type SeedContent } from "../../src/lib/seed-drift";
 
 // ── Seed drift report (plans/97 Q5) ─────────────────────────────────────────
 // Every seedAuthoredCourse call in this process adds to it; the seed script prints it at the end and,
@@ -20,8 +20,12 @@ export interface SeedReport {
   drifted: { courseSlug: string; lessonSlug: string; acknowledged: boolean }[];
   /** Lessons written for the first time since migration 0074 (no seed_hash yet). */
   baselined: number;
+  /** Published lessons the file no longer has, which a seed wrote: unpublished by this run (cutLessons). */
+  retired: { courseSlug: string; lessonSlug: string }[];
+  /** Published lessons the file no longer has and no seed hashed: left as they are, reported. */
+  unclaimed: { courseSlug: string; lessonSlug: string }[];
 }
-const report: SeedReport = { changedCourses: [], drifted: [], baselined: 0 };
+const report: SeedReport = { changedCourses: [], drifted: [], baselined: 0, retired: [], unclaimed: [] };
 export function seedReport(): SeedReport {
   return report;
 }
@@ -67,8 +71,6 @@ export async function seedAuthoredCourse(
     freePreviewCount?: number;
     /** Ecosystem product slugs (src/lib/ecosystem.ts) for the "Related WitUS tools" card. */
     relatedProducts?: string[];
-    /** Delete existing lessons first (clean replacement, e.g. migrating over a sample). */
-    replaceLessons?: boolean;
     /**
      * Initial price, applied **on FIRST INSERT ONLY** and never on a re-seed.
      *
@@ -170,9 +172,6 @@ export async function seedAuthoredCourse(
       });
       console.log(`~ course ${slug}: instructor repaired (stale seed account had no role on this school)`);
     }
-    if (opts.replaceLessons) {
-      await db.delete(schema.lessons).where(eq(schema.lessons.courseId, courseId));
-    }
     console.log(`= course ${slug} (refreshed)`);
   }
 
@@ -233,7 +232,7 @@ export async function seedAuthoredCourse(
     };
   });
   // Seed drift (plans/97 Q5): read what is there first, so a lesson edited in the app since the last
-  // seed is left alone and reported instead of overwritten. A replaceLessons run deleted them above.
+  // seed is left alone and reported instead of overwritten. No seed deletes a lesson (plans/106 step 3).
   const existingRows = lessonRows.length
     ? await db
         .select({
@@ -247,6 +246,7 @@ export async function seedAuthoredCourse(
           mapContent: schema.lessons.mapContent,
           recallContent: schema.lessons.recallContent,
           seedHash: schema.lessons.seedHash,
+          isPublished: schema.lessons.isPublished,
         })
         .from(schema.lessons)
         .where(eq(schema.lessons.courseId, courseId))
@@ -342,6 +342,24 @@ export async function seedAuthoredCourse(
         },
       });
     console.log(`  lessons: ${toWrite.length} (upserted)${skipped.length ? `, ${skipped.length} left as edited in the app` : ""}`);
+  }
+
+  // Lessons cut from the file (or renamed). Seeds never delete a lesson (plans/106 step 3): one a seed
+  // wrote is unpublished, so its progress and attempts stay; one no seed hashed may be a teacher's own
+  // lesson and is only reported (cutLessons, src/lib/seed-drift.ts).
+  const { retire, unclaimed } = cutLessons(course.lessons.map((l) => l.slug), existingRows);
+  if (retire.length) {
+    await db
+      .update(schema.lessons)
+      .set({ isPublished: false, updatedAt: new Date() })
+      .where(inArray(schema.lessons.id, retire.map((r) => r.id)));
+    for (const r of retire) report.retired.push({ courseSlug: slug, lessonSlug: r.slug! });
+    if (!report.changedCourses.some((c) => c.courseId === courseId)) report.changedCourses.push({ tenantId, courseId, courseSlug: slug });
+    console.log(`  - unpublished ${retire.length} lesson(s) the file no longer has (kept, not deleted): ${retire.map((r) => r.slug).join(", ")}`);
+  }
+  for (const r of unclaimed) {
+    report.unclaimed.push({ courseSlug: slug, lessonSlug: r.slug! });
+    console.warn(`  ! ${slug}/${r.slug}: published but not in the file, and no seed wrote it, so it may be a teacher's lesson; left as is`);
   }
   return courseId;
 }

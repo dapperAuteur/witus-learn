@@ -158,7 +158,7 @@ function printStatus(results: { p: PlannedCourse; s: CourseStatus }[], opts: { a
     const how = seeder.automatic ? " (runs automatically on merge to main)" : "";
     console.log(`${seeder.name.padEnd(14)} ${String(mine.length).padStart(3)} course${mine.length === 1 ? " " : "s"}: ${parts.join(", ")}${how}`);
     for (const r of mine) {
-      const attention = r.s.state !== "up to date" || r.s.stale > 0;
+      const attention = r.s.state !== "up to date" || r.s.unclaimed > 0;
       if (opts.all || (attention && r.s.state !== "unreadable here")) console.log(`    ${r.s.key.padEnd(58)} ${describe(r.s)}`);
     }
   }

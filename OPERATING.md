@@ -361,11 +361,20 @@ pnpm seed bvc-real --prod -- --allow-retire   # arguments after -- go to the see
 (`scripts/lib/seed-lesson-content.ts`, shared by both) and compares the hash with the lesson row, by the
 seeder's own rule (`decideSeedAction`, `src/lib/seed-drift.ts`): **behind** means the next seed would
 write the lesson, **edited in the app** means the next seed would keep a teacher's edit and report it.
-It also counts **published lessons the file no longer has** (a lesson cut or renamed), which no seed
-removes yet. It compares lesson content only, not course fields such as the description or series code.
+It also counts **published lessons the file no longer has** (a lesson cut or renamed): the next seed
+unpublishes the ones a seed wrote, and the ones no seed ever hashed are only reported, because they may
+be a teacher's own lessons. When a behind lesson was last written before seed hashes existed (migration
+0074), status says so: a seed overwrites those, and an edit made in the app before then cannot be told
+from an old file. Check those before seeding. It compares lesson content only, not course fields such as
+the description or series code.
 It runs in a read-only transaction, so Postgres refuses any write. A course whose file is not on this
 machine (Speedway's generated text, the BVC CSVs, the health modules, the FAA files, the private
 courses) is listed as "cannot compare here".
+
+**No seed deletes a lesson** (plans/106 step 3). Every seed updates lessons in place by slug, so a lesson
+keeps its id, its progress, its quiz attempts and its notes across re-seeds, and a lesson edited in the app
+is kept and reported (§3b). A lesson cut from its file is unpublished, never deleted, and comes back if
+someone republishes it in the app. So the old "count first, then re-seed" step for Speedway is gone.
 
 **Production is refused off `main`.** Seeding production from a branch would put that branch's course
 text live before it merges, so `pnpm seed ... --prod` stops unless you are on `main` or add

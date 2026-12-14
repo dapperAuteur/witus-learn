@@ -121,7 +121,6 @@ async function main() {
         priceType: "free",
         visibility: "private",
         publishHoldReason: HOLD_REASON,
-        replaceLessons: true,
       });
       const quizzes = entry.course.lessons.filter((l) => l.quiz).length;
       console.log(
