@@ -252,18 +252,21 @@ async function main() {
       // removed the rows already there. They collide with the authored lessons on sortOrder
       // (both series start at 1), pollute search and the embeddings index, and scramble the
       // lesson numbering on the course page. Spanish carried 24 of them and opened at "37".
-      // Deleting here keeps the repair idempotent: re-running the seeder fixes any language
-      // that gets authored later.
+      // Unpublishing here keeps the repair idempotent: re-running the seeder fixes any language
+      // that gets authored later. It unpublishes rather than deletes (plans/106 step 3: no seed
+      // deletes a lesson), so any progress on them is kept; none were left on production 2026-12-14.
       const stale = await db
-        .delete(schema.lessons)
+        .update(schema.lessons)
+        .set({ isPublished: false, updatedAt: new Date() })
         .where(
           and(
             eq(schema.lessons.courseId, courseId),
+            eq(schema.lessons.isPublished, true),
             sql`${schema.lessons.slug} ~ '^part-[0-9]+$'`,
           ),
         )
         .returning({ id: schema.lessons.id });
-      if (stale.length) console.log(`  removed ${stale.length} stale CSV lesson(s)`);
+      if (stale.length) console.log(`  unpublished ${stale.length} stale CSV lesson(s) (kept, not deleted)`);
     }
   }
 

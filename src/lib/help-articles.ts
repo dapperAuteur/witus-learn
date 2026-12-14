@@ -1430,7 +1430,8 @@ every seed with its courses and says which run only from a machine that holds th
 generated text, the Better Vice Club episode CSVs, the health modules, the FAA files and the private
 courses. The old \`pnpm seed:<name>:prod\` commands still work.
 
-Every seed is idempotent (upserts by slug, skipping lessons edited in the app), so re-running is always safe. On a fresh database, run
+Every seed is idempotent (upserts by slug, skipping lessons edited in the app), so re-running is always safe.
+No seed deletes a lesson: one cut from its course file is unpublished, so learners keep their progress on it. On a fresh database, run
 **seed:tenants first**, then the content seeds.
 
 ## Editing without a seed

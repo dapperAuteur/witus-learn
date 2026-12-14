@@ -11,7 +11,7 @@
 // fields of seedContentHash). Course-level fields (description, category, series code) and a lesson's
 // order, section and objectives are not compared.
 
-import { seedContentHash, type SeedContent } from "../../src/lib/seed-drift";
+import { cutLessons, seedContentHash, type SeedContent } from "../../src/lib/seed-drift";
 
 /** One lesson row as the database holds it. */
 export interface DbLesson extends SeedContent {
@@ -45,9 +45,12 @@ export interface CourseStatus {
   /** File lessons with no row yet. */
   added: number;
   edited: number;
-  /** Published rows whose slug the file no longer has (a lesson cut or renamed). The seeder leaves
-   *  these alone, so they stay visible until something unpublishes them (plans/106 step 3). */
-  stale: number;
+  /** Published rows a seed wrote whose slug the file no longer has (a lesson cut or renamed): the next
+   *  seed unpublishes them (cutLessons, src/lib/seed-drift.ts), so they count as behind. */
+  retire: number;
+  /** Published rows the file does not have and no seed hashed: maybe a teacher's own lesson, maybe cut
+   *  before seed hashes existed. No seed touches them; they are reported for a person to decide. */
+  unclaimed: number;
   unreadable?: string;
 }
 
@@ -57,7 +60,7 @@ export function compareCourse(
   rows: readonly DbLesson[] | null,
   unreadable?: string,
 ): CourseStatus {
-  const empty = { key, lessons: file?.length ?? 0, behind: 0, unhashed: 0, added: 0, edited: 0, stale: 0 };
+  const empty = { key, lessons: file?.length ?? 0, behind: 0, unhashed: 0, added: 0, edited: 0, retire: 0, unclaimed: 0 };
   if (!file) return { ...empty, state: "unreadable here", unreadable: unreadable ?? "the course file could not be read" };
   if (!rows) return { ...empty, state: "not seeded", added: file.length };
   const bySlug = new Map<string, DbLesson>();
@@ -73,9 +76,10 @@ export function compareCourse(
     }
     else if (st === "edited") s.edited++;
   }
-  const inFile = new Set(file.map((f) => f.slug));
-  s.stale = rows.filter((r) => r.isPublished && r.slug && !inFile.has(r.slug)).length;
-  const state: CourseState = s.behind + s.added > 0 ? "behind" : s.edited > 0 ? "edited in the app" : "up to date";
+  const cut = cutLessons(file.map((f) => f.slug), rows);
+  s.retire = cut.retire.length;
+  s.unclaimed = cut.unclaimed.length;
+  const state: CourseState = s.behind + s.added + s.retire > 0 ? "behind" : s.edited > 0 ? "edited in the app" : "up to date";
   return { ...s, state };
 }
 
@@ -89,9 +93,10 @@ export function describe(c: CourseStatus): string {
     if (c.unhashed) parts.push(`${c.unhashed === c.behind ? "all" : c.unhashed} last written before seed hashes, so an app edit there would be overwritten`);
   }
   if (c.added) parts.push(`${c.added} new lesson${c.added === 1 ? "" : "s"} not seeded yet`);
+  if (c.retire) parts.push(`${c.retire} published lesson${c.retire === 1 ? "" : "s"} the file no longer has (the next seed unpublishes ${c.retire === 1 ? "it" : "them"})`);
   if (c.edited) parts.push(`${c.edited} edited in the app (kept by the seeder)`);
   if (!parts.length) parts.push(`up to date (${c.lessons} lessons)`);
-  if (c.stale) parts.push(`${c.stale} published lesson${c.stale === 1 ? "" : "s"} the file no longer has`);
+  if (c.unclaimed) parts.push(`${c.unclaimed} published lesson${c.unclaimed === 1 ? "" : "s"} not in the file and never seeded with a hash (left for a person to decide)`);
   return parts.join("; ");
 }
 

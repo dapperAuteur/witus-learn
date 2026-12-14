@@ -121,6 +121,26 @@ export function decideSeedAction(i: SeedDecisionInput): SeedAction {
   return "skip_report";
 }
 
+/**
+ * Published lessons a course file no longer has: a lesson cut from the file, or renamed (a new slug).
+ * Seeds update lessons in place and never delete one (plans/106 step 3), so without this a cut lesson
+ * stays on the course page forever, beside its replacement.
+ *
+ *   - `retire`: a seed wrote the row (it has a seed hash), so the file was its source and the next seed
+ *     UNPUBLISHES it. Never deletes: the row, its progress and its quiz attempts stay, and republishing
+ *     it in the app brings it back.
+ *   - `unclaimed`: no seed hash, so it was either added in the app by a teacher or last seeded before
+ *     hashes existed (migration 0074). Those cannot be told apart, so it is only reported.
+ */
+export function cutLessons<T extends { slug: string | null; seedHash: string | null; isPublished: boolean }>(
+  fileSlugs: Iterable<string>,
+  rows: readonly T[],
+): { retire: T[]; unclaimed: T[] } {
+  const inFile = new Set(fileSlugs);
+  const cut = rows.filter((r) => r.isPublished && r.slug != null && !inFile.has(r.slug));
+  return { retire: cut.filter((r) => r.seedHash != null), unclaimed: cut.filter((r) => r.seedHash == null) };
+}
+
 // ── The difference shown to the author ─────────────────────────────────────
 
 export type DiffLine = { op: "same" | "add" | "del"; text: string };

@@ -79,7 +79,6 @@ async function main() {
     seriesPosition: "00",
     visibility: "private",
     publishHoldReason: HOLD_REASON,
-    replaceLessons: true,
   });
 
   await seedAuthoredCourse(db, {
@@ -96,7 +95,6 @@ async function main() {
     seriesPosition: "01",
     visibility: "private",
     publishHoldReason: HOLD_REASON,
-    replaceLessons: true,
   });
 
   await seedAuthoredCourse(db, {
@@ -113,7 +111,6 @@ async function main() {
     seriesPosition: "02",
     visibility: "private",
     publishHoldReason: HOLD_REASON,
-    replaceLessons: true,
   });
 
   await seedAuthoredCourse(db, {
@@ -130,7 +127,6 @@ async function main() {
     seriesPosition: "03",
     visibility: "private",
     publishHoldReason: HOLD_REASON,
-    replaceLessons: true,
   });
 
   await seedAuthoredCourse(db, {
@@ -147,7 +143,6 @@ async function main() {
     seriesPosition: "04",
     visibility: "private",
     publishHoldReason: HOLD_REASON,
-    replaceLessons: true,
   });
 
   await seedAuthoredCourse(db, {
@@ -164,7 +159,6 @@ async function main() {
     seriesPosition: "05",
     visibility: "private",
     publishHoldReason: HOLD_REASON,
-    replaceLessons: true,
   });
 
   await seedAuthoredCourse(db, {
@@ -181,7 +175,6 @@ async function main() {
     seriesPosition: "06",
     visibility: "private",
     publishHoldReason: HOLD_REASON,
-    replaceLessons: true,
   });
 
   await seedAuthoredCourse(db, {
@@ -198,7 +191,6 @@ async function main() {
     seriesPosition: "07",
     visibility: "private",
     publishHoldReason: HOLD_REASON,
-    replaceLessons: true,
   });
 
   await seedAuthoredCourse(db, {
@@ -215,7 +207,6 @@ async function main() {
     seriesPosition: "08",
     visibility: "private",
     publishHoldReason: HOLD_REASON,
-    replaceLessons: true,
   });
 
   await seedAuthoredCourse(db, {
@@ -232,7 +223,6 @@ async function main() {
     seriesPosition: "99",
     visibility: "private",
     publishHoldReason: HOLD_REASON,
-    replaceLessons: true,
   });
 
   await pool.end();
