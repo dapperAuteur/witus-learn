@@ -99,7 +99,7 @@ export const SEEDERS: readonly Seeder[] = [
     script: "scripts/seed-languages.ts",
     command: "seed:languages",
     seedsCourses: true,
-    needsLocal: "the language CSVs in content/language/ (without them the lessons still seed and the glossaries are skipped)",
+    needsLocal: "the language CSVs in content/language/, for the glossaries",
     about: "Spanish, French, Portuguese and Italian on Learn.WitUS.",
   },
   { name: "langchain", script: "scripts/seed-langchain.ts", command: "seed:langchain", seedsCourses: true, automatic: ON_MERGE, about: "The three LangChain and LangGraph courses on Learn.WitUS." },

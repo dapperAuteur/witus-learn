@@ -1117,7 +1117,9 @@ pnpm dev                          # http://bvc.localhost:3040  /  http://acme.lo
 **`pnpm seed`** is the one entry point for every seed script (plans/106): `pnpm seed list` says which
 seed owns which course, `pnpm seed status [--prod]` compares every course file with the database
 (read-only), and `pnpm seed <course or seed> [--prod]` runs the right script and then says whether it
-landed. It refuses to seed production off `main`. Details: [OPERATING.md](OPERATING.md) §4.
+landed. It refuses to seed production off `main`. A merge to `main` runs `seed:courses`, `seed:well`,
+`seed:neuromatch` and `seed:langchain` by itself (the "Seed production courses" workflow); the rest are
+run by hand. Details: [OPERATING.md](OPERATING.md) §3b and §4.
 
 Optional content seeds (each needs `seed:tenants` first; re-seedable, upsert by
 `(courseId, slug)`; each also runs as `pnpm seed <name>`):

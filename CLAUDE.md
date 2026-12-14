@@ -36,8 +36,8 @@ Any Drizzle migration must file a `./plans/user-tasks/NN-run-migration-<slug>.md
 handoff, spell out the exact ordered list of new migrations + `pnpm db:migrate:prod` (plus any
 seed re-runs) BAM must run after merging. Name a seed as **`pnpm seed <course> --prod`**, which finds the
 seed that owns the course, refuses off `main`, and reads production back to say whether it landed; check
-any seed with the read-only **`pnpm seed status --prod`** (plans/106). `seed:courses` runs by itself on
-merge. (General operator-task, branch-hygiene, and plans
+any seed with the read-only **`pnpm seed status --prod`** (plans/106). `seed:courses`, `seed:well`,
+`seed:neuromatch` and `seed:langchain` run by themselves on merge. (General operator-task, branch-hygiene, and plans
 conventions are in the managed block below; durable committed planning lives in `docs/`, e.g.
 `docs/BUILD_PLAN.md`.)
 

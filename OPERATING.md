@@ -16,15 +16,16 @@ in that file (§3b) and stop before writing anything when it is missing. `pnpm` 
 **database**, so a content edit only goes live after its seed re-runs.
 
 Migrations run **by themselves** after a merge to `main` that changes `src/db/migrations/`
-(GitHub Actions, "Migrate production database"; see §3a). `seed:courses` and the RAG index run **by
-themselves** after a merge that changes a course file (GitHub Actions, "Seed production courses"; see
-§3b). Check both runs went green. The other seeds (§4) are still run by hand, through `pnpm seed`:
+(GitHub Actions, "Migrate production database"; see §3a). `seed:courses`, the WELL, Neuromatch and
+LangChain seeds, and the RAG index run **by themselves** after a merge that changes a course file or the
+seeding code (GitHub Actions, "Seed production courses"; see §3b). Check both runs went green. The other
+seeds (§4) are still run by hand, through `pnpm seed`:
 
 ```bash
 pnpm seed status --prod     # read-only: what differs from its file on production, and the command for each
 pnpm seed <course> --prod   # run the seed that owns that course, then check that it landed (§4)
 pnpm db:migrate:prod        # only if the automatic run failed or the secret is not set yet (§3a)
-pnpm seed courses --prod    # only if the automatic seed run failed (§3b)
+pnpm seed courses --prod    # only if the automatic seed run failed (§3b); likewise well, neuromatch, langchain
 ```
 
 `pnpm seed` finds the seed that owns a course, so you never need to know which one it is.
@@ -135,10 +136,18 @@ always did, so an in-app edit made before that first run is not protected. The c
 **The automatic path.** A push to `main` that changes `scripts/data/**`, `scripts/seed-courses.ts`
 or the seeding code runs **Seed production courses**: it waits for this commit's migration run,
 applies pending migrations (a no-op when §3a already did), runs `scripts/seed-courses.ts` (the script
-behind `pnpm seed:courses:prod`), then re-indexes exactly the courses whose content that seed changed
-with `scripts/rag-index.ts --courses-file` (the script behind `pnpm rag:index:prod`; throttled, see
-§5a). The run summary lists the drift and one `ok`/`FAILED` line per indexed course. Re-running it is
-safe: unchanged lessons are rewritten with the same content and nothing is re-indexed.
+behind `pnpm seed:courses:prod`), then the three other seeders whose every input is in git,
+`scripts/seed-well.ts`, `scripts/seed-neuromatch.ts` and `scripts/seed-langchain.ts` (plans/106 step 4;
+they run even when the main seed failed, and any failure fails the job), then re-indexes exactly the
+courses whose content those seeds changed with `scripts/rag-index.ts --courses-file` (the script behind
+`pnpm rag:index:prod`; throttled, see §5a). The run summary lists the drift per seeder and one
+`ok`/`FAILED` line per indexed course. Re-running it is safe: unchanged lessons are rewritten with the
+same content and nothing is re-indexed.
+
+Which seeders the workflow runs is `automatic` in `scripts/lib/seed-catalog.ts`.
+`tests/seed-catalog.test.ts` walks each one's imports (`scripts/lib/seed-inputs.ts`) and fails when one
+would read a file a fresh checkout does not have, or when the workflow and the catalog disagree. To make
+another seeder automatic, mark it there and add its script to the workflow's seed loop and `paths:`.
 
 **Run it by hand.** Actions, **Seed production courses**, **Run workflow** (inputs: whether to seed,
 and which courses to index: `seeded`, `changed-only` for every previously indexed course that is
@@ -169,7 +178,8 @@ URL; `seed:courses:prod` stops with an error naming the variable otherwise.
 pnpm install --frozen-lockfile
 pnpm db:migrate:prod
 SEED_REPORT_PATH=/tmp/seed-report.json pnpm seed:courses:prod   # prints "Seed drift: N course(s) changed, ..."
-pnpm rag:index:prod --courses-file /tmp/seed-report.courses.json  # or --course <slug> [--tenant <slug>]
+for s in well neuromatch langchain; do SEED_REPORT_PATH=/tmp/seed-report-$s.json pnpm seed:$s:prod; done
+for f in /tmp/seed-report*.courses.json; do pnpm rag:index:prod --courses-file "$f"; done  # or --course <slug> [--tenant <slug>]
 pnpm rag:list:prod                                               # what still needs indexing
 ```
 
@@ -380,10 +390,13 @@ someone republishes it in the app. So the old "count first, then re-seed" step f
 text live before it merges, so `pnpm seed ... --prod` stops unless you are on `main` or add
 `--allow-branch`.
 
-**Only `courses` runs by itself** (§3b). The others run from a machine that has their files: Speedway
-(`scripts/data/speedway-course.ts`, generated), `bvc-real` (`content/bvc/`), `health` (the NASM and ECS
-modules), `faa` (`content/drone-curriculum/`) and `local-private` (`content/private-courses/`).
-`sommelier`, `languages`, `langchain`, `neuromatch` and `well` are fully in git.
+**`courses`, `well`, `neuromatch` and `langchain` run by themselves** (§3b); `pnpm seed behind --prod`
+leaves them to the workflow and tells you to check its run instead. The others run from a machine that
+has their files: Speedway (`scripts/data/speedway-course.ts`, generated), `bvc-real` (`content/bvc/`),
+`health` (the NASM and ECS modules), `faa` (`content/drone-curriculum/`), `languages` (`content/language/`
+for the glossaries; without it the lessons seed and the glossaries are skipped) and `local-private`
+(`content/private-courses/`). `sommelier` is fully in git as well but is not in the workflow (plans/106,
+question 4). `pnpm seed list` prints the same split, and the catalog test keeps it true.
 
 The old commands (`pnpm seed:speedway:prod` and the rest) still work and run the same scripts.
 

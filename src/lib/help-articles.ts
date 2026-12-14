@@ -1402,8 +1402,8 @@ Full runbook: **OPERATING.md** in the repo. The essentials:
 ## The golden rule
 Code alone doesn't change what learners see, courses render from the **database**. After a merge to
 main, two GitHub workflows do it for you: **Migrate production database** applies new migrations,
-then **Seed production courses** re-runs **seed:courses**, refreshes the course chat's source
-index for the courses whose files changed, and embeds any new or changed lesson of a CYOA course for
+then **Seed production courses** re-runs **seed:courses** and the WELL, Neuromatch and LangChain
+seeds, refreshes the course chat's source index for the courses whose files changed, and embeds any new or changed lesson of a CYOA course for
 its crossroads (\`pnpm cyoa:index:prod --list\` shows what still needs it). Other seeds are still run by hand,
 through one command:
 
@@ -1426,9 +1426,9 @@ version**.
 ## Which seed owns what
 You do not need to remember: \`pnpm seed <course> --prod\` finds the seed that owns a course, and
 \`pnpm seed list <course>\` names it (a course on two schools can have two). \`pnpm seed list\` prints
-every seed with its courses and says which run only from a machine that holds their files: Speedway's
-generated text, the Better Vice Club episode CSVs, the health modules, the FAA files and the private
-courses. The old \`pnpm seed:<name>:prod\` commands still work.
+every seed with its courses, says which ones the merge runs, and says which run only from a machine
+that holds their files: Speedway's generated text, the Better Vice Club episode CSVs, the health
+modules, the FAA files, the language glossaries and the private courses. The old \`pnpm seed:<name>:prod\` commands still work.
 
 Every seed is idempotent (upserts by slug, skipping lessons edited in the app), so re-running is always safe.
 No seed deletes a lesson: one cut from its course file is unpublished, so learners keep their progress on it. On a fresh database, run
