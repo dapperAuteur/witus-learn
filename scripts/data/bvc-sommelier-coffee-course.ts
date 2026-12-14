@@ -51,7 +51,7 @@ const FLIGHT_0: Flight = {
     { role: "Body, three weights", target: "Skim milk, whole milk, half and half", priceUsd: "4-8" },
   ],
   procedure: [
-    "Three cups of water with a quarter, a half and a full teaspoon of sugar. Taste in order. Sweetness lands at the front of the tongue and fades.",
+    "Three cups of water with a quarter, a half and a full teaspoon of sugar. Taste in order. Notice how quickly sweetness arrives and how it fades.",
     "Lemon into three cups at rising strength. Notice where you salivate, at the sides of the tongue and under the jaw. That salivation IS acidity, and in coffee it is a virtue rather than a defect.",
     "Steep one tea bag for four, eight and twelve minutes, then taste a shaving of unsweetened chocolate. You are separating two things people conflate: BITTERNESS (a taste) from ASTRINGENCY (the drying grip).",
     "Sip skim, then whole, then half and half. Flavor barely moves, WEIGHT moves. That weight is body, and in coffee it is what people mean by a cup feeling thin or syrupy.",
@@ -59,7 +59,7 @@ const FLIGHT_0: Flight = {
   ],
   lookFor:
     "You can say where in your mouth you feel each of the four, and you can tell bitterness apart from astringency out loud.",
-  alternate: "This whole flight is already caffeine free, and it is the foundation for every later one, so run it first either way.",
+  alternate: "There is no coffee in this flight, but the black tea in the bitterness cups has caffeine. If you are avoiding it, brew a decaffeinated black tea for those cups to cut it down. This flight is the foundation for every later one, so run it first either way.",
 };
 
 const FLIGHT_1: Flight = {

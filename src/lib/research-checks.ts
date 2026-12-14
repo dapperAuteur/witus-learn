@@ -214,6 +214,29 @@ export const RESEARCH_CHECKS: ResearchCheck[] = [
     where: ["Consejo Regulador DOCa Rioja, riojawine.com", "The DOCa Rioja reglamento itself"],
   },
   {
+    key: "taster-tongue-locations",
+    course: "bvc-taster-wine",
+    lesson: "somm-the-grid",
+    quote: "Sweetness at the tip of the tongue, arriving first.",
+    title: "Tasters: is sweetness really felt \"at the tip of the tongue\"?",
+    severity: "medium",
+    question:
+      "Does current taste research support teaching that sweetness is felt at the tip of the tongue, or is that the old \"tongue map\" error, with receptors for every basic taste found across the whole tongue and regional differences modest?",
+    claim:
+      "The Wine Taster's recall card for Flight 0 answers \"where in the mouth each is felt\" with \"Sweetness at the tip of the tongue, arriving first\". The Coffee Taster's Flight 0 said sweetness \"lands at the front of the tongue\" until 2026-12-14, when that location was taken out.",
+    stakes:
+      "The How to Taste Anything brief (2026-12-14) found the tongue map to be a long-repeated error, traced to a 1901 thesis replotted in a 1942 textbook. A tasting series that teaches it in its first flight undercuts the course meant to correct it. The card's prompt asks for a location, so the fix is a rewritten answer (never a reworded prompt, which would reset learners' history), made when the Wine Taster is rebuilt in wave 4.",
+    needs: [
+      "What the receptor and psychophysics literature says about regional differences in sweet sensitivity, with the passage",
+      "A replacement answer for the card that is true and still answers its prompt (where acidity, tannin and body are felt is a separate question: salivation, drying and weight are not tastes)",
+    ],
+    where: [
+      "Spence, C. (2022). The tongue map and the spatial modulation of taste perception. Current Research in Food Science, 5 (open access)",
+      "Chandrashekar, J., Hoon, M. A., Ryba, N. J. P., & Zuker, C. S. (2006). The receptors and cells for mammalian taste. Nature, 444, 288-294",
+      "plans/future-courses/bvc-taster/2026-12-14-bvc-taster-how-to-taste-brief.md, section 2, lesson 3, and its research notes",
+    ],
+  },
+  {
     key: "sca-extraction-window",
     course: "bvc-taster-coffee",
     lesson: "coffee-extraction",
