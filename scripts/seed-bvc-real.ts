@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { neonConfig, Pool } from "@neondatabase/serverless";
 import { and, eq, inArray } from "drizzle-orm";
@@ -11,10 +11,10 @@ import { ownerEmail } from "./lib/owner";
 import type { AuthoredCourse } from "./data/authored-course";
 import { unmatchedFigureKeys } from "../src/lib/course-figures";
 import { copyVettingPatch, framedForShare, S1_SHARES, type VettingState } from "./lib/bvc-share";
+import { buildBvcEpisode } from "./lib/bvc-plan";
 import {
   BVC_EPISODES,
   BVC_SERIES,
-  buildEpisodeFromCsv,
   episodeCsvFile,
   holdReasonFor,
   isAgeGated,
@@ -168,10 +168,8 @@ async function main() {
   // Build every course first, so the retire check can run before anything is written.
   const built = new Map<string, AuthoredCourse>();
   for (const f of files) {
-    const reg = registrationFor(f.slug)!;
-    const assignFile = join(CONTENT, `${reg.slug}-ASSIGNMENT.md`);
-    const assignment = existsSync(assignFile) ? readFileSync(assignFile, "utf-8") : null;
-    const course = buildEpisodeFromCsv(readFileSync(join(CONTENT, f.file), "utf-8"), reg, assignment);
+    // The same build `pnpm seed status` compares with the database (scripts/lib/bvc-plan.ts).
+    const { reg, course } = buildBvcEpisode(f, CONTENT)!;
     if (!course) continue;
     // A figure declared against a lesson slug that no longer exists does not error, it simply never
     // renders, which looks identical to never having added the image. Say so out loud.

@@ -1394,7 +1394,7 @@ and drain when you're back online.`,
     slug: "keeping-courses-current",
     title: "Keeping courses & content current (migrate + seed)",
     category: "Operator",
-    keywords: ["seed", "migrate", "migration", "deploy", "update", "content", "current", "runbook", "operating"],
+    keywords: ["seed", "seed status", "migrate", "migration", "deploy", "update", "content", "current", "runbook", "operating", "landed"],
     body: `# Keeping courses & content current
 
 Full runbook: **OPERATING.md** in the repo. The essentials:
@@ -1404,13 +1404,17 @@ Code alone doesn't change what learners see, courses render from the **database*
 main, two GitHub workflows do it for you: **Migrate production database** applies new migrations,
 then **Seed production courses** re-runs **seed:courses**, refreshes the course chat's source
 index for the courses whose files changed, and embeds any new or changed lesson of a CYOA course for
-its crossroads (\`pnpm cyoa:index:prod --list\` shows what still needs it). Other seeds are still run by hand:
+its crossroads (\`pnpm cyoa:index:prod --list\` shows what still needs it). Other seeds are still run by hand,
+through one command:
 
 \`\`\`
-pnpm db:migrate:prod        # only if the automatic run failed
-pnpm seed:courses:prod      # only if the automatic run failed
-pnpm seed:<another seed>
+pnpm seed status --prod     # read-only: which courses differ from their files, and the command for each
+pnpm seed <course> --prod   # run the seed that owns that course, then check that it landed
+pnpm db:migrate:prod        # only if the automatic migration failed
 \`\`\`
+
+Every \`pnpm seed\` run ends by reading the database back and saying **Landed** or **Did not land**.
+It will not seed production from a branch other than main.
 
 ## When a lesson was edited in the app
 A seed never overwrites a lesson someone edited in the app since the last seed. It leaves it as it is
@@ -1420,12 +1424,11 @@ edit** (the warning stays quiet until the course file changes again) or **Take t
 version**.
 
 ## Which seed owns what
-- **seed:courses**, civics (incl. all state-civics), the AI ladders, Hoodoo, Ed.L.D., cyber, and
-  most authored courses.
-- **seed:languages**, Spanish / French / Portuguese / Italian.
-- **seed:langchain**, the 3 LangGraph courses.
-- **seed:health**, NASM / ECS / Read-Your-Body. **seed:speedway**, ElementaryMBA.
-- **seed:faa**, FAA Part 107. **seed:bvc:real**, Better Vice Club. **seed:map**, the maps.
+You do not need to remember: \`pnpm seed <course> --prod\` finds the seed that owns a course, and
+\`pnpm seed list <course>\` names it (a course on two schools can have two). \`pnpm seed list\` prints
+every seed with its courses and says which run only from a machine that holds their files: Speedway's
+generated text, the Better Vice Club episode CSVs, the health modules, the FAA files and the private
+courses. The old \`pnpm seed:<name>:prod\` commands still work.
 
 Every seed is idempotent (upserts by slug, skipping lessons edited in the app), so re-running is always safe. On a fresh database, run
 **seed:tenants first**, then the content seeds.

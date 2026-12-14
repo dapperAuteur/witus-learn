@@ -79,7 +79,10 @@ describe("reviewer sign-off is tenant-scoped end to end", () => {
 
   it("the seeder parses the markers and rewrites review_needs on every seed", () => {
     const seeder = src("scripts/lib/seed-authored-course.ts");
-    expect(seeder).toContain("parseReleaseMarkers(l.body)");
+    // The parse lives in the lesson builder the seeder and `pnpm seed status` share (plans/106).
+    expect(src("scripts/lib/seed-lesson-content.ts")).toContain("parseReleaseMarkers(l.body)");
+    expect(seeder).toContain("const c = authoredLessonContent(l);");
+    expect(seeder).toContain("reviewNeeds: c.reviewNeeds.length > 0 ? c.reviewNeeds : null,");
     expect(seeder).toContain("reviewNeeds: sql`excluded.review_needs`");
   });
 

@@ -77,6 +77,7 @@
     "rebuild:notes:prod": "tsx --env-file=.env.prod scripts/rebuild-notes-list.ts",
     "reveal:audit": "tsx scripts/reveal-audit.ts",
     "reveal:convert": "tsx scripts/reveal-convert.ts",
+    "seed": "tsx scripts/seed.ts",
     "seed:bundles": "tsx --env-file=.env.local scripts/seed-bundles.ts",
     "seed:bundles:prod": "tsx --env-file=.env.prod scripts/seed-bundles.ts",
     "seed:bvc": "tsx --env-file=.env.local scripts/seed-bvc.ts",
