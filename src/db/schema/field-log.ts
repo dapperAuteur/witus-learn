@@ -118,6 +118,51 @@ export const projectLegs = pgTable(
 
 export type ProjectLeg = typeof projectLegs.$inferSelect;
 
+// The contact log: what the crew did to reach the person or firm at a stop, and when to try again.
+// BAM, 2026-12-15: "yes, build the contact log with follow-up dates", for tracking partner outreach.
+//
+// It is NOT messaging, and must not become it (the no-inbox rule, CLAUDE.md). An entry is a note the
+// crew writes to itself about a call, email or visit that happened OUTSIDE the app: it has no
+// recipient, nobody is told about it, and it has no read state or reply. tests/field-log-contacts.test.ts
+// pins the columns. Like the rest of the Field Log it stores no private contact details; the form says so.
+// Peer reviewers never see it (getReviewBundle leaves it out).
+export const projectLegContacts = pgTable(
+  "project_leg_contacts",
+  {
+    /** Set by the browser, so an entry saved offline and sent twice is stored once. */
+    id: uuid("id").primaryKey().defaultRandom(),
+    projectId: uuid("project_id")
+      .notNull()
+      .references(() => documentationProjects.id, { onDelete: "cascade" }),
+    legId: uuid("leg_id")
+      .notNull()
+      .references(() => projectLegs.id, { onDelete: "cascade" }),
+    /** The crew member who logged it. */
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** email | phone | visit | video-call | event | social | other (src/lib/field-log-contacts.ts). */
+    method: text("method").notNull(),
+    /** The day it happened, in the crew member's own time zone. */
+    contactedOn: date("contacted_on").notNull(),
+    note: text("note").notNull(),
+    nextStep: text("next_step"),
+    /** When to act next. Open until follow_up_done_at is set. */
+    followUpOn: date("follow_up_on"),
+    followUpDoneAt: timestamp("follow_up_done_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("project_leg_contacts_project_idx").on(t.projectId),
+    index("project_leg_contacts_leg_idx").on(t.legId),
+    check("project_leg_contacts_method_chk", sql`${t.method} in ('email','phone','visit','video-call','event','social','other')`),
+    check("project_leg_contacts_note_chk", sql`char_length(${t.note}) between 1 and 2000`),
+    check("project_leg_contacts_next_step_chk", sql`${t.nextStep} is null or char_length(${t.nextStep}) <= 300`),
+  ],
+);
+
+export type ProjectLegContact = typeof projectLegContacts.$inferSelect;
+
 // The capture log / field bank. storage_url is a LINK to the learner's own media (we never
 // host it). consent_status is the trust field; involves_minor raises the consent bar in the UI.
 export const projectCaptures = pgTable(
