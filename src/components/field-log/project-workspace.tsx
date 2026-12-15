@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type {
   DocumentationProject,
@@ -8,12 +8,15 @@ import type {
   ProjectCapture,
   ProjectComment,
   ProjectLeg,
+  ProjectLegContact,
   ProjectReview,
 } from "@/db/schema/field-log";
 import { CREDENTIAL_ENDORSEMENTS_REQUIRED, endorsementCount } from "@/lib/field-log-rubric";
 import { templateByKey, type FieldLogTemplate } from "@/lib/field-log-templates";
 import { splitNoteLinks } from "@/lib/note-links";
-import { patchJson, postJson } from "./client";
+import { deleteJson, patchJson, postJson } from "./client";
+import { FollowUpsPanel } from "./follow-ups";
+import { LegContacts, type ContactActions, type NewContact, type PendingContact } from "./leg-contacts";
 import { UseInLesson } from "./use-in-lesson";
 
 // Education, not legal advice — jurisdiction varies (see plans/future/15-field-log-safety-legal.md).
@@ -50,6 +53,28 @@ function writeVisitQueue(key: string, q: VisitQueue) {
   }
 }
 
+/** Contact-log entries written offline, replayed when the connection returns. */
+function readContactQueue(key: string): PendingContact[] {
+  try {
+    const q = JSON.parse(localStorage.getItem(key) ?? "[]");
+    return Array.isArray(q) ? (q as PendingContact[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** False when the device would not store it, so the caller can keep the form open instead of losing it. */
+function writeContactQueue(key: string, q: PendingContact[]): boolean {
+  try {
+    localStorage.setItem(key, JSON.stringify(q));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const OFFLINE_NOT_SAVED = "You're offline, so that change wasn't saved. Try again when you have a signal.";
+
 type PendingCapture = { tempId: string; body: Record<string, unknown>; subject: string; kind: string; consentStatus: string };
 
 const field = "w-full rounded-md border border-neutral-300 px-3 py-2 dark:border-neutral-700 dark:bg-neutral-900";
@@ -62,6 +87,7 @@ export function ProjectWorkspace({
   initial: {
     project: DocumentationProject;
     legs: ProjectLeg[];
+    contacts: ProjectLegContact[];
     captures: ProjectCapture[];
     comments: ProjectComment[];
     reviews: ProjectReview[];
@@ -76,6 +102,9 @@ export function ProjectWorkspace({
     (initial.project.checklist as FieldLogChecklist | null) ?? { stages: [] },
   );
   const [legs, setLegs] = useState(initial.legs);
+  const [contacts, setContacts] = useState(initial.contacts);
+  const [pendingContacts, setPendingContacts] = useState<PendingContact[]>([]);
+  const [focusLegId, setFocusLegId] = useState<string | null>(null);
   const [captures, setCaptures] = useState(initial.captures);
   const [comments, setComments] = useState(initial.comments);
   const [tab, setTab] = useState<"checklist" | "legs" | "captures" | "journal" | "reviews">("checklist");
@@ -86,6 +115,7 @@ export function ProjectWorkspace({
   const projectId = project.id;
   const pendingKey = `fieldlog:pending:${projectId}`;
   const visitKey = `fieldlog:visited:${projectId}`;
+  const contactKey = `fieldlog:contacts:${projectId}`;
   const template = useMemo(() => templateByKey(project.templateKey), [project.templateKey]);
 
   const fail = useCallback((msg: string) => setError(msg), []);
@@ -130,10 +160,31 @@ export function ProjectWorkspace({
     setLegs((prev) => prev.map((l) => (l.id in remaining ? { ...l, visited: remaining[l.id] } : l)));
   }, [visitKey, projectId, fail]);
 
+  // ── Contact log ────────────────────────────────────────────────────────────
+  // The server answers with the stop's whole log, since logging a contact can finish earlier follow-ups.
+  const applyLegContacts = useCallback((legId: string, log: ProjectLegContact[]) => {
+    setContacts((prev) => [...prev.filter((c) => c.legId !== legId), ...log]);
+  }, []);
+
+  // Entries written offline, oldest first. Each carries its own id, so one that did reach the server
+  // before the connection dropped is stored once. The queue is re-read after every send, so an entry
+  // written while this runs is not overwritten.
+  const flushContacts = useCallback(async () => {
+    for (const item of readContactQueue(contactKey)) {
+      const res = await postJson<{ contacts: ProjectLegContact[] }>(`/api/field-log/projects/${projectId}/legs/${item.legId}/contacts`, item.body);
+      if (!res.ok && (res.offline || res.status === 401 || res.status >= 500)) break; // keep it and the rest for later
+      if (res.ok) applyLegContacts(item.legId, res.data.contacts);
+      else fail(`A contact saved offline could not be stored: ${res.error} It said: "${item.body.note.slice(0, 200)}"`);
+      writeContactQueue(contactKey, readContactQueue(contactKey).filter((q) => q.body.id !== item.body.id));
+    }
+    setPendingContacts(readContactQueue(contactKey));
+  }, [contactKey, projectId, applyLegContacts, fail]);
+
   const syncAll = useCallback(async () => {
     await flush();
     await flushVisits();
-  }, [flush, flushVisits]);
+    await flushContacts();
+  }, [flush, flushVisits, flushContacts]);
 
   useEffect(() => {
     // Sync the offline queues with the server on mount + when connectivity returns.
@@ -223,6 +274,44 @@ export function ProjectWorkspace({
     }
     setLegs((prev) => prev.map((l) => (l.id === legId ? { ...l, visited: !visited } : l)));
     fail(res.error);
+  }
+
+  const contactActions: ContactActions = {
+    async onAdd(legId: string, body: NewContact) {
+      const res = await postJson<{ contacts: ProjectLegContact[] }>(`/api/field-log/projects/${projectId}/legs/${legId}/contacts`, body);
+      if (res.ok) {
+        applyLegContacts(legId, res.data.contacts);
+        return true;
+      }
+      if (res.offline) {
+        const queue = [...readContactQueue(contactKey).filter((q) => q.body.id !== body.id), { legId, body }];
+        if (writeContactQueue(contactKey, queue)) {
+          setPendingContacts(queue);
+          return true;
+        }
+        fail("You're offline and this device wouldn't store the entry. Keep this page open and press Save again when you have a signal.");
+        return false;
+      }
+      fail(res.error);
+      return false;
+    },
+    async onPatch(contactId, patch) {
+      const res = await patchJson<ProjectLegContact>(`/api/field-log/projects/${projectId}/contacts/${contactId}`, patch);
+      if (res.ok) setContacts((prev) => prev.map((c) => (c.id === contactId ? res.data : c)));
+      else fail(res.offline ? OFFLINE_NOT_SAVED : res.error);
+      return res.ok;
+    },
+    async onDelete(contactId) {
+      const res = await deleteJson<{ ok: true }>(`/api/field-log/projects/${projectId}/contacts/${contactId}`);
+      if (res.ok) setContacts((prev) => prev.filter((c) => c.id !== contactId));
+      else fail(res.offline ? OFFLINE_NOT_SAVED : res.error);
+      return res.ok;
+    },
+  };
+
+  function openLeg(legId: string) {
+    setTab("legs");
+    setFocusLegId(legId);
   }
 
   // ── Captures (with offline queue) ────────────────────────────────────────────
@@ -334,6 +423,17 @@ export function ProjectWorkspace({
           {pendingVisits} visited tick(s) saved offline, they’ll sync when you’re back online.
         </p>
       ) : null}
+      {pendingContacts.length ? (
+        <p className="mt-3 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+          {pendingContacts.length} contact log {pendingContacts.length === 1 ? "entry" : "entries"} saved offline, they’ll sync when you’re back online.
+        </p>
+      ) : null}
+      <FollowUpsPanel
+        contacts={contacts}
+        legs={legs}
+        onOpenLeg={openLeg}
+        onDone={(id) => void contactActions.onPatch(id, { followUpDone: true })}
+      />
       {reminders.length ? (
         <details className="mt-3 rounded-md border border-neutral-200 p-3 text-sm dark:border-neutral-800">
           <summary className="cursor-pointer font-medium">Reminders ({reminders.length})</summary>
@@ -368,6 +468,11 @@ export function ProjectWorkspace({
             onChainMode={(v) => patchProject({ chainMode: v })}
             onAdd={addLeg}
             onVisited={setVisited}
+            contacts={contacts}
+            pendingContacts={pendingContacts}
+            contactActions={contactActions}
+            focusLegId={focusLegId}
+            onFocused={() => setFocusLegId(null)}
             tours={
               canUseInLesson
                 ? { projectId, onLegUpdated: (leg) => setLegs((prev) => prev.map((l) => (l.id === leg.id ? leg : l))) }
@@ -504,6 +609,11 @@ function LegsTab({
   onChainMode,
   onAdd,
   onVisited,
+  contacts,
+  pendingContacts,
+  contactActions,
+  focusLegId,
+  onFocused,
   tours,
 }: {
   legs: ProjectLeg[];
@@ -511,11 +621,25 @@ function LegsTab({
   onChainMode: (v: boolean) => void;
   onAdd: (input: Record<string, unknown>) => Promise<boolean>;
   onVisited: (legId: string, visited: boolean) => void;
+  contacts: ProjectLegContact[];
+  pendingContacts: PendingContact[];
+  contactActions: ContactActions;
+  /** A stop to bring into view, chosen in the follow-ups panel. */
+  focusLegId: string | null;
+  onFocused: () => void;
   /** Present only when this viewer may fill a lesson's tour slot: "Use in a lesson" per leg. */
   tours: { projectId: string; onLegUpdated: (leg: ProjectLeg) => void } | null;
 }) {
   const visitedCount = legs.filter((l) => l.visited).length;
   const nextLeg = legs.find((l) => !l.visited);
+  const listRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    if (!focusLegId) return;
+    const el = listRef.current?.querySelector<HTMLElement>(`#leg-${CSS.escape(focusLegId)}`);
+    el?.scrollIntoView({ block: "start" });
+    el?.focus({ preventScroll: true });
+    onFocused();
+  }, [focusLegId, onFocused]);
   const [name, setName] = useState("");
   const [siteType, setSiteType] = useState<string>("other");
   const [locationLabel, setLocationLabel] = useState("");
@@ -561,11 +685,12 @@ function LegsTab({
         </p>
       ) : null}
 
-      <ol className="space-y-2">
+      <ol ref={listRef} className="space-y-2">
         {legs.map((leg, i) => (
           <li
             key={leg.id}
             id={`leg-${leg.id}`}
+            tabIndex={-1}
             className={`scroll-mt-4 rounded-md border p-3 text-sm ${leg.visited ? "border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900" : "border-neutral-300 dark:border-neutral-700"}`}
           >
             <div className="flex items-start justify-between gap-3">
@@ -613,6 +738,12 @@ function LegsTab({
                 </div>
               </details>
             ) : null}
+            <LegContacts
+              leg={leg}
+              contacts={contacts.filter((c) => c.legId === leg.id)}
+              pending={pendingContacts.filter((p) => p.legId === leg.id)}
+              actions={contactActions}
+            />
             {tours ? <UseInLesson projectId={tours.projectId} leg={leg} onLegUpdated={tours.onLegUpdated} /> : null}
           </li>
         ))}

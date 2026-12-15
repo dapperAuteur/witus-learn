@@ -32,3 +32,5 @@ export const postJson = <T>(url: string, body: unknown) =>
 
 export const patchJson = <T>(url: string, body: unknown) =>
   apiRequest<T>(url, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+
+export const deleteJson = <T>(url: string) => apiRequest<T>(url, { method: "DELETE" });

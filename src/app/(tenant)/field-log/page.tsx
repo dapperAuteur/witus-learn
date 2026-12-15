@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { requireTenant } from "@/lib/tenant";
 import { getSession } from "@/lib/session";
-import { listEarnedCredentials, listProjects } from "@/db/queries/field-log";
+import { listEarnedCredentials, listOpenFollowUpDates, listProjects } from "@/db/queries/field-log";
+import { FollowUpsDueBadge } from "@/components/field-log/follow-ups";
 import { NewProject } from "@/components/field-log/new-project";
 
 export const metadata: Metadata = { title: "My Field Log" };
@@ -35,9 +36,10 @@ export default async function FieldLogPage() {
     );
   }
 
-  const [projects, earned] = await Promise.all([
+  const [projects, earned, followUps] = await Promise.all([
     listProjects(tenant.id, session.user.id),
     listEarnedCredentials(tenant.id, session.user.id),
+    listOpenFollowUpDates(tenant.id, session.user.id),
   ]);
   const earnedIds = new Set(earned.map((p) => p.id));
 
@@ -54,7 +56,7 @@ export default async function FieldLogPage() {
       </div>
       <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
         Run your own documentation projects, plan, gather with consent, verify, and publish. Each project
-        holds its story <strong>legs</strong> (the sites you visit), a capture log, and a consent ledger.
+        holds its story <strong>legs</strong> (the sites you visit), a contact log with follow-up dates, a capture log, and a consent ledger.
       </p>
 
       {earned.length > 0 ? (
@@ -99,6 +101,7 @@ export default async function FieldLogPage() {
                     <span className="text-xs text-neutral-600">{total ? `${done}/${total}` : "-"}</span>
                   </div>
                   <div className="mt-1 flex flex-wrap gap-2 text-xs text-neutral-600">
+                    <FollowUpsDueBadge dates={followUps.get(p.id) ?? []} />
                     {p.medium ? <span className="rounded bg-neutral-100 px-2 py-0.5 dark:bg-neutral-800">{p.medium}</span> : null}
                     {p.subjectTag ? <span className="rounded bg-neutral-100 px-2 py-0.5 dark:bg-neutral-800">{p.subjectTag}</span> : null}
                     <span className="rounded bg-neutral-100 px-2 py-0.5 dark:bg-neutral-800">{p.status}</span>

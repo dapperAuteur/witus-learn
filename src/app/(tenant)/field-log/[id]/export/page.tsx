@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { requireTenant } from "@/lib/tenant";
 import { getSession } from "@/lib/session";
 import { getProjectBundle } from "@/db/queries/field-log";
+import { formatDay, methodLabel } from "@/lib/field-log-contacts";
 import { PrintButton } from "@/components/field-log/print-button";
 
 export const metadata: Metadata = { title: "Export, Field Log project" };
@@ -19,7 +20,8 @@ export default async function FieldLogExportPage({ params }: Params) {
   if (!session) notFound();
   const bundle = await getProjectBundle(tenant.id, session.user.id, id);
   if (!bundle) notFound();
-  const { project, legs, captures } = bundle;
+  const { project, legs, contacts, captures } = bundle;
+  const contactedLegs = legs.filter((l) => contacts.some((c) => c.legId === l.id));
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
@@ -47,6 +49,26 @@ export default async function FieldLogExportPage({ params }: Params) {
           {legs.length === 0 ? <li className="list-none text-neutral-600">None.</li> : null}
         </ol>
       </section>
+
+      {contactedLegs.length ? (
+        <section className="mt-6">
+          <h2 className="font-semibold">Contact log</h2>
+          {contactedLegs.map((l) => (
+            <div key={l.id} className="mt-3 text-sm">
+              <h3 className="font-medium">{l.name}</h3>
+              <ul className="mt-1 space-y-1">
+                {contacts.filter((c) => c.legId === l.id).map((c) => (
+                  <li key={c.id} className="break-words">
+                    <span className="text-neutral-600 dark:text-neutral-400">{formatDay(c.contactedOn)}, {methodLabel(c.method).toLowerCase()}:</span> {c.note}
+                    {c.nextStep ? ` Next: ${c.nextStep}` : ""}
+                    {c.followUpOn ? ` (follow up ${formatDay(c.followUpOn)}${c.followUpDoneAt ? ", done" : ""})` : ""}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ) : null}
 
       <section className="mt-6">
         <h2 className="font-semibold">Consent ledger</h2>
