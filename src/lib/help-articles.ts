@@ -793,6 +793,74 @@ the course page, offline downloads and course search.
 Learners cannot send you a tour to add. That would be a request list, which this app does not keep.`,
   },
   {
+    slug: "field-log-contact-log",
+    title: "Keep track of who you contacted: the contact log and follow-up dates in My Field Log",
+    category: "Courses",
+    keywords: [
+      "field log",
+      "contact log",
+      "contact",
+      "follow up",
+      "follow-up",
+      "due",
+      "reminder",
+      "outreach",
+      "partner",
+      "call",
+      "email",
+      "visit",
+      "next step",
+      "offline",
+    ],
+    body: `# The contact log and follow-up dates
+
+Documenting a place usually starts with reaching the people there: an email, a call, a visit, another call.
+Each stop (leg) in a **My Field Log** project has a **contact log** for that, so you can see when you last
+reached someone, what you agreed, and when to try again.
+
+## Log a contact
+
+1. Open the project in **My Field Log** and go to **Legs**.
+2. On the stop, press **Log a contact**.
+3. Choose **How** (email, phone call, visit, video call, at an event, social media, or other) and **When**.
+   The date can be today or earlier.
+4. Write **What happened**. This is the only box you must fill in.
+5. Add a **Next step** and a **Follow up on** date if there is one. **In 3 days**, **In a week** and **In 2
+   weeks** fill in the date for you.
+6. Press **Save contact**.
+
+The stop then shows your last contact. Open **Contact log** to read every entry, newest first, or to delete one.
+
+## Follow-ups
+
+A follow-up that is due or late is highlighted on its stop. All of a project's open follow-ups are also listed
+above the tabs: due ones first, later ones under **Coming up**. Press a stop's name there to go to it. On the
+My Field Log page, a project's card says how many follow-ups are due.
+
+- **Done** finishes a follow-up.
+- **Move to** sets it a week from today.
+- Logging another contact at the stop finishes its earlier follow-ups. To keep them open, untick **This
+  finishes the open follow-up** before you save.
+
+**The app does not send reminders.** Follow-ups show when you open My Field Log, so open it on the days you
+do your calls.
+
+## With no signal
+
+An entry saved offline is kept on your device, marked "saved offline, not sent yet", and sent when you are back
+online. Marking a follow-up done, moving it, and deleting an entry need a connection.
+
+## Who can see it
+
+Everyone on the project can read, add and delete entries. Peer reviewers do not see the contact log, even when
+you ask for a review. Nothing you write here is sent to the person you contacted, and this is not a way to message
+anyone: you make the contact by email, by phone or in person, then write down what happened.
+
+**Leave out private phone numbers and home addresses.** A business's public number is fine.
+
+**Export JSON** and **Print / PDF** both include the contact log, so check before you share either one.`,
+  },
+  {
     slug: "quick-recall",
     title: "Add Quick-recall self-test prompts",
     category: "Teaching",

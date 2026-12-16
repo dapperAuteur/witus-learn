@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import {
   addDays,
   CONTACT_METHODS,
@@ -51,6 +51,12 @@ export function LegContacts({
 }) {
   const today = useToday();
   const [formOpen, setFormOpen] = useState(false);
+  // Closing the form removes the focused control, so hand focus back to the button that opened it.
+  const returnFocus = useRef(false);
+  const closeForm = () => {
+    returnFocus.current = true;
+    setFormOpen(false);
+  };
   if (!today) return null;
   const entries = sortContacts(contacts);
   const followUps = openFollowUps(contacts);
@@ -83,7 +89,7 @@ export function LegContacts({
             ))}
             {entries.map((c) => (
               <li key={c.id} className="rounded-md bg-neutral-50 p-2 text-xs dark:bg-neutral-900">
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center justify-between gap-3">
                   <span className="font-medium">{methodLabel(c.method)}, {formatDay(c.contactedOn)}</span>
                   <button
                     type="button"
@@ -114,15 +120,26 @@ export function LegContacts({
           leg={leg}
           today={today}
           openCount={followUps.length}
-          onCancel={() => setFormOpen(false)}
+          onCancel={closeForm}
           onSubmit={async (body) => {
             const ok = await actions.onAdd(leg.id, body);
-            if (ok) setFormOpen(false);
+            if (ok) closeForm();
             return ok;
           }}
         />
       ) : (
-        <button type="button" onClick={() => setFormOpen(true)} aria-label={`Log a contact with ${leg.name}`} className={`${button} mt-1`}>
+        <button
+          ref={(el) => {
+            if (el && returnFocus.current) {
+              returnFocus.current = false;
+              el.focus();
+            }
+          }}
+          type="button"
+          onClick={() => setFormOpen(true)}
+          aria-label={`Log a contact with ${leg.name}`}
+          className={`${button} mt-1`}
+        >
           Log a contact
         </button>
       )}

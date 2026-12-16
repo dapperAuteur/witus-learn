@@ -5,7 +5,16 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
-- 🔧 **A minimum age per course, 18 or 21** (\`feat/per-course-age-gate\`, migration 0089). BAM, 2026-12-14: "age gate
+- ✅ **A contact log with follow-up dates in My Field Log** (\`feat/field-log-contact-log\`, migration 0090; live
+  2026-12-15, main 3760e28b). BAM, 2026-12-15: "yes, build the contact log with follow-up dates." Each stop records how
+  someone was reached, the day, what happened, a next step and a follow-up date. Open follow-ups show above the tabs and
+  as a count on the project's card; logging another contact finishes the earlier ones unless unticked; entries written
+  offline are queued and stored once. It is the crew's private record, not messaging: no recipient, no read state, hidden
+  from peer reviewers, and a test pins the table's columns. Follow-on (\`feat/contact-log-docs-and-polish\`, no
+  migration): help article "Keep track of who you contacted", keyboard focus returns to the button after saving, and the
+  gray text across My Field Log is readable in dark mode.
+- ✅ **A minimum age per course, 18 or 21** (\`feat/per-course-age-gate\`, migration 0089; live 2026-12-14, main
+  751ac316). BAM, 2026-12-14: "age gate
   to per course". The only gate said "18 or older" while the series page badged every gated course "21+", and one consent
   cookie let an 18-year-old into the Wine Taster. \`courses.age_gate_min_age\` now sets what the gate asks; the cookie
   keeps the highest age confirmed, so a 21 course asks again of someone who confirmed 18; the badge shows the real age;
