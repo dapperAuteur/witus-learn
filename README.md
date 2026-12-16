@@ -1386,6 +1386,19 @@ as "Public viewpoint, no permission needed". It is set on the add-leg form, in t
 panel, through `PATCH .../legs/[legId]`, or from the import file, and it shows on the leg card. Like the
 rest of the consent minimum it holds no contact details.
 
+**Contact log and follow-up dates.** Each leg has a contact log (`project_leg_contacts`, migration
+`0090_safe_gwen_stacy`): how someone there was reached (email, phone, visit, video call, event, social or
+other), the day, what happened, an optional next step and an optional follow-up date. Open follow-ups are
+listed above the tabs, due ones first, and a project's card shows how many are due. **Done** finishes one,
+**Move to** sets it a week from today, and logging another contact at the stop finishes its earlier
+follow-ups unless the box is unticked. Routes: `POST .../legs/[legId]/contacts`, `PATCH` and `DELETE
+.../contacts/[contactId]`. The browser supplies the entry's id, so an entry written offline (queued on the
+device, like a capture) and sent twice is stored once. Dates are plain `YYYY-MM-DD` and "today" is the
+viewer's, not the server's (`src/lib/field-log-contacts.ts`). It is the crew's own record of contacts made
+outside the app, not messaging: an entry has no recipient and no read state, and `getReviewBundle` leaves
+the log out, so peer reviewers never see it. `tests/field-log-contacts.test.ts` pins the table's columns so
+it cannot grow into an inbox. The log is in the JSON export and on the print page.
+
 **Use in a lesson (tours from the field, plans/93 section 2).** A photo or video logged on a leg can fill
 an empty tour slot: a `virtual_tour` lesson with no tour link of its own (the 14 site-history courses'
 "Now" lessons). The panel appears on each leg only for a viewer who may fill at least one slot, which
