@@ -14,6 +14,13 @@
 // tests/using-learn-series.test.ts. The final quiz moves to Section 3, as in the other three-section
 // courses of the series, and gains three tour questions (pool 28).
 //
+// SECTION 3 GROWS (added 2026-12-15): one lesson, `field-log-contact-log`, before the tour lesson,
+// because a stop is contacted before it is filmed. BAM, 2026-12-15: "add the contact log lesson to
+// Using Learn.WitUS"; it deletes that article's WAIVED line in tests/using-learn-series.test.ts. The
+// section is renamed from "Tours from the field" to cover both lessons (sections are rebuilt as
+// modules on every seed, and a section's name is not part of a lesson's seed hash). Its quiz gains
+// nine contact-log questions (pool 19) and the final gains three (pool 31).
+//
 // SECTION 4 (added 2026-11-02): one lesson, `reviewer-sign-off`, and its quiz. Plans/97 v2
 // acceptance 6 makes a Run Your Course lesson teaching it the condition for deleting its WAIVED line
 // in tests/using-learn-series.test.ts. The final quiz moves to Section 4 (it stays the course's
@@ -41,13 +48,13 @@ import { finalQuiz, helpLesson, sectionQuiz } from "./using-learn-shared";
 
 const S1 = "Section 1 · Live and streaming";
 const S2 = "Section 2 · What your learners send back";
-const S3 = "Section 3 · Tours from the field";
+const S3 = "Section 3 · Your Field Log: contacts and tours";
 const S4 = "Section 4 · Reviewer sign-off";
 
 export const USING_LEARN_RUN_YOUR_COURSE_COURSE: AuthoredCourse = {
   title: "Teach and run your course",
   description:
-    "Schedule live sessions, keep an always-on stream running between them, and fan one broadcast out to your socials. Then read everything your learners send back: lesson feedback, problem reports, the notes they share with you, and the searches that show what they were looking for. Then fill your tour lessons with photos and video from your own Field Log. Last, get the lessons marked \"Before release\" checked by qualified reviewers and release the course.",
+    "Schedule live sessions, keep an always-on stream running between them, and fan one broadcast out to your socials. Then read everything your learners send back: lesson feedback, problem reports, the notes they share with you, and the searches that show what they were looking for. Then keep track of who you have contacted at each stop in your Field Log, and fill your tour lessons with its photos and video. Last, get the lessons marked \"Before release\" checked by qualified reviewers and release the course.",
   lessons: [
     // ══════════════════════════════════════════════════════════════════════
     // SECTION 1 · Live and streaming
@@ -350,8 +357,14 @@ export const USING_LEARN_RUN_YOUR_COURSE_COURSE: AuthoredCourse = {
       },
     ]),
     // ══════════════════════════════════════════════════════════════════════
-    // SECTION 3 · Tours from the field (added 2026-11-01, plans/96 v2, acceptance 9)
+    // SECTION 3 · Your Field Log: contacts and tours (tours added 2026-11-01, plans/96 v2,
+    // acceptance 9; the contact log added 2026-12-15)
     // ══════════════════════════════════════════════════════════════════════
+    helpLesson(
+      "field-log-contact-log",
+      S3,
+      "Open a project in My Field Log (start one from a template if you have none) and go to Legs. On one stop, press Log a contact, write what happened, press In a week and save. Find the follow-up above the tabs under Coming up and press the stop's name to go back to it. Then press Done.",
+    ),
     helpLesson(
       "tours-from-field-log",
       S3,
@@ -487,6 +500,123 @@ export const USING_LEARN_RUN_YOUR_COURSE_COURSE: AuthoredCourse = {
         explanation:
           "Every view runs the rules again against the capture as it stands, so a declined subject takes the tour off at once and the lesson goes back to saying its tour is forthcoming.",
         sourceLessonSlug: "tours-from-field-log",
+      },
+      {
+        prompt: "Which box must be filled in before Save contact works?",
+        options: [
+          "The How and When fields",
+          "The What happened box",
+          "The Next step box",
+          "The Follow up on date",
+        ],
+        correctIndex: 1,
+        explanation:
+          "What happened is the only box you must fill in. How and When start filled in (email, today), and Next step and Follow up on are optional.",
+        sourceLessonSlug: "field-log-contact-log",
+      },
+      {
+        prompt: "You write an entry where there is no signal. What happens to it?",
+        options: [
+          "It is lost, and you are asked to retype it",
+          "It is emailed to the firm once you reconnect",
+          "It waits on your device and is sent later",
+          "It goes to the Journal tab until you sync",
+        ],
+        correctIndex: 2,
+        explanation:
+          "It is kept on your device, marked saved offline, not sent yet, and sent when you are back online. Nothing is ever emailed to the person you contacted.",
+        sourceLessonSlug: "field-log-contact-log",
+      },
+      {
+        prompt: "Who can read the contact log on a project's stops?",
+        options: [
+          "Only you, the person who wrote the entry",
+          "Reviewers too, once you ask for a review",
+          "Anyone you send the Print / PDF page to",
+          "Everyone on the project, but no reviewer",
+        ],
+        correctIndex: 3,
+        explanation:
+          "Everyone on the project can read, add and delete entries. Peer reviewers do not see the contact log, even when you ask for a review, and the print page needs a sign-in.",
+        sourceLessonSlug: "field-log-contact-log",
+      },
+      {
+        prompt: "What does the app do on the day a follow-up is due?",
+        options: [
+          "Shows it as due when you open My Field Log",
+          "Emails you a reminder at the start of the day",
+          "Sends the next step to the person at the stop",
+          "Ticks the stop visited so it leaves the list",
+        ],
+        correctIndex: 0,
+        explanation:
+          "The app sends no reminders. A due follow-up is highlighted on its stop, listed above the tabs, and counted on the project's card in My Field Log.",
+        sourceLessonSlug: "field-log-contact-log",
+      },
+      {
+        prompt: "A stop has an open follow-up and you log a new contact there. What happens to it?",
+        options: [
+          "It stays open until you press its Done button",
+          "It is finished, unless you untick the box",
+          "It moves to a week after the new contact",
+          "It is deleted with the entry it came from",
+        ],
+        correctIndex: 1,
+        explanation:
+          "Logging another contact at the stop finishes its earlier follow-ups, since calling back is usually what the follow-up was for. Untick This finishes the open follow-up to keep it open.",
+        sourceLessonSlug: "field-log-contact-log",
+      },
+      {
+        prompt: "What does Move to do on an open follow-up?",
+        options: [
+          "Moves the entry to another stop",
+          "Sets it a week after the contact",
+          "Sets it a week from today",
+          "Copies it to the next stop's log",
+        ],
+        correctIndex: 2,
+        explanation:
+          "Move to sets the follow-up a week from today, and the button shows that date. The entry stays on its own stop.",
+        sourceLessonSlug: "field-log-contact-log",
+      },
+      {
+        prompt: "Where do you see every open follow-up in a project at once?",
+        options: [
+          "In the Journal tab, newest first",
+          "On the Reviews tab, by due date",
+          "In the Checklist, under Verify",
+          "Above the tabs, due ones first",
+        ],
+        correctIndex: 3,
+        explanation:
+          "Every open follow-up is listed above the tabs: due ones first, later ones under Coming up. Press a stop's name there to go to it.",
+        sourceLessonSlug: "field-log-contact-log",
+      },
+      {
+        prompt: "What should you leave out of a contact log entry?",
+        options: [
+          "Private phone numbers and home addresses",
+          "The day you reached them, and how",
+          "What you agreed to do next time",
+          "A business's published phone number",
+        ],
+        correctIndex: 0,
+        explanation:
+          "Leave out private phone numbers and home addresses. A business's public number is fine, and the day, the method and the next step are what the log is for.",
+        sourceLessonSlug: "field-log-contact-log",
+      },
+      {
+        prompt: "Which copies of a project include its contact log?",
+        options: [
+          "Neither: it stays in the app",
+          "Export JSON and Print / PDF",
+          "Print / PDF, but not the JSON",
+          "Only the copy a reviewer sees",
+        ],
+        correctIndex: 1,
+        explanation:
+          "Export JSON and Print / PDF both include the contact log, so check before you share either one. Reviewers do not see it.",
+        sourceLessonSlug: "field-log-contact-log",
       },
     ]),
     // ══════════════════════════════════════════════════════════════════════
@@ -993,6 +1123,45 @@ export const USING_LEARN_RUN_YOUR_COURSE_COURSE: AuthoredCourse = {
         explanation:
           "Remove tour empties the lesson's slot again. The capture stays in your Field Log, untouched.",
         sourceLessonSlug: "tours-from-field-log",
+      },
+      {
+        prompt: "Does Save contact send your note to the person you contacted?",
+        options: [
+          "Yes, by email, from the school's address",
+          "Yes, once they join the Field Log project",
+          "Only when the entry's How is set to Email",
+          "No: it is your own record, sent to nobody",
+        ],
+        correctIndex: 3,
+        explanation:
+          "Nothing is sent to anyone. You reach people by email, phone or in person, then write down what happened. The log is not a way to message anyone.",
+        sourceLessonSlug: "field-log-contact-log",
+      },
+      {
+        prompt: "What date can you give When on a contact log entry?",
+        options: [
+          "Today or any earlier day",
+          "Any day, past or future",
+          "Only today's date",
+          "A day in the last week",
+        ],
+        correctIndex: 0,
+        explanation:
+          "When is the day the contact happened, so it can be today or earlier. The day to try again goes in Follow up on.",
+        sourceLessonSlug: "field-log-contact-log",
+      },
+      {
+        prompt: "A follow-up was due yesterday. Where do you see it?",
+        options: [
+          "In an email sent to you the next morning",
+          "On its stop, above the tabs, on the card",
+          "Only under Coming up in the follow-ups",
+          "Nowhere: a missed follow-up closes itself",
+        ],
+        correctIndex: 1,
+        explanation:
+          "A late follow-up shows as due on its stop, in the list above the tabs, and in the count on the project's card. Coming up holds the later ones, and nothing closes by itself.",
+        sourceLessonSlug: "field-log-contact-log",
       },
     ]),
   ],
