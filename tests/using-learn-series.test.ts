@@ -46,8 +46,6 @@ const WAIVED: Record<string, string> = {
     "shipped with docs/sources-approval-rule (the owner approves the sources packet before a lesson is written; BAM 2026-11-10); a Build a Course lesson that teaches it is the follow-up (delete this line then)",
   "sources-found-with-ai":
     "shipped with feat/sources-found-with-ai (the Found with AI label and the per-course no-AI check on the sources page; BAM 2026-12-09); a Learner lesson that teaches it is the follow-up (delete this line then)",
-  "field-log-contact-log":
-    "shipped with feat/field-log-contact-log (a contact log and follow-up dates on each My Field Log stop; BAM 2026-12-15); a Run Your Course lesson beside tours-from-field-log is the follow-up (delete this line then)",
 };
 
 describe("Using Learn.WitUS series", () => {
