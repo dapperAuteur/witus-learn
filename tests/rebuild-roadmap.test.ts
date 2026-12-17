@@ -115,12 +115,17 @@ describe("the rebuild roadmap", () => {
     expect(REBUILD_WAVES.find((w) => w.id === "sommelier")!.courses.map((c) => c.slug)).toEqual(["bvc-taster-wine"]);
   });
 
-  it("puts the tasting backlog after Two Racetracks, and Two Racetracks waits on no Speedway pilot (BAM, 2026-12-10)", () => {
+  it("Two Racetracks waits on no Speedway pilot (BAM, 2026-12-10)", () => {
     const racetracks = REBUILD_WAVES.find((w) => w.id === "two-racetracks")!;
     for (const c of racetracks.courses) expect(c.dependsOn ?? "").not.toMatch(/speedway/i);
     expect(racetracks.status).not.toMatch(/speedway|2027/i);
+  });
+
+  it("builds How to Taste Anything first, then the Coffee Taster; Chocolate still waits on Two Racetracks (BAM, 2026-12-16)", () => {
     const backlog = REBUILD_WAVES.find((w) => w.id === "tasting-backlog")!;
-    expect(backlog.status).toMatch(/after Two Racetracks/);
-    for (const c of backlog.courses) expect(c.dependsOn).toMatch(/^Two Racetracks/);
+    expect(backlog.status).toMatch(/How to Taste Anything is built first/);
+    const byslug = Object.fromEntries(backlog.courses.map((c) => [c.slug, c]));
+    expect(byslug["bvc-taster-coffee"].dependsOn).toMatch(/^How to Taste Anything/);
+    expect(byslug["bvc-taster-chocolate"].dependsOn).toMatch(/^Two Racetracks/);
   });
 });
