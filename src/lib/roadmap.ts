@@ -2371,9 +2371,10 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   what the course is and the real credential titles (lesson 1), taste, smell by two routes and astringency as touch
   (2), the tongue map's history from Hänig's 1901 thresholds to Boring's 1942 replot (3), a five-taste calibration set
   (4), and what smell-training research shows (5), with three flights, two key-terms lessons, three quizzes and a
-  glossary. Free, not age-gated, series position 00. Still to come: modules 4 to 6 (expectation, words and method, the
-  capstone) and a read-through. A1 (Pires et al. 2020), a source added during writing, was approved by BAM the same
-  day ("A1 approved").
+  glossary. Free, not age-gated, series position 00. A1 (Pires et al. 2020), a source added during writing, was approved
+  by BAM the same day ("A1 approved"), and BAM read modules 1 to 3 in the PDF reading copy and approved them (the D4
+  read-through for those lessons). Still to come, after BAM's go: modules 4 to 6 (expectation, words and method, the
+  capstone) and their read-through.
 - 🔧 **Rubric v1.7 lint gates: AI tells, lesson objectives, standards per lesson** (\`feat/lint-rubric-v1-7\`,
   migration \`0085_lesson_objectives\`, applied by \`migrate-production.yml\`). From the IMS review of the Speedway course
   (2026-11-16). \`pnpm check:ai-tells\` (gate D4) ratchets the blog's stock-phrase list per course against a baseline

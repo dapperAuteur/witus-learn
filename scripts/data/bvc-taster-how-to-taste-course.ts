@@ -7,13 +7,15 @@
 // et al. 2020, added during writing, approved the same day).
 // Research notes: plans/future-courses/bvc-taster/research/bvc-taster-how-to-taste-notes.md.
 //
-// BUILD STATE (2026-12-17): modules 1 to 3 written (lessons 1 to 5, their key terms and quizzes). Modules 4 to 6
-// (the mind in the cup, words and method, the capstone) follow. BAM reads lessons 1 to 4 beside the Coffee
-// Taster's lessons 1 to 3 to answer the brief's question 2, which decides how much of each Taster's opening
-// this course replaces, and with it the CYOA introduction to the Tasters (the brief's answer 1).
+// BUILD STATE (2026-12-17): modules 1 to 3 written (lessons 1 to 5, their key terms and quizzes) and approved by
+// BAM. Modules 4 to 6 (the mind in the cup, words and method, the capstone) follow once BAM says go (BAM,
+// 2026-12-17: "don't start modules 4 to 6 yet"). The brief's question 2, which decides how much of each Taster's
+// opening this course replaces, and with it the CYOA introduction to the Tasters (the brief's answer 1), is open
+// (task 474).
 //
-// Read-through (rubric D4): not yet done. Needed before vetting (E1), by a person reading every lesson,
-// quiz and flight as a learner would.
+// Read-through (rubric D4): modules 1 to 3 read by BAM on 2026-12-17, every lesson, flight, key-terms lesson and
+// quiz with its answers, in the PDF reading copy (`pnpm export:pdf bvc-taster-how-to-taste`), and approved ("I read
+// content/pdf/bvc-taster-how-to-taste.pdf. its approved."). Modules 4 to 6 need their own before vetting (E1).
 //
 // Sourcing discipline (the load-bearing part of this file):
 //   * Only what the packet's sources say is asserted. The papers the packet marks "Abstract only" (Small 2005,
