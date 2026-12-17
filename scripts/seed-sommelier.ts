@@ -10,6 +10,10 @@ import { ownerEmail } from "./lib/owner";
 import { BVC_SOMMELIER_WINE_COURSE } from "./data/bvc-sommelier-wine-course";
 import { BVC_SOMMELIER_COFFEE_COURSE } from "./data/bvc-sommelier-coffee-course";
 import { BVC_SOMMELIER_CHOCOLATE_COURSE } from "./data/bvc-sommelier-chocolate-course";
+import {
+  BVC_TASTER_HOW_TO_TASTE_COURSE,
+  HOW_TO_TASTE_GLOSSARY,
+} from "./data/bvc-taster-how-to-taste-course";
 import { planLegacyCategory } from "./lib/legacy-category";
 import { preMethodHoldReason } from "./lib/bvc-episodes";
 
@@ -190,6 +194,45 @@ async function main() {
     .onConflictDoNothing();
 
   console.log("BVC Taster series:");
+
+  // How to Taste Anything (TASTE-00), the series' start-here course and its method: built first among the
+  // Tasters (BAM, 2026-12-16). Not age-gated: every flight uses foods and soft drinks. seriesOrder 0 sorts it
+  // ahead of Wine without renumbering the others. Free by design (brief answer 3, recorded in
+  // src/lib/course-pricing.ts FREE_BY_DESIGN), but no price is passed here: plan 53 keeps prices in the admin
+  // UI, never in a file, and the schema's insert default is already free. Held as a new course until it is
+  // written, read through and vetted; the hold is insert-only, so a re-seed never touches it.
+  const howToTasteId = await seedAuthoredCourse(db, {
+    tenantId: bvc,
+    instructorId,
+    slug: "bvc-taster-how-to-taste",
+    publishHoldReason:
+      "New course built to the method (brief approved 2026-12-16, sources packet approved 2026-12-17). Held while it is written and read through; not yet vetted.",
+    seriesOrder: 0,
+    seriesCode: "TASTE",
+    seriesPosition: "00",
+    course: BVC_TASTER_HOW_TO_TASTE_COURSE,
+    category: CATEGORY,
+    navigationMode: "linear",
+    seriesSlug: SERIES_SLUG,
+    seriesTitle: SERIES_TITLE,
+    freePreviewCount: 3,
+  });
+  // Rubric D2a: the course glossary, upserted by (course, term) so a re-seed updates a definition in place.
+  await db
+    .insert(schema.courseGlossaryTerms)
+    .values(
+      HOW_TO_TASTE_GLOSSARY.map((g, i) => ({
+        courseId: howToTasteId,
+        term: g.term,
+        definition: g.definition,
+        sortOrder: i,
+      })),
+    )
+    .onConflictDoUpdate({
+      target: [schema.courseGlossaryTerms.courseId, schema.courseGlossaryTerms.term],
+      set: { definition: sql`excluded.definition`, sortOrder: sql`excluded.sort_order` },
+    });
+  console.log(`  ${HOW_TO_TASTE_GLOSSARY.length} glossary terms for bvc-taster-how-to-taste`);
 
   await seedAuthoredCourse(db, {
     tenantId: bvc,

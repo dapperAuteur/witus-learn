@@ -170,6 +170,11 @@ export const FREE_BY_DESIGN: { slug: string; reason: string }[] = [
     reason:
       "Course 1 of 11 in the River Expedition series, free because it is the series funnel and the course that has to earn a stranger's attention.",
   },
+  {
+    slug: "bvc-taster-how-to-taste",
+    reason:
+      "TASTE-00, the start-here method course under every BVC Taster, free by BAM's decision (brief answer 3, 2026-12-16): it is the series' only un-gated, product-free door, so any club member can start the method before paying for a product Taster.",
+  },
 ];
 
 const FREE_BY_DESIGN_BY_SLUG = new Map(FREE_BY_DESIGN.map((c) => [c.slug, c.reason]));

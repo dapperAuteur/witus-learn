@@ -297,6 +297,8 @@ const BACKLOG: Record<string, string> = {
   // standards decision on a course, and because it goes live automatically if the BVC Sommelier
   // series is ever registered in the file this check scans.
   "bvc-taster-wine": "OUT OF SCOPE, vocational and 21+, no K-12 academic standard claimed",
+  "bvc-taster-how-to-taste":
+    "Adult sensory-method course, half written (2026-12-17: modules 1 to 3 of 6). Not yet analysed. Lessons 2 and 3 (taste receptors, smell by two routes, the tongue-map history) are a real candidate for a middle-school life-science standard on sensory receptors; map it once the course is finished and the claim can be checked against what it then teaches.",
   // WELL program (plans/67): adult professional education, PRIVATE owner-only study courses.
   // Seeded from scripts/seed-well.ts, so `registered` below does not see them and these entries
   // are inert; written here because this is where the next author looks for the standards

@@ -111,7 +111,7 @@ describe("the rebuild roadmap", () => {
   it("leaves the Speedway pilot and the tasting backlog outside the numbered order", () => {
     expect(REBUILD_WAVES.filter((w) => !w.priority).map((w) => w.id)).toEqual(["pilot", "tasting-backlog"]);
     const backlog = REBUILD_WAVES.find((w) => w.id === "tasting-backlog")!;
-    expect(backlog.courses.map((c) => c.slug).sort()).toEqual(["bvc-taster-chocolate", "bvc-taster-coffee"]);
+    expect(backlog.courses.map((c) => c.slug).sort()).toEqual(["bvc-taster-chocolate", "bvc-taster-coffee", "bvc-taster-how-to-taste"]);
     expect(REBUILD_WAVES.find((w) => w.id === "sommelier")!.courses.map((c) => c.slug)).toEqual(["bvc-taster-wine"]);
   });
 
@@ -127,5 +127,8 @@ describe("the rebuild roadmap", () => {
     const byslug = Object.fromEntries(backlog.courses.map((c) => [c.slug, c]));
     expect(byslug["bvc-taster-coffee"].dependsOn).toMatch(/^How to Taste Anything/);
     expect(byslug["bvc-taster-chocolate"].dependsOn).toMatch(/^Two Racetracks/);
+    // Registered 2026-12-17, so it is a row now, and it waits on nothing else.
+    expect(byslug["bvc-taster-how-to-taste"].stage).toBe("building");
+    expect(byslug["bvc-taster-how-to-taste"].dependsOn).toBeUndefined();
   });
 });

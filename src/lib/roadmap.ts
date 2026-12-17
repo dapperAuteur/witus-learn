@@ -2365,6 +2365,15 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   helpers \`standardsHref\` / \`courseJurisdictions\` plus 5 isolation tests. No migration.
 
 ## Content
+- 🔧 **TASTE-00 BVC Taster: How to Taste Anything, modules 1 to 3** (\`feat/bvc-taster-how-to-taste\`, no migration; a
+  merge's \`seed:sommelier\` run adds it held and unpublished). BAM, 2026-12-16: "create the taster course first"; the
+  sources packet was approved 2026-12-17 (task 471). The method under every Taster, taught with foods and soft drinks:
+  what the course is and the real credential titles (lesson 1), taste, smell by two routes and astringency as touch
+  (2), the tongue map's history from Hänig's 1901 thresholds to Boring's 1942 replot (3), a five-taste calibration set
+  (4), and what smell-training research shows (5), with three flights, two key-terms lessons, three quizzes and a
+  glossary. Free, not age-gated, series position 00. Still to come: modules 4 to 6 (expectation, words and method, the
+  capstone) and a read-through. It stays in draft until BAM answers A1 (Pires et al. 2020), a source added during
+  writing.
 - 🔧 **Rubric v1.7 lint gates: AI tells, lesson objectives, standards per lesson** (\`feat/lint-rubric-v1-7\`,
   migration \`0085_lesson_objectives\`, applied by \`migrate-production.yml\`). From the IMS review of the Speedway course
   (2026-11-16). \`pnpm check:ai-tells\` (gate D4) ratchets the blog's stock-phrase list per course against a baseline
