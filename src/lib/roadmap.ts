@@ -13,10 +13,11 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   from peer reviewers, and a test pins the table's columns. Follow-on (\`feat/contact-log-docs-and-polish\`, no
   migration; live 2026-12-15, main aa42e13c): help article "Keep track of who you contacted", keyboard focus returns to
   the button after saving, and the gray text across My Field Log is readable in dark mode.
-- 🔧 **The contact log is taught in "Teach and run your course"** (\`feat/using-learn-contact-log-lesson\`, no migration).
-  BAM, 2026-12-15: "add the contact log lesson to Using Learn.WitUS". A lesson built from the help article joins Section 3,
-  renamed "Your Field Log: contacts and tours", before the tour lesson; nine questions join the section quiz (pool 19) and
-  three the final (pool 31). Its waiver in the series test is deleted. The merge's seed run adds it.
+- ✅ **The contact log is taught in "Teach and run your course"** (\`feat/using-learn-contact-log-lesson\`, no migration;
+  live 2026-12-15, main 79a67f51). BAM, 2026-12-15: "add the contact log lesson to Using Learn.WitUS". A lesson built from
+  the help article joins Section 3, renamed "Your Field Log: contacts and tours", before the tour lesson; nine questions
+  join the section quiz (pool 19) and three the final (pool 31). Its waiver in the series test is deleted. The merge's seed
+  run added it, and \`pnpm seed status --prod\` read it back.
 - ✅ **A minimum age per course, 18 or 21** (\`feat/per-course-age-gate\`, migration 0089; live 2026-12-14, main
   751ac316). BAM, 2026-12-14: "age gate
   to per course". The only gate said "18 or older" while the series page badged every gated course "21+", and one consent
