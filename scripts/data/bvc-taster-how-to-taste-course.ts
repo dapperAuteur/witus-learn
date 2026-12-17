@@ -4,7 +4,7 @@
 // Brief: plans/future-courses/bvc-taster/2026-12-14-bvc-taster-how-to-taste-brief.md (approved by BAM
 // 2026-12-16: "create the taster course first"; A9 level the IFST Foundation Certificate in Sensory Science).
 // Sources packet: plans/sources-packets/bvc-taster-how-to-taste.md (26 entries approved 2026-12-17; A1, Pires
-// et al. 2020, added during writing and awaiting approval, so the course stays in draft until it is answered).
+// et al. 2020, added during writing, approved the same day).
 // Research notes: plans/future-courses/bvc-taster/research/bvc-taster-how-to-taste-notes.md.
 //
 // BUILD STATE (2026-12-17): modules 1 to 3 written (lessons 1 to 5, their key terms and quizzes). Modules 4 to 6
@@ -25,7 +25,7 @@
 //     Its Figure 1 is NOT reproduced: panel B is "Reprinted from Marshall (2013), with permission", outside the
 //     license. The lesson links to the figure and describes it.
 //   * Astringency (lessons 2 and 4) rests on Pires et al. (2020), section 1.1, re-read 2026-12-17 (PMC7465539,
-//     CC BY 4.0). It is packet entry A1, added during writing and AWAITING APPROVAL.
+//     CC BY 4.0). It is packet entry A1, added during writing and approved by BAM on 2026-12-17.
 //   * "75 to 95 percent of taste is smell" is taught as a claim to retire (Spence, 2015b), never as a fact.
 //   * Lesson 5's smell-training research was done on patients with smell loss. It is held to the Tier 2 rule:
 //     peer-reviewed only, described as research on patients, no treatment advice.
@@ -92,8 +92,8 @@ const FLIGHT_A: Flight = {
   tier: "core",
   bottles: [
     { role: "The samples", target: "Jelly beans or hard candies in three fruit flavors, one color if you can find it", priceUsd: "2-5", substitute: "Any fruit-flavored candy, handed to you by a helper so you do not see it" },
-    { role: "A rinse", target: "A glass of water", priceUsd: "0" },
-    { role: "A helper", target: "Anyone who can hand you a candy without telling you its flavor", priceUsd: "0" },
+    { role: "A rinse", target: "A glass of water", priceUsd: "0", substitute: "Any plain drinking water" },
+    { role: "A helper", target: "Anyone who can hand you a candy without telling you its flavor", priceUsd: "0", substitute: "Put the candies in a bag and draw one with your eyes closed" },
   ],
   procedure: [
     "Ask your helper to pick a candy without showing you its color or telling you its flavor.",
@@ -112,9 +112,9 @@ const FLIGHT_B: Flight = {
   teaches: "The five basic tastes, one at a time and at rising strength, and astringency as something you feel rather than taste.",
   tier: "core",
   bottles: [
-    { role: "Sweet", target: "Table sugar", priceUsd: "0-2" },
-    { role: "Sour", target: "One lemon", priceUsd: "1-2" },
-    { role: "Salty", target: "Table salt", priceUsd: "0-1" },
+    { role: "Sweet", target: "Table sugar", priceUsd: "0-2", substitute: "Any plain white sugar" },
+    { role: "Sour", target: "One lemon", priceUsd: "1-2", substitute: "Bottled lemon juice" },
+    { role: "Salty", target: "Table salt", priceUsd: "0-1", substitute: "Any plain salt without added flavors" },
     { role: "Bitter, and the grip of astringency", target: "Plain black tea bags", priceUsd: "3-5", substitute: "Decaffeinated black tea, steeped the same way" },
     { role: "Umami (savory)", target: "Low-sodium vegetable or mushroom broth", priceUsd: "2-4", substitute: "Any plain savory broth, diluted with water" },
     { role: "Weight in the mouth", target: "Skim milk and whole milk", priceUsd: "3-6", substitute: "A thin and a thick unsweetened plant drink" },
@@ -137,8 +137,8 @@ const FLIGHT_C: Flight = {
   tier: "core",
   bottles: [
     { role: "Four smells", target: "A lemon (for zest), whole cloves, fresh mint leaves, ground cinnamon", priceUsd: "6-12", substitute: "Any four distinct kitchen smells: coffee beans, an orange, dried rosemary, cocoa powder" },
-    { role: "Four jars", target: "Small jars or cups with lids, or cups covered with foil", priceUsd: "0-5" },
-    { role: "A log", target: "A notebook or a note on your phone", priceUsd: "0" },
+    { role: "Four jars", target: "Small jars or cups with lids, or cups covered with foil", priceUsd: "0-5", substitute: "Four small cups, each with a saucer on top" },
+    { role: "A log", target: "A notebook or a note on your phone", priceUsd: "0", substitute: "Any sheet of paper, kept in one place" },
   ],
   procedure: [
     "Put a little of each smell in its own jar. Mark a code on the bottom of each jar (A, B, C, D) and write down which is which on a separate page.",
@@ -518,7 +518,7 @@ Dip a cotton swab in sugar water (a teaspoon of sugar in a quarter cup of water)
             options: ["Salty, then umami", "Astringent, then bitter", "Bitter, then astringent", "Retronasal, then sour"],
             correctIndex: 2,
             explanation:
-              "Bitter is one of the five basic tastes. Astringency is a drying, puckering feeling that researchers describe as tactile (Pires et al., 2020). Salty and umami are both tastes, retronasal is a route of smell, and the second option has the order reversed.",
+              "Bitter is one of the five basic tastes. Astringency is a drying, puckering feeling that researchers describe as tactile (Pires et al., 2020). Salty and umami are both tastes, retronasal is a route of smell, and \"astringent, then bitter\" has the order reversed.",
             sourceLessonSlug: "taste-smell-twice",
           },
           {

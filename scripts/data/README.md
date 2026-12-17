@@ -471,7 +471,7 @@
 
 - [`bvc-taster-chocolate`](./bvc-sommelier-chocolate-course.ts) BVC Taster: Chocolate · TASTE-03 (bvc-taster)
 - [`bvc-taster-coffee`](./bvc-sommelier-coffee-course.ts) BVC Taster: Coffee · TASTE-02 (bvc-taster)
-- [`bvc-taster-how-to-taste`](./bvc-taster-how-to-taste-course.ts) bvc-taster-how-to-taste (course data not in git: generated, or kept outside the repository) · TASTE-00 (bvc-taster)
+- [`bvc-taster-how-to-taste`](./bvc-taster-how-to-taste-course.ts) BVC Taster: How to Taste Anything · TASTE-00 (bvc-taster)
 - [`bvc-taster-wine`](./bvc-sommelier-wine-course.ts) BVC Taster: Wine · TASTE-01 (bvc-taster)
 
 ### Season 1
