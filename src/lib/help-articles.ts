@@ -370,6 +370,14 @@ things: **to take the course** when it opens, **to test it** before it opens, or
 subject matter expert**. They give a name and an email address, and optionally a phone number and a
 few lines about their background.
 
+**The "Help review a course" page.** Every school has a public page at **/review**, linked from the footer,
+that lists the school's own courses waiting for review and says what reviewing involves. Each course on it
+links to that course's "Coming soon" page with the form already open and "vet it as a subject matter
+expert" picked, so a volunteer's offer reaches this same panel; the page itself stores nothing. A course
+held for a particular kind of reviewer (a licensed surveyor, a rigger) also says who is needed. A course
+whose hold says not to vet it, such as an older edition waiting to be replaced, is left off. A school's
+admin can turn the page and its footer link off under **Admin → Brand settings**.
+
 **Nobody who fills that form in gets any access.** It records a request with your name on it, and
 nothing happens until you decide:
 

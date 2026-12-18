@@ -30,6 +30,7 @@ export default async function SettingsPage() {
     requiresAgeGate: tenant.requiresAgeGate,
     paths: tenant.flags.paths === true,
     leadFunnel: tenant.flags.leadFunnel === true,
+    reviewPage: tenant.flags.reviewPage !== false,
   };
 
   return (

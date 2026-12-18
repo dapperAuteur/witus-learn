@@ -5,6 +5,7 @@ import { CourseStandards } from "./course-standards";
 import { CourseQuizIntegrity } from "./course-quiz-integrity";
 import type { CourseQuizIntegrity as QuizIntegritySummary } from "@/lib/quiz-integrity";
 import { ShareButton } from "./share-button";
+import { OFFER_ANCHOR } from "@/lib/review-page";
 
 // Per-COURSE "Coming soon" presentation for an unvetted course (`vetted_at IS NULL`).
 //
@@ -80,7 +81,9 @@ export function ComingSoonPanel({
 
         Nothing in here grants anything. It records a request the instructor decides on.
       */}
-      <details className="mt-6 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+      {/* OFFER_ANCHOR is where every course link on /review lands: the form opens this panel and picks
+          "vet it" when the page is reached that way (src/components/course-interest-form.tsx). */}
+      <details id={OFFER_ANCHOR} className="mt-6 scroll-mt-20 border-t border-neutral-200 pt-4 dark:border-neutral-800">
         <summary className="min-h-11 cursor-pointer list-none text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:min-h-12">
           <span style={{ color: "var(--accent)" }}>
             Want to help this course open? Test it, or vet it &rarr;

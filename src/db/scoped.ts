@@ -56,6 +56,7 @@ import {
   upsertCourseInterest,
 } from "@/db/queries/course-interest";
 import type { NormalizedInterestInput } from "@/lib/course-interest";
+import { listCoursesAwaitingReview } from "@/db/queries/review-page";
 import {
   getMediaAsset,
   listMediaAssets,
@@ -436,6 +437,12 @@ export class ScopedDb {
   /** Quiz-integrity counts for every course in this tenant that has a quiz, keyed by course id. */
   listQuizIntegrity() {
     return quizIntegrityByCourse(this.tenantId);
+  }
+
+  // ── The volunteer reviewer page (/review, plan 107) ──────────────────────────
+  /** This school's courses waiting for review, as public rows (src/lib/review-page.ts). */
+  listCoursesAwaitingReview() {
+    return listCoursesAwaitingReview(this.tenantId);
   }
 
   // ── Self-nominated course interest (the public "I want to help" form) ──────

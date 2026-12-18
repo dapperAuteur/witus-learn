@@ -21,6 +21,7 @@ export interface TenantSettings {
   requiresAgeGate: boolean;
   paths: boolean;
   leadFunnel: boolean;
+  reviewPage: boolean;
 }
 
 // Edit the current brand's branding + feature flags. Saving updates the tenant the
@@ -140,6 +141,7 @@ export function TenantSettingsForm({ initial }: { initial: TenantSettings }) {
           <Toggle label="Commodity Map" checked={s.commodityMap} onChange={(v) => set("commodityMap", v)} hint="Show the interactive origins map at /explore and feature it on the home page (needs map data, pnpm seed:map)." />
           <Toggle label="Learning paths" checked={s.paths} onChange={(v) => set("paths", v)} hint="Show /paths in the menu; sequence the tracks at Admin → Learning paths." />
           <Toggle label="Lead funnel" checked={s.leadFunnel} onChange={(v) => set("leadFunnel", v)} hint='Accept "notify me" signups (always on while Coming soon is on); the list lands at Admin → Interest & leads.' />
+          <Toggle label="Help review a course page" checked={s.reviewPage} onChange={(v) => set("reviewPage", v)} hint="Show /review and its footer link: this school's courses waiting for review, each linking to its offer form. Offers land on the course's own panel at /teach." />
         </div>
       </section>
 
