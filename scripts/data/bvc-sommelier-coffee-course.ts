@@ -26,6 +26,12 @@
 //     bitterness goes with high strength and sourness with low extraction at high strength, and its experiments found
 //     full-immersion extraction near 21 percent whatever the ratio, grind or temperature (80 to 99°C). The old table
 //     ("bitter and drying = over-extracted"; "grind is the first lever") is replaced by what these sources say.
+//     Research check sca-extraction-window, answered by this rebuild and deleted 2026-12-17: the 18 to 22 percent and
+//     1.15 to 1.35 percent window is the SCAA Golden Cup Standard's (T26, p. 2), not "the SCA's brewing control work";
+//     SCA 102-2024 keeps the 8.25 g per 150 mL cupping ratio (T1, p. 9) and restates no brewing window. The quiz
+//     question that named "the SCA's brewing control work" in its prompt was retired for that reason.
+//   * Dated figures (Fairtrade, Fair Trade USA, ICO, Kona) are re-read under research check
+//     bvc-coffee-dated-figures-2027.
 //   * Folmer (2017) and Lawless and Heymann (2010) are no longer cited (BAM, 2026-12-16: "no to adding folmer"; T13).
 //     Every claim they carried is sourced from an opened document or cut. Cut: "one of the most traded commodities";
 //     the "$2-a-day farmers behind a $5 cup" line (BVC-01 tells the price story); "a grinder improves coffee more than

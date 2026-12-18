@@ -2365,9 +2365,20 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   helpers \`standardsHref\` / \`courseJurisdictions\` plus 5 isolation tests. No migration.
 
 ## Content
-- 🔧 **TASTE-00 BVC Taster: How to Taste Anything** (modules 1 to 3 merged 2026-12-17; modules 4 to 6 on
-  \`feat/bvc-taster-how-to-taste-modules-4-6\`, no migration; each merge's \`seed:sommelier\` run updates it, held and
-  unpublished). BAM, 2026-12-16: "create the taster course first"; the
+- 🔧 **TASTE-02 BVC Taster: Coffee, rebuilt on its approved sources** (\`feat/bvc-taster-coffee-rebuild\`, no
+  migration; the merge's \`seed:sommelier\` run updates it in place, held and unpublished). BAM, 2026-12-17: "yes start
+  the coffee taster rebuild". Same 24 lessons, slugs and eight flights, rewritten on the approved packet and tasting
+  addendum: cupping to SCA Standard 102-2024 and the four Coffee Value Assessment forms, with the old 100-point form
+  taught as history; brewing on the SCAA Golden Cup Standard and Liang et al. (2021), whose findings replace the old
+  "bitter means over-extracted" table; water against the 2009 and 2024 standards, with the minerals dispute given both
+  ways; storage from Smrke et al. (2022); Kona, Jamaica Blue Mountain and Colombian origin law; both fair trade minimums,
+  dated. Lesson 3 is now a recap of How to Taste Anything (option b). Folmer and Lawless and Heymann are no longer
+  cited. 35 seeded quiz questions kept exactly as they were (prompt, option order, answer), 16 retired because no
+  approved source supports their prompts, 27 sourced questions added; objectives on every lesson and a 33-term
+  glossary. The Wine and Chocolate Tasters' credential tables now say the SCA issues the Q Grader license. Still to
+  come: BAM's read-through (task 477), then vetting.
+- 🔧 **TASTE-00 BVC Taster: How to Taste Anything** (all six modules merged 2026-12-17, the last three as 378bc739,
+  no migration; held and unpublished). BAM, 2026-12-16: "create the taster course first"; the
   sources packet was approved 2026-12-17 (task 471). The method under every Taster, taught with foods and soft drinks:
   what the course is and the real credential titles (lesson 1), taste, smell by two routes and astringency as touch
   (2), the tongue map's history from Hänig's 1901 thresholds to Boring's 1942 replot (3), a five-taste calibration set
@@ -2377,7 +2388,7 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   read-through for those lessons). Modules 4 to 6, written 2026-12-17 on BAM's go: color, price and labels (6), a fair
   tasting (7), why trades built flavor vocabularies (8), the sensory standards and panels (9), the grid, the defended
   note and the triangle test with a luck table (10), and a capstone (11), with flights 4 to 6, a cumulative review and a
-  final check; 23 glossary terms. Still to come: BAM's read-through of modules 4 to 6, then vetting. BAM, 2026-12-17,
+  final check; 23 glossary terms, seeded on the 2026-12-17 deploy. Still to come: vetting. BAM, 2026-12-17,
   "yes to option b": the Tasters assume this course, each keeping its lesson 1 and Flight 0 and recapping the
   physiology with a link here, starting with the Coffee Taster's rebuild.
 - 🔧 **Rubric v1.7 lint gates: AI tells, lesson objectives, standards per lesson** (\`feat/lint-rubric-v1-7\`,

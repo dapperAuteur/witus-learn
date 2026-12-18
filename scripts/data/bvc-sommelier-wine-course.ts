@@ -541,7 +541,7 @@ Every vice on this shelf has a real expert title, and most of them are **owned c
 | --- | --- | --- |
 | Wine | **Sommelier** | The one word that escaped into common use. Generic, unowned, and now borrowed by cheese, water and olive oil |
 | Beer | **Cicerone** | A trademarked certification. Its own program states the word is reserved for people who have passed it and should not be used as a synonym for beer expert |
-| Coffee | **Q Grader** | A Coffee Quality Institute certification. The generic job word underneath it is *cupper* |
+| Coffee | **Q Grader** | A license issued by the Specialty Coffee Association, renewable every three years. The generic job word underneath it is *cupper* |
 | Chocolate | **Chocolate taster** | Taught by dedicated institutes; *chocolatier* is a maker, which is a different job |
 | Cannabis | **Interpener** | A specific institute's program term |
 | Sake | **Kikisake-shi** | A Japanese certification, and the closest true parallel to a sommelier |
@@ -551,7 +551,8 @@ So this course is called a **Taster** course, which is the plain English for wha
 **How this relates to those programs, stated plainly:** it is not any of them, it does not prepare you for their exams, and finishing it entitles you to call yourself nothing. What it does is teach the same underlying skill they all test, which is tasting systematically and describing accurately. If you later sit one of those exams, this will have helped. That is a claim about the subject, not a promise about a result, and anyone who tells you a course can hand you a protected title is selling you something.
 ## Sources
 - International Organisation of Vine and Wine. (2021). *OIV standard for international wine competitions and spirituous beverages of vitivinicultural origin*. OIV. https://www.oiv.int
-- Robinson, J. (Ed.). (2015). *The Oxford companion to wine* (4th ed.). Oxford University Press.`,
+- Robinson, J. (Ed.). (2015). *The Oxford companion to wine* (4th ed.). Oxford University Press.
+- Specialty Coffee Association. (n.d.). *Q Grader*. SCA Education. Retrieved December 16, 2026, from https://sca.coffee/education/q-grader Locator: the page's opening section. [Found with AI]`,
     },
     {
       slug: "somm-what-a-sommelier-does",

@@ -237,7 +237,7 @@ const BACKLOG: Record<string, string> = {
   "ecs-neuroscience":
     "Invisible to this guard until 2026-08-27: the old regex matched only single-line seed entries, so this course was never counted. Not yet analysed for standards; listed so the gap is visible and ratcheted rather than silently uncounted.",
   "bvc-taster-coffee":
-    "Invisible to this guard until 2026-08-27: the old regex matched only single-line seed entries, so this course was never counted. Not yet analysed for standards; listed so the gap is visible and ratcheted rather than silently uncounted.",
+    "Adult club course, rebuilt 2026-12-17 on its approved sources and held until its read-through and vetting. Not yet analysed, and the rebuild brief claims no K-12 standard. Candidates if it is ever mapped: lesson 14 (strength and extraction as two measured quantities, read off the Golden Cup window) and lesson 15 (the percent-water arithmetic) for a ratio-and-percent standard; each would be checked against what the lessons teach before it is claimed.",
   "bvc-taster-chocolate":
     "Invisible to this guard until 2026-08-27: the old regex matched only single-line seed entries, so this course was never counted. Not yet analysed for standards; listed so the gap is visible and ratcheted rather than silently uncounted.",
   "speedway":
