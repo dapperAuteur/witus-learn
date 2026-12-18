@@ -475,6 +475,20 @@ writes `learn-python-by-building-invest-witus.json` here from a local clone of t
 repo at one pinned tag (see its header). It lives here because that repo's text is not public yet, not
 because of copyright.
 
+## The Taster's Journal ebook (`pnpm journal:build`)
+
+A fill-in tasting journal for the BVC Tasters, printed at US half letter (5.5 x 8.5 in) so the same PDF can become
+the branded book for live tastings (plan 107 section 4). `pnpm journal:build` writes two PDFs to the gitignored
+`content/pdf/`: `tasters-journal.pdf` (Anything else, Coffee, Chocolate) and `tasters-journal-wine.pdf`, the
+insert for readers 21 and older, plus the HTML each was printed from in `content/tasters-journal/`. Pass
+`--entries N` to change the number of blank entries per subject (default 8).
+
+Every box comes from [src/lib/tasters-journal.ts](src/lib/tasters-journal.ts), the one definition the in-app
+journal page will also render, and every flight page from the course's own exported flights (`COFFEE_FLIGHTS`
+and its siblings), so the book cannot drift from the courses. [tests/tasters-journal.test.ts](tests/tasters-journal.test.ts)
+pins each subject's grid to the lesson it is copied from; change a lesson's grid and the test fails until the
+journal follows. The build refuses a page that overflows its box, an em or en dash, or an AI-tell phrase.
+
 ## Course categories (a course may appear in more than one)
 
 A course has **one primary category** (`courses.category`) and **up to five additional ones**
@@ -549,6 +563,18 @@ gate, [src/lib/course-reviewers.ts](src/lib/course-reviewers.ts), guards invitin
 approving, so widening one widens all three. The rules are pure in
 [src/lib/course-interest.ts](src/lib/course-interest.ts) and pinned by
 [tests/isolation/course-interest.test.ts](tests/isolation/course-interest.test.ts).
+
+**The volunteer reviewer page, `/review` ("Help review a course", plan 107).** Every school lists its own
+courses waiting for review through the tenant-scoped `listCoursesAwaitingReview`
+([src/db/queries/review-page.ts](src/db/queries/review-page.ts),
+[tests/isolation/review-page.db.test.ts](tests/isolation/review-page.db.test.ts)). The rule is pure in
+[src/lib/review-page.ts](src/lib/review-page.ts): the same tests `/api/course-interest` applies, minus
+archived and owner-only courses, minus any edition whose hold says not to vet it
+([src/lib/course-holds.ts](src/lib/course-holds.ts), the pre-method holds). Each row links to the course's
+Coming soon page at `#offer-to-review`, which opens the offer form with "vet it" picked; the page adds no
+form and no table. A hold's text is an editor's note and never reaches the page: "who is needed" comes from
+the public `REVIEWER_NEEDED` lines, keyed by course slug. On unless `tenants.flags.reviewPage` is false
+(Admin → Brand settings); the footer link and the sitemap entry follow the same switch.
 
 **PII:** phone and background are readable only by the platform owner, the course's own instructor,
 and the school's admins, on the `/teach` panel. Its own table, not `leads.inquiries`, precisely so

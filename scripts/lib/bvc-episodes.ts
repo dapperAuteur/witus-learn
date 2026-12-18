@@ -10,6 +10,7 @@
 // (the BVC audit of 2026-12-08, gate D7). The handoff is plans/handoffs/2026-12-08-bvc-rewrite-handoff.md.
 
 import { parse } from "csv-parse/sync";
+import { PRE_METHOD_HOLD_PREFIX } from "../../src/lib/course-holds";
 import type { AuthoredCourse, AuthoredLesson } from "../data/authored-course";
 import { withFigures } from "../../src/lib/course-figures";
 import { cleanLessonMarkdown, convertCentosQuiz, type CentosQuiz } from "./centos-content";
@@ -86,8 +87,9 @@ export function holdReasonFor(reg: EpisodeRegistration, opts: { whiteLabel?: boo
  * `wave` null leaves the wave out (a white-label copy).
  */
 export function preMethodHoldReason(wave: string | null, communityReview?: string): string {
+  // The opening is shared with src/lib/course-holds.ts, which keeps these editions off the public review page.
   const base =
-    `Pre-method edition, held for its rebuild (plan 101${wave ? `, wave ${wave}` : ""}). ` +
+    `${PRE_METHOD_HOLD_PREFIX} (plan 101${wave ? `, wave ${wave}` : ""}). ` +
     "The 2026-12-08 audit found that it meets none of the course rubric v1.7 gates. Do not vet or " +
     "publish this edition: the edition rebuilt from an approved sources packet replaces it.";
   return communityReview

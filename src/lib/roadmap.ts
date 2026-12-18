@@ -5,6 +5,22 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **"Help review a course", a volunteer reviewer page on every school** (\`feat/review-page\`, no migration; plan
+  107 section 2). BAM, 2026-12-17: "start the reviewer page". \`/review\` lists the school's own courses waiting for
+  review, says what reviewing involves (one course, read-only, nothing recorded) and links each course to its Coming
+  soon page with the offer form open and "vet it" picked, so offers land on the instructor's existing panel and the page
+  stores nothing. Courses held for a particular reviewer say who is needed, in public wording rather than the hold's
+  own text; an edition whose hold says not to vet it is left off. In both footers and the sitemap, with its own social
+  card; a school's admin can turn it off under Brand settings. Tenant-scoped, with an isolation test.
+- 🔧 **The Taster's Journal ebook** (\`feat/tasters-journal-ebook\`, no migration; plan 107 section 4). BAM,
+  2026-12-17: "start the ... tasting ebook". A fill-in journal at US half letter, ready to print as the branded book
+  for live tastings: how to use it, the grid for each subject, a calibration log and two weeks of smell training from
+  How to Taste Anything, a page for each Taster flight, and eight blank two-page entries each for Anything else, Coffee
+  and Chocolate. Wine is a separate insert for readers 21 and older. Every box comes from one module that the in-app
+  journal will also render, and a test pins each grid to the lesson it is copied from. Built by \`pnpm journal:build\`.
+- ⚪ **The Taster's Journal in the app** (plan 107 section 4, next after the reviewer page): a private page where a
+  learner records each tasting on the same boxes as the book, with a printable PDF and a JSON export; one migration
+  for the entries table, private to each learner, with an isolation test.
 - ✅ **A contact log with follow-up dates in My Field Log** (\`feat/field-log-contact-log\`, migration 0090; live
   2026-12-15, main 3760e28b). BAM, 2026-12-15: "yes, build the contact log with follow-up dates." Each stop records how
   someone was reached, the day, what happened, a next step and a follow-up date. Open follow-ups show above the tabs and
@@ -2365,8 +2381,8 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   helpers \`standardsHref\` / \`courseJurisdictions\` plus 5 isolation tests. No migration.
 
 ## Content
-- 🔧 **TASTE-02 BVC Taster: Coffee, rebuilt on its approved sources** (\`feat/bvc-taster-coffee-rebuild\`, no
-  migration; the merge's \`seed:sommelier\` run updates it in place, held and unpublished). BAM, 2026-12-17: "yes start
+- ✅ **TASTE-02 BVC Taster: Coffee, rebuilt on its approved sources** (\`feat/bvc-taster-coffee-rebuild\`, no
+  migration; merged 2026-12-17 as 0ad8f9a9 and seeded in place, held; citations regenerated the same day). BAM, 2026-12-17: "yes start
   the coffee taster rebuild". Same 24 lessons, slugs and eight flights, rewritten on the approved packet and tasting
   addendum: cupping to SCA Standard 102-2024 and the four Coffee Value Assessment forms, with the old 100-point form
   taught as history; brewing on the SCAA Golden Cup Standard and Liang et al. (2021), whose findings replace the old
@@ -2376,7 +2392,7 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   cited. 35 seeded quiz questions kept exactly as they were (prompt, option order, answer), 16 retired because no
   approved source supports their prompts, 27 sourced questions added; objectives on every lesson and a 33-term
   glossary. The Wine and Chocolate Tasters' credential tables now say the SCA issues the Q Grader license. Still to
-  come: BAM's read-through (task 477), then vetting.
+  come: BAM's read-through (task 477), releasing the old pre-method hold the production row still carries, then vetting.
 - 🔧 **TASTE-00 BVC Taster: How to Taste Anything** (all six modules merged 2026-12-17, the last three as 378bc739,
   no migration; held and unpublished). BAM, 2026-12-16: "create the taster course first"; the
   sources packet was approved 2026-12-17 (task 471). The method under every Taster, taught with foods and soft drinks:

@@ -50,6 +50,9 @@ export interface TenantFlags {
   aiProvider?: string;
   /** Render a "launching soon" landing instead of the catalog (for pre-launch schools). */
   comingSoon?: boolean;
+  /** The volunteer reviewer page, /review ("Help review a course", plan 107). ON unless set to false:
+   *  every school lists its own courses waiting for review, and a school's admin can turn it off. */
+  reviewPage?: boolean;
   /** Gamification dose: "off" (none), "light" (streak/mastery — default), "full" (+ XP/levels/badges,
    *  and leaderboards when that surface ships). Adult brands (e.g. BVC) may prefer "light" or "off". */
   gamification?: "off" | "light" | "full";

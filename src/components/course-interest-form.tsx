@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import {
   CAPACITIES,
   INTEREST_ACK,
@@ -9,6 +9,7 @@ import {
   PHONE_HINT,
   type InterestCapacity,
 } from "@/lib/course-interest";
+import { OFFER_ANCHOR } from "@/lib/review-page";
 
 // "Put my hand up on this course", the self-nomination form on an UNVETTED course's public landing
 // page. Rendered only for the stranger view: the owner, the course's instructor and anyone already
@@ -42,7 +43,12 @@ export function CourseInterestForm({
   defaultName?: string;
 }) {
   const id = useId();
-  const [capacity, setCapacity] = useState<InterestCapacity>("learner");
+  // Arrived from an "Offer to review" link on /review (the URL ends in #offer-to-review): "vet it" starts
+  // picked until the visitor picks something else. The fragment is read from the browser, never on the
+  // server, so the server renders the plain default and React switches after hydration without a mismatch.
+  const fromReviewLink = useSyncExternalStore(subscribeToHash, readOfferHash, () => false);
+  const [picked, setCapacity] = useState<InterestCapacity | null>(null);
+  const capacity: InterestCapacity = picked ?? (fromReviewLink ? "expert" : "learner");
   const [name, setName] = useState(defaultName ?? "");
   const [email, setEmail] = useState(defaultEmail ?? "");
   const [phone, setPhone] = useState("");
@@ -51,6 +57,18 @@ export function CourseInterestForm({
   const [error, setError] = useState<string | null>(null);
 
   const wantsBackground = capacity !== "learner";
+
+  // Same link: open the collapsed panel this form sits in and bring it into view, so the visitor lands on
+  // the form they came for. A DOM step only, no state.
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (!fromReviewLink) return;
+    const panel = formRef.current?.closest("details");
+    if (panel) {
+      panel.open = true;
+      panel.scrollIntoView({ block: "start" });
+    }
+  }, [fromReviewLink]);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -97,7 +115,7 @@ export function CourseInterestForm({
     "mt-1 min-h-11 w-full rounded-md border border-neutral-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:min-h-12 dark:border-neutral-700 dark:bg-neutral-900";
 
   return (
-    <form onSubmit={submit} className="mt-4">
+    <form ref={formRef} onSubmit={submit} className="mt-4">
       <fieldset>
         <legend className="text-sm font-medium">How would you like to be involved?</legend>
         <div className="mt-2 space-y-2">
@@ -239,4 +257,13 @@ export function CourseInterestForm({
       ) : null}
     </form>
   );
+}
+
+function subscribeToHash(onChange: () => void): () => void {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+function readOfferHash(): boolean {
+  return window.location.hash === `#${OFFER_ANCHOR}`;
 }

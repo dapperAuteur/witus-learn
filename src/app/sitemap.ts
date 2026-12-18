@@ -3,6 +3,7 @@ import { resolveTenant } from "@/lib/tenant";
 import { includeInSitemap } from "@/lib/vetting";
 import { getSiteUrl } from "@/lib/site-url";
 import { SUPPORT_PATH, hasSupportPage } from "@/lib/support-resources";
+import { REVIEW_PAGE_PATH, reviewPageEnabled } from "@/lib/review-page";
 import { cachedMapDataExists, cachedSitemapCourses, cachedStandardsCoverage } from "@/lib/public-cache";
 
 // Tenant-scoped sitemap: only THIS tenant's URLs, only routes that exist for it (a URL that would
@@ -42,6 +43,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (tenant.legal.privacyUrl) entries.push({ url: `${base}/privacy`, priority: 0.3 });
   if (tenant.legal.safetyUrl) entries.push({ url: `${base}/safety`, priority: 0.3 });
   if (hasSupportPage(tenant.slug)) entries.push({ url: `${base}${SUPPORT_PATH}`, priority: 0.5 });
+  if (reviewPageEnabled(tenant.flags)) {
+    entries.push({ url: `${base}${REVIEW_PAGE_PATH}`, changeFrequency: "weekly", priority: 0.5 });
+  }
 
   // The map explorer — only when this tenant has map data (it 404s otherwise).
   if (tenant.flags.commodityMap !== false && (await cachedMapDataExists(tenant.id))) {
