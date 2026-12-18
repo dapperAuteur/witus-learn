@@ -1787,3 +1787,7 @@ Every source this course cites, with the lessons that cite it. Each lesson's own
     },
   ],
 };
+
+/** Every flight in this course, in order. Read by the Taster's Journal ebook (scripts/build-tasters-journal.ts),
+ *  so the journal's flight pages print what the course itself asks for; nothing is seeded from it. */
+export const HOW_TO_TASTE_FLIGHTS: readonly Flight[] = [FLIGHT_A, FLIGHT_B, FLIGHT_C, FLIGHT_D, FLIGHT_E, FLIGHT_F];

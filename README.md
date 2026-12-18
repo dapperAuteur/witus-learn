@@ -475,6 +475,20 @@ writes `learn-python-by-building-invest-witus.json` here from a local clone of t
 repo at one pinned tag (see its header). It lives here because that repo's text is not public yet, not
 because of copyright.
 
+## The Taster's Journal ebook (`pnpm journal:build`)
+
+A fill-in tasting journal for the BVC Tasters, printed at US half letter (5.5 x 8.5 in) so the same PDF can become
+the branded book for live tastings (plan 107 section 4). `pnpm journal:build` writes two PDFs to the gitignored
+`content/pdf/`: `tasters-journal.pdf` (Anything else, Coffee, Chocolate) and `tasters-journal-wine.pdf`, the
+insert for readers 21 and older, plus the HTML each was printed from in `content/tasters-journal/`. Pass
+`--entries N` to change the number of blank entries per subject (default 8).
+
+Every box comes from [src/lib/tasters-journal.ts](src/lib/tasters-journal.ts), the one definition the in-app
+journal page will also render, and every flight page from the course's own exported flights (`COFFEE_FLIGHTS`
+and its siblings), so the book cannot drift from the courses. [tests/tasters-journal.test.ts](tests/tasters-journal.test.ts)
+pins each subject's grid to the lesson it is copied from; change a lesson's grid and the test fails until the
+journal follows. The build refuses a page that overflows its box, an em or en dash, or an AI-tell phrase.
+
 ## Course categories (a course may appear in more than one)
 
 A course has **one primary category** (`courses.category`) and **up to five additional ones**
