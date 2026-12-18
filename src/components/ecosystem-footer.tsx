@@ -4,6 +4,7 @@ import { brandName } from "@/lib/branding";
 import { ECOSYSTEM_PRODUCTS } from "@/lib/ecosystem";
 import { DISCLAIMER_SHORT } from "@/lib/disclaimer";
 import { SchoolDisclaimerNotice } from "@/components/school-disclaimer-notice";
+import { REVIEW_PAGE_PATH, REVIEW_PAGE_TITLE, reviewPageEnabled } from "@/lib/review-page";
 
 // Ecosystem footer — rendered ONLY on WitUS-branded surfaces (the apex +
 // *.witus.online, incl. learn.witus.online), gated in (tenant)/layout.tsx via
@@ -121,6 +122,15 @@ export function EcosystemFooter({ tenant }: { tenant: TenantRecord }) {
             {" · "}
             <Link href="/demo" className={linkClasses}>
               Try the demo
+            </Link>
+          </p>
+        ) : null}
+
+        {/* The volunteer reviewer page (plan 107), on the same switch as the page, as in SiteFooter. */}
+        {reviewPageEnabled(tenant.flags) ? (
+          <p className="text-neutral-600">
+            <Link href={REVIEW_PAGE_PATH} className={linkClasses}>
+              {REVIEW_PAGE_TITLE}
             </Link>
           </p>
         ) : null}

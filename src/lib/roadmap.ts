@@ -5,6 +5,13 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **"Help review a course", a volunteer reviewer page on every school** (\`feat/review-page\`, no migration; plan
+  107 section 2). BAM, 2026-12-17: "start the reviewer page". \`/review\` lists the school's own courses waiting for
+  review, says what reviewing involves (one course, read-only, nothing recorded) and links each course to its Coming
+  soon page with the offer form open and "vet it" picked, so offers land on the instructor's existing panel and the page
+  stores nothing. Courses held for a particular reviewer say who is needed, in public wording rather than the hold's
+  own text; an edition whose hold says not to vet it is left off. In both footers and the sitemap, with its own social
+  card; a school's admin can turn it off under Brand settings. Tenant-scoped, with an isolation test.
 - ✅ **A contact log with follow-up dates in My Field Log** (\`feat/field-log-contact-log\`, migration 0090; live
   2026-12-15, main 3760e28b). BAM, 2026-12-15: "yes, build the contact log with follow-up dates." Each stop records how
   someone was reached, the day, what happened, a next step and a follow-up date. Open follow-ups show above the tabs and

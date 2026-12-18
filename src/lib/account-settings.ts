@@ -31,7 +31,7 @@ export const RESERVED_USERNAMES: ReadonlySet<string> = new Set([
   "account", "academic-standards", "admin", "api", "audit", "bundles", "civics", "cohorts", "course", "courses",
   "dashboard", "demo", "downloads", "e", "ebooks", "embed", "episode", "explore", "family", "field-log", "for",
   "globe", "great-migration-map", "help", "instructors", "join", "kids", "languages", "live", "login", "my-courses",
-  "offline", "paths", "platform", "privacy", "roadmap", "safety", "sale", "schools", "series", "teach", "terms",
+  "offline", "paths", "platform", "privacy", "review", "roadmap", "safety", "sale", "schools", "series", "teach", "terms",
   "verify",
   // Names that read as the platform speaking, or that a route could take later.
   "settings", "profile", "users", "user", "me", "owner", "staff", "support", "security", "system", "root",

@@ -550,6 +550,18 @@ approving, so widening one widens all three. The rules are pure in
 [src/lib/course-interest.ts](src/lib/course-interest.ts) and pinned by
 [tests/isolation/course-interest.test.ts](tests/isolation/course-interest.test.ts).
 
+**The volunteer reviewer page, `/review` ("Help review a course", plan 107).** Every school lists its own
+courses waiting for review through the tenant-scoped `listCoursesAwaitingReview`
+([src/db/queries/review-page.ts](src/db/queries/review-page.ts),
+[tests/isolation/review-page.db.test.ts](tests/isolation/review-page.db.test.ts)). The rule is pure in
+[src/lib/review-page.ts](src/lib/review-page.ts): the same tests `/api/course-interest` applies, minus
+archived and owner-only courses, minus any edition whose hold says not to vet it
+([src/lib/course-holds.ts](src/lib/course-holds.ts), the pre-method holds). Each row links to the course's
+Coming soon page at `#offer-to-review`, which opens the offer form with "vet it" picked; the page adds no
+form and no table. A hold's text is an editor's note and never reaches the page: "who is needed" comes from
+the public `REVIEWER_NEEDED` lines, keyed by course slug. On unless `tenants.flags.reviewPage` is false
+(Admin → Brand settings); the footer link and the sitemap entry follow the same switch.
+
 **PII:** phone and background are readable only by the platform owner, the course's own instructor,
 and the school's admins, on the `/teach` panel. Its own table, not `leads.inquiries`, precisely so
 the marketing CSV export and the campaign audience cannot reach them; one serializer
