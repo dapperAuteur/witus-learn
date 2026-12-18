@@ -7,11 +7,12 @@
 // et al. 2020, added during writing, approved the same day).
 // Research notes: plans/future-courses/bvc-taster/research/bvc-taster-how-to-taste-notes.md.
 //
-// BUILD STATE (2026-12-17): modules 1 to 3 written (lessons 1 to 5, their key terms and quizzes) and approved by
-// BAM. Modules 4 to 6 (the mind in the cup, words and method, the capstone) follow once BAM says go (BAM,
-// 2026-12-17: "don't start modules 4 to 6 yet"). The brief's question 2, which decides how much of each Taster's
-// opening this course replaces, and with it the CYOA introduction to the Tasters (the brief's answer 1), is open
-// (task 474).
+// BUILD STATE (2026-12-17): modules 1 to 3 written (lessons 1 to 5, their key terms and quizzes), approved by BAM
+// and merged (held). Modules 4 to 6 (the mind in the cup, words and method, the capstone) started the same day on
+// BAM's go ("start modules 4 to 6"). The brief's question 2 is answered: option (b), "the Tasters assume this
+// course" (BAM, 2026-12-17: "yes to option b"). Each Taster keeps its lesson 1 and its Flight 0, and its physiology
+// lesson becomes a short recap linking here, starting with the Coffee Taster's rebuild; Wine and Chocolate follow as
+// each is rebuilt. The CYOA introduction to the Tasters (the brief's answer 1) is built on that.
 //
 // Read-through (rubric D4): modules 1 to 3 read by BAM on 2026-12-17, every lesson, flight, key-terms lesson and
 // quiz with its answers, in the PDF reading copy (`pnpm export:pdf bvc-taster-how-to-taste`), and approved ("I read
@@ -84,6 +85,28 @@ const PARR_2002 =
   "Parr, W. V., Heatherbell, D., & White, K. G. (2002). Demystifying wine expertise: Olfactory threshold, perceptual skill and semantic memory in expert and novice wine judges. *Chemical Senses, 27*(8), 747-755. https://doi.org/10.1093/chemse/27.8.747";
 const PINTO_2025 =
   "Pinto, M., Barros, P., Correia, E., & Vilela, A. (2025). Triangle test in sensory analysis: Approaches and challenges in the context of proficiency testing. *Ciência e Técnica Vitivinícola, 40*(1), 10-28. https://doi.org/10.1051/ctv/ctv2025400110";
+const MORROT_2001 =
+  "Morrot, G., Brochet, F., & Dubourdieu, D. (2001). The color of odors. *Brain and Language, 79*(2), 309-320. https://doi.org/10.1006/brln.2001.2493";
+const PLASSMANN_2008 =
+  "Plassmann, H., O'Doherty, J., Shiv, B., & Rangel, A. (2008). Marketing actions can modulate neural representations of experienced pleasantness. *Proceedings of the National Academy of Sciences, 105*(3), 1050-1054. https://doi.org/10.1073/pnas.0706929105";
+const SPENCE_2015A =
+  "Spence, C. (2015a). On the psychological impact of food colour. *Flavour, 4*, 21. https://doi.org/10.1186/s13411-015-0031-3";
+const MEILGAARD_1979 =
+  "Meilgaard, M. C., Dalgliesh, C. E., & Clapperton, J. F. (1979). Beer flavour terminology. *Journal of the Institute of Brewing, 85*(1), 38-42. https://doi.org/10.1002/j.2050-0416.1979.tb06826.x";
+const NOBLE_1984 =
+  "Noble, A. C., Arnold, R. A., Masuda, B. M., Pecore, S. D., Schmidt, J. O., & Stern, P. M. (1984). Progress towards a standardized system of wine aroma terminology. *American Journal of Enology and Viticulture, 35*(2), 107-109. https://doi.org/10.5344/ajev.1984.35.2.107";
+const NOBLE_1987 =
+  "Noble, A. C., Arnold, R. A., Buechsenstein, J., Leach, E. J., Schmidt, J. O., & Stern, P. M. (1987). Modification of a standardized system of wine aroma terminology. *American Journal of Enology and Viticulture, 38*(2), 143-146. https://doi.org/10.5344/ajev.1987.38.2.143";
+const SPENCER_2016 =
+  "Spencer, M., Sage, E., Velez, M., & Guinard, J.-X. (2016). Using single free sorting and multivariate exploratory methods to design a new coffee taster's flavor wheel. *Journal of Food Science, 81*(12). https://doi.org/10.1111/1750-3841.13555";
+const WCR_LEXICON =
+  "World Coffee Research. (n.d.). *Sensory lexicon*. Retrieved December 17, 2026, from https://worldcoffeeresearch.org/resources/sensory-lexicon";
+const ISO_5492 =
+  "International Organization for Standardization. (2016). *Sensory analysis: Vocabulary. Amendment 1* (ISO 5492:2008/Amd 1:2016). https://www.iso.org/standard/38051.html";
+const ISO_8586 =
+  "International Organization for Standardization. (2023). *Sensory analysis: Selection and training of sensory assessors* (ISO 8586:2023). https://www.iso.org/standard/76667.html";
+const ISO_4120 =
+  "International Organization for Standardization. (2021). *Sensory analysis: Methodology: Triangle test* (ISO 4120:2021). International Organization for Standardization.";
 
 // ─────────────────────────────── FLIGHTS ───────────────────────────────
 
@@ -153,6 +176,76 @@ const FLIGHT_C: Flight = {
   alternate: "If your sense of smell is reduced or gone, this flight is not a treatment and the course gives no medical advice. Keep the log as a record you could bring to a clinician, and run every later flight on the taste and touch lines alone. If any of the four smells bothers you, swap it for another kitchen smell.",
 };
 
+const FLIGHT_D: Flight = {
+  n: 4,
+  title: "Expectation",
+  teaches: "Whether a color or a label changes what you write about a drink that has not changed.",
+  tier: "core",
+  bottles: [
+    { role: "The drink", target: "One clear, colorless drink: lemon-lime soda, flavored sparkling water, or water with a little sugar and lemon", priceUsd: "1-3", substitute: "Any clear drink you can have, sweetened or not" },
+    { role: "The color", target: "Liquid food coloring, red and yellow", priceUsd: "2-4", substitute: "Any two food colorings you have" },
+    { role: "The label test", target: "One carton of apple juice", priceUsd: "2-4", substitute: "Any juice, or the clear drink again" },
+    { role: "Cups and labels", target: "Five identical clear cups, masking tape and a marker", priceUsd: "0-3", substitute: "Any five matching glasses and slips of paper" },
+    { role: "A helper", target: "Anyone who can pour and color cups out of your sight", priceUsd: "0", substitute: "Prepare the cups yourself, then have someone shuffle them while you look away" },
+  ],
+  procedure: [
+    "Out of your sight, your helper pours the clear drink into three cups, adds a drop or two of red coloring to one and yellow to another, and leaves the third clear. Nothing else changes: same drink, same amount.",
+    "Look, then taste each cup. For each, write the flavor you get and one word for how strong it is.",
+    "Close your eyes. Your helper hands you the three cups again in a new order. Taste and write again without looking.",
+    "Compare the two sets of notes. Write down any cup whose flavor changed between sighted and blind.",
+    "Rinse. Out of your sight, your helper pours the same apple juice into two cups and labels one \"premium, $12\" and the other \"store brand, $2\". Taste both, score how much you like each from 1 to 9, and write one line on each.",
+    "Your helper tells you both cups held the same juice. Write one sentence: did the label move your score, and by how much?",
+  ],
+  lookFor: "You can say, from your own notes, whether color or a label changed what you wrote, and why one run shows your own response on one day, not a rule about everyone.",
+  alternate: "Dye-free: your helper pours the same drink into an opaque cup and a clear cup and you taste both sighted, then run the label test alone. Any drink you can have works for every step.",
+};
+
+const FLIGHT_E: Flight = {
+  n: 5,
+  title: "Words from the inside out",
+  teaches: "How to move from a broad word to a specific one only when a reference you can smell backs it up.",
+  tier: "core",
+  bottles: [
+    { role: "Three samples of one food", target: "Three kinds of apple, as different as the store offers", priceUsd: "3-6", substitute: "Three honeys, three pears, or three plain crackers" },
+    { role: "A pantry reference kit", target: "A lemon, a ripe banana, honey, ground cinnamon, a sprig of parsley or another fresh herb", priceUsd: "4-8", substitute: "Any five distinct smells from your kitchen, each in its own cup" },
+    { role: "Cups and codes", target: "Small cups or plates, masking tape and a marker", priceUsd: "0-3", substitute: "Any matching plates with a code written beside each" },
+    { role: "A helper", target: "Anyone who can cut and code the samples", priceUsd: "0", substitute: "Cut and code them yourself, then shuffle the plates with your eyes closed" },
+  ],
+  procedure: [
+    "Your helper cuts a slice of each apple onto a coded plate (codes such as 318, 742, 506) and keeps the key.",
+    "Set out the reference kit: lemon zest, a slice of banana, a spoon of honey, a pinch of cinnamon, a crushed herb leaf, each in its own cup and labeled.",
+    "For each sample, start broad. Write one or two words from the center of any wheel: fruity, sweet, sour, green, spicy.",
+    "Then go one step narrower, and only with a reference: smell the reference cups and write a specific word (lemon, banana, honey) only if one of them matches something in the sample. Give each word an intensity from 0 to 5.",
+    "Write your three notes in full, then ask your helper for the key.",
+    "Underline every specific word you could point to a reference for. Cross out any you could not.",
+  ],
+  lookFor: "You have three notes in which every specific word is backed by a reference you smelled, and you can say which broad word each specific one sits under.",
+  alternate: "Any three samples of one food you can eat and any five kitchen smells: the method needs no particular product.",
+};
+
+const FLIGHT_F: Flight = {
+  n: 6,
+  title: "A triangle test at home",
+  teaches: "Whether two very similar products taste different to your household, judged against what luck alone would give.",
+  tier: "core",
+  bottles: [
+    { role: "Two similar products", target: "Regular and reduced-salt crackers of one brand", priceUsd: "4-8", substitute: "Two plain sparkling waters, two brands of the same juice, or tap and filtered water" },
+    { role: "Cups or plates and codes", target: "Three matching cups or plates per taster, masking tape and a marker", priceUsd: "0-3", substitute: "Any matching dishes with codes on slips of paper" },
+    { role: "Tasters", target: "Three to six people who are not the helper", priceUsd: "0", substitute: "If only you can taste, run six rounds on different days and read the result as weaker evidence" },
+    { role: "A helper", target: "One person who sets up every cup and keeps the key", priceUsd: "0", substitute: "No substitute: the taster cannot also be the helper" },
+  ],
+  procedure: [
+    "The helper writes the six possible orders on slips (AAB, ABA, BAA, ABB, BAB, BBA) and draws one at random for each taster, putting the slip back after each draw.",
+    "For each taster, the helper sets out three coded cups in that order, so two hold one product and one holds the other. The cups must look the same, and the samples are prepared the same way.",
+    "Each taster tastes in the order given, left to right, with water between cups, and writes the code of the cup that is different. If they cannot tell, they must still choose one: a guess counts.",
+    "The helper checks each answer against the key and counts how many tasters picked the odd cup.",
+    "Compare the count with the table in lesson 10 to see how often luck alone gives that many.",
+    "Reveal the products. Then every taster writes a short grid note on each product.",
+  ],
+  lookFor: "You have a count of correct answers, you can say how often luck alone would give that count, and you can say what the result does and does not show.",
+  alternate: "Any two similar foods or drinks your tasters can have. The method needs no particular product, and two waters work as well as anything.",
+};
+
 // ─────────────────────────────── GLOSSARY (rubric D2a) ───────────────────────────────
 // Written by scripts/seed-sommelier.ts to course_glossary_terms, upserted by (course, term). Each definition is
 // written from a source in the packet; the lesson that teaches it is named.
@@ -169,6 +262,16 @@ export const HOW_TO_TASTE_GLOSSARY: { term: string; definition: string }[] = [
   { term: "Calibration", definition: "In this course, tasting known samples at known strengths so you have a fixed reference for each taste before you judge an unknown one. Lesson 4." },
   { term: "Smell training", definition: "Sniffing a fixed set of odors on a schedule. Studied mainly in patients with smell loss, where it improved test scores (Hummel et al., 2009; Sorokowska et al., 2017). Lesson 5." },
   { term: "Recognition (of a smell)", definition: "Knowing a smell you have met before. Wine experts beat novices at recognizing wine odors while their detection thresholds were similar (Parr et al., 2002). Lesson 5." },
+  { term: "Expectation", definition: "What you believe a food or drink will taste like before it reaches you. Color is the strongest cue a product itself gives, and changing it can change the experience (Spence, 2015a). Lesson 6." },
+  { term: "Coded sample", definition: "A sample marked with a code instead of its name, so the taster cannot know what it is until the helper reveals the key (Pinto et al., 2025). Lesson 7." },
+  { term: "Adaptation", definition: "A smell or taste seeming weaker under steady exposure. With fatigue and carryover, one of the effects that can bias a tasting (Spencer et al., 2016; Pinto et al., 2025). Lesson 7." },
+  { term: "Carryover", definition: "What one sample leaves behind that changes how the next one tastes; one reason serving order is randomized (Spencer et al., 2016; Pinto et al., 2025). Lesson 7." },
+  { term: "Lexicon", definition: "A list of the words used to describe a product, with a description of each and instructions for preparing a reference for it (Spencer et al., 2016). Lesson 8." },
+  { term: "Flavor wheel", definition: "A lexicon arranged in rings, broad words at the center and the most specific at the outer ring. The beer, wine and coffee trades each built one (Spencer et al., 2016). Lesson 8." },
+  { term: "Reference standard", definition: "A physical sample that defines a word, so that two tasters who use the word mean the same thing (Noble et al., 1987; World Coffee Research, n.d.). Lesson 8." },
+  { term: "Sensory assessor", definition: "Any person taking part in a sensory test. A trained assessor has been trained for a method (ISO 8586:2023). Lesson 9." },
+  { term: "Difference test", definition: "A test of whether two samples can be told apart, without asking which is better; the triangle test is one (Pinto et al., 2025). Lessons 9 and 10." },
+  { term: "Triangle test", definition: "Three coded samples, two identical and one different, tasted in a given order; the taster names the odd one. Luck alone picks it one time in three (Pinto et al., 2025; ISO 4120:2021). Lesson 10." },
 ];
 
 // ─────────────────────────────── COURSE ───────────────────────────────
@@ -236,7 +339,7 @@ ${TASTE_METHOD_NOTE}
 
 ## How this course fits the other Tasters
 
-It is free, and it is the place to start. Each product Taster still opens with its own short version of lessons 2 to 4, so a learner who arrives at one from a Better Vice Club episode is not sent away first. If you have taken this course, you can move through those openings quickly.
+It is free, and it is the place to start. The product Tasters build on it: each keeps its own first lesson and its own calibration flight, and recaps lessons 2 to 4 of this course briefly with a link back here, so a learner who arrives at a Taster from a Better Vice Club episode is not sent away first. The Tasters written before this course still carry a longer version of that opening until each is rebuilt.
 
 :::reveal Who issues the Q Grader license today, according to the issuer's own page? ||| The Specialty Coffee Association: "Issued by the Specialty Coffee Association (SCA)", renewable every three years.
 
@@ -823,6 +926,271 @@ ${flightCard(FLIGHT_C, ALT)}
             explanation:
               "Lesson 5 describes research and gives no treatment advice: it says to talk to a clinician and to keep the log as a record. The later flights can be run on the taste and touch lines alone, so nobody has to stop.",
             sourceLessonSlug: "taste-can-smell-be-trained",
+          },
+        ],
+      },
+    },
+
+    // ═══════════════════════════════════════════════════════════════════════════════════════
+    // MODULE 4 · The mind in the cup
+    // ═══════════════════════════════════════════════════════════════════════════════════════
+    {
+      slug: "taste-color-price-labels",
+      title: "6 · Color, price and labels",
+      section: "Module 4 · The mind in the cup",
+      objectives: [
+        { text: "Describe what the dyed-wine, price and food-color research found, and what each study changed." },
+        { text: "Run Flight 4 and say whether color or a label changed your own notes." },
+      ],
+      successCriteria: ["You complete Flight 4 and write one sentence on each of its two tests.", "You can answer the Module 4 quiz's questions on lesson 6."],
+      body: `**Your eyes and your wallet taste before your tongue does.** This lesson describes three findings about what happens before a sample reaches you, and Flight 4 lets you test them on yourself.
+
+> **About these studies.** Two of them used wine, because that is where these effects were first measured. Describing a study asks no one to drink: Flight 4 uses juice and a soft drink.
+
+## The red-dyed white wine
+
+In a study published in 2001, Morrot and colleagues analyzed experts' wine-tasting comments and found that "the odors of a wine are, for the most part, represented by objects that have the color of the wine". Then they tested it: "A white wine artificially colored red with an odorless dye was olfactory described as a red wine by a panel of 54 tasters." The dye had no smell. What changed was what the tasters saw, and the authors concluded that "the tasters discounted the olfactory information" (Morrot et al., 2001, abstract).
+
+The authors place the effect in "the verbalization phase of odor determination": the moment of putting a smell into words. A tasting note is exactly that, a smell put into words.
+
+## The price tag
+
+In 2008, Plassmann and colleagues scanned people's brains while they tasted wines "that, contrary to reality, they believed to be different and sold at different prices". Raising the stated price raised how pleasant people said the flavor was, and it raised activity in the medial orbitofrontal cortex, a brain area "widely thought to encode for experienced pleasantness" (Plassmann et al., 2008, abstract).
+
+Put plainly: the price did not only change what people said. It also changed a brain measure that researchers link to how pleasant an experience is.
+
+## Color, the loudest cue
+
+A 2015 review by Spence calls color "the single most important product-intrinsic sensory cue" for setting expectations about taste and flavor. Changing a food's hue or the strength of its color can have "a sometimes dramatic impact on the expectations, and hence on the subsequent experiences" of the people eating it. When the color does not match the taste, the result can be disappointment: in the review's words, "a negatively valenced disconfirmation of expectation". And a color does not mean the same thing to everyone. Its meaning differs between age groups and between cultures (Spence, 2015a, abstract).
+
+## What this means for a taster
+
+The fix is not to try harder. Nobody in these studies was careless. The fix is to set up the tasting so the cues are not there: the same cups, codes instead of names, and a helper who keeps the key. That is lesson 7.
+
+First, find out whether it happens to you.
+
+${flightCard(FLIGHT_D, ALT)}
+
+:::reveal What changed in the dyed-wine study, and what stayed the same? ||| Only the color changed, with an odorless red dye. The wine stayed the same, and a panel of 54 tasters described its smell as a red wine's.
+
+:::reveal In the price study, what did a higher price change besides what people said? ||| Activity in the medial orbitofrontal cortex, a brain area widely thought to encode how pleasant an experience is.
+
+:::reveal Your Flight 4 notes changed when the cups were dyed. Why is that not proof about everyone? ||| It is one person on one day, who knew what the test was about. And Spence's review notes that what a color means differs by age and by culture.
+
+## Sources
+- ${MORROT_2001} Locator: abstract. [Found with AI]
+- ${PLASSMANN_2008} Locator: abstract. [Found with AI]
+- ${SPENCE_2015A} Locator: Abstract. [Found with AI]`,
+    },
+    {
+      slug: "taste-a-fair-tasting",
+      title: "7 · A fair tasting",
+      section: "Module 4 · The mind in the cup",
+      objectives: [
+        { text: "Set up a tasting with identical cups, coded samples, a random order and a helper who keeps the key." },
+        { text: "Explain how adaptation, carryover and fatigue can bias a tasting, and what a fair tasting does about each." },
+      ],
+      successCriteria: ["You can list the six-step set-up checklist from memory.", "You can answer the Module 4 quiz's questions on lesson 7."],
+      body: `**A fair tasting is one where any difference you find belongs to the samples.** That is how a 2025 paper on sensory proficiency testing states the purpose of standard procedures: to keep them consistent "so that any observed differences can be ascribed to the samples" (Pinto et al., 2025, p. 13). Everything in this lesson serves that one aim.
+
+## Hide the cues
+
+Lesson 6 showed three cues that can do the tasting for you: color, price and the label. A fair tasting hides all three.
+
+- **Identical cups.** Same size, same color, the same amount in each. If the samples differ in color and you cannot hide it, use opaque cups.
+- **Codes instead of names.** Panels taste coded samples (Pinto et al., 2025, p. 13). Write a code such as 318 or 742 on each cup.
+- **Prepared the same way.** Samples "must be representative of the product and prepared similarly" (Pinto et al., 2025, p. 15): the same temperature, the same cut, the same time out of the fridge.
+- **A helper who keeps the key.** The person who pours knows what is in each cup. The taster does not, until every note is written.
+
+## Order matters
+
+Tasting changes the taster. Spencer and colleagues, who built the 2016 coffee flavor wheel by sorting words rather than tasting coffee, pointed out what that spared them: "Since there was no tasting, fatigue, adaptation, and carryover effects did not bias the data" (Spencer et al., 2016, Materials and Methods). Pinto and colleagues list the same limits for the triangle test. It is used only when products "do not cause excessive sensory fatigue, saturation, and/or adaptation", and its other limits include memory effects and "psychological factors" (Pinto et al., 2025, pp. 18-19).
+
+Three words, then:
+
+- **Adaptation:** a smell or taste seeming weaker while you keep meeting it.
+- **Carryover:** what one sample leaves behind that changes the next.
+- **Fatigue:** a palate that has tasted too much to judge well.
+
+You cannot switch these off. A fair tasting keeps them from always landing on the same sample:
+
+- **A random order for each taster,** so no sample always comes first or last. Panels present samples in a randomized order, and tasters taste them "in the order given" (Pinto et al., 2025, p. 13).
+- **Water between samples,** small sips, and a cup to spit in when there are many.
+- **Short flights.** This course's flights use three to six samples.
+
+## Watch adaptation happen
+
+Take one jar from Flight 3, or any strong kitchen smell. Sniff it with slow, steady breaths for thirty seconds and note whether and when it seems to fade. Step away for two minutes, breathe room air, and sniff it again. Write down what you noticed. You have just watched the thing a random order is there to spread out.
+
+## Write before you talk
+
+Once someone at the table says "cherry", everyone else is tasting with that word in mind. So every taster writes a note before anyone speaks, and the notes are read out only after the helper reveals the key. It is the rule about hiding the label, applied to words.
+
+## More than one taster
+
+One taster can be off on the day. Pinto and colleagues work through the numbers and show that spreading the same number of judgments across many people gives a far more reliable answer than one person repeating them, because of "the risk that the single assessor might be insensitive and, therefore, merely guessing" (Pinto et al., 2025, p. 26). At home, that means asking a few people, not tasting the same pair ten times yourself.
+
+## The set-up checklist
+
+Flights 5 and 6 and the capstone all use it.
+
+1. The same cups and amounts, with every sample prepared the same way.
+2. A code on every cup, and a helper who keeps the key.
+3. A random order for each taster.
+4. Water to rinse, and a cup to spit in.
+5. Notes written before anyone speaks.
+6. The key revealed last.
+
+:::reveal Why does a fair tasting use codes and a helper instead of labels? ||| Because labels, prices and colors change what tasters report (lesson 6). With codes and a helper who keeps the key, any difference you find can be put down to the samples.
+
+:::reveal Why give each taster a random order? ||| Adaptation, carryover and fatigue depend on what came before. A random order for each taster keeps those effects from always landing on the same sample.
+
+:::reveal Why does every taster write before anyone talks? ||| A word said aloud works like a label: once someone says "cherry", everyone else tastes with that word in mind.
+
+## Sources
+- ${PINTO_2025} Locator: printed pp. 13, 15, 18-19 and 26 (PDF pp. 4, 6, 9-10 and 17).
+- ${SPENCER_2016} Locator: Materials and Methods. [Found with AI]`,
+    },
+    {
+      slug: "taste-key-terms-mind",
+      title: "Key terms: the mind in the cup",
+      section: "Module 4 · The mind in the cup",
+      objectives: [{ text: "Define each Module 4 term in your own words and name the lesson that teaches it." }],
+      successCriteria: ["You can answer each recall card before revealing it."],
+      body: `Every term here is also in the course glossary.
+
+| Term | Meaning | Lesson |
+| --- | --- | --- |
+| **Expectation** | What you believe a sample will taste like before it reaches you. Color is the strongest cue a product itself gives (Spence, 2015a) | 6 |
+| **Coded sample** | A sample marked with a code instead of its name; the helper keeps the key (Pinto et al., 2025) | 7 |
+| **Adaptation** | A smell or taste seeming weaker while you keep meeting it (Spencer et al., 2016; Pinto et al., 2025) | 7 |
+| **Carryover** | What one sample leaves behind that changes the next (Spencer et al., 2016; Pinto et al., 2025) | 7 |
+| **Fatigue** | A palate that has tasted too much to judge well (Spencer et al., 2016; Pinto et al., 2025) | 7 |
+
+## Sources
+- ${PINTO_2025} Locator: printed pp. 13 and 18-19 (PDF pp. 4 and 9-10).
+- ${SPENCE_2015A} Locator: Abstract. [Found with AI]
+- ${SPENCER_2016} Locator: Materials and Methods. [Found with AI]`,
+      recallContent: [
+        { prompt: "In the 2001 dyed-wine study, what changed and what did 54 tasters do?", answer: "Only the color, with an odorless red dye in a white wine. The tasters described its smell as a red wine's." },
+        { prompt: "What did a higher stated price change in the 2008 study?", answer: "How pleasant people said the flavor was, and activity in a brain area widely thought to encode experienced pleasantness." },
+        { prompt: "Name the six steps of the set-up checklist.", answer: "Same cups and preparation; codes and a helper with the key; a random order per taster; water and a spit cup; notes before talk; the key revealed last." },
+        { prompt: "Why do several tasters beat one taster repeating a test?", answer: "One taster may be insensitive to the difference on the day and merely guessing; spreading judgments across people makes the answer more reliable (Pinto et al., 2025)." },
+      ],
+    },
+    {
+      slug: "taste-quiz-4",
+      title: "Quiz: the mind in the cup",
+      section: "Module 4 · The mind in the cup",
+      objectives: [{ text: "Check that you can explain how expectation changes tasting and how a fair tasting controls for it." }],
+      successCriteria: ["Six of eight correct."],
+      quiz: {
+        shuffleOptions: true,
+        passingScore: 75,
+        questions: [
+          {
+            prompt: "In Morrot et al. (2001), what did the researchers change about the white wine?",
+            options: [
+              "Its color, with an odorless red dye",
+              "Its smell, with an added red-wine aroma",
+              "Its price, printed on a card by each glass",
+              "Its label, which named a red grape variety",
+            ],
+            correctIndex: 0,
+            explanation:
+              "Only the color changed: an odorless red dye. A panel of 54 tasters then described the wine's smell as a red wine's. No aroma, price or label was changed in that study; price was tested by Plassmann et al. (2008).",
+            sourceLessonSlug: "taste-color-price-labels",
+          },
+          {
+            prompt: "In Plassmann et al. (2008), what did raising the stated price of a wine do?",
+            options: [
+              "Raised reported pleasantness but left the brain measures unchanged",
+              "Raised reported pleasantness and a brain measure linked to it",
+              "Made the tasters better at telling the wines apart",
+              "Lowered pleasantness, since tasters expected more for the money",
+            ],
+            correctIndex: 1,
+            explanation:
+              "Higher prices raised how pleasant people said the flavor was and raised activity in the medial orbitofrontal cortex, an area widely thought to encode experienced pleasantness. The study did not test whether tasters could tell the wines apart.",
+            sourceLessonSlug: "taste-color-price-labels",
+          },
+          {
+            prompt: "According to Spence's 2015 review, which of a product's own sensory cues does most to set expectations of its taste and flavor?",
+            options: [
+              "Its smell, sniffed before the first taste",
+              "Its temperature in the hand",
+              "Its color",
+              "The sound it makes when bitten or poured",
+            ],
+            correctIndex: 2,
+            explanation:
+              "The review calls color \"the single most important product-intrinsic sensory cue\" for setting expectations about taste and flavor, and notes that what a color means differs by age and culture. Smell, temperature and sound are not what it names.",
+            sourceLessonSlug: "taste-color-price-labels",
+          },
+          {
+            prompt: "In Flight 4, the yellow cup tasted of lemon with your eyes open but not with them closed. What is the best reading?",
+            options: [
+              "The dye itself added a lemon flavor to the drink",
+              "Your palate is badly calibrated and needs Flight 2 again",
+              "Everyone tastes yellow drinks as lemon in the same way",
+              "The color changed what you wrote about this drink on this day",
+            ],
+            correctIndex: 3,
+            explanation:
+              "The blind round is the check. If the lemon disappears with your eyes closed, the color, not a flavor in the dye, was doing it. One run says something about you on one day, and Spence's review notes that color meanings differ by age and culture.",
+            sourceLessonSlug: "taste-color-price-labels",
+          },
+          {
+            prompt: "What do Pinto et al. (2025) give as the purpose of keeping tasting procedures standard?",
+            options: [
+              "So that any differences found can be ascribed to the samples",
+              "So that every taster reaches the same score",
+              "So that the panel can taste more samples in a session",
+              "So that the most experienced taster's view prevails over the rest",
+            ],
+            correctIndex: 0,
+            explanation:
+              "The paper says procedures are standardized \"so that any observed differences can be ascribed to the samples\". Tasters are not meant to agree on a score, and nothing in it ranks one taster's view above the rest.",
+            sourceLessonSlug: "taste-a-fair-tasting",
+          },
+          {
+            prompt: "Why does each taster in a fair tasting get a random order?",
+            options: [
+              "So the helper can remember which cup holds which product",
+              "Because tasters are allowed to taste in any order they like",
+              "So effects of earlier samples do not always land on the same one",
+              "So tasters cannot compare their answers with each other afterward",
+            ],
+            correctIndex: 2,
+            explanation:
+              "Adaptation, carryover and fatigue depend on what was tasted before. A random order for each taster spreads them out. Tasters still taste in the order given, and the helper relies on the key, not on memory.",
+            sourceLessonSlug: "taste-a-fair-tasting",
+          },
+          {
+            prompt: "Why does every taster write a note before anyone speaks?",
+            options: [
+              "Because talking spreads palate fatigue around the table",
+              "Because a word said aloud works like a label stuck on the cup",
+              "Because spoken notes cannot be scored by the helper",
+              "Because the helper needs silence to keep the key",
+            ],
+            correctIndex: 1,
+            explanation:
+              "Once someone says \"cherry\", everyone else tastes with that word in mind, which is the label problem from lesson 6 in spoken form. Talking does not spread fatigue, and the helper's key does not depend on silence.",
+            sourceLessonSlug: "taste-a-fair-tasting",
+          },
+          {
+            prompt: "Why do Pinto et al. (2025) prefer several tasters to one taster repeating the same test?",
+            options: [
+              "Because repeating a test more than once breaks the international standard",
+              "Because one taster always adapts to the samples by the second round",
+              "Because several tasters finish sooner than one",
+              "Because one taster may be insensitive to it and merely guessing",
+            ],
+            correctIndex: 3,
+            explanation:
+              "The paper's worked example shows judgments spread across many people give a far more reliable answer, because of \"the risk that the single assessor might be insensitive and, therefore, merely guessing\". It does not say repeats break a standard or that adaptation always arrives by round two.",
+            sourceLessonSlug: "taste-a-fair-tasting",
           },
         ],
       },
