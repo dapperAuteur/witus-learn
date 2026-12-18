@@ -50,7 +50,6 @@ export const OBJECTIVES_BASELINE: readonly string[] = [
   "building-with-ai",
   "business-governance",
   "bvc-taster-chocolate",
-  "bvc-taster-coffee",
   "bvc-taster-wine",
   "cables-and-connectors",
   "cash-flow-timing",

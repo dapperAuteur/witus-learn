@@ -257,6 +257,27 @@ export const RELEASE_FOLLOW_UPS: ReleaseFollowUp[] = [
       "Post #243 says every BVC course shows \"Coming soon\" until it is rebuilt and reviewed. When the first one goes live (a Taster here, or an episode, which this registry cannot name), update the published post or write a release post, and add that post here.",
     ref: "bam-landing-page task 134",
   },
+
+  // ── The Coffee Taster rebuild (#261), drafted 2026-12-17 ───────────────────────────────────────
+  // The post links nothing on Learn.WitUS and says the course waits for review, so it may go out once
+  // the rebuild is seeded and BAM has read it; it does not wait for the course to be released.
+  {
+    key: "bvc-blog-261-coffee-taster-rebuild",
+    tenant: "better-vice-club",
+    courses: ["bvc-taster-coffee"],
+    when: "seeded",
+    kind: "blog-post",
+    title: "Publish the Coffee Taster rebuild post",
+    detail:
+      "What re-reading the sources changed: the steep time, bitterness as strength (Liang et al. 2021), the fridge question, and the quiz arithmetic. Gated on witus-learn task 477 merged with a green deploy and BAM's read-through of the rebuilt course. If the course has been released by publishing day, add a link to it in the post's first section.",
+    blogPost: {
+      blog: "bam",
+      slug: "bitter-coffee-points-at-strength",
+      postTitle: "My Coffee Course Blamed Bitterness on Over-Extraction. The Research Points at Strength.",
+      ledger: 261,
+    },
+    ref: "bam-landing-page task 161",
+  },
   {
     key: "speedway-blog-244-second-edition",
     tenant: "elementary-mba",

@@ -229,7 +229,7 @@ Every vice on this shelf has a real expert title, and most of them are **owned c
 | --- | --- | --- |
 | Wine | **Sommelier** | The one word that escaped into common use. Generic, unowned, and now borrowed by cheese, water and olive oil |
 | Beer | **Cicerone** | A trademarked certification. Its own program states the word is reserved for people who have passed it and should not be used as a synonym for beer expert |
-| Coffee | **Q Grader** | A Coffee Quality Institute certification. The generic job word underneath it is *cupper* |
+| Coffee | **Q Grader** | A license issued by the Specialty Coffee Association, renewable every three years. The generic job word underneath it is *cupper* |
 | Chocolate | **Chocolate taster** | Taught by dedicated institutes; *chocolatier* is a maker, which is a different job |
 | Cannabis | **Interpener** | A specific institute's program term |
 | Sake | **Kikisake-shi** | A Japanese certification, and the closest true parallel to a sommelier |
@@ -240,7 +240,8 @@ So this course is called a **Taster** course, which is the plain English for wha
 ## Sources
 - U.S. Food and Drug Administration. (n.d.). *Cacao products* (21 C.F.R. Part 163). https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-163
 - Council Directive 2000/36/EC of the European Parliament and of the Council of 23 June 2000 relating to cocoa and chocolate products intended for human consumption. *Official Journal of the European Communities, L 197*, 19-25.
-- Beckett, S. T., Fowler, M. S., & Ziegler, G. R. (Eds.). (2017). *Beckett's industrial chocolate manufacture and use* (5th ed.). Wiley-Blackwell.`,
+- Beckett, S. T., Fowler, M. S., & Ziegler, G. R. (Eds.). (2017). *Beckett's industrial chocolate manufacture and use* (5th ed.). Wiley-Blackwell.
+- Specialty Coffee Association. (n.d.). *Q Grader*. SCA Education. Retrieved December 16, 2026, from https://sca.coffee/education/q-grader Locator: the page's opening section. [Found with AI]`,
     },
     {
       slug: "choc-your-palate-is-trainable",

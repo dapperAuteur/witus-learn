@@ -127,8 +127,10 @@ describe("the rebuild roadmap", () => {
     const byslug = Object.fromEntries(backlog.courses.map((c) => [c.slug, c]));
     expect(byslug["bvc-taster-coffee"].dependsOn).toMatch(/^How to Taste Anything/);
     expect(byslug["bvc-taster-chocolate"].dependsOn).toMatch(/^Two Racetracks/);
-    // Registered 2026-12-17, so it is a row now, and it waits on nothing else.
-    expect(byslug["bvc-taster-how-to-taste"].stage).toBe("building");
+    // Registered 2026-12-17, so it is a row now, and it waits on nothing else. All six modules merged the same
+    // day (task 476), so it moved on to review while the Coffee Taster is rebuilt on it.
+    expect(byslug["bvc-taster-how-to-taste"].stage).toBe("in-review");
+    expect(byslug["bvc-taster-coffee"].stage).toBe("building");
     expect(byslug["bvc-taster-how-to-taste"].dependsOn).toBeUndefined();
   });
 });

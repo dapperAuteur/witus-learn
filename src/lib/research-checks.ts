@@ -237,25 +237,31 @@ export const RESEARCH_CHECKS: ResearchCheck[] = [
     ],
   },
   {
-    key: "sca-extraction-window",
+    key: "bvc-coffee-dated-figures-2027",
     course: "bvc-taster-coffee",
-    lesson: "coffee-extraction",
-    quote:
-      "The Specialty Coffee Association's brewing control work puts a widely used target range at roughly 18 to 22 percent extraction yield, with strength around 1.15 to 1.35 percent dissolved solids for filter coffee.",
-    title: "SCA: is the 18-22% extraction and 1.15-1.35% strength window current?",
-    severity: "medium",
+    lesson: "coffee-reading-a-bag",
+    quote: "USD 1.40 a pound; USD 2.00 for new contracts signed on or after February 1, 2027",
+    title: "Coffee Taster: re-read the dated prices and the Kona rule in 2027",
+    severity: "low",
     question:
-      "Does the Specialty Coffee Association still publish the brewing control window as roughly 18-22 percent extraction yield and 1.15-1.35 percent strength, and has the Coffee Value Assessment work changed it?",
+      "Are lesson 19's dated figures still current: Fairtrade International's minimum price table, Fair Trade USA's floor after February 1, 2027, the ICO's latest monthly prices, Hawaii's Kona blend rule after July 1, 2027, and the flights' December 2026 price bands?",
     claim:
-      "The course teaches those two ranges as a window to steer within, cited to the SCA's brewing control work.",
+      "Lesson 19 prints each figure with its date, and lesson 1 says the flight price bands are this course's own December 2026 estimates of US retail.",
     stakes:
-      "It is the most quoted pair of numbers in specialty coffee and the course presents them as current. If the SCA has revised them, the course is teaching a superseded standard while claiming to teach the current one, which is the exact failure it criticises elsewhere.",
+      "LOW while the dates are printed: a dated figure is old, not wrong. Two rules change on known dates in 2027 (Fair Trade USA's floor on February 1, Hawaii's Kona minimum on July 1), and after each the lesson should state the rule in force rather than the one coming. Rubric D11.",
     needs: [
-      "Whether the figures are current, and the SCA page or standard that states them",
-      "Whether the cupping ratio of 8.25 g per 150 ml is also still current",
-      "Any date the SCA gives for the most recent revision",
+      "Fairtrade International's current table, its version date, and the coffee rows (pp. 9 to 10 in the 16 November 2026 edition)",
+      "Fair Trade USA's floor after February 1, 2027",
+      "The ICO's latest Coffee Market Report: composite indicator, New York ICE Arabica and London ICE Robusta",
+      "Hawaii Revised Statutes 486-120.6(d)(2) after July 1, 2027",
+      "A spot check of the flights' price bands against US retail",
     ],
-    where: ["sca.coffee protocols and standards", "The SCA Coffee Value Assessment documentation"],
+    where: [
+      "fairtrade.net, Fairtrade minimum price and premium table",
+      "fairtradecertified.org, Fair Trade coffee program updates",
+      "ico.org, Coffee Market Report",
+      "data.capitol.hawaii.gov, HRS 486-120.6",
+    ],
   },
   {
     key: "norc-child-labour-figure",

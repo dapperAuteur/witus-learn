@@ -8,7 +8,7 @@ import { seedAuthoredCourse, seedReport } from "./lib/seed-authored-course";
 import { writeSeedReport } from "./lib/seed-report";
 import { ownerEmail } from "./lib/owner";
 import { BVC_SOMMELIER_WINE_COURSE } from "./data/bvc-sommelier-wine-course";
-import { BVC_SOMMELIER_COFFEE_COURSE } from "./data/bvc-sommelier-coffee-course";
+import { BVC_SOMMELIER_COFFEE_COURSE, COFFEE_GLOSSARY } from "./data/bvc-sommelier-coffee-course";
 import { BVC_SOMMELIER_CHOCOLATE_COURSE } from "./data/bvc-sommelier-chocolate-course";
 import {
   BVC_TASTER_HOW_TO_TASTE_COURSE,
@@ -257,7 +257,7 @@ async function main() {
   // Coffee is the series' first UN-GATED course, deliberately: wine sits behind a 21+ wall, so the
   // series needed a front door that does not. No requiresAgeGate here, and that omission is the
   // decision rather than an oversight.
-  await seedAuthoredCourse(db, {
+  const coffeeId = await seedAuthoredCourse(db, {
     tenantId: bvc,
     instructorId,
     slug: "bvc-taster-coffee",
@@ -274,6 +274,22 @@ async function main() {
     seriesTitle: SERIES_TITLE,
     freePreviewCount: 3,
   });
+  // Rubric D2a, as for How to Taste Anything above: upserted by (course, term).
+  await db
+    .insert(schema.courseGlossaryTerms)
+    .values(
+      COFFEE_GLOSSARY.map((g, i) => ({
+        courseId: coffeeId,
+        term: g.term,
+        definition: g.definition,
+        sortOrder: i,
+      })),
+    )
+    .onConflictDoUpdate({
+      target: [schema.courseGlossaryTerms.courseId, schema.courseGlossaryTerms.term],
+      set: { definition: sql`excluded.definition`, sortOrder: sql`excluded.sort_order` },
+    });
+  console.log(`  ${COFFEE_GLOSSARY.length} glossary terms for bvc-taster-coffee`);
 
   // Chocolate, also un-gated.
   await seedAuthoredCourse(db, {
