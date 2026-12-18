@@ -3848,3 +3848,7 @@ ${flightCard(FLIGHT_12)}
     },
   ],
 };
+
+/** Every flight in this course, in order. Read by the Taster's Journal ebook (scripts/build-tasters-journal.ts),
+ *  so the journal's flight pages print what the course itself asks for; nothing is seeded from it. */
+export const WINE_FLIGHTS: readonly Flight[] = [FLIGHT_0, FLIGHT_1, FLIGHT_2, FLIGHT_3, FLIGHT_4, FLIGHT_5, FLIGHT_6, FLIGHT_7, FLIGHT_8, FLIGHT_9, FLIGHT_10];

@@ -39,6 +39,7 @@
     "future:list:prod": "tsx --env-file=.env.prod scripts/future-list.ts",
     "gen:course-index": "tsx scripts/gen-course-index.ts",
     "gen:citations": "tsx --env-file=.env.local scripts/gen-citations.ts",
+    "journal:build": "tsx scripts/build-tasters-journal.ts",
     "gen:citations:prod": "tsx --env-file=.env.prod scripts/gen-citations.ts",
     "gen:cross-links": "tsx --env-file=.env.local scripts/gen-cross-links.ts",
     "gen:cross-links:prod": "tsx --env-file=.env.prod scripts/gen-cross-links.ts",

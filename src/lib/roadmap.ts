@@ -5,6 +5,15 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
+- 🔧 **The Taster's Journal ebook** (\`feat/tasters-journal-ebook\`, no migration; plan 107 section 4). BAM,
+  2026-12-17: "start the ... tasting ebook". A fill-in journal at US half letter, ready to print as the branded book
+  for live tastings: how to use it, the grid for each subject, a calibration log and two weeks of smell training from
+  How to Taste Anything, a page for each Taster flight, and eight blank two-page entries each for Anything else, Coffee
+  and Chocolate. Wine is a separate insert for readers 21 and older. Every box comes from one module that the in-app
+  journal will also render, and a test pins each grid to the lesson it is copied from. Built by \`pnpm journal:build\`.
+- ⚪ **The Taster's Journal in the app** (plan 107 section 4, next after the reviewer page): a private page where a
+  learner records each tasting on the same boxes as the book, with a printable PDF and a JSON export; one migration
+  for the entries table, private to each learner, with an isolation test.
 - ✅ **A contact log with follow-up dates in My Field Log** (\`feat/field-log-contact-log\`, migration 0090; live
   2026-12-15, main 3760e28b). BAM, 2026-12-15: "yes, build the contact log with follow-up dates." Each stop records how
   someone was reached, the day, what happened, a next step and a follow-up date. Open follow-ups show above the tabs and

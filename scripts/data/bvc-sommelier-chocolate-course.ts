@@ -1116,3 +1116,7 @@ The habit being built is separating the enforceable from the decorative, which i
     },
   ],
 };
+
+/** Every flight in this course, in order. Read by the Taster's Journal ebook (scripts/build-tasters-journal.ts),
+ *  so the journal's flight pages print what the course itself asks for; nothing is seeded from it. */
+export const CHOCOLATE_FLIGHTS: readonly Flight[] = [FLIGHT_0, FLIGHT_1, FLIGHT_2, FLIGHT_3, FLIGHT_4, FLIGHT_5];
