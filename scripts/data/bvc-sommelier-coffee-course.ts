@@ -1,71 +1,227 @@
-// Authored "BVC Sommelier: Coffee" — course #2 in the BVC Sommelier series
-// (plans/53-bvc-sommelier-series-wine.md). Sequel to BVC Season 1, Episode 1, "Coffee": that
-// episode covers the Ethiopian origins and the economics that put $2-a-day farmers behind a $5 cup.
-// This one teaches the learner to taste coffee systematically, brew it repeatably, and buy it well.
+// Authored "BVC Taster: Coffee" (TASTE-02), on Better Vice Club. Sequel to BVC Season 1, Episode 1, "Coffee: The
+// Daily Global Connection" (history and the price story), and built on How to Taste Anything (TASTE-00), the method
+// course under every Taster. Not age-gated (scripts/seed-sommelier.ts: "that omission is the decision").
 //
-// NOT age-gated. Coffee is the series' first un-gated course, which is deliberate: the wine course
-// sits behind a 21+ wall, so the series needed a front door that does not.
+// Brief: plans/future-courses/bvc-taster/2026-12-16-bvc-taster-coffee-brief.md (a rebuild brief for a course written
+// 2026-08-02, before the course-brief rule; approved by BAM 2026-12-16, task 470: "yes to 1-3 and 5, no to adding
+// folmer, 6. build after tasting course"; A9 level the SCA Sensory Skills Foundation).
+// Sources packet: plans/sources-packets/bvc-coffee.md: entries 1 to 23 approved 2026-12-16 (task 449), candidates 24 to
+// 34 approved 2026-12-16, and the tasting addendum T1 to T12 and T14 to T36 approved 2026-12-17 (task 472; T13, Lawless
+// and Heymann, dropped). Research notes: plans/future-courses/bvc-taster/research/bvc-taster-coffee-t14-origin-notes.md,
+// -t14-method-notes.md, and -rebuild-reread-notes.md (the passages re-read while writing).
 //
-// SOURCING DISCIPLINE:
-//   * Protocol and measurement claims cite the Specialty Coffee Association, and the course teaches
-//     BOTH the classic cupping form and the newer Coffee Value Assessment rather than presenting
-//     the older one as current. Where the SCA revises a standard, a course that names only the old
-//     form goes quietly stale.
-//   * Extraction numbers (the 18-22% yield and 1.15-1.35% strength window) are cited to the SCA's
-//     brewing control work and stated as a WINDOW, never as a single correct number.
-//   * Roast temperatures are NOT asserted. First and second crack happen at temperatures that vary
-//     by machine, bean and measurement point, so the course teaches the AUDIBLE events and refuses
-//     to print a number it cannot stand behind. Same discipline as the Predikat must weights in
-//     the wine course.
-//   * Arabica's parentage (a natural allopolyploid of C. canephora and C. eugenioides) is cited to
-//     the genome work, not to folklore.
-//   * No producer, roaster or cafe is ever named as a recommendation, for the same reason the wine
-//     course names no bottles: it dates the course and reads as unpaid endorsement.
-//   * NO affiliation with the SCA, the Coffee Quality Institute, or any Q Grader programme is
-//     claimed, and nothing here is sold as exam preparation. Lesson 1 says so.
+// BUILD STATE (2026-12-17): rebuilt in place on BAM's go ("yes start the coffee taster rebuild"), after How to Taste
+// Anything. Same slug, same 24 lessons in the same order, same 8 flights, so enrollments and progress survive the
+// re-seed. Option (b) of the How to Taste Anything brief (BAM, 2026-12-17: "yes to option b"): lesson 3 is now a short
+// recap linking to that course's lessons 2 to 4, and keeps Flight 0. Read-through (rubric D4): not yet given; needed
+// before vetting (E1).
 //
-// The ALTERNATE PATH on every flight is caffeine, not alcohol: decaf and caffeine-free
-// substitutions, so a learner who is pregnant, caffeine-sensitive, or simply does not want six cups
-// in an afternoon can run every drill. The `alternate` field on the shared Flight type is required,
-// so it cannot be dropped by omission.
+// Sourcing discipline (the load-bearing part of this file):
+//   * Cupping is taught from SCA Standard 102-2024 (T1) and the CVA forms (T2), re-read from BAM's copies on
+//     2026-12-17. The course used to say a four-minute steep and water "just off the boil": wrong on the 2024 standard
+//     (crust unbroken 3 to 5 minutes, water at 93 ± 3°C) and on the 2015 SCAA protocol it replaced (T24: also 3 to 5
+//     minutes, 200°F). The 100-point form is taught as history (brief answer 2): 80 was specialty on the 2015 form, and
+//     the SCA's 2021 white paper (T25) lists that definition among those that "generally failed".
+//   * Brewing rests on the Golden Cup standard (T26) and Liang et al. 2021 (T27). Liang's introduction reports that
+//     bitterness goes with high strength and sourness with low extraction at high strength, and its experiments found
+//     full-immersion extraction near 21 percent whatever the ratio, grind or temperature (80 to 99°C). The old table
+//     ("bitter and drying = over-extracted"; "grind is the first lever") is replaced by what these sources say.
+//   * Folmer (2017) and Lawless and Heymann (2010) are no longer cited (BAM, 2026-12-16: "no to adding folmer"; T13).
+//     Every claim they carried is sourced from an opened document or cut. Cut: "one of the most traded commodities";
+//     the "$2-a-day farmers behind a $5 cup" line (BVC-01 tells the price story); "a grinder improves coffee more than
+//     better beans"; "drying ruins more coffee than any stage"; "a mountain narrows as it rises" (not in Bunn 2015);
+//     "quakers" as a term (the SCA's physical form says "Immature / Unripe"); "blackcurrant" for SL28 and SL34 (WCR gives
+//     no flavor note); Guatemala's altitude grades; the wet-hulling and anaerobic profile claims (no approved source
+//     covers them); "distilled water tastes hollow and sour"; "decaf stales faster"; "first crack" and "second crack" as
+//     roast-level landmarks (Olechno 2021 sources only the audible cracking).
+//   * Abstract-only sources are used only for what their abstracts say: Hu 2024 (T10), Scalabrin 2020 (T8), Bratthäll
+//     2024 (T36), Rune 2023 (T32; its introduction's sugar sentence rests on the packet's one reading).
+//   * Quizzes are seeded. A kept question keeps its prompt, its option order and its correctIndex; only option text
+//     and explanations were edited (D3). A question whose PROMPT asserts something no approved source supports was
+//     retired and a sourced question added in its place (the list is in the brief's build note and the packet).
+//   * Caffeine is Tier 2: FDA only (T5), no health benefit claimed. ALT is "Lower caffeine, or none": decaf coffee
+//     "typically has 2 to 15 milligrams in an 8-fluid-ounce cup".
+//   * Prices: every flight's band is the author's December 2026 estimate of US retail, said so in lesson 1; the
+//     Fairtrade, Fair Trade USA and ICO figures carry their dates (D11).
+//   * No roaster, cafe or brand is named. No affiliation with the SCA or any program is claimed; nothing here is exam
+//     preparation. Lesson 1 says so.
+//   * Sources found by an AI search carry [Found with AI]. Hu 2024, Bacon 2008, the USDA FAS Colombia report, the ICO's
+//     November 2026 report and the Coffee Barometer 2026 came from BAM's files and do not. No AI tool is cited.
+//
+// House rule: no em dashes or en dashes in prose (quotations keep their printed punctuation).
 
 import type { AuthoredCourse } from "./authored-course";
-import { flightCard, STRUCTURE, type Flight } from "../lib/sommelier";
+import { flightCard, type Flight } from "../lib/sommelier";
 
-const ALT = "Without the caffeine";
+const ALT = "Lower caffeine, or none";
 
-/** The coffee equivalent of the wine course's spit-bucket note: method plus the honest caution. */
-const COFFEE_METHOD_NOTE = `> **Slurp, and know your ceiling.** Cuppers slurp hard from a spoon to spray coffee across the whole palate and drive aroma up the retronasal route. It feels ridiculous and it genuinely works. Two cautions, both practical: a flight is six to eight cups, so **spit into a cup rather than swallowing** unless you want the afternoon to get away from you, and caffeine tolerance varies enormously between people. If you are pregnant, caffeine-sensitive, on a medication that interacts with it, or simply do not want the jitters, run the decaf path at the bottom of each flight. It teaches the same structure with the same vocabulary.`;
+/** The coffee method note: slurp and spit as the standard does, and the FDA's caffeine figures. Stated in lesson 1. */
+const COFFEE_METHOD_NOTE = `> **Slurp, spit, and know your limit.** The SCA's standard has cuppers slurp from a spoon "in such a way as to cover as much area as possible, especially the tongue and upper palate", then eject the coffee "to avoid swallowing too much caffeine in a cupping session" (Specialty Coffee Association, 2024, p. 10). Do the same: a flight is many cups, so spit into a cup. For most healthy adults, the U.S. Food and Drug Administration says 400 milligrams of caffeine a day, "about two to three 12-fluid-ounce cups of coffee", is "not generally associated with negative effects", and that decaf coffee "typically has 2 to 15 milligrams in an 8-fluid-ounce cup" (U.S. Food and Drug Administration, 2024). If you are pregnant, sensitive to caffeine, on a medicine that interacts with it, or simply do not want it, run the alternate at the bottom of each flight.`;
+
+// ─────────────────────────────── SOURCES (APA 7) ───────────────────────────────
+// Each entry is the packet's reference. A lesson's ## Sources line adds a tier, a Locator and, where the packet records
+// that an AI search first found it, the [Found with AI] tag, in that order.
+
+const SCA_102 =
+  "Specialty Coffee Association. (2024). *SCA standard 102-2024: Coffee value assessment: Sample preparation and tasting mechanics*. https://static1.squarespace.com/static/69fdd798dd17f065f214726e/t/6a56754db5794c71f982106c/1784051021152/AW_SCA-102_Sample-Preparation_28.10.24_Secured.pdf";
+const SCA_CVA_FORMS =
+  "Specialty Coffee Association. (2024-2025). *Coffee value assessment forms: Physical (Alpha V1.1, May 2025), Descriptive, Affective (Version 2, June 2024), Extrinsic*. https://static1.squarespace.com/static/69fdd798dd17f065f214726e/t/6a5677809f571362e9246640/1784051584307/CVA+Cupping+Forms+%28EN%29.pdf";
+const SCA_CVA_PAGE =
+  "Specialty Coffee Association. (n.d.-a). *Coffee value assessment*. Retrieved December 16, 2026, from https://sca.coffee/value-assessment";
+const SCA_QGRADER =
+  "Specialty Coffee Association. (n.d.-b). *Q Grader*. SCA Education. Retrieved December 16, 2026, from https://sca.coffee/education/q-grader";
+const CICERONE =
+  "Cicerone Certification Program. (n.d.). *Titles, trademarks & proper use*. Retrieved December 17, 2026, from https://cicerone.org/us-en/node/866";
+const SSI =
+  "Sake Service Institute International. (n.d.). *SSI International*. Retrieved December 14, 2026, from https://ssiintl.jp/";
+const FDA_CAFFEINE =
+  "U.S. Food and Drug Administration. (2024, August 28). *Spilling the beans: How much caffeine is too much?* https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much";
+const SCAA_CUPPING_2015 =
+  "Specialty Coffee Association of America. (2015a). *SCAA protocols: Cupping specialty coffee* (Version 16DEC2015). Wayback Machine capture of March 14, 2023: http://web.archive.org/web/20230314035923/http://scaa.org/PDF/resources/cupping-protocols.pdf";
+const SCAA_GOLDEN_CUP_2015 =
+  "Specialty Coffee Association of America. (2015b). *SCAA standard: Golden cup* (Version 23DEC2015). Wayback Machine capture of May 10, 2023: http://web.archive.org/web/20230510044145/https://www.scaa.org/PDF/resources/golden-cup-standard.pdf";
+const SCAA_WATER_2009 =
+  "Specialty Coffee Association of America. (2009). *SCAA standard: Water for brewing specialty coffee* (Version 21NOV2009A). Wayback Machine capture of July 21, 2023: http://web.archive.org/web/20230721130916/http://www.scaa.org/PDF/resources/water-standards.pdf";
+const GIULIANO_2021 =
+  "Giuliano, P., von der Lieth, K. J., Fernández-Alduenda, M. R., Apostolopoulos, Y., Ionescu, K. E., & Rugolo, J. (2021). *Towards a definition of specialty coffee: Building an understanding based on attributes* [White paper]. Specialty Coffee Association. https://sca.coffee/s/Towards-a-Definition-of-Specialty-Coffee-White-Paper.pdf";
+const RUNE_2023 =
+  "Rune, C. J. B., Giacalone, D., Steen, I., Duelund, L., Münchow, M., & Clausen, M. P. (2023). Acids in brewed coffees: Chemical composition and sensory threshold. *Current Research in Food Science, 6*, 100485. https://doi.org/10.1016/j.crfs.2023.100485";
+const OLECHNO_2021 =
+  "Olechno, E., Puścion-Jakubik, A., Zujko, M. E., & Socha, K. (2021). Influence of various factors on caffeine content in coffee brews. *Foods, 10*(6), 1208. https://doi.org/10.3390/foods10061208";
+const SENINDE_2020 =
+  "Seninde, D. R., & Chambers, E., IV. (2020). Coffee flavor: A review. *Beverages, 6*(3), 44. https://doi.org/10.3390/beverages6030044";
+const SHEN_2023 =
+  "Shen, X., Zi, C., Yang, Y., Wang, Q., Zhang, Z., Shao, J., Zhao, P., Liu, K., Li, X., & Fan, J. (2023). Effects of different primary processing methods on the flavor of *Coffea arabica* beans by metabolomics. *Fermentation, 9*(8), 717. https://doi.org/10.3390/fermentation9080717";
+const CAMERON_2020 =
+  "Cameron, M. I., Morisco, D., Hofstetter, D., Uman, E., Wilkinson, J., Kennedy, Z. C., Fontenot, S. A., Lee, W. T., Hendon, C. H., & Foster, J. M. (2020). Systematically improving espresso: Insights from mathematical modeling and experiment. *Matter, 2*(3), 631-648. https://doi.org/10.1016/j.matt.2019.12.019 (accepted manuscript: https://www.osti.gov/servlets/purl/1973594)";
+const SMRKE_2022 =
+  "Smrke, S., Adam, J., Mühlemann, S., Lantz, I., & Yeretzian, C. (2022). Effects of different coffee storage methods on coffee freshness after opening of packages. *Food Packaging and Shelf Life, 33*, 100893. https://doi.org/10.1016/j.fpsl.2022.100893";
+const SMRKE_2018 =
+  "Smrke, S., Wellinger, M., Suzuki, T., Balsiger, F., Opitz, S. E. W., & Yeretzian, C. (2018). Time-resolved gravimetric method to assess degassing of roasted coffee. *Journal of Agricultural and Food Chemistry, 66*(21), 5293-5300. https://doi.org/10.1021/acs.jafc.7b03310";
+const LIANG_2021 =
+  "Liang, J., Chan, K. C., & Ristenpart, W. D. (2021). An equilibrium desorption model for the strength and extraction yield of full immersion brewed coffee. *Scientific Reports, 11*, 6904. https://doi.org/10.1038/s41598-021-85787-1";
+const HENDON_2014 =
+  "Hendon, C. H., Colonna-Dashwood, L., & Colonna-Dashwood, M. (2014). The role of dissolved cations in coffee extraction. *Journal of Agricultural and Food Chemistry, 62*(21), 4947-4950. https://doi.org/10.1021/jf501687c (publisher's PDF, reprinted with permission: https://purehost.bath.ac.uk/ws/files/59229026/jafc_2014.pdf)";
+const BRATTHALL_2024 =
+  "Bratthäll, T., Figueira, J., & Nording, M. L. (2024). Influence of divalent cations on the extraction of organic acids in coffee determined by GC-MS and NMR. *Heliyon, 10*(5), e26625. https://doi.org/10.1016/j.heliyon.2024.e26625";
+const SCALABRIN_2020 =
+  "Scalabrin, S., Toniutti, L., Di Gaspero, G., Scaglione, D., Magris, G., Vidotto, M., Pinosio, S., Cattonaro, F., Magni, F., Jurman, I., Cerutti, M., Suggi Liverani, F., Navarini, L., Del Terra, L., Pellegrino, G., Ruosi, M. R., Vitulo, N., Valle, G., Pallavicini, A., ... Bertrand, B. (2020). A single polyploidization event at the origin of the tetraploid genome of *Coffea arabica* is responsible for the extremely low genetic variation in wild and cultivated germplasm. *Scientific Reports, 10*, 4642. https://doi.org/10.1038/s41598-020-61216-7";
+const DAVIS_2012 =
+  "Davis, A. P., Gole, T. W., Baena, S., & Moat, J. (2012). The impact of climate change on indigenous Arabica coffee (*Coffea arabica*): Predicting future trends and identifying priorities. *PLOS ONE, 7*(11), e47981. https://doi.org/10.1371/journal.pone.0047981";
+const BUNN_2015 =
+  "Bunn, C., Läderach, P., Ovalle Rivera, O., & Kirschke, D. (2015). A bitter cup: Climate change profile of global production of Arabica and Robusta coffee. *Climatic Change, 129*(1-2), 89-101. https://doi.org/10.1007/s10584-014-1306-x";
+const HU_2024 =
+  "Hu, R., Xu, F., Chen, X., Kuang, Q., Xiao, X., & Dong, W. (2024). The growing altitude influences the flavor precursors, sensory characteristics and cupping quality of the Pu'er coffee bean. *Foods, 13*(23), 3842. https://doi.org/10.3390/foods13233842";
+const WCR_GEISHA =
+  "World Coffee Research. (n.d.-a). *Geisha (Panama)*. Arabica coffee varieties. Retrieved December 16, 2026, from https://varieties.worldcoffeeresearch.org/varieties/geisha-panama";
+const WCR_SL =
+  "World Coffee Research. (n.d.-b). *SL28*; *SL34*. Arabica coffee varieties. Retrieved December 16, 2026, from https://varieties.worldcoffeeresearch.org/varieties/sl28 and https://varieties.worldcoffeeresearch.org/varieties/sl34";
+const WCR_PTD =
+  "World Coffee Research. (2023). *Potato taste defect: Impacts of the Antestia bug and overview of mitigation efforts* [White paper]. https://worldcoffeeresearch.org/resources/potato-taste-defect";
+const HALE_2022 =
+  "Hale, A. R., Ruegger, P. M., Rolshausen, P., Borneman, J., & Yang, J. I. (2022). Fungi associated with the potato taste defect in coffee beans from Rwanda. *Botanical Studies, 63*, 17. https://doi.org/10.1186/s40529-022-00346-9";
+const ICAFE =
+  "Instituto del Café de Costa Rica. (n.d.). *Procedimiento llenado de recibos de café* (Código 2-P-3.1, Versión 1). http://www.icafe.cr/wp-content/uploads/disposiciones/documentos/D4.6/D4.6-3/D4.6-3-3-2-P-3.1.pdf";
+const HRS_486 =
+  "Hawaii Revised Statutes § 486-120.6. Retrieved December 16, 2026, from https://data.capitol.hawaii.gov/hrscurrent/Vol11_Ch0476-0490/HRS0486/HRS_0486-0120_0006.htm";
+const CORKER_2019 =
+  "*Corker v. Costco Wholesale Corp.*, No. 2:19-cv-00290-RSL (W.D. Wash. Nov. 12, 2019) (order, Dkt. 155). https://cases.justia.com/federal/district-courts/washington/wawdce/2:2019cv00290/270370/155/0.pdf";
+const CORKER_2022 =
+  "*Corker v. Costco Wholesale Corp.*, No. 2:19-cv-00290-RSL (W.D. Wash. June 3, 2022) (final judgment and order of dismissal, Dkt. 663). https://cases.justia.com/federal/district-courts/washington/wawdce/2:2019cv00290/270370/663/0.pdf";
+const JACRA_2018 =
+  "Jamaica Agricultural Commodities Regulatory Authority Regulations, 2018 (Jam.). FAOLEX copy, retrieved December 16, 2026, from https://faolex.fao.org/docs/pdf/jam221800.pdf";
+const EU_1050_2007 =
+  "Commission Regulation (EC) No 1050/2007 of 12 September 2007 registering certain names in the Register of protected designations of origin and protected geographical indications. (2007). *Official Journal of the European Union*, L 240, 7-8. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32007R1050";
+const USPTO_COLOMBIAN =
+  "U.S. Patent and Trademark Office. (n.d.). *COLOMBIAN* (U.S. Reg. No. 1,160,492; Serial No. 73199563) [Trademark status record]. Retrieved December 16, 2026, from https://tsdr.uspto.gov/statusview/sn73199563";
+const FI_PRICES =
+  "Fairtrade International. (2026, November 16). *Fairtrade minimum price and Fairtrade premium table*. https://www.fairtrade.net/content/dam/fairtrade/global/minimum-price-table/Fairtrade_Minimum_Price_and_Premium_Table_EN_PUBLIC.pdf";
+const FTUSA_2026 =
+  "Fair Trade USA. (2026, October 16). Fair Trade USA raises coffee minimum price to $2.00 per pound. In *Fair Trade coffee innovation*. https://www.fairtradecertified.org/what-we-do/fair-trade-innovation/coffee/";
+const BACON_2008 =
+  "Bacon, C. M., Méndez, V. E., Flores Gómez, M. E., Stuart, D., & Díaz Flores, S. R. (2008). Are sustainable coffee certifications enough to secure farmer livelihoods? The Millenium Development Goals and Nicaragua's Fair Trade cooperatives. *Globalizations, 5*(2), 259-274. https://doi.org/10.1080/14747730802057688";
+const ICO_NOV_2026 =
+  "International Coffee Organization. (2026, November). *Coffee market report: November 2026*. https://ico.org/documents/cy2026-27/cmr-1126-e.pdf";
+const BAROMETER_2026 =
+  "Panhuysen, S., & De Vries, F. (2026). *Coffee barometer 2026*. Ethos Agriculture. https://coffeebarometer.org/wp-content/uploads/2026/06/Coffee-Barometer-2026.pdf";
+const USDA_COLOMBIA =
+  "U.S. Department of Agriculture, Foreign Agricultural Service. (2026, November 18). *Coffee semi-annual: Colombia* (GAIN Report CO2026-0036). https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee%20Semi-annual_Bogota_Colombia_CO2026-0036";
+
+/** How to Taste Anything, the method course this one builds on (option b). Live lesson pattern /bam/<course>/lesson/<slug>. */
+const HTTA = "/bam/bvc-taster-how-to-taste";
+const HTTA_LESSON = (slug: string) => `${HTTA}/lesson/${slug}`;
+/** BVC Season 1, Episode 1, which tells coffee's history, climate and price story. */
+const BVC_01 = "/bam/coffee";
+
+// ─────────────────────────────── GLOSSARY (rubric D2a) ───────────────────────────────
+// Written by scripts/seed-sommelier.ts to course_glossary_terms, upserted by (course, term). Each definition is
+// taught in a lesson and sourced there.
+
+export const COFFEE_GLOSSARY: { term: string; definition: string }[] = [
+  { term: "Cupping", definition: "Tasting coffee to a fixed protocol, so the brewing method is held still and a difference you taste belongs to the coffee. The current standard is SCA 102-2024 (lesson 5)." },
+  { term: "Cupper", definition: "The plain word for a person who cups coffee; the SCA's own standard uses it. Nobody owns it (lesson 1)." },
+  { term: "Q Grader", definition: "A license issued by the Specialty Coffee Association, renewable every three years (lesson 1)." },
+  { term: "Fragrance", definition: "The smell of the dry grounds, before any water (lesson 5)." },
+  { term: "Aroma", definition: "The smell of the brew: at the undisturbed crust, and again as the crust is broken (lesson 5)." },
+  { term: "Crust", definition: "The layer of grounds and water that forms on top of a cupping bowl when hot water is poured to the rim (lesson 5)." },
+  { term: "Break", definition: "Stirring the crust about three times, after three to five minutes, while sniffing the aroma it releases (lesson 5)." },
+  { term: "Liquoring", definition: "Tasting the brew in the mouth from a spoon, starting once it cools to about 70°C, in at least three rounds (lesson 5)." },
+  { term: "Flavor", definition: "Taste and the brew's retronasal smell, perceived together while the brew is in the mouth (lessons 3 and 6)." },
+  { term: "Acidity", definition: "In SCA 102-2024, the gustative perceptions structured around the brew's sourness, judged for intensity and character (lesson 2)." },
+  { term: "Mouthfeel", definition: "The tactile feel of the brew: its weight and viscosity, its texture, and sensations such as astringency (lesson 6)." },
+  { term: "Astringency", definition: "A mouth-drying sensation, filed under mouthfeel: a touch, not a taste (lessons 3 and 6)." },
+  { term: "Aftertaste", definition: "What remains after the brew is spat out or swallowed, including how long it lasts (lesson 6)." },
+  { term: "Uniformity", definition: "How alike the cups of one coffee taste. The 2024 standard counts the non-uniform cups out of five (lesson 5)." },
+  { term: "Defect", definition: "A sensory characteristic broadly considered undesirable in coffee. The affective form names three: moldy, phenolic and potato (lesson 20)." },
+  { term: "Coffee Value Assessment (CVA)", definition: "The SCA's current method, in four assessments on four forms: physical, descriptive, affective and extrinsic (lesson 5)." },
+  { term: "Descriptive assessment", definition: "The CVA form for what is in the cup and how intense it is, including the two main tastes you notice (lesson 6)." },
+  { term: "Affective assessment", definition: "The CVA form for your impression of quality, from 1 (extremely low) to 9 (extremely high) (lesson 6)." },
+  { term: "Strength (TDS)", definition: "How concentrated a brew is, measured as total dissolved solids. The Golden Cup window is 1.15 to 1.35 percent (lesson 14)." },
+  { term: "Extraction yield", definition: "The share of the coffee's mass that ends up dissolved in the brew. The Golden Cup window is 18 to 22 percent (lesson 14)." },
+  { term: "Brew ratio", definition: "Coffee to water. The Golden Cup recommends 55 g per liter, plus or minus 10 percent; the ratio sets strength (lesson 14)." },
+  { term: "Washed (wet process)", definition: "Cherries de-pulped, fermented under water, washed and dried (lesson 11)." },
+  { term: "Natural (dry process)", definition: "Whole cherries dried and then peeled, so fermentation and drying happen together (lesson 11)." },
+  { term: "Honey (semi-dry process)", definition: "Cherries de-pulped and dried with some mucilage still on the bean (lesson 11)." },
+  { term: "Anaerobic", definition: "A label word for a fermentation step done without air. The SCA's extrinsic form leaves such details to a free process description, so read them as the producer's claim (lesson 11)." },
+  { term: "Underdeveloped roast", definition: "A roast not taken far enough. A review describes such brews as earthy, grassy and cereal-like; the SCA rejects underdeveloped, burnt or baked batches (lesson 12)." },
+  { term: "Immature / unripe bean", definition: "A green bean from fruit picked before it ripened: a category 2 defect on the SCA's physical form (lessons 12 and 20)." },
+  { term: "Degassing", definition: "The release of carbon dioxide made during roasting: about a month in whole beans, and most of it within minutes once ground (lesson 16)." },
+  { term: "C price", definition: "The Arabica futures benchmark, as the Coffee Barometer names it. The ICO reports Arabica prices on the New York ICE market (lesson 19)." },
+  { term: "Minimum price", definition: "A certifier's floor price for certified producers. Fairtrade International's and Fair Trade USA's are different floors (lesson 19)." },
+  { term: "Fairtrade Premium", definition: "Money paid on top of the price to certified producer organizations: USD 0.20 a pound for coffee in Fairtrade International's table of 16 November 2026 (lesson 19)." },
+  { term: "Arabica", definition: "*Coffea arabica*: an allotetraploid species with very low genetic variation, lower in caffeine than Robusta (lesson 9)." },
+  { term: "Robusta", definition: "*Coffea canephora*: about 1.4 to 1.8 times Arabica's caffeine, more tolerant of heat, and putatively one of Arabica's two parent species (lesson 9)." },
+];
 
 // ─────────────────────────────── FLIGHTS ───────────────────────────────
 
 const FLIGHT_0: Flight = {
   n: 0,
   title: "The calibration set (no coffee required)",
-  teaches: "What acidity, bitterness, body and sweetness feel like as SENSATIONS, before any coffee is involved.",
+  teaches: "What sourness, bitterness, sweetness and body feel like as SENSATIONS, and how bitterness differs from astringency, before any coffee is involved.",
   tier: "core",
   bottles: [
-    { role: "Acid, three strengths", target: "One lemon and a glass of water", priceUsd: "1-2" },
+    { role: "Sour, three strengths", target: "One lemon and a glass of water", priceUsd: "1-2" },
     { role: "Bitterness, three strengths", target: "A box of plain black tea, and a bar of unsweetened baking chocolate", priceUsd: "4-8" },
     { role: "Sweetness, three strengths", target: "Table sugar you already own", priceUsd: "0-2" },
     { role: "Body, three weights", target: "Skim milk, whole milk, half and half", priceUsd: "4-8" },
   ],
   procedure: [
     "Three cups of water with a quarter, a half and a full teaspoon of sugar. Taste in order. Notice how quickly sweetness arrives and how it fades.",
-    "Lemon into three cups at rising strength. Notice where you salivate, at the sides of the tongue and under the jaw. That salivation IS acidity, and in coffee it is a virtue rather than a defect.",
-    "Steep one tea bag for four, eight and twelve minutes, then taste a shaving of unsweetened chocolate. You are separating two things people conflate: BITTERNESS (a taste) from ASTRINGENCY (the drying grip).",
-    "Sip skim, then whole, then half and half. Flavor barely moves, WEIGHT moves. That weight is body, and in coffee it is what people mean by a cup feeling thin or syrupy.",
+    "Lemon into three cups at rising strength. Notice how quickly you salivate. Sour is one of the main tastes the SCA's descriptive form asks about, and in coffee the standard calls the brew's structured sourness its acidity.",
+    "Steep one tea bag for four, eight and twelve minutes, then taste a shaving of unsweetened chocolate. You are separating two things people run together: BITTERNESS (a taste) from ASTRINGENCY (the mouth-drying feel).",
+    "Sip skim, then whole, then half and half. Notice that flavor barely moves while WEIGHT does. That weight is part of what the coffee forms call mouthfeel.",
     "Write one sentence per component in your own words. Not a coffee word, your word.",
   ],
   lookFor:
-    "You can say where in your mouth you feel each of the four, and you can tell bitterness apart from astringency out loud.",
-  alternate: "There is no coffee in this flight, but the black tea in the bitterness cups has caffeine. If you are avoiding it, brew a decaffeinated black tea for those cups to cut it down. This flight is the foundation for every later one, so run it first either way.",
+    "You can tell bitterness apart from astringency out loud, and describe each of the four in your own words.",
+  alternate: "There is no coffee in this flight, but the black tea in the bitterness cups has caffeine. Brew a decaffeinated black tea for lower caffeine, or use a caffeine-free herbal tea that dries the mouth when oversteeped. This flight is the foundation for every later one, so run it first either way.",
 };
 
 const FLIGHT_1: Flight = {
   n: 1,
   title: "Your first cupping",
-  teaches: "The cupping protocol itself, which is the one repeatable way to compare coffees without a brewing method in the way.",
+  teaches: "The cupping protocol itself, to the SCA's 2024 numbers scaled to your kitchen: the one repeatable way to compare coffees without a brewing method in the way.",
   tier: "core",
   bottles: [
     {
@@ -88,158 +244,158 @@ const FLIGHT_1: Flight = {
     },
   ],
   procedure: [
-    "Grind each coffee coarsely, just before you start. Use the SCA cupping ratio: 8.25 g of coffee per 150 ml of water, which is close enough to two level tablespoons per small cup.",
-    "Smell the DRY grounds first and write what you get. This is fragrance, and it is a separate observation from aroma.",
-    "Pour water just off the boil over each, filling to the rim. Wait four minutes. Do not stir.",
-    "BREAK the crust: push the floating grounds back with a spoon while putting your nose right over the cup. This is the single most aromatic moment in coffee, and most people have never smelled it. Write it down.",
-    "Skim the foam off, wait until it is cool enough to slurp, then taste each in turn, slurping hard. Score acidity, sweetness, body, bitterness and aftertaste. Come back at ten minutes and again at twenty: coffee changes more as it cools than wine does in a glass.",
+    "Fill one cup to the rim with water and weigh the water: a gram is about a milliliter. Use 8.25 g of coffee per 150 mL of that, weighed for each cup separately. Use three matching cups of each coffee if you have nine, at least one of each if you do not.",
+    "Grind each cup separately, just before you start, a little coarser than you would for a paper-filter drip brewer. Smell the dry grounds of each and write what you get: that is fragrance.",
+    "Pour water at about 93°C to the rim of every cup. Smell the undisturbed crust. Leave it unbroken for three to five minutes.",
+    "BREAK the crust: nose over the cup, stir about three times, and smell what rises. Write it down. Skim off the grounds and foam with two spoons, rinsing the spoon in hot water before it touches the next cup.",
+    "When the cups have cooled to about 70°C, slurp from a spoon, spit, and write the descriptive notes first (flavor, aftertaste, acidity, sweetness, mouthfeel, two main tastes), then a 1-to-9 impression of quality. Come back at about ten and twenty minutes and write again.",
   ],
   lookFor:
-    "You can name at least one clear difference between the washed and the natural coffee, and the supermarket control tastes noticeably flatter than both.",
+    "You can name at least one clear difference between the washed and the natural coffee from your own notes, and you wrote the description before the score each time.",
   alternate:
-    "Buy the same three coffees as decaf where you can (washed and natural decafs both exist), or run the entire protocol with three teas: a green, a black and a stale bag from the back of the cupboard. The protocol, the crust break and the cooling observations are the lesson, and none of them require caffeine.",
+    "Buy the same three as decaf where you can, for lower caffeine. For none, run the whole protocol with three caffeine-free herbal teas: two fresh boxes of different kinds and one stale box from the back of the cupboard. The protocol, the crust break and the cooling rounds are the lesson.",
 };
 
 const FLIGHT_2: Flight = {
   n: 2,
   title: "Process, tasted side by side",
-  teaches: "That how the fruit was removed from the seed changes the cup more than most people expect.",
+  teaches: "That how the fruit came off the seed changes the cup, and that a label's process predicts the direction of acidity and body.",
   tier: "core",
   bottles: [
-    { role: "Clean and transparent", target: "A washed Ethiopian or Kenyan", priceUsd: "18-24" },
-    { role: "Fruit forward and heavy", target: "A natural Ethiopian or Brazilian", priceUsd: "18-24" },
-    { role: "In between", target: "A honey or pulped natural, often from Costa Rica or El Salvador", priceUsd: "18-26" },
+    { role: "Washed", target: "A washed coffee from East Africa or Central America", priceUsd: "18-24" },
+    { role: "Natural", target: "A natural (dry-processed) coffee from Ethiopia or Brazil", priceUsd: "18-24" },
+    { role: "In between", target: "A honey or pulped natural", priceUsd: "18-26" },
     {
-      role: "The loud modern one",
-      target: "An anaerobic or carbonic maceration lot, if a local roaster has one",
+      role: "An extra fermentation step, optional",
+      target: "A lot whose label names an added fermentation choice (anaerobic, carbonic maceration, or a named yeast)",
       priceUsd: "22-30",
-      substitute: "Skip it rather than substitute. Nothing else tastes like it, and a bad stand-in teaches the wrong thing",
+      substitute: "Skip it rather than substitute: the comparison needs the real thing or nothing",
     },
   ],
   procedure: [
-    "Cup all four together using the Flight 1 protocol. Same grind, same ratio, same water, same time. Process is the only variable you are allowing.",
-    "Score acidity and body on all four FIRST, before any flavor note.",
-    "Ask of each: how much does this taste like FRUIT, and how much does it taste like the fruit FERMENTED?",
-    "Write down which cup is cleanest, meaning the one where each flavor is most distinct from the others. Clean cup is a real scored attribute and it is not the same as tasty.",
-    "Come back at twenty minutes. Natural and anaerobic lots often fall apart as they cool, while a good washed coffee holds together.",
+    "Cup all of them together using the Flight 1 protocol. Same grind, same ratio, same water, same time. Process is the only variable you are allowing.",
+    "Mark acidity and mouthfeel intensity on all of them FIRST, before any flavor note.",
+    "Check your marks against lesson 11: washed coffee is described as higher in acidity and lighter in body, natural as lower in acidity with more body. Did your cups agree?",
+    "Ask of each: how much does this taste like FRUIT, and how much does it taste FERMENTED? The descriptive form's Fruity and Sour/Fermented groups are the boxes for this.",
+    "Taste again as they cool, and write whether each holds together or changes.",
   ],
   lookFor:
-    "You can predict, on a fresh bag you have not tasted, roughly what the process on the label will do to acidity and body.",
+    "You can predict, on a fresh bag you have not tasted, which way its process should push acidity and body, and say whether your cupping agreed.",
   alternate:
-    "Decaf versions of washed and natural coffees are both widely available and the process difference survives decaffeination, so this flight runs almost unchanged. If you cannot source them, compare fresh grapes, raisins and a fruit that has begun to ferment: the axis from clean fruit to dried fruit to fermented fruit is exactly the axis the flight teaches.",
+    "If you can find decaf washed and natural coffees, run the flight on them for lower caffeine. For none, compare fresh grapes, raisins and a fruit that has begun to ferment: the axis from fresh fruit to dried fruit to fermented fruit is the one this flight trains.",
 };
 
 const FLIGHT_3: Flight = {
   n: 3,
   title: "Roast, and what it hides",
-  teaches: "Separating the taste of the BEAN from the taste of the roaster's decision, which is the single most useful thing a coffee drinker can learn.",
+  teaches: "Separating the taste of the BEAN from the taste of the roaster's decision.",
   tier: "core",
   bottles: [
-    { role: "Light roast, origin forward", target: "A light roast single origin from a specialty roaster", priceUsd: "18-24" },
+    { role: "Light roast", target: "A light roast single origin", priceUsd: "18-24" },
     { role: "Medium roast, same origin if possible", target: "A medium roast of the same country, ideally the same roaster", priceUsd: "16-22" },
     { role: "Dark roast", target: "A dark roast or espresso roast", priceUsd: "14-20" },
   ],
   procedure: [
-    "Look at the beans before you grind. Note color, and note whether the surface is dry or oily. Oil on the surface means the roast went far enough to push oils out, which is a roast reading you can take with your eyes.",
-    "Cup all three. Score acidity, bitterness, body and sweetness.",
-    "Watch what happens to acidity as the roast darkens, and watch what happens to body. They move in opposite directions, and that trade is the whole decision a roaster is making.",
-    "Now ask the question that matters: on the dark roast, can you tell where the coffee came from at all? Usually you cannot, and that is the honest cost of the style.",
-    "Write down which one you actually want to drink tomorrow morning. It is allowed to be the dark one.",
+    "Look at the beans before you grind. Write the color, and whether the surface looks dry or oily.",
+    "Cup all three. Mark acidity, bitterness, mouthfeel and sweetness intensity before any quality score.",
+    "Watch acidity as the roast darkens: in one study, citric and malic acid fell as roasts got darker. Write what happens to body as well.",
+    "Look for the roast notes a review found higher in dark roasts than in medium ones: smoky, ashy, roasted, acrid, bitter. Then ask: on the dark roast, can you still tell anything about where the coffee came from?",
+    "Write which one you actually want to drink tomorrow morning. It is allowed to be the dark one.",
   ],
   lookFor:
-    "You can say what roast level a cup is from taste alone, and you can name what the roast took away as well as what it added.",
+    "You can say what roast level a cup is from taste alone, and name what the roast took away as well as what it added.",
   alternate:
-    "Buy the same three roast levels in decaf, which every specialty roaster sells. Failing that, compare raw almonds, lightly toasted almonds and darkly toasted almonds: the movement from bright and distinct toward sweet, then toward smoky and uniform, is the same Maillard progression the roast flight is teaching.",
+    "Buy the same three roast levels in decaf for lower caffeine. For none, compare raw almonds, lightly toasted almonds and darkly toasted almonds, and write how the toasting moves the taste from raw toward roasty.",
 };
 
 const FLIGHT_4: Flight = {
   n: 4,
   title: "One coffee, four grinds",
-  teaches: "Extraction, felt directly, and the fact that most bad coffee at home is a grind problem rather than a bean problem.",
+  teaches: "Strength and extraction, felt directly: what changing only the grind does in a drip brewer.",
   tier: "core",
   bottles: [
     { role: "The only coffee you need", target: "One bag of fresh single origin, plus access to a grinder", priceUsd: "16-22" },
   ],
   procedure: [
-    "Brew the same coffee four times, changing ONLY the grind: very coarse, coarse, medium, fine. Keep the dose, the water, the temperature and the total brew time identical.",
+    "Brew the same coffee four times in the same drip brewer, changing ONLY the grind: very coarse, coarse, medium, fine. Keep the dose, the water and its temperature the same.",
+    "Time each brew from the first pour to the last drip, and write the time beside the grind.",
     "Taste them in order. Write one word for each before you analyze anything.",
-    "Find the two failure states at the ends. Too coarse and the water runs through without dissolving enough: the cup is sour, thin, salty and it finishes fast. That is UNDER-extracted.",
-    "Too fine and the water dissolves too much, including compounds you do not want: bitter, hollow, drying, and it lingers unpleasantly. That is OVER-extracted.",
-    "The middle is not a single point, it is a range, and inside that range there is a spot you personally like. Find yours and write the grind setting down. That number is worth more than any bag of coffee you will buy this year.",
+    "Place each cup on lesson 14's table: bitter and roasty, sour and citrus, weak, or sweet. Then compare each grind's contact time with the Golden Cup pairings: fine 1 to 4 minutes, drip 4 to 6, coarse 6 to 8.",
+    "Pick the one you would drink again and write its grind setting and time. That pair is your starting recipe.",
   ],
   lookFor:
-    "You can taste a cup and say confidently whether to grind finer or coarser next time, which is the whole skill.",
+    "You can taste a cup and say whether the next change should be the ratio (for strength) or the grind and time (for extraction).",
   alternate:
-    "Decaf works identically here, since extraction is physics rather than pharmacology. If you would rather not drink four cups of anything, run it with loose leaf tea at four steep times: two minutes, four, eight and twelve. Under and over extraction present the same way, sour and thin at one end, bitter and drying at the other.",
+    "Decaf works the same way, for lower caffeine. For none, run it with a loose caffeine-free herbal tea at four steep times, two minutes, four, eight and twelve, and write what changes.",
 };
 
 const FLIGHT_5: Flight = {
   n: 5,
   title: "Water, the ingredient nobody buys",
-  teaches: "That the cup is about ninety-eight percent water, and that changing the water changes the coffee more than changing the bean.",
+  teaches: "That changing only the water changes the cup, and how to read a water's mineral figures against the two standards.",
   tier: "core",
   bottles: [
     { role: "The constant", target: "One bag of coffee, ground the same for every brew", priceUsd: "16-22" },
-    { role: "Water 1", target: "Distilled or deionised water, from a supermarket or pharmacy", priceUsd: "2-4" },
+    { role: "Water 1", target: "Distilled or deionized water, from a supermarket or pharmacy", priceUsd: "2-4" },
     { role: "Water 2", target: "Your tap water", priceUsd: "0" },
     { role: "Water 3", target: "A bottled mineral water with the mineral content printed on the label", priceUsd: "2-5" },
   ],
   procedure: [
     "Brew the same coffee three times, identically, changing only the water.",
-    "Taste the distilled brew first. Most people find it flat, hollow and strangely sour: with almost no minerals, water extracts poorly and there is nothing to carry the flavor.",
-    "Taste the tap and the mineral brews against it. Note which one gives more sweetness and more body.",
-    "Read the mineral label and write down the numbers next to your notes. Over a few months of doing this you build your own reference.",
-    "If your tap water is very hard, look inside your kettle. Scale is the same chemistry showing up somewhere less delicious.",
+    "Taste the distilled brew first and write what you notice. Then taste the tap and the mineral brews against it.",
+    "Note which one gives more sweetness and more body, in your own words.",
+    "Write each water's figures beside your notes: from the bottle's label, or your water utility's report for the tap. Compare them with lesson 15's two standards.",
+    "Keep these notes together over a few months: they become your own reference for which water suits which coffee.",
   ],
   lookFor:
-    "You can explain to someone why their expensive beans taste bad at their house and fine at yours.",
-  alternate: "Entirely caffeine free if you brew decaf, and equally clear with tea. Water changes tea at least as dramatically as it changes coffee, and green tea is the most sensitive of all.",
+    "You can explain to someone, with figures, why the same beans can taste different at two houses.",
+  alternate: "Decaf gives you lower caffeine. For none, run the three waters through a caffeine-free herbal tea, brewed the same way each time.",
 };
 
 const FLIGHT_6: Flight = {
   n: 6,
   title: "Freshness, the cheapest upgrade available",
-  teaches: "What staling actually tastes like, and why a roast date matters more than a brand.",
+  teaches: "What staling tastes like, and why the roast date is the first thing to read on a bag.",
   tier: "core",
   bottles: [
     { role: "Fresh", target: "A bag roasted within the last two weeks, with the roast date printed", priceUsd: "16-22" },
-    { role: "Old", target: "A bag of the same or similar coffee roasted two or more months ago", priceUsd: "10-18", substitute: "Any supermarket bag with only a best-before date, which almost always means it is old" },
+    { role: "Old", target: "A bag of the same or similar coffee roasted two or more months ago", priceUsd: "10-18", substitute: "Any supermarket bag with only a best-before date" },
     { role: "Pre-ground", target: "A pre-ground bag, opened a week before the flight and left in the cupboard", priceUsd: "6-10" },
   ],
   procedure: [
-    "Smell all three dry grinds side by side before brewing. The difference is usually obvious enough to end the argument right there.",
-    "Brew all three identically. Score aroma intensity, sweetness and aftertaste.",
-    "Look for what staling actually does: it does not make coffee taste rotten, it makes it taste like LESS. Aroma flattens, sweetness fades, and a papery or cardboard note creeps in.",
-    "Note how fast the pre-ground one lost ground. Grinding multiplies the surface area exposed to oxygen, which is why it stales in days rather than weeks.",
-    "If you brew the fresh one within about three days of roasting, notice the opposite problem: carbon dioxide still escaping, a wildly bubbling bloom and an uneven, sometimes sour cup. Fresh has a floor as well as a ceiling.",
+    "Smell all three dry, side by side, before brewing, and write what you notice.",
+    "Brew all three identically. Describe aroma, flavor, acidity and aftertaste before you score anything.",
+    "Look for what the storage studies in lesson 16 report: staleness, woody notes, more sourness and bitterness, and less coffee character.",
+    "Note how far the pre-ground bag has fallen behind the whole-bean bags. Grinding releases most of the gas trapped in the beans within minutes.",
+    "If you can get a bag roasted the day before, brew it too and watch the bloom: that is carbon dioxide from roasting still leaving. The SCA rests its cupping samples 8 to 24 hours before tasting them.",
   ],
   lookFor:
-    "You can taste staleness as an absence rather than a flavor, and you never buy a bag without a roast date again.",
-  alternate: "Runs unchanged with decaf. Decaf actually stales faster in most people's experience, so the effect is, if anything, louder.",
+    "You can describe staleness from your own notes, and you check the roast date before anything else on a bag.",
+  alternate: "Runs unchanged with decaf, for lower caffeine. For none, run the same three-way comparison with a caffeine-free herbal tea: a fresh box, an old box, and tea from a bag left open for a week.",
 };
 
 const FLIGHT_7: Flight = {
   n: 7,
   title: "Origin, blind",
-  teaches: "Deduction: calling process, roast level and rough origin from evidence, and being wrong usefully.",
+  teaches: "Deduction: calling roast, process and rough origin from evidence, in that order, and being wrong usefully.",
   tier: "core",
   bottles: [
     { role: "East African", target: "An Ethiopian or Kenyan", priceUsd: "18-24" },
     { role: "Central American", target: "A Guatemalan, Costa Rican or Honduran", priceUsd: "16-22" },
     { role: "South American", target: "A Colombian or Brazilian", priceUsd: "14-20" },
-    { role: "Indonesian or Indian", target: "A Sumatran, or an Indian monsooned coffee", priceUsd: "16-22" },
+    { role: "Indonesian", target: "A Sumatran, or another Indonesian coffee", priceUsd: "16-22" },
   ],
   procedure: [
     "Someone else labels the cups. If you are alone, number the bags, cup them in a shuffled order and do not look until you have committed everything to paper.",
-    "Work the full grid on each in silence: fragrance, aroma at the break, acidity, sweetness, body, bitterness, aftertaste, clean cup.",
-    "Commit in writing on each cup to: process, roast level, and rough origin region. In that order, because process and roast are far more callable than origin.",
+    "Describe each cup in silence on the descriptive form's sections: fragrance, aroma at the break, flavor, aftertaste, acidity, sweetness, mouthfeel.",
+    "Commit in writing on each cup to: roast level, process, and rough origin region, in that order.",
     "Reveal all four at once, never one at a time, so an early miss does not distort the rest.",
     "For every wrong call, write the ONE observation that should have redirected you. That sentence is the actual output of the flight.",
   ],
   lookFor:
-    "You called process and roast level more often than origin, which is the correct order of difficulty, and you can name your own recurring error.",
+    "You hedged origin to a region when the evidence was thin, and you can name your own recurring error by type.",
   alternate:
-    "Decaf single origins exist from most of these regions, though the selection is narrower. If you cannot assemble four, run the same blind protocol on four teas from different origins. The deduction discipline, commit in writing, reveal at once, log errors by type, is what the flight trains, and it is drink agnostic.",
+    "Decaf single origins exist from several of these regions, for lower caffeine. For none, run the same blind protocol on four caffeine-free herbal teas of different kinds. The deduction discipline, commit in writing, reveal at once, log errors by type, is what the flight trains, and it works with any drink.",
 };
 
 // ─────────────────────────────── COURSE ───────────────────────────────
@@ -247,129 +403,171 @@ const FLIGHT_7: Flight = {
 export const BVC_SOMMELIER_COFFEE_COURSE: AuthoredCourse = {
   title: "BVC Taster: Coffee",
   description:
-    "Learn to taste coffee systematically and brew it repeatably: the cupping protocol used across the specialty trade and the attributes it scores, what acidity actually means in a cup and why it is a virtue, the two commercial species and the varieties that matter, how altitude and climate reach the cup, what washing, natural drying, honey processing and anaerobic fermentation each do, how to read a roast and hear what it costs you, extraction as something you can taste and correct, water as the ingredient nobody buys, what a bag's label legally promises and what certifications do and do not fix, the origins that set the reference points, the honest economics of the C price and why your $5 cup does not reach the farmer, brewing and espresso, the defects worth recognizing, and blind deduction. The sequel to BVC Season 1, Episode 1, which covers coffee's history and economics. Eight flights with budgets and substitutes, and a caffeine-free path through every drill. Not affiliated with, and not exam preparation for, any certifying body.",
+    "Learn to taste coffee to a standard and brew it repeatably. Cup to the Specialty Coffee Association's 2024 standard, describe a coffee before you judge it, and read the old 100-point form as history. Learn what acidity, sweetness, bitterness and astringency are in a cup, what the two commercial species and a few named varieties are, what altitude, processing and roasting do and what the studies leave open, how strength and extraction differ and what each tastes like, what water and storage change, what a bag's origin name and certification legally promise, and which defects are worth recognizing. Then call four coffees blind. The sequel to Better Vice Club Season 1, Episode 1, which tells coffee's history and price story, and built on How to Taste Anything. Eight flights with price bands and an alternate for each, lower in caffeine or free of it. Not affiliated with, and not exam preparation for, any certifying body.",
   lessons: [
     // ══════════════ MODULE 1 · BEFORE YOU BREW ══════════════
     {
       slug: "coffee-how-this-works",
       title: "1 · What this course is, and what it refuses to be",
       section: "Module 1 · Before you brew",
-      body: `You already took Episode 1. You know coffee came out of the Ethiopian highlands, you know it is one of the most traded commodities on earth, and you know the economics that put two-dollar-a-day farmers behind a five-dollar cup.
+      objectives: [
+        { text: "Say what this course teaches, and name the four things it refuses to be." },
+        { text: "Name who issues the Q Grader license, and the plain word for the skill that nobody owns." },
+        { text: "State the FDA's caffeine figures that set this course's spit-and-alternate rule." },
+      ],
+      successCriteria: ["You can answer the Module 1 quiz's questions on the course's limits, the Q Grader license and caffeine."],
+      body: `**This course is the tasting half of coffee.** [Episode 1 of Better Vice Club](${BVC_01}) tells coffee's history and its price story. This course is about tasting coffee, brewing it, and buying it with your eyes open. It is built on [How to Taste Anything](${HTTA}), the method course under every BVC Taster, and it links back there rather than teaching the same physiology twice.
 
-This is the other half: tasting it, brewing it, and buying it well.
+## What you will be able to do
 
-**What you will be able to do at the end**
+- Run a cupping to the Specialty Coffee Association's 2024 standard, scaled to a kitchen.
+- Describe a coffee first and judge it second, the order the SCA's current forms use.
+- Taste a brew and say whether to change its strength or its extraction, and which lever does which.
+- Tell a roast decision apart from a bean, and a process apart from an origin.
+- Read a bag: what its origin name legally promises, and what a certification does.
+- Sit in front of four unlabeled cups and call roast, process and rough origin from evidence.
 
-- Run a cupping, the repeatable comparison method the entire specialty trade uses.
-- Score the attributes that trade actually scores, and defend each score by pointing at a sensation.
-- Taste a cup and say whether to grind finer or coarser, which fixes most bad coffee at home.
-- Read a bag and know what it promises, what it merely implies, and what the certifications do and do not fix.
-- Tell a roast decision apart from a bean, which is the skill that stops you blaming farmers for roasters' choices.
-- Sit in front of four unlabelled cups and deduce process, roast and rough origin from evidence.
+## What it refuses to be
 
-**What this course refuses to be**
+- **Not a credential.** Finishing it lets you call yourself nothing new.
+- **Not exam preparation.** It names real programs so you know they exist. None of them is affiliated with this course, and none has reviewed or endorsed it.
+- **Not health advice.** Caffeine figures come from the U.S. Food and Drug Administration, and the course makes no claim that coffee is good or bad for you.
+- **Not a shopping list.** No roaster, cafe or brand is named. Lots sell out in weeks, and a list of favorites would read like advertising.
 
-It is **not affiliated with the Specialty Coffee Association, the Coffee Quality Institute, or any Q Grader program, and it is not preparation for their examinations.** The arc it follows is informed by what those public protocols cover, because the trade has converged on them, and saying so is more useful than pretending to have invented a method.
+## The real titles, and who owns them
 
-It also names no roasters. Roasters change, lots sell out in weeks, and a course with favorites would be stale within a season and would read like advertising.
+| Trade | The title | What its owner says |
+| --- | --- | --- |
+| Coffee | **Q Grader** | A license "Issued by the Specialty Coffee Association (SCA)", renewable every three years (Specialty Coffee Association, n.d.-b) |
+| Beer | **Certified Cicerone®** | The program's own rule: "It is not appropriate to refer to an individual simply as a 'cicerone.'" (Cicerone Certification Program, n.d.) |
+| Sake | **Kikisake-shi** | "the first professional certification in Japan dedicated to sake", awarded by the Sake Service Institute (Sake Service Institute International, n.d.) |
 
-**How the flights work.** Eight flights, most of them three or four bags in the sixteen to twenty-four dollar range, which is roughly what specialty coffee costs. Several flights reuse bags from earlier ones, so the real total is lower than the sum. Each card tells you the budget, what to ask for, and what to accept instead.
+**The plain word underneath the coffee title is *cupper*.** The SCA's own standard uses it for the person at the table (Specialty Coffee Association, 2024), and nobody owns it. This course is called a Taster course for the same reason: it is a plain word for what you are doing.
 
-**If you do not want the caffeine.** Every flight has a decaf or caffeine-free parallel printed at the bottom of the card. Decaf is not a compromise here: modern decaffeination preserves enough of the cup that process, roast, grind, water and freshness are all still legible, and the two flights that are hardest to run in decaf say so plainly and give you a tea-based alternative instead.
+## How the flights work
 
-**One method note, stated once and meant every time.**
+Eight flights. Each lists what to buy, a price band, what to accept instead, a numbered procedure, and a line telling you when you have got it. **The price bands are this course's own estimates of US retail prices in December 2026**, not quotes from any store, and they will drift. Several flights reuse bags from earlier ones, so the real total is lower than the sum.
+
+Every flight ends with an alternate: lower in caffeine, or with none at all. Decaf still lets you taste process, roast, grind, water and freshness, and where a flight needs something decaf cannot give, its alternate uses a caffeine-free tea or a food instead.
 
 ${COFFEE_METHOD_NOTE}
 
+:::reveal Who issues the Q Grader license today, according to the issuer's own page? ||| The Specialty Coffee Association: "Issued by the Specialty Coffee Association (SCA)", renewable every three years. The plain word for the skill is cupper, and nobody owns it.
 
-**And a note on what to call yourself, because the honest answer is more interesting than the title.**
+:::reveal How much caffeine does the FDA say decaf coffee typically has? ||| 2 to 15 milligrams in an 8-fluid-ounce cup. That is why each flight's alternate says lower in caffeine, or none, rather than caffeine free.
 
-Every vice on this shelf has a real expert title, and most of them are **owned certification marks belonging to programs this course has nothing to do with.**
-
-| Vice | The real title | What it actually is |
-| --- | --- | --- |
-| Wine | **Sommelier** | The one word that escaped into common use. Generic, unowned, and now borrowed by cheese, water and olive oil |
-| Beer | **Cicerone** | A trademarked certification. Its own program states the word is reserved for people who have passed it and should not be used as a synonym for beer expert |
-| Coffee | **Q Grader** | A Coffee Quality Institute certification. The generic job word underneath it is *cupper* |
-| Chocolate | **Chocolate taster** | Taught by dedicated institutes; *chocolatier* is a maker, which is a different job |
-| Cannabis | **Interpener** | A specific institute's program term |
-| Sake | **Kikisake-shi** | A Japanese certification, and the closest true parallel to a sommelier |
-
-So this course is called a **Taster** course, which is the plain English for what you are actually doing, and it is a word nobody owns.
-
-**How this relates to those programs, stated plainly:** it is not any of them, it does not prepare you for their exams, and finishing it entitles you to call yourself nothing. What it does is teach the same underlying skill they all test, which is tasting systematically and describing accurately. If you later sit one of those exams, this will have helped. That is a claim about the subject, not a promise about a result, and anyone who tells you a course can hand you a protected title is selling you something.
 ## Sources
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices
-- International Coffee Organization. (n.d.). *Statistics*. https://ico.org`,
+- ${SCA_QGRADER} Locator: the page's opening section. [Found with AI]
+- ${CICERONE} Locator: the page's first section. [Found with AI]
+- ${SSI} Locator: the home page's introduction. [Found with AI]
+- ${SCA_102} Locator: p. 10, liquoring (slurp and eject). [Found with AI]
+- ${FDA_CAFFEINE} Locator: the paragraph on the 400 mg level and the paragraph on decaf. [Found with AI]`,
     },
     {
       slug: "coffee-acidity-is-not-a-defect",
-      title: "2 · Acidity is a virtue, and three other things you were taught wrong",
+      title: "2 · Acidity, dark roast, espresso and freshness: four things to relearn",
       section: "Module 1 · Before you brew",
+      objectives: [
+        { text: "Define acidity as the SCA's 2024 standard does, and say how it differs from a sour brewing fault." },
+        { text: "Explain why a dark roast is not higher in caffeine, and what roasting does change." },
+        { text: "Say what espresso is, and why the freshest bag is not automatically the best one." },
+      ],
+      successCriteria: ["You can correct each of the four beliefs in one sentence, naming the source."],
       recallContent: [
         {
-          prompt: "This course names one thing it flatly refuses to claim about itself. What is it?",
+          prompt: "This course names four things it refuses to be. Name them.",
           answer:
-            "That it is affiliated with, or preparation for, any certifying body such as the Specialty Coffee Association, the Coffee Quality Institute or a Q Grader program. It follows a similar arc because the trade has converged on those protocols, and it says so rather than implying an endorsement.",
+            "Not a credential, not exam preparation (no program is affiliated with it), not health advice (caffeine figures come from the FDA), and not a shopping list (no roaster or brand is named).",
         },
       ],
-      body: `Four beliefs get in the way of learning to taste coffee, and all four are worth dismantling before you cup anything.
+      body: `Four beliefs get in the way of tasting coffee. Each is worth correcting with a source before you cup anything.
 
-**1. "Acidity" is not sourness, and it is not a defect.** In coffee, acidity is the bright, juicy, mouth-watering quality that makes a cup taste alive: citric, malic and other organic acids, the same family that makes an apple pleasant rather than dull. High-grown coffees have more of it, and the trade prizes it. What people mean when they complain about "acidic coffee" is usually one of two different things: an UNDER-extracted brew, which is genuinely sour and thin, or heartburn, which is about their stomach rather than the cup. Learning to separate bright from sour is Module 2's whole job.
+## 1. Acidity is a taste the trade judges, not a fault
 
-**2. Dark roast is not stronger.** Not in caffeine, and not in anything else except roast flavor. Caffeine is fairly stable through roasting, so the "strong coffee" people mean is the taste of the ROAST: smoke, char, bitterness, body. Meanwhile, the darker you roast, the more of the bean's own origin character you burn off. There is nothing wrong with wanting that. There is something wrong with a shop implying you are getting more coffee for it.
+The SCA's 2024 standard defines acidity as "the perception of sour taste provoked by the brew, which may vary in intensity and character" (Specialty Coffee Association, 2024, p. 8). So acidity *is* sourness, and the skill is judging how much of it there is and what it is like. The older SCAA protocol put it this way: acidity is "often described as 'brightness' when favorable or 'sour' when unfavorable", and at its best it "contributes to a coffee's liveliness, sweetness, and fresh-fruit character" (Specialty Coffee Association of America, 2015a, pp. 7 to 8).
 
-**3. Espresso is not a bean, it is a brewing method.** Any coffee can be pulled as espresso. "Espresso roast" is a roaster's suggestion, not a category of plant, and plenty of the world's best espresso is a light-roasted single origin.
+Two facts keep this honest:
 
-**4. Freshness has a floor as well as a ceiling.** Coffee is not like bread, best on day one. It releases carbon dioxide for days after roasting, and too much of it makes the brew erupt and taste uneven and sour. Most filter coffee is better a few days off roast than the morning after it, and Flight 6 lets you taste both ends.
+- **Roast changes it.** A 2023 study found "a clear correlation between the roast level and perceived acidity"; citric and malic acid fell as roasts got darker, while acetic, lactic and phosphoric acid rose (Rune et al., 2023).
+- **Brewing changes it.** A brewing study reports earlier experiments in which a strong brew with low extraction tasted more sour (Liang et al., 2021). Module 4 shows you how to tell that kind of sour from the coffee's own acidity.
 
-**One more, because it costs people the most money.** A grinder improves your coffee more than better beans do, up to a surprisingly high price point. Grinding unevenly means some particles over-extract while others under-extract, in the same cup, and no bean survives that. If you are choosing between a twenty-four dollar bag and a better grinder, buy the grinder.
+The same study's experts could not pick out any single acid spiked into a brewed coffee (Rune et al., 2023). Acidity is something you judge in the whole cup.
 
-:::reveal Someone says they avoid light roasts because they find them too acidic and prefer strong dark roast coffee. Name the two separate misunderstandings in that sentence. ||| First, acidity in coffee is the bright, juicy, mouth-watering quality from organic acids, and what they dislike is more likely under-extraction, which is genuinely sour and thin and is a brewing fault rather than a roast level. Second, dark roast is not stronger: caffeine is fairly stable through roasting, so what they are calling strength is roast flavor, smoke and bitterness and body, and the darker roast has actually burned off more of the coffee's own character.
+## 2. Dark roast is not higher in caffeine
+
+"Caffeine is an alkaloid that is thermally stable," and most studies in a 2021 review found no significant difference in caffeine between roast degrees; a few found less after roasting (Olechno et al., 2021, §2.5). What people call strength in a dark roast is the roast's own taste: a review of coffee flavor studies reports dark roasts higher than medium in smoky, ashy, roasted, acrid and bitter notes (Seninde & Chambers, 2020, §6.4). There is nothing wrong with wanting that. There is something wrong with a shop implying you get more caffeine for it.
+
+## 3. Espresso is a brewing method, not a bean
+
+In espresso, hot water is forced through a packed bed of finely ground coffee under pressure: 9 to 10 bar, in the description that opens a 2020 study of the method (Cameron et al., 2020, p. 631). That describes how it is brewed, not what is brewed. "Espresso roast" on a bag is the roaster's suggestion for that method.
+
+## 4. Freshness has a floor as well as a ceiling
+
+Roasted coffee keeps releasing the carbon dioxide made during roasting: in one study, for about a month in whole beans (Smrke et al., 2022). Even the SCA's cupping standard rests its samples: "Coffee should rest for 8 to 24 hours after roasting" before they are cupped (Specialty Coffee Association, 2024, p. 9). So a roast date is information, not a countdown, and Flight 6 lets you taste both ends.
+
+:::reveal Someone avoids light roasts because they find them too acidic and drinks dark roast because it is stronger. What would you tell them, with sources? ||| Acidity is a sour taste judged for amount and character, and lighter roasts keep more citric and malic acid (Rune et al., 2023), so that part may be a real preference. If the brew is harshly sour, the brewing may be at fault too. And dark roast is not higher in caffeine: caffeine is thermally stable, and most studies find no clear difference by roast (Olechno et al., 2021). What they call strength is the roast's own smoky, bitter taste.
 
 ## Sources
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices
-- Folmer, B. (Ed.). (2017). *The craft and science of coffee*. Academic Press.`,
+- ${SCA_102} Locator: p. 8 (attribute definitions); p. 9 (rest after roasting). [Found with AI]
+- ${SCAA_CUPPING_2015} Locator: pp. 7 to 8, Acidity. [Found with AI]
+- ${RUNE_2023} Locator: abstract and highlights. [Found with AI]
+- ${LIANG_2021} Locator: Introduction. [Found with AI]
+- ${OLECHNO_2021} Locator: section 2.5, "The Impact of Roasting". [Found with AI]
+- ${SENINDE_2020} Locator: section 6.4, "Impact of Roasting". [Found with AI]
+- ${CAMERON_2020} Locator: p. 631, the article's opening. [Found with AI]
+- ${SMRKE_2022} Locator: Introduction (degassing) and abstract. [Found with AI]`,
     },
     {
       slug: "coffee-your-palate-is-trainable",
-      title: "3 · Your palate is trainable, and the bottleneck is language",
+      title: "3 · Your palate: a recap, and the calibration set",
       section: "Module 1 · Before you brew",
-      body: `The same physiology lesson the wine side of this series teaches, because it is the same equipment.
+      objectives: [
+        { text: "Say what the SCA's standard means by flavor and by astringency, and why cuppers slurp." },
+        { text: "Use a broad-to-specific flavor list from the inside out." },
+        { text: "Run Flight 0 and tell bitterness from astringency out loud." },
+      ],
+      successCriteria: ["You can run Flight 0 and describe each of its four components in your own words."],
+      body: `How taste and smell work is taught once, in How to Taste Anything, for every Taster. Here is the short version, with the coffee standard's own words beside it. Follow the links for the evidence.
 
-**Most of tasting is smelling.** The tongue reports a short list: sweet, sour, salty, bitter, umami, plus physical sensations like temperature, burn and astringency. Everything you call flavor beyond that list is odor, arriving through the back of the throat as you swallow. That route is retronasal olfaction, and it runs on a large family of odorant receptor genes described by Buck and Axel (1991), work that later took the Nobel Prize in Physiology or Medicine (Nobel Assembly, 2004).
+## The recap
 
-**Which is exactly why cuppers slurp.** Spraying coffee across the palate aerosolises it and pushes far more aroma up that retronasal route. It is not theatre, it is the point.
+- **Flavor is mostly smell.** The tongue reports a short list of tastes; the rest of what you call flavor is smell arriving from the back of the mouth. The SCA's standard defines flavor the same way: the brew's taste plus "the brew's retronasal olfactory component" (Specialty Coffee Association, 2024, p. 8). [Taste, smell twice, and touch](${HTTA_LESSON("taste-smell-twice")}).
+- **There is no tongue map.** Every taste is sensed across the tongue. [The tongue map](${HTTA_LESSON("taste-the-tongue-map")}).
+- **Touch is part of it.** The standard files "astringency (mouth-drying property)" under mouthfeel, not under taste (Specialty Coffee Association, 2024, p. 8). Astringency is a feeling; bitterness is a taste.
+- **Calibrate before you judge.** Tasting known samples first gives your words fixed points. [The calibration set](${HTTA_LESSON("taste-calibration-set")}).
 
-**Naming is the hard part, and it is learnable.** Describing an odor is much harder than detecting or recognizing one, and trained panels improve mostly by fixing shared reference points to words (Lawless & Heymann, 2010). A tasting protocol is an agreement about what words mean.
+## Why cuppers slurp
 
-**The flavor wheel, and how to use it without lying to yourself.** The coffee trade has a widely used flavor wheel, revised in 2016 alongside a sensory lexicon developed with World Coffee Research, which arranges descriptors from broad (fruity) to specific (blackberry). Use it from the INSIDE OUT: commit to a broad category you are confident in, then move outward only as far as your nose will honestly take you. Starting at the rim and reaching for "dried blackcurrant" produces notes that impress people and teach you nothing.
+The standard has the cupper aspirate the coffee from a spoon "in such a way as to cover as much area as possible, especially the tongue and upper palate" (Specialty Coffee Association, 2024, p. 10). Spreading it over the whole mouth reaches every taste and carries aroma up the back of the throat to the nose. It is loud because it works.
 
-**Four rules for this whole course**
+## Use a flavor list from the inside out
 
-1. **Score structure before flavor.** Acidity, sweetness, body and bitterness are close to measurable. Flavor is associative and personal.
-2. **Use your own references.** If it smells like the cereal you ate as a child, write that.
-3. **Always taste comparatively.** One coffee alone teaches almost nothing. Two side by side teach the difference.
-4. **Write before you speak.** In a group, whoever speaks first sets everyone else's note.
+The SCA's descriptive form lists flavors from broad to specific: *Fruity*, then *Berry*, *Dried Fruit* or *Citrus Fruit*; *Roasted*, then *Cereal*, *Burnt* or *Tobacco*; and so on (Specialty Coffee Association, 2024-2025, p. 2). Coffee's flavor wheel has the same shape. Use either from the INSIDE OUT: commit to a broad group you are sure of, then move outward only as far as your nose honestly takes you. Why vocabularies are built that way is [How to Taste Anything, lesson 8](${HTTA_LESSON("taste-vocabularies-and-wheels")}).
 
-**Setup that actually matters.** Identical cups and spoons. Same grind, same ratio, same water, same timing, so the only variable is the one you are testing. No perfume or cologne. And taste the cups repeatedly as they cool, because coffee changes character across a twenty-minute window far more than most drinks.
+## Rules for every flight
 
-Now run Flight 0. It requires no coffee at all, and every later flight leans on it.
+1. **Describe before you judge.** The SCA's current forms do it in that order (lesson 6).
+2. **Taste side by side.** One coffee alone teaches little. Two show the difference.
+3. **Hold everything else still.** The standard calls for cups of "identical volume, dimensions, and material of manufacture" (Specialty Coffee Association, 2024, p. 9). Same grind, ratio, water and timing, so the only variable is the one you are testing.
+4. **Write before you speak.** In a group, the first voice sets everyone's note. [A fair tasting](${HTTA_LESSON("taste-a-fair-tasting")}) explains why.
+5. **Taste again as it cools.** The standard liquors at least three times as the cup cools (lesson 5).
+
+Now run Flight 0. It needs no coffee, and every later flight leans on it.
 
 ${flightCard(FLIGHT_0, ALT)}
 
-:::reveal Why does slurping loudly from a cupping spoon genuinely improve what you perceive, rather than just looking professional? ||| It aerosolises the coffee and sprays it across the whole palate, which drives far more aroma up the retronasal route from the back of the throat to the nose. Since most of what people call flavor is odor arriving that way rather than taste from the tongue, the slurp is delivering the majority of the information you are trying to collect.
+:::reveal Why does slurping from a cupping spoon change what you perceive? ||| It spreads the coffee over as much of the mouth as possible, especially the tongue and upper palate, and carries aroma up the back of the throat to the nose. Most of what people call flavor arrives by that route, so the slurp delivers most of the information.
 
 ## Sources
-- Buck, L., & Axel, R. (1991). A novel multigene family may encode odorant receptors: A molecular basis for odor recognition. *Cell, 65*(1), 175-187. https://doi.org/10.1016/0092-8674(91)90418-X
-- Lawless, H. T., & Heymann, H. (2010). *Sensory evaluation of food: Principles and practices* (2nd ed.). Springer.
-- Nobel Assembly at Karolinska Institutet. (2004). *The Nobel Prize in Physiology or Medicine 2004*. https://www.nobelprize.org/prizes/medicine/2004/summary/
-- Specialty Coffee Association & World Coffee Research. (2016). *The coffee taster's flavor wheel*. https://sca.coffee/research/coffee-tasters-flavor-wheel`,
+- ${SCA_102} Locator: p. 8 (flavor, mouthfeel); p. 9 (identical vessels); p. 10 (aspirating). [Found with AI]
+- ${SCA_CVA_FORMS} Locator: p. 2, descriptive assessment (flavor groups). [Found with AI]`,
     },
     {
       slug: "coffee-quiz-1",
       title: "4 · Knowledge check: before you brew",
       section: "Module 1 · Before you brew",
+      objectives: [{ text: "Check that you can state the course's limits and correct the four beliefs from lesson 2." }],
+      successCriteria: ["Seven of ten correct."],
       quiz: {
         passingScore: 70,
         shuffleOptions: true,
@@ -377,27 +575,27 @@ ${flightCard(FLIGHT_0, ALT)}
           {
             prompt: "What does acidity mean in coffee tasting?",
             options: [
-              "A brightness from organic acids that the specialty trade actively prizes",
+              "The sour taste of the brew's acids, judged for amount and character",
               "A defect caused by under-roasting the beans before they are ground",
               "The sourness produced when a brew is left standing on a hot plate",
               "The measurable pH of the finished cup once it has cooled fully",
             ],
             correctIndex: 0,
             explanation:
-              "Citric, malic and related acids give a juicy, mouth-watering quality, and high-grown coffees have more of it. What people usually dislike and call acidic is under-extraction, which is a brewing fault rather than a roast or a bean.",
+              "The SCA's 2024 standard defines acidity as the perception of sour taste provoked by the brew, varying in intensity and character. The older protocol called it brightness when favorable and sour when not. It is judged by taste, not measured as pH.",
             sourceLessonSlug: "coffee-acidity-is-not-a-defect",
           },
           {
             prompt: "Is a dark roast stronger in caffeine than a light roast?",
             options: [
               "Yes, roasting concentrates caffeine substantially in the bean",
-              "No, caffeine is fairly stable through roasting",
+              "No: caffeine is heat-stable, and studies mostly find no difference",
               "Yes, but only when the beans are ground finer than filter grind",
-              "No, because caffeine is entirely destroyed during the roasting process",
+              "No, because roasting destroys all the caffeine in the bean",
             ],
             correctIndex: 1,
             explanation:
-              "What people call strength in a dark roast is smoke, char, bitterness and body. Roasting darker also burns off more of the bean's origin character, so you are trading information for intensity.",
+              "A 2021 review calls caffeine thermally stable, and most of the studies it compared found no significant difference by roast degree. What people call strength in a dark roast is its smoky, ashy, bitter roast taste.",
             sourceLessonSlug: "coffee-acidity-is-not-a-defect",
           },
           {
@@ -405,25 +603,25 @@ ${flightCard(FLIGHT_0, ALT)}
             options: [
               "A species of coffee plant grown mainly in Brazil and Vietnam",
               "A specific dark roast level defined by the Specialty Coffee Association",
-              "A brewing method, which any coffee at any roast level can be used for",
-              "A blend that must contain at least some robusta for crema to form",
+              "A brewing method: hot water forced through fine grounds under pressure",
+              "A blend that must contain at least some Robusta to brew at all",
             ],
             correctIndex: 2,
             explanation:
-              "Espresso roast is a roaster's suggestion, not a botanical or legal category. Plenty of excellent espresso is a light-roasted single origin, which is why the distinction matters when you shop.",
+              "Espresso forces hot water through a packed bed of fine grounds at about 9 to 10 bar. It names how coffee is brewed. Espresso roast on a bag is the roaster's suggestion for that method, not a species or a standard.",
             sourceLessonSlug: "coffee-acidity-is-not-a-defect",
           },
           {
             prompt: "Why do cuppers slurp coffee loudly from a spoon?",
             options: [
               "It cools the coffee quickly to the correct assessment temperature",
-              "It aerosolises the coffee and drives aroma up the retronasal route",
+              "It spreads the brew over the palate and carries aroma to the nose",
               "It removes suspended grounds before they reach the palate",
-              "It is a scoring requirement in every formal cupping protocol",
+              "It lets the cupper swallow the whole sample in a single sip",
             ],
             correctIndex: 1,
             explanation:
-              "Most of what people call flavor is odor reaching the nose from the back of the throat. Spraying the coffee across the whole palate delivers far more of that information, which is why the technique survives despite sounding ridiculous.",
+              "The SCA's standard has cuppers aspirate the coffee to cover as much of the tongue and upper palate as possible. Most of flavor is smell arriving from the back of the mouth, and the slurp sends more of it there. Cuppers spit, not swallow, to limit caffeine.",
             sourceLessonSlug: "coffee-your-palate-is-trainable",
           },
           {
@@ -432,37 +630,24 @@ ${flightCard(FLIGHT_0, ALT)}
               "From the outside in, starting with the most specific descriptor available",
               "By selecting exactly three descriptors from the outer rim every time",
               "By matching your note to the descriptor another taster used first",
-              "From the inside out, moving outward only as far as your nose honestly goes",
+              "From the inside out, as far outward as your nose honestly goes",
             ],
             correctIndex: 3,
             explanation:
-              "Committing to a broad category you are confident in, then narrowing, keeps a note honest. Reaching straight for a specific descriptor produces notes that impress people and teach the taster nothing.",
+              "Committing to a broad group you are sure of, such as fruity, and then narrowing keeps a note honest. Reaching straight for a specific descriptor produces notes that impress people and teach the taster nothing. The SCA's descriptive form runs broad to specific too.",
             sourceLessonSlug: "coffee-your-palate-is-trainable",
           },
           {
             prompt: "What does the course say about freshness having a floor as well as a ceiling?",
             options: [
               "Coffee is undrinkable until it has rested for at least one month",
-              "Very fresh coffee, still degassing, can brew unevenly and taste sour",
+              "Fresh coffee is still degassing, and even cuppers rest it first",
               "Coffee tastes identical for the first six months after roasting",
               "Freshness matters only for espresso and never for filter brewing",
             ],
             correctIndex: 1,
             explanation:
-              "Coffee degasses for days after roasting, which makes the brew erupt and extract unevenly. Most filter coffee is better a few days off roast than the morning after, so a roast date is information rather than a countdown.",
-            sourceLessonSlug: "coffee-acidity-is-not-a-defect",
-          },
-          {
-            prompt: "Which purchase does the course say improves a home brewer's coffee most?",
-            options: [
-              "A better grinder, because uneven particles wreck any bean",
-              "A more expensive single origin bag from a well known roaster",
-              "A digital scale accurate to a tenth of a gram",
-              "A temperature-controlled kettle with a gooseneck spout",
-            ],
-            correctIndex: 0,
-            explanation:
-              "Uneven grinding means some particles over-extract while others under-extract in the same cup, and no bean survives that. Scales and kettles help, and they help less than particle consistency does.",
+              "Whole beans give off carbon dioxide for about a month after roasting, and the SCA's standard rests cupping samples 8 to 24 hours before tasting. So the morning after roasting is not automatically the best day, and a roast date is information rather than a countdown.",
             sourceLessonSlug: "coffee-acidity-is-not-a-defect",
           },
           {
@@ -470,12 +655,12 @@ ${flightCard(FLIGHT_0, ALT)}
             options: [
               "Cupping scores are invalid unless the equipment is certified",
               "Identical equipment is required to calculate an extraction yield",
-              "So the only variable is the one being tested, which is what a flight is",
+              "So the one variable that changes is the one being tested",
               "Because coffee absorbs flavor from differently shaped ceramics",
             ],
             correctIndex: 2,
             explanation:
-              "A flight is an experiment with one variable. Letting grind or water drift alongside process or roast quietly contaminates the comparison and teaches you a difference that was never there.",
+              "A flight is an experiment with one variable. The SCA's standard asks for cups of identical volume, dimensions and material for the same reason: letting anything else drift adds a difference you will taste and wrongly credit to the coffee.",
             sourceLessonSlug: "coffee-your-palate-is-trainable",
           },
           {
@@ -483,25 +668,51 @@ ${flightCard(FLIGHT_0, ALT)}
             options: [
               "That an ordinary drinker can learn to cup coffee reliably",
               "That comparative tasting beats tasting a single coffee alone",
-              "That structure should be scored before flavor is described",
-              "That it is affiliated with or preparation for any certifying body",
+              "That a coffee should be described before it is judged",
+              "That a certifying body endorses it or that it is exam preparation",
             ],
             correctIndex: 3,
             explanation:
-              "Lesson 1 states there is no affiliation with the SCA, the Coffee Quality Institute or any Q Grader program. The other three are things the course actively teaches.",
+              "Lesson 1 says no program is affiliated with the course or has reviewed it, and that it prepares no one for an exam. The other three are things the course teaches.",
             sourceLessonSlug: "coffee-how-this-works",
           },
           {
             prompt: "Why does the course name no roasters?",
             options: [
-              "Naming roasters would date the course and read as unpaid endorsement",
+              "Named favorites would go stale in weeks and read as advertising",
               "Roasters legally prohibit being named in educational material",
               "Specialty roasters all produce indistinguishable coffee anyway",
               "The flights are designed to use only supermarket coffee",
             ],
             correctIndex: 0,
             explanation:
-              "Lots sell out within weeks and roasters change, so a named list goes stale within a season. The flights ask for categories instead, and one flight deliberately includes a supermarket bag as a control.",
+              "Lots sell out within weeks and roasters change, so a named list would date fast and read as endorsement. The flights ask for categories instead, and one flight uses a supermarket bag on purpose, as a control.",
+            sourceLessonSlug: "coffee-how-this-works",
+          },
+          {
+            prompt: "Who issues the Q Grader license, according to the issuer's own page?",
+            options: [
+              "The Specialty Coffee Association",
+              "The International Coffee Organization, the treaty body of exporting countries",
+              "World Coffee Research, through its catalog of Arabica varieties",
+              "Every coffee-growing country's own national coffee board",
+            ],
+            correctIndex: 0,
+            explanation:
+              "The SCA's Q Grader page says the license is issued by the Specialty Coffee Association and renewed every three years. The plain word for the skill, cupper, belongs to nobody.",
+            sourceLessonSlug: "coffee-how-this-works",
+          },
+          {
+            prompt: "How much caffeine does the FDA say an 8-fluid-ounce cup of decaf coffee typically has?",
+            options: [
+              "None at all, which is what the word decaf promises",
+              "2 to 15 milligrams",
+              "About the same as regular coffee, since only the flavor is changed",
+              "Exactly 400 milligrams, the FDA's daily level for most healthy adults",
+            ],
+            correctIndex: 1,
+            explanation:
+              "The FDA says decaf typically has 2 to 15 milligrams in an 8-fluid-ounce cup. 400 milligrams is its figure for a whole day for most healthy adults, not a cup. That is why each alternate says lower in caffeine, or none.",
             sourceLessonSlug: "coffee-how-this-works",
           },
         ],
@@ -513,115 +724,181 @@ ${flightCard(FLIGHT_0, ALT)}
       slug: "coffee-the-cupping-protocol",
       title: "5 · The cupping protocol",
       section: "Module 2 · The cup",
+      objectives: [
+        { text: "Run the steps of a cupping in order, with the SCA's 2024 numbers for each." },
+        { text: "Name the four forms of the SCA's Coffee Value Assessment and what each records." },
+        { text: "Explain why a cupping uses five cups of each coffee." },
+      ],
+      successCriteria: ["You can list the cupping sequence from memory, with the crust time and the liquoring temperature."],
       recallContent: [
         {
           prompt: "Name the four components isolated in Flight 0, and say which two people most often confuse.",
           answer:
-            "Acidity, bitterness, sweetness and body. The pair people confuse is bitterness and astringency: bitterness is a taste, astringency is the drying grip, and the twelve-minute tea in Flight 0 delivers both at once so you can pull them apart.",
+            "Sourness, bitterness, sweetness and body. The pair people confuse is bitterness and astringency: bitterness is a taste, astringency is the mouth-drying feel, and the long-steeped tea in Flight 0 delivers both at once so you can pull them apart.",
         },
       ],
-      body: `Cupping exists to solve one problem: comparing coffees without a brewing method getting in the way. Every variable is fixed, so that differences you taste belong to the coffee rather than to your technique.
+      body: `Cupping is how the coffee trade compares coffees without a brewing method in the way. Every cup is made the same way, so a difference you taste belongs to the coffee.
 
-**The standard setup.** The Specialty Coffee Association's protocol fixes a ratio of 8.25 g of coffee per 150 ml of water, a coarse grind, water just off the boil, and a four-minute steep before the crust is broken. You do not need certified equipment to benefit from it. You need to do the same thing every time.
+## The standard in use today
 
-**The sequence, and why each step is where it is**
+The current method is the SCA's **Coffee Value Assessment** (CVA). Its sample preparation and tasting steps are set out in **SCA Standard 102-2024**, which supersedes the older standards, including the "SCA Cupping Protocol (2004 and any later editions)" (Specialty Coffee Association, 2024, p. 5). The CVA records a coffee on four forms, so that no single score stands for it (Specialty Coffee Association, n.d.-a; 2024-2025):
 
-1. **Fragrance.** Smell the DRY grounds, before any water. This is a separate observation from aroma and it is the one beginners skip.
-2. **Pour, and wait four minutes.** Do not stir. A crust of grounds forms on the surface, holding aroma underneath it.
-3. **Break the crust.** Nose right over the cup, push the grounds back with a spoon, and inhale as the trapped aroma releases. This is the most aromatic moment in coffee, and most drinkers have never experienced it.
-4. **Skim and settle.** Remove the foam and floating grounds.
-5. **Taste as it cools.** Start when it is cool enough to slurp, and come back at intervals. Coffee changes more as it cools than almost any other drink, and defects in particular tend to appear late.
+| Form | What it records |
+| --- | --- |
+| **Physical** | The green coffee itself: defects counted in a 350 g sample, by category |
+| **Descriptive** | What is in the cup and how intense it is: fragrance, aroma, flavor, aftertaste, acidity, sweetness, mouthfeel, and two main tastes |
+| **Affective** | Your impression of quality, from 1 ("Extremely low") to 9 ("Extremely high"), plus counts of non-uniform and defective cups |
+| **Extrinsic** | What the bag and the paperwork say: origin, variety, process, certifications, price paid at the farm gate |
 
-**What the trade scores.** The classic SCA cupping form scores ten attributes, each on a scale that runs to ten, giving a total out of one hundred: fragrance and aroma, flavor, aftertaste, acidity, body, balance, uniformity, clean cup, sweetness, and an overall judgment. **A coffee scoring 80 or above is what the specialty trade means by "specialty."**
+## The sequence, with the standard's numbers
 
-**And what is replacing it.** The SCA has since developed the **Coffee Value Assessment**, which separates what a cup IS from how much you like it, splitting assessment into descriptive, affective, physical and extrinsic components. It matters here for one reason that outlives any form: describing and judging are different acts, and running them together is how tasting notes turn into marketing. A course that taught only the older form would be teaching a snapshot.
+| Step | What the standard says (Specialty Coffee Association, 2024, pp. 9 to 11) |
+| --- | --- |
+| **Sample** | Roasted for cupping, then rested 8 to 24 hours |
+| **Dose** | 8.25 g of coffee per 150 mL of water (±0.2 g), in cups of 200 to 350 mL, all identical |
+| **Grind** | Each cup ground separately, 70 to 75 percent passing a 20-mesh sieve: "slightly coarser than typically used for paper filter drip brewing" |
+| **Fragrance** | Smell the dry grounds "as soon as it is practical" after grinding |
+| **Pour** | Water at 93 ± 3°C, poured to the rim |
+| **Crust** | Left unbroken for 3 to 5 minutes. Smell the aroma above it |
+| **Break** | Stir the crust about three times, nose over the cup, and smell the aroma it releases. Spoons are rinsed in hot water between cups |
+| **Skim** | Lift off the grounds and foam with one or two spoons |
+| **Liquor** | Once the cup cools to about 70°C, slurp from a spoon and spit, "to avoid swallowing too much caffeine" |
+| **Repeat** | At least three rounds as the coffee cools |
 
-**The three attributes worth explaining, because they are not obvious**
+A session holds up to six coffees. The older SCAA protocol used the same 93°C water and the same 3 to 5 minute crust (Specialty Coffee Association of America, 2015a, pp. 4 to 5), so a "four-minute steep in water just off the boil" was never the standard.
 
-- **Clean cup** does not mean tasty. It means the absence of interfering flavors, so each thing you taste is distinct. A very tasty coffee can be an unclean cup.
-- **Uniformity** compares the cups of the SAME coffee. Cuppers brew several, because one defective bean can ruin a single cup and tell you nothing about the lot.
-- **Balance** asks whether the attributes support each other or fight. Bright acidity with no sweetness to carry it is unbalanced, even though acidity is a virtue.
+## Why five cups of each coffee
 
-:::reveal Why do cuppers brew several cups of the SAME coffee rather than one? ||| Because a single defective bean can ruin one cup while saying nothing about the lot as a whole. Brewing several and comparing them is how uniformity is scored, and it is what separates "this coffee is defective" from "this particular cup was unlucky." It is the same logic as sampling in any quality control system.
+For the affective assessment, each coffee is brewed in five cups "so that uniformity can be evaluated consistently" (Specialty Coffee Association, 2024, p. 11). Uniformity is counted as "number of non-uniform cups", an indicator of "the coffee lot's homogeneity" (p. 8). One bad bean can spoil one cup without saying anything about the lot; five cups let you tell an unlucky cup from a flawed coffee.
+
+## The two forms before it, as history
+
+Before the CVA, the trade scored coffee on a 100-point form; the SCAA's 2015 edition lists eleven attributes: "Fragrance/Aroma, Flavor, Aftertaste, Acidity, Body, Balance, Uniformity, Clean Cup, Sweetness, Defects, and Overall" (Specialty Coffee Association of America, 2015a, p. 5). Two of its definitions are still useful words:
+
+- **Clean cup:** "a lack of interfering negative impressions from first ingestion to final aftertaste, a 'transparency' of cup" (pp. 8 to 9).
+- **Uniformity:** consistency across the cups, scored in full "if all 5 cups are the same" (p. 9).
+
+On that form, 80 to 84.99 points was "Very Good" and the floor of specialty; below 80 was "Not Specialty" (p. 10). The SCA's own 2021 white paper lists "above 80 points on a 100 point scale" among definitions of specialty that "generally failed", and defines specialty by its distinctive attributes instead (Giuliano et al., 2021, pp. 2 and 10). You will still see 80-point scores quoted on bags. Read them as the old form's verdict.
 
 ## Sources
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices
-- Specialty Coffee Association. (n.d.). *Coffee value assessment*. https://sca.coffee/value-assessment
-- Folmer, B. (Ed.). (2017). *The craft and science of coffee*. Academic Press.`,
+- ${SCA_102} Locator: p. 5 (scope; standards superseded); p. 8 (uniformity); pp. 9 to 11 (preparation and tasting). [Found with AI]
+- ${SCA_CVA_FORMS} Locator: pp. 1 to 4, one form per page. [Found with AI]
+- ${SCA_CVA_PAGE} Locator: the page's opening section. [Found with AI]
+- ${SCAA_CUPPING_2015} Locator: pp. 4 to 5 (preparation); pp. 8 to 9 (clean cup, uniformity); p. 10 (final scoring). [Found with AI]
+- ${GIULIANO_2021} Locator: p. 2 (earlier definitions); p. 10 (the proposed definition). [Found with AI]`,
     },
     {
       slug: "coffee-scoring-the-cup",
-      title: "6 · Scoring a cup, and telling bitter from astringent",
+      title: "6 · Describing and judging a cup, and telling bitter from astringent",
       section: "Module 2 · The cup",
-      body: `Score structure first, flavor second, exactly as the wine course does, and for the same reason: structure is close to measurable and flavor is associative.
+      objectives: [
+        { text: "Fill in the descriptive form's sections before giving a 1-to-9 impression of quality." },
+        { text: "Tell bitterness from astringency, and name compounds the sources link to each." },
+        { text: "Explain how a cup can taste sweet when little sugar is left in it." },
+      ],
+      successCriteria: ["You can describe a cup on the descriptive form's sections and defend each mark by pointing at a sensation."],
+      body: `The CVA splits what older forms did in one pass: first you **describe** the coffee, then you **judge** it. Keeping the two apart is the habit that stops a tasting note from turning into sales copy.
 
-${STRUCTURE.filter((c) => ["acid", "sweetness", "body", "finish"].includes(c.key))
-  .map((c) => `**${c.label}.** ${c.physically.replace("from the grape", "from the fruit and the roast")}\n\n*Where you feel it:* ${c.feltAs}\n\n*Calibrate against:* ${c.calibrateWith}`)
-  .join("\n\n")}
+## The descriptive form, section by section
 
-**Bitterness**, which coffee has and wine largely does not, deserves its own entry. It comes from roast products and from compounds developed during roasting, and it rises as the roast darkens and as extraction goes further. Some bitterness is structural and welcome, in the way it is welcome in dark chocolate. Bitterness that arrives without sweetness underneath it is the problem.
+| Section | What the standard means (Specialty Coffee Association, 2024, pp. 8 and 10) |
+| --- | --- |
+| **Fragrance** | The smell of the dry grounds |
+| **Aroma** | The smell of the brew, right after brewing and while the crust is broken |
+| **Flavor** | Taste plus "the brew's retronasal olfactory component" |
+| **Aftertaste** | What stays after the coffee is gone, including "a length in time" |
+| **Acidity** | "gustative perceptions structured around the brew's sourness" |
+| **Sweetness** | Sweetness perceived by taste or by smell: "gustatory or retronasal" |
+| **Mouthfeel** | The feel of the brew, including "astringency (mouth-drying property)" |
 
-**The confusion that ruins the most tasting notes: bitter versus astringent.** They are different mechanisms and they need different fixes.
+For each, the descriptive form gives an intensity scale and boxes to tick: flavor groups from broad to specific, mouthfeel boxes (*Metallic*, *Rough*, *Oily*, *Smooth*, *Mouth-Drying*), and a box for the **two main tastes** you notice among salty, sour, sweet, bitter and umami (Specialty Coffee Association, 2024-2025, p. 2).
+
+## Then the judgment
+
+The affective form asks for an **impression of quality** for each section, from 1 ("Extremely low") through 5 ("Neither high nor low") to 9 ("Extremely high"), plus the count of non-uniform and defective cups out of five (Specialty Coffee Association, 2024-2025, p. 3). Its overall section includes "balance and personal preference" (Specialty Coffee Association, 2024, p. 8). The old SCAA form defined balance as "how well the Flavor, Aftertaste, Acidity, and Body fit together" (Specialty Coffee Association of America, 2015a, p. 6), which is still a good question to ask.
+
+So a coffee can be very intense in acidity and still get a low impression of quality, and a gentle coffee can get a high one. The SCAA protocol said the same of two famous origins: a Kenya expected high in acidity and a Sumatra expected low "can receive equally high preference scores although their intensity rankings will be quite different" (Specialty Coffee Association of America, 2015a, p. 8).
+
+## Bitter is a taste; astringent is a feeling
 
 | | Bitterness | Astringency |
 | --- | --- | --- |
-| What it is | A TASTE, reported by the tongue | A TEXTURE, from compounds binding salivary proteins |
-| Where you feel it | Across the tongue, especially the back | Drying and rough on the gums, cheeks and roof of the mouth |
-| Usual cause in coffee | Dark roast, or over-extraction | Over-extraction, under-developed roast, or certain defects |
-| The fix | Lighter roast, or extract less | Almost always extract less: coarser grind or shorter contact |
+| **What it is** | A taste, one of the five main tastes on the form | A mouth-drying feel, filed under mouthfeel |
+| **Where you notice it** | On the tongue, while the coffee is in your mouth | Across gums and cheeks, often after you spit |
+| **Compounds the sources name** | Caffeine is bitter; chlorogenic acids contribute "to the bitter taste, acidity, and astringent flavor" (Seninde & Chambers, 2020, §1.3) | Chlorogenic acids again; immature beans in one study gave "a more bitter and astringent flavor profile" (§4.1) |
 
-If your mouth feels rough and dry after the coffee is gone, that is astringency, and it is one of the most reliable signs of over-extraction there is.
+Chlorogenic acids fall to "about 50% at the medium roast level and to small quantities at the dark roast level" (§1.3), yet dark roasts taste more bitter: the review reports them higher in smoky, ashy, acrid and bitter notes (§6.4). Bitterness in a cup has more than one source, which is why you describe it first and explain it later.
 
-**Aftertaste, the attribute everyone skips.** Count the seconds after you swallow or spit until the flavor actually stops, and note whether what LINGERS is pleasant. Plenty of coffees taste good and finish badly, leaving ash or drying bitterness behind, and a long clean finish is one of the most honest quality signals available to a beginner.
+## Sweetness without much sugar
 
-**Sweetness in coffee is real and it is not sugar.** No meaningful sugar survives roasting in the form you would measure, yet good coffee genuinely reads sweet, from aroma compounds and from the absence of competing harshness. Sweetness is one of the best single indicators of both good farming and good roasting, and it is the first thing that disappears when either goes wrong.
+Roasting uses up most of a bean's sugar: "The sugar content decreased with an increasing roast degree" (Rune et al., 2023). Yet coffee can taste sweet. The SCA's own definition explains how: sweetness can be "gustatory or retronasal" (Specialty Coffee Association, 2024, p. 8), so part of what you call sweet arrives as smell. When you mark sweetness, you are marking a perception, not a sugar content.
 
-:::reveal Your mouth feels rough and drying after the cup, and the coffee also tasted harsh. Which observation is more useful for fixing it, and what do you change? ||| The drying roughness is the more useful one, because astringency is a fairly specific signal of over-extraction, where harshness alone has several possible causes. The fix is to extract less: grind coarser, shorten the contact time, or lower the water temperature slightly. Changing the bean or blaming the roast level first is the common mistake.
+:::reveal A cup leaves your gums dry and rough after you spit. Which section of the descriptive form does that go in, and which main taste does it NOT belong to? ||| Mouthfeel: the standard files astringency, the mouth-drying property, there, and the form has a Mouth-Drying box. It is not bitterness, which is a taste on the tongue.
 
 ## Sources
-- Folmer, B. (Ed.). (2017). *The craft and science of coffee*. Academic Press.
-- Lawless, H. T., & Heymann, H. (2010). *Sensory evaluation of food: Principles and practices* (2nd ed.). Springer.
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices`,
+- ${SCA_102} Locator: p. 8 (attribute definitions); p. 10 (acidity, aftertaste). [Found with AI]
+- ${SCA_CVA_FORMS} Locator: p. 2 (descriptive); p. 3 (affective). [Found with AI]
+- ${SCAA_CUPPING_2015} Locator: p. 6 (balance); pp. 7 to 8 (acidity, Kenya and Sumatra). [Found with AI]
+- ${SENINDE_2020} Locator: §1.3 (chlorogenic acids, caffeine); §4.1 (immature beans); §6.4 (roasting). [Found with AI]
+- ${RUNE_2023} Locator: abstract. [Found with AI]`,
     },
     {
       slug: "coffee-first-cupping",
       title: "7 · Your first cupping",
       section: "Module 2 · The cup",
+      objectives: [
+        { text: "Scale the SCA's cupping dose to the cups you own, and run the protocol at home." },
+        { text: "Write a descriptive note on each coffee before giving it an impression of quality." },
+      ],
+      successCriteria: ["You can complete Flight 1 and name one difference between the washed and the natural coffee from your notes."],
       body: `Everything in this module is now something you do rather than read. Three coffees, one protocol, and a deliberately unfair control.
 
-**Why the supermarket bag is in the flight.** Not to sneer at it. It is there because a control makes the other two legible: without something flat to compare against, "fruity" and "clean" are just words you read in this course. Plenty of people run this flight and discover the cheap bag is fine, which is a legitimate and useful result.
+## Scale the dose to your cups
 
-**What to write, in this order.** Fragrance from the dry grounds. Aroma at the crust break. Then acidity, sweetness, body, bitterness, aftertaste and clean cup. Then, and only then, flavor descriptors, from the inside of the wheel outward.
+The standard's ratio is 8.25 g of coffee per 150 mL of water (Specialty Coffee Association, 2024, p. 9). Your cups will not hold exactly 150 mL, so scale it:
 
-**Taste them three times.** Hot enough to slurp, then at about ten minutes, then at twenty. Write separately each time. This single habit teaches more than any reading, because coffee's character shifts across that window and defects in particular show up late.
+| Your cup holds | Coffee |
+| --- | --- |
+| 150 mL | 8.25 g |
+| 200 mL | 11 g |
+| 250 mL | 13.75 g, call it 14 g |
+| 300 mL | 16.5 g |
+
+Weigh the water once by filling a cup to the rim on a kitchen scale: the standard works at "a density of 1 g/mL water", so grams of water are milliliters. Use the same cups all session.
+
+## Why the cheap bag is there
+
+The supermarket blend with no roast date is a **control**. Without something flat beside them, "clean" and "fruity" are words rather than sensations. It is also a fair test: if the cheap bag holds up for you, that is a useful result and it saves you money.
 
 ${flightCard(FLIGHT_1, ALT)}
 
-:::reveal Why does the first cupping deliberately include a cheap supermarket bag with no roast date? ||| It is a control. Without something flat to compare against, words like clean and fruity stay abstract, and the two specialty coffees have nothing to be legible against. It is also an honest test rather than a rigged one: if the cheap bag holds up in your cupping, that is a real result worth knowing, and it saves you money.
+:::reveal Your cups hold 250 mL. How much coffee goes in each, at the SCA's cupping ratio? ||| About 13.75 g, since the ratio is 8.25 g per 150 mL. Call it 14 g, and keep it the same for every cup.
 
 ## Sources
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices`,
+- ${SCA_102} Locator: pp. 9 to 11 (preparation, ratio, grind, water, crust, liquoring). [Found with AI]`,
     },
     {
       slug: "coffee-quiz-2",
       title: "8 · Knowledge check: the cup",
       section: "Module 2 · The cup",
+      objectives: [{ text: "Check that you can run the cupping sequence and use the descriptive and affective forms correctly." }],
+      successCriteria: ["Seven of ten correct in an attempt."],
       quiz: {
         passingScore: 70,
         shuffleOptions: true,
-        questionsPerAttempt: 8,
+        questionsPerAttempt: 10,
         questions: [
           {
             prompt: "What is the purpose of breaking the crust during a cupping?",
             options: [
               "It stops the grounds from over-extracting into the water below",
-              "It releases the trapped aroma at the most aromatic moment in coffee",
+              "It releases the aroma held under the crust, to smell as it rises",
               "It cools the cup to the temperature required for accurate scoring",
               "It separates the defective beans so they can be removed by hand",
             ],
             correctIndex: 1,
             explanation:
-              "A crust of grounds forms during the four-minute steep and holds aroma underneath it. Pushing it back with your nose over the cup is an observation most drinkers have never made.",
+              "The crust is left unbroken for 3 to 5 minutes. Stirring it about three times with your nose over the cup releases the aroma underneath. Cooling to about 70°C comes later, before you taste.",
             sourceLessonSlug: "coffee-the-cupping-protocol",
           },
           {
@@ -634,20 +911,20 @@ ${flightCard(FLIGHT_1, ALT)}
             ],
             correctIndex: 2,
             explanation:
-              "The classic form scores ten attributes to a total of one hundred, and 80 is the specialty threshold the trade uses. The newer Coffee Value Assessment separates description from preference rather than replacing that idea outright.",
+              "On the old 100-point SCAA form, 80 to 84.99 was Very Good and the specialty floor. The SCA's 2021 white paper lists that definition among those that generally failed, and the current CVA does not rest on a single score.",
             sourceLessonSlug: "coffee-the-cupping-protocol",
           },
           {
             prompt: "What does clean cup actually measure?",
             options: [
-              "The absence of interfering flavors, so each element stays distinct",
+              "No interfering negative impressions, from first sip to aftertaste",
               "How pleasant the coffee tastes to the majority of a tasting panel",
-              "Whether the cupping vessels were sterilised before the session",
+              "Whether the cupping vessels were sterilized before the session",
               "The clarity of the liquid once the grounds have fully settled",
             ],
             correctIndex: 0,
             explanation:
-              "Clean cup is not the same as tasty. A very enjoyable coffee can be an unclean cup, which is why the attribute is scored separately from flavor and from the overall judgment.",
+              "The old SCAA form defined clean cup as a lack of interfering negative impressions from first ingestion to final aftertaste, a transparency of cup. It is not the same as tasty, and it has nothing to do with how clear the liquid looks.",
             sourceLessonSlug: "coffee-the-cupping-protocol",
           },
           {
@@ -655,38 +932,38 @@ ${flightCard(FLIGHT_1, ALT)}
             options: [
               "Bitterness is felt on the gums, astringency across the back of the tongue",
               "Bitterness appears only when hot, astringency only once the cup is cold",
-              "Bitterness is a taste, astringency is a drying texture on gums and cheeks",
+              "Bitterness is a taste on the tongue; astringency is a drying feel in the mouth",
               "Bitterness comes from the water, astringency comes from the beans",
             ],
             correctIndex: 2,
             explanation:
-              "They are different mechanisms with different fixes. A rough, drying mouth after the coffee is gone is one of the most reliable indicators of over-extraction, and the answer is to extract less.",
+              "Bitterness is one of the five main tastes on the descriptive form. The SCA's standard files astringency, the mouth-drying property, under mouthfeel. You notice it across gums and cheeks, often after you spit.",
             sourceLessonSlug: "coffee-scoring-the-cup",
           },
           {
             prompt: "What does uniformity compare in a cupping?",
             options: [
-              "Several cups of the same coffee, to catch one unlucky defective bean",
+              "Five cups of one coffee, counting any that taste different from the rest",
               "The current lot against the same farm's crop from the previous year",
               "Each coffee on the table against the highest scoring one present",
               "The dry fragrance against the aroma released at the crust break",
             ],
             correctIndex: 0,
             explanation:
-              "One defective bean can ruin a single cup while saying nothing about the lot. Brewing several and comparing is what separates a defective coffee from an unlucky cup, which is ordinary quality-control sampling.",
+              "The 2024 standard brews five cups of each coffee and records the number of non-uniform cups, an indicator of the lot's homogeneity. One bad bean can spoil one cup without saying anything about the lot.",
             sourceLessonSlug: "coffee-the-cupping-protocol",
           },
           {
             prompt: "Coffee reads as sweet even though little measurable sugar survives roasting. Why does that matter?",
             options: [
-              "Because sweetness proves sugar was added during processing at origin",
-              "Because sweetness is one of the best indicators of good farming and roasting",
+              "Because sweetness proves sugar was added at origin",
+              "Because sweetness can be perceived through smell as well as taste",
               "Because sweetness only appears in coffees scoring above ninety points",
               "Because sweetness must be corrected for before any other attribute is scored",
             ],
             correctIndex: 1,
             explanation:
-              "Perceived sweetness comes from aroma compounds and from the absence of competing harshness, and it is the first thing to disappear when farming or roasting goes wrong.",
+              "Roasting uses up most of the sugar, yet the SCA's standard defines sweetness as gustatory or retronasal. Part of the sweetness you mark arrives as smell, so you are marking a perception, not a sugar content.",
             sourceLessonSlug: "coffee-scoring-the-cup",
           },
           {
@@ -695,24 +972,24 @@ ${flightCard(FLIGHT_1, ALT)}
               "Scores are only valid once the coffee reaches room temperature",
               "The caffeine content changes measurably as the cup sits and cools",
               "It allows the grounds to settle enough for an accurate body score",
-              "Coffee shifts character as it cools, and defects tend to appear late",
+              "The standard tastes in rounds as the cup cools",
             ],
             correctIndex: 3,
             explanation:
-              "Coffee changes across a twenty-minute window more than almost any other drink, and defects in particular tend to show up as it cools. Writing separately at each pass is the habit that teaches most.",
-            sourceLessonSlug: "coffee-first-cupping",
+              "The SCA's standard liquors at least three times as the coffee cools from about 70°C, and the older protocol scored preference two or three times for the same reason. Caffeine does not change as a cup cools.",
+            sourceLessonSlug: "coffee-the-cupping-protocol",
           },
           {
             prompt: "What is the stated reason the first cupping includes a cheap bag with no roast date?",
             options: [
-              "It serves as a control that makes the other coffees legible",
+              "It is a control, so the other coffees have something flat beside them",
               "It is required by the cupping protocol as a calibration standard",
               "It demonstrates that inexpensive coffee is always inferior",
               "It provides enough volume to fill the remaining cupping bowls",
             ],
             correctIndex: 0,
             explanation:
-              "Without something flat to compare against, clean and fruity are words rather than sensations. It is an honest test too: if the cheap bag holds up for you, that is a useful and money-saving result.",
+              "Without something flat beside them, clean and fruity are words rather than sensations. It is a fair test too: if the cheap bag holds up for you, that is a useful and money-saving result.",
             sourceLessonSlug: "coffee-first-cupping",
           },
           {
@@ -725,20 +1002,59 @@ ${flightCard(FLIGHT_1, ALT)}
             ],
             correctIndex: 1,
             explanation:
-              "Running description and judgment together is how tasting notes turn into sales copy. That principle outlives any particular scoring form, which is why the course teaches both rather than only the older one.",
-            sourceLessonSlug: "coffee-the-cupping-protocol",
+              "The CVA's descriptive form records what is in the cup and how intense it is; the affective form records your impression of quality. A coffee can be intense in acidity and still be judged low, which a single merged score hides.",
+            sourceLessonSlug: "coffee-scoring-the-cup",
           },
           {
             prompt: "What is balance asking about in a cupping score?",
             options: [
-              "Whether the attributes support each other rather than fighting",
+              "How well flavor, aftertaste, acidity and body fit together",
               "Whether the coffee weighs the correct dose for the water volume",
               "Whether every cup of the sample scored within one point",
               "Whether acidity and caffeine content are proportionate",
             ],
             correctIndex: 0,
             explanation:
-              "Bright acidity with no sweetness underneath it is unbalanced even though acidity is a virtue. Uniformity is the attribute that compares cups of the same coffee.",
+              "The old SCAA form defined balance in those words, and the CVA's overall section includes balance and personal preference. Comparing cups of one coffee is uniformity, a different attribute.",
+            sourceLessonSlug: "coffee-scoring-the-cup",
+          },
+          {
+            prompt: "In the SCA's 2024 cupping standard, how long is the crust left unbroken?",
+            options: [
+              "3 to 5 minutes",
+              "30 seconds",
+              "Exactly ten minutes, until the cup has cooled to about 70°C",
+              "Until the first liquoring round has been completed and scored",
+            ],
+            correctIndex: 0,
+            explanation:
+              "SCA 102-2024 leaves the crust unbroken for 3 to 5 minutes, and the 2015 SCAA protocol said the same. The cup is tasted later, once it has cooled to about 70°C.",
+            sourceLessonSlug: "coffee-the-cupping-protocol",
+          },
+          {
+            prompt: "At about what temperature does the 2024 standard begin tasting the brew from the spoon?",
+            options: [
+              "Boiling, straight after the crust is broken",
+              "About 70°C",
+              "Room temperature, once the cup has fully cooled",
+              "About 93°C, the same as the water poured onto the grounds",
+            ],
+            correctIndex: 1,
+            explanation:
+              "The standard cools the cup to about 70°C before liquoring, then tastes it at least three times as it cools. 93°C is the temperature of the water poured onto the grounds.",
+            sourceLessonSlug: "coffee-the-cupping-protocol",
+          },
+          {
+            prompt: "Why does the SCA's standard brew five cups of each coffee for the affective assessment?",
+            options: [
+              "So there is enough brew for every cupper at the table",
+              "So that uniformity can be evaluated consistently across cups",
+              "Because five cups are needed to dilute the coffee to the right strength",
+              "So the coffee can be tasted at five different water temperatures",
+            ],
+            correctIndex: 1,
+            explanation:
+              "The standard says five cups are used so uniformity can be evaluated consistently. The affective form has five boxes each for non-uniform and defective cups.",
             sourceLessonSlug: "coffee-the-cupping-protocol",
           },
         ],
@@ -750,201 +1066,203 @@ ${flightCard(FLIGHT_1, ALT)}
       slug: "coffee-species-and-varieties",
       title: "9 · Two species, and the varieties worth knowing",
       section: "Module 3 · The bean",
+      objectives: [
+        { text: "Compare Arabica and Robusta on caffeine, temperature and taste, citing a study for each." },
+        { text: "Explain why Arabica has so little genetic variation, and what breeders do about it." },
+        { text: "Say what the variety catalog records about Gesha, SL28 and SL34, and what it does not." },
+      ],
+      successCriteria: ["You can fill in the species table from memory, with a source for each row."],
       recallContent: [
         {
-          prompt: "Name the three observations a cupper makes before tasting anything, in order.",
+          prompt: "Name the three smells a cupper notes before tasting anything, in order.",
           answer:
-            "Fragrance from the dry grounds, then the pour and a four-minute steep without stirring, then aroma at the crust break, with the nose right over the cup as the grounds are pushed back.",
+            "Fragrance from the dry grounds; aroma above the unbroken crust after water at about 93°C is poured to the rim; and aroma at the break, stirring the crust about three times after 3 to 5 minutes, nose over the cup.",
         },
       ],
-      body: `Nearly all commercial coffee is one of two species, and the difference between them is the first thing to learn because it explains most of the price gap on any shelf.
+      body: `Coffee is the seed of a fruit tree. Two species supply almost all of it.
 
-:::figure https://res.cloudinary.com/devdash54321/image/upload/v1786418271/witus/courses/sommelier/bvc-taster-coffee/coffea-arabica-kohler-plate.jpg ||| A colour botanical plate of a coffee branch, headed Rubiaceae and captioned Coffea arabica L. The branch carries long glossy dark green leaves in opposite pairs, clusters of white five-petalled flowers at the leaf joints, and oval fruits ripening from green to dark red. Along the lower edge are separate enlarged studies: a flower opened out, stamens, a cross-section of a fruit showing two seeds face to face, and two whole beans in side and grooved view. ||| Look at the bottom right of the plate: the fruit is cut open and there are two seeds lying flat against each other, grooved sides in. That is where the flat face of a coffee bean comes from, and why a bean that develops alone in the cherry is round instead. The plant is a fruit tree, and the bean is a seed. ||| Köhler. Coffea arabica -Köhler.jpg. Public domain. Via Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Coffea_arabica_-K%C3%B6hler.jpg
+:::figure https://res.cloudinary.com/devdash54321/image/upload/v1786418271/witus/courses/sommelier/bvc-taster-coffee/coffea-arabica-kohler-plate.jpg ||| A color botanical plate of a coffee branch, headed Rubiaceae and captioned Coffea arabica L. The branch carries long glossy dark green leaves in opposite pairs, clusters of white five-petaled flowers at the leaf joints, and oval fruits ripening from green to dark red. Along the lower edge are separate enlarged studies: a flower opened out, stamens, a cross-section of a fruit showing two seeds face to face, and two whole beans in side and grooved view. ||| Look at the bottom right of the plate: the fruit is cut open, and two seeds lie against each other, flat sides in. The plant is a fruit tree, and what you grind is its seed. ||| Köhler. Coffea arabica -Köhler.jpg. Public domain. Via Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Coffea_arabica_-K%C3%B6hler.jpg
 
-| | **Arabica** (*Coffea arabica*) | **Robusta** (*Coffea canephora*) |
+## The two species
+
+| | Arabica (*Coffea arabica*) | Robusta (*Coffea canephora*) |
 | --- | --- | --- |
-| Grows best | Higher altitude, cooler, more particular | Lower altitude, hotter, hardier |
-| Caffeine | Lower, roughly half that of robusta | Higher, roughly double |
-| Disease resistance | Poorer, notably to leaf rust | Better, which is why it is spreading with the climate |
-| Typical cup | More acidity, more aromatic complexity, more sweetness | Heavier body, more bitterness, rubbery or grainy notes |
-| Where you meet it | Nearly all specialty coffee | Instant coffee, commodity blends, and traditional Italian espresso blends for crema and body |
+| **Caffeine in green beans** | 0.9 to 1.5 percent of dry weight | 1.2 to 2.4 percent; "about 1.4 to 1.8 times" Arabica's, as most researchers find (Olechno et al., 2021, §1) |
+| **Temperature** | Best at 18 to 21°C, tolerable to about 24°C, in a 2012 paper's summary of earlier work (Davis et al., 2012) | Can stand higher temperatures than Arabica (Bunn et al., 2015, p. 90) |
+| **Wild home** | The highland forests of Ethiopia, at about 950 to 1,950 m (Davis et al., 2012) | |
+| **Taste, in one study** | Higher in nutty, sweet aromatic, floral and fruity notes, sweet taste and balance | Higher in woody, smoky, ashy, burnt and bitter notes (a cold-brew comparison reported by Seninde & Chambers, 2020, §2) |
 
-**Arabica is a hybrid, and a young one.** It is an allopolyploid: a natural cross between *Coffea canephora* and *Coffea eugenioides*, carrying both genomes. That origin left it with strikingly little genetic diversity, which is the underlying reason the species is so vulnerable to disease and to a warming climate (Scalabrin et al., 2020). This is not trivia. It is the biological version of the economic fragility Episode 1 covered.
+The altitude band in that table is for **wild** Arabica in Ethiopia, not for farmed coffee everywhere. Farms grow it wherever the climate suits, which is lesson 10's subject.
 
-**Robusta deserves better than its reputation.** It has been bred and processed badly for decades because it was grown for volume, but fine robusta exists, is being scored seriously, and is likely to matter more as the climate makes arabica's preferred altitudes harder to farm. Dismissing it wholesale is a habit worth dropping.
+## Why Arabica is so uniform
 
-**The arabica varieties you will actually see on bags**
+Arabica is an allotetraploid: it carries two sets of chromosomes from two parent species, putatively *C. canephora* and *C. eugenioides*. A 2020 genome study traced it to "a single polyploidization event", which accounts for its "extremely low genetic variation" in wild and cultivated plants alike. The authors conclude that breeders need to bring in "new variability from the diploid progenitors", its parent species, because there is little to work with inside Arabica itself (Scalabrin et al., 2020).
 
-- **Typica and Bourbon.** The two historic lineages most other varieties descend from. Excellent cup, low yield, poor disease resistance.
-- **Caturra, Catuai, Mundo Novo.** Bourbon and Typica derivatives bred for yield and manageability. The backbone of Latin American production.
-- **Gesha (also spelled Geisha).** Ethiopian in origin, famous since a Panamanian farm won with it in the early 2000s. Floral, tea-like, and priced far beyond every other variety, which makes it a useful lesson in how much of coffee's price is scarcity and reputation.
-- **SL28 and SL34.** Selected in Kenya, responsible for the blackcurrant intensity that makes Kenyan coffee recognisable.
-- **Ethiopian landraces.** Often labeled "heirloom," which is a catch-all rather than a variety: Ethiopia holds the species' wild genetic diversity, and much of it is simply not cataloged.
-- **Castillo, Catimor and other hybrids.** Bred with robusta parentage for leaf rust resistance. Long dismissed on cup quality, increasingly disputed, and central to the survival of farms.
+## The varieties worth knowing by name
 
-**The honest frame.** Variety matters less in coffee than in wine, because process and roast are louder. It matters most at the extremes, Gesha and SL28, and least in the middle. Do not build a shopping strategy on it.
+Within Arabica, a **variety** is a named line of plants. World Coffee Research keeps a public catalog of them. Three names turn up on bags often enough to know:
 
-:::reveal Why does arabica's origin as a hybrid of two other species matter beyond botany? ||| Because that origin left it with very little genetic diversity, which is the underlying reason arabica is so vulnerable to disease, especially leaf rust, and to a warming climate. It is the biological counterpart to the economic fragility of a commodity crop: a narrow genetic base and a narrow income base fail in similar ways, and it is why rust-resistant hybrids with robusta parentage matter to farm survival.
+| Variety | What the catalog records |
+| --- | --- |
+| **Gesha** (the catalog lists it as Geisha (Panama)) | Collected in Ethiopia in the 1930s; rose to prominence in 2005 at the Best of Panama competition (World Coffee Research, n.d.-a) |
+| **SL28** | "selected in 1935 from a single tree in a population called Tanganyika Drought Resistant", in Kenya (World Coffee Research, n.d.-b) |
+| **SL34** | "originally selected in Kenya the late 1930s at the Scott Agricultural Laboratories" (World Coffee Research, n.d.-b) |
+
+The catalog rates SL28 and SL34 "Exceptional" for quality potential at high altitude. **It gives no flavor note for either**, so this course gives none: a flavor promised by a variety name alone is a label claim, and lesson 19 is about reading those.
+
+How much should variety drive what you buy? Process and roast change a cup in ways you will taste in Flights 2 and 3. Variety names are worth knowing mainly when a catalog or a competition has given one a record, as with the three above.
 
 ## Sources
-- Scalabrin, S., Toniutti, L., Di Gaspero, G., Scaglione, D., Magris, G., Vidotto, M., Pinosio, S., Cattonaro, F., Magni, F., Jurman, I., Cerutti, M., Liverani, F. S., Navarini, L., Del Terra, L., Pellegrino, G., Ruosi, M. R., Vitulo, N., Valle, G., Pallavicini, A., … Morgante, M. (2020). A single polyploidization event at the origin of the tetraploid genome of Coffea arabica is responsible for the extremely low genetic variation in wild and cultivated germplasm. *Scientific Reports, 10*, 4642. https://doi.org/10.1038/s41598-020-61216-7
-- Folmer, B. (Ed.). (2017). *The craft and science of coffee*. Academic Press.
-- World Coffee Research. (n.d.). *Arabica coffee varieties*. https://varieties.worldcoffeeresearch.org`,
+- ${OLECHNO_2021} Locator: section 1, Introduction; section 2.1. [Found with AI]
+- ${DAVIS_2012} Locator: Introduction, paragraphs 1 and 2. [Found with AI]
+- ${BUNN_2015} Locator: section 1, p. 90. [Found with AI]
+- ${SENINDE_2020} Locator: section 2, "Impact of Coffee Species". [Found with AI]
+- ${SCALABRIN_2020} Locator: abstract. [Found with AI]
+- ${WCR_GEISHA} Locator: the variety page's history section. [Found with AI]
+- ${WCR_SL} Locator: each page's History section and quality rating. [Found with AI]`,
     },
     {
       slug: "coffee-altitude-and-place",
       title: "10 · Altitude, climate, and what place does to a cup",
       section: "Module 3 · The bean",
-      body: `Coffee grows in a belt around the equator, roughly between the tropics, and inside that belt the variable that does the most work is **altitude**.
+      objectives: [
+        { text: "Explain why altitude matters to Arabica, through temperature." },
+        { text: "Describe what two altitude studies found, and where they disagree." },
+        { text: "Read an altitude grade such as Strictly Hard Bean, and say what a 2015 climate study projects." },
+      ],
+      successCriteria: ["You can explain, with sources, why a bag's altitude is evidence rather than a verdict."],
+      body: `A bag's altitude is the most common "place" fact printed on it. Here is what that number can and cannot tell you.
 
-**Why altitude matters.** Higher means cooler, and cooler means the cherry ripens more slowly. Slower ripening builds more sugars and more of the acids that give a cup its brightness, and it produces a denser bean. This is why bags advertise metres above sea level and why some producing countries grade coffee by altitude outright: Guatemala's Strictly Hard Bean and Costa Rica's Strictly Hard Bean designations are altitude classes, not quality panels.
+## Altitude is a way to find the right temperature
 
-| Higher grown | Lower grown |
-| --- | --- |
-| More acidity, more aromatic complexity | Softer acidity, heavier body |
-| Denser beans, slower to roast through | Less dense, roast faster |
-| Slower to ripen, later harvest | Earlier harvest |
+Arabica grows best at 18 to 21°C and tolerates up to about 24°C, in a 2012 paper's summary of earlier work (Davis et al., 2012). In the tropics, temperatures like these are found on high ground: wild Arabica in Ethiopia grows at about 950 to 1,950 m (Davis et al., 2012). So altitude is a stand-in for temperature, and it is only as good a stand-in as the local climate makes it.
 
-**What altitude cannot do alone.** It is a proxy for temperature. A high-latitude, high-altitude farm and a low-latitude, high-altitude farm are not equivalent, and a shaded low farm can behave like a higher one. Treat the number on the bag as evidence, not a verdict.
+## What studies find, and where they disagree
 
-**The rest of the environment, briefly.** Rainfall pattern determines whether there is one harvest or two. Shade trees moderate temperature and slow ripening. Soil matters mostly through drainage and nutrition, exactly as it does in wine, and the "you can taste the volcanic soil" claim runs into the same plant physiology problem the wine course covers: minerals are taken up as dissolved ions far below sensory thresholds.
+| Study | What it compared | What it found |
+| --- | --- | --- |
+| Réunion Island (reported by Seninde & Chambers, 2020, §4.1) | One Arabica variety on 16 plots from 150 to 1,032 m | Higher plots had more glucose; cooler plots had more of the aroma compounds linked to acidity and fruity flavor |
+| Yunnan, China (Hu et al., 2024) | Coffee from farms at different altitudes in Pu'er | Cupping aroma and flavor scores rose with altitude, but "no obvious trend in either organic acids or monosaccharides" |
 
-**Climate change is not a future item in coffee.** Warming pushes the viable altitude band upward, and up a mountain there is progressively less land, so the area suitable for arabica shrinks rather than moves. Modeling of the major producing regions projects substantial reductions in suitable area under continued warming (Bunn et al., 2015). This is the mechanism behind the rising interest in robusta, in rust-resistant hybrids, and in new origins, and it will show up in what you can buy and what it costs.
+So the chemistry is not settled: one study found more sugar higher up, the other found no clear trend in sugars or acids, while the cup still scored higher. Treat a high altitude on a bag as a reason to expect a livelier cup, not a promise of one.
 
-**How this reaches your cup, practically.** When you read "1,800 to 2,000 metres, washed, Bourbon" on a bag, you can predict a great deal: probably bright, probably clean, probably denser beans that a roaster had to work harder to develop. When the bag says nothing about altitude, that silence is itself information about how much the seller knows or wants to tell you.
+## Altitude as a grade
 
-:::reveal Warming is pushing coffee's viable altitude band upward. Why does that shrink the growing area rather than simply move it? ||| Because a mountain narrows as it rises: there is progressively less land at each higher altitude band, so the suitable area contracts rather than relocating intact. It also cannot move sideways into land that is already farmed, forested or protected. That geometry is why the projections show reductions in suitable area, and why rust-resistant hybrids and fine robusta are getting serious attention rather than being dismissed.
+Some producing countries grade coffee by where it grows. Costa Rica's coffee institute, ICAFE, lists **"STRICTLY HARD BEAN"** for named regions, such as Los Santos (Dota, Tarrazú and León Cortés), at "Altitud 1200 a 1700 m": altitude 1,200 to 1,700 meters (Instituto del Café de Costa Rica, n.d., pp. 4 to 5). That is one country's grade in its own document. Other countries use similar words with their own rules, so read an altitude grade against the country that issued it.
+
+## Climate, and why growers are moving
+
+A 2015 study projected that climate change "will reduce the global area suitable for coffee by about 50 % across emission scenarios", with the impacts "highest at low latitudes and low altitudes". Some regions in East Africa and Asia may become more suitable, "but these are partially in forested areas". Coffee could move higher, the authors note, but that "would not benefit current producers" (Bunn et al., 2015, pp. 89 to 90). The farm on the bag cannot simply walk uphill. [Episode 1](${BVC_01}) tells the rest of that story.
 
 ## Sources
-- Bunn, C., Läderach, P., Ovalle Rivera, O., & Kirschke, D. (2015). A bitter cup: Climate change profile of global production of Arabica and Robusta coffee. *Climatic Change, 129*(1-2), 89-101. https://doi.org/10.1007/s10584-014-1306-x
-- Folmer, B. (Ed.). (2017). *The craft and science of coffee*. Academic Press.`,
+- ${DAVIS_2012} Locator: Introduction, paragraphs 1 and 2. [Found with AI]
+- ${SENINDE_2020} Locator: §4.1, "Impact of Climatic Factors". [Found with AI]
+- ${HU_2024} Locator: abstract.
+- ${ICAFE} Locator: PDF pp. 4 to 5, the grade table. [Found with AI]
+- ${BUNN_2015} Locator: abstract, p. 89; section 1, p. 90. [Found with AI]`,
     },
     {
       slug: "coffee-processing",
       title: "11 · Process: what happens to the fruit",
       section: "Module 3 · The bean",
-      body: `A coffee bean is the seed of a fruit. Every process is a different answer to one question: how do you get the fruit off the seed, and how much of the fruit's influence do you leave behind?
+      objectives: [
+        { text: "Describe the natural, washed and honey processes, step by step." },
+        { text: "Predict which way a process pushes acidity and body, and test it in Flight 2." },
+        { text: "Read a process word on a bag as the producer's description, and say what it does not prove." },
+      ],
+      successCriteria: ["You can complete Flight 2 and say whether your cups matched the processing table."],
+      body: `Between the tree and the roaster, the fruit has to come off the seed and the seed has to be dried. How that is done is the **process**, and it is one of the loudest things in a cup.
 
-| Process | What happens | What it usually does to the cup |
-| --- | --- | --- |
-| **Washed** (fully washed) | Fruit pulped off, remaining mucilage removed by fermentation and washing, then dried | Cleaner, brighter, more transparent. The origin and variety show most clearly |
-| **Natural** (dry) | The whole cherry is dried intact, then hulled | Heavier body, lower perceived acidity, pronounced fruit, sometimes fermented or boozy notes |
-| **Honey** (pulped natural) | Pulped, but some mucilage left on during drying | Between the two, and the amount left on is the dial |
-| **Anaerobic / carbonic maceration** | Cherries sealed in oxygen-free tanks before drying, often with controlled temperature and time | Intense, distinctive, sometimes cinnamon or tropical or fermented. Divisive by design |
-| **Wet hulled** (giling basah) | Hulled at a higher moisture content, an Indonesian practice | Heavy body, low acidity, earthy and savory. The classic Sumatran profile |
+## The three main processes
 
-**Two things worth understanding rather than memorizing.**
+A 2023 study sets them out (Shen et al., 2023, p. 2):
 
-**Fermentation is happening in every one of these.** Even a washed coffee ferments, in a tank, to break down the mucilage. The difference between processes is how much fermentation, with how much oxygen, at what temperature, and for how long. Once you see the axis, "anaerobic natural" stops being a marketing phrase and becomes a set of dials.
+| | **Natural** (dry process) | **Washed** (wet process) | **Honey** (semi-dry process) |
+| --- | --- | --- | --- |
+| **What happens** | Whole fruit is dried, about 10 to 25 days, then peeled. It "combines fermentation and drying" | The fruit is pulped off, the beans ferment under water for 12 to 36 hours, are washed, and dry for 5 to 10 days | The fruit is pulped off and the beans dry "while beans are still partially covered by mucilage": "a hybrid of the wet and dry" methods |
+| **What the study reports in the cup** | "low acidity, exotic flavors, and more body" | "cleaner, lighter, slightly fruity", with "a light and soft body and a higher level of acidity" | Between the two |
 
-**Process is not a quality ranking.** A washed coffee is not better than a natural one. Washed shows origin more transparently, which is why it dominates in regions selling on origin character, and why some tasters call it cleaner. Natural adds a layer the process itself contributes. Both are choices, and a badly executed washed coffee is worse than a well executed natural.
+Notice the word **fermentation** in both the natural and the washed rows. Every process involves some fermentation. What differs is how, and for how long.
 
-**The honest caveat about the loud modern processes.** Heavily manipulated ferments can produce cups so distinctive that the origin becomes irrelevant, which is exactly the criticism levelled at heavy oak in wine. Some are extraordinary. Some are covering for ordinary coffee. The question to ask is the same one the wine course asks about oak: is there enough coffee underneath to carry it?
+## Fermentation and drying choices
 
-**Drying, which nobody talks about and which ruins more coffee than any of the above.** However the fruit came off, the beans must dry slowly and evenly to a stable moisture content. Dry too fast and the bean is damaged, too slow and mold and off-flavors develop, unevenly and the coffee will not store. Most defects you will meet were born during drying.
+Producers can steer fermentation. A review reports studies in which adding a chosen yeast or other starter culture during processing changed the flavor of the cup, toward caramel in one study and toward vanilla and floral notes in another (Seninde & Chambers, 2020, §6.1). Drying matters too: in one study, a year after processing, mechanically dried coffee tasted of "reduced acidity, woody flavor, and dry cloying aftertaste" while sun-dried coffee kept "a heavy body, sweet taste, and orange-like acidity" (§5.2).
+
+**Words such as *anaerobic*, *carbonic maceration*, or a named yeast** on a bag describe an extra fermentation choice. The SCA's extrinsic form has three process boxes (washed, natural, decaffeinated) and a free line for the process description (Specialty Coffee Association, 2024-2025, p. 4). So anything beyond those three words is the producer's own description. Taste it on its merits: if the process is louder than the coffee, you are tasting the process.
 
 ${flightCard(FLIGHT_2, ALT)}
 
-:::reveal "Anaerobic natural" appears on a bag. Break that phrase into the two decisions it actually describes. ||| Anaerobic describes the FERMENTATION: the cherries were sealed in an oxygen-free environment before drying, usually with controlled time and temperature. Natural describes the DRYING: the whole cherry was dried intact rather than pulped first. Every coffee ferments to some degree, so the phrase is really specifying how much fermentation with how much oxygen, and then how the fruit was removed afterwards.
-
 ## Sources
-- Folmer, B. (Ed.). (2017). *The craft and science of coffee*. Academic Press.
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices`,
+- ${SHEN_2023} Locator: section 1, Introduction (p. 2). [Found with AI]
+- ${SENINDE_2020} Locator: §6.1, "Impact of Fermentation"; §5.2, "Impact of Shelf Life". [Found with AI]
+- ${SCA_CVA_FORMS} Locator: p. 4, extrinsic assessment (processing). [Found with AI]`,
     },
     {
       slug: "coffee-roasting",
       title: "12 · Roasting: the decision you taste most",
       section: "Module 3 · The bean",
-      body: `Green coffee smells of hay and tastes of almost nothing. Everything you recognize as coffee is created in the roaster, which makes roasting the single loudest decision in the chain.
+      objectives: [
+        { text: "Describe what roasting does to a bean's size, weight, sugars and acids." },
+        { text: "Say how the SCA's standard sets a roast level, and name the roast faults it rejects." },
+        { text: "Tell a roast's taste apart from the bean's in Flight 3." },
+      ],
+      successCriteria: ["You can complete Flight 3 and name what the dark roast took away as well as what it added."],
+      body: `Roasting turns a hard, grassy green seed into something you can brew. It is also where the roaster's taste meets the farmer's work, and it can hide that work.
 
-**What is actually happening.** Heat drives off moisture, then the bean's sugars and amino acids react. **Maillard reactions** between sugars and amino acids generate hundreds of aroma compounds, and **caramelisation** breaks sugars down further. Both build flavor and both consume the sugars responsible for sweetness, which is the central tension of roasting: go far enough to develop flavor, not so far that you spend all the sweetness.
+## What heat does to a bean
 
-**The audible landmarks.** As water turns to steam and pressure builds, beans crack audibly. **First crack** marks the point where the bean has expanded and the coffee becomes drinkable. **Second crack**, later, is the bean's structure breaking down further, and oils migrate to the surface. Light roasts finish after first crack, medium between the two, dark at or past second crack.
+- **It swells and lightens.** Beans "almost double their volume" and lose about 15 to 25 percent of their weight, "most of which is vaporized water" (Olechno et al., 2021, §2.5).
+- **It cracks.** Pressure builds inside the bean until it cracks, with "characteristic crackling sounds" (§2.5). Roasters name these sounds, and you will hear the first called *first crack*, but none of this course's sources gives that moment a temperature.
+- **It builds flavor and spends sugar.** Flavor comes from "caramelization and the Maillard reaction" (§2.5); the Maillard reactions use amino acids and sucrose (Seninde & Chambers, 2020, §6.4). In a 2023 study, "The sugar content decreased with an increasing roast degree" (Rune et al., 2023).
+- **It shifts the acids.** In the same study, citric, malic and chlorogenic acid fell as roasts got darker, while acetic, lactic and phosphoric acid rose, and perceived acidity tracked roast level (Rune et al., 2023).
+- **It leaves caffeine alone, mostly.** Caffeine is "thermally stable" (Olechno et al., 2021, §2.5), as lesson 2 said.
 
-**This course does not print a temperature for either**, and that is deliberate. The temperature at which a roaster reads first crack depends on the machine, the probe placement, the batch size and the bean, so a single number is the kind of confident, useless precision that makes a course look authoritative and leads a reader astray. Listen for it.
+## How the standard sets a roast level: by color
 
-**What roast level costs you.**
+The SCA's standard does not define a roast by a temperature or a crack. It sets the cupping roast by **color**: ground coffee with a lightness (L*) of 26 to 29, or a reading of 63 on the Agtron "Gourmet" scale, what has mostly been called "medium" (Specialty Coffee Association, 2024, p. 8). Light and dark are directions away from that.
 
-| | Light | Medium | Dark |
-| --- | --- | --- | --- |
-| Acidity | Highest | Moderate | Largely gone |
-| Body | Lighter | Fuller | Full but hollowing |
-| Origin character | Most visible | Partly visible | Largely burned off |
-| Roast character | Minimal | Present | Dominant: smoke, char |
-| Surface | Dry | Dry | Often oily |
+## Roast faults
 
-**Development, the concept that matters more than color.** A bean can be dark on the outside and under-developed on the inside if the roast moved too fast. Under-developed coffee tastes of raw cereal, grass and a papery sourness that is easy to mistake for a bad bean or a bad brew. Color alone does not tell you the roast was good, which is the same lesson the wine course teaches about color depth.
+The standard names two common roasting problems, roasting "too fast or too slow", and rejects batches with "underdeveloped, burnt, or baked characteristics" (Specialty Coffee Association, 2024, p. 9).
 
-**Quakers.** Underripe or defective beans that fail to brown and stay pale in a finished roast. In a light roast you can see them, and they taste of peanut and cardboard. Picking them out of a bag by hand before grinding is a five-second habit worth having.
+- **Underdeveloped:** not taken far enough. In a study of under-roasting reported by Seninde and Chambers (2020, §6.4), raising the roast temperature turned *earthy*, *grassy* and *nutshell* notes down and *burnt* and *bitter* ones up. The descriptive form's *Green/Vegetative* and *Cereal* boxes are where such notes go.
+- **Burnt:** taken too far. Dark roasts in the same review were higher in smoky, ashy, roasted, acrid and bitter notes than medium ones (§6.4).
+- **Baked:** the third named fault. The standard names it without describing its taste, so this course does not describe it either.
+
+A fault can also start before the roaster. **Immature, unripe beans** are a defect on the SCA's physical form (Specialty Coffee Association, 2024-2025, p. 1), and in one study they gave "a more bitter and astringent flavor profile" (Seninde & Chambers, 2020, §4.1). Lesson 20 returns to them.
 
 ${flightCard(FLIGHT_3, ALT)}
 
-:::reveal A coffee looks convincingly dark but tastes of raw cereal, grass and a papery sourness. What most likely went wrong, and why is colour not enough to diagnose it? ||| The roast was probably under-developed: the beans browned on the outside without the inside progressing far enough, usually because the roast moved too fast. Color reports only the surface, so a bean can be dark outside and raw inside, which is why development rather than color is the concept that matters. It is the same reason depth of color does not tell you a wine's structure.
-
 ## Sources
-- Folmer, B. (Ed.). (2017). *The craft and science of coffee*. Academic Press.
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices`,
+- ${OLECHNO_2021} Locator: section 2.5, "The Impact of Roasting". [Found with AI]
+- ${SENINDE_2020} Locator: §4.1 (immature beans); §6.4, "Impact of Roasting". [Found with AI]
+- ${RUNE_2023} Locator: abstract. [Found with AI]
+- ${SCA_102} Locator: p. 8, 5.1.1 Roast Level; p. 9, 5.1.2 Avoiding Roasting Problems. [Found with AI]
+- ${SCA_CVA_FORMS} Locator: p. 1 (physical: Immature / Unripe); p. 2 (descriptive flavor groups). [Found with AI]`,
     },
     {
       slug: "coffee-quiz-3",
       title: "13 · Knowledge check: the bean",
       section: "Module 3 · The bean",
+      objectives: [{ text: "Check that you can explain species, altitude, process and roast with a source for each." }],
+      successCriteria: ["Seven of ten correct in an attempt."],
       quiz: {
         passingScore: 70,
         shuffleOptions: true,
-        questionsPerAttempt: 8,
+        questionsPerAttempt: 10,
         questions: [
           {
             prompt: "Which statement about arabica and robusta is correct?",
             options: [
-              "Robusta carries roughly double the caffeine and resists disease better",
-              "Arabica carries roughly double the caffeine and resists disease better",
+              "Robusta has about 1.4 to 1.8 times the caffeine and stands more heat",
+              "Arabica carries more caffeine and tolerates more heat than Robusta",
               "Both species carry identical caffeine and differ only in bean size",
-              "Robusta grows only above 1,800 metres in equatorial highlands",
+              "Robusta has no caffeine at all, so it is sold as decaf",
             ],
             correctIndex: 0,
             explanation:
-              "Robusta is hardier, grows lower and hotter, and carries about twice the caffeine. Arabica brings more acidity and aromatic complexity, which is why nearly all specialty coffee is arabica.",
+              "A 2021 review gives Robusta 1.2 to 2.4 percent caffeine against Arabica's 0.9 to 1.5, about 1.4 to 1.8 times as much. A 2015 climate study notes Robusta can sustain higher temperatures than Arabica.",
             sourceLessonSlug: "coffee-species-and-varieties",
-          },
-          {
-            prompt: "Why is arabica so vulnerable to disease and climate stress?",
-            options: [
-              "Because it is grown almost entirely as a single global variety",
-              "Because its shallow roots cannot survive any drought conditions",
-              "Because its hybrid origin left it with very little genetic diversity",
-              "Because it has been genetically modified in most producing countries",
-            ],
-            correctIndex: 2,
-            explanation:
-              "Arabica is an allopolyploid, a natural cross of C. canephora and C. eugenioides, and that origin left a narrow genetic base. It is the biological counterpart to the economic fragility of a commodity crop.",
-            sourceLessonSlug: "coffee-species-and-varieties",
-          },
-          {
-            prompt: "What does higher altitude do to a coffee?",
-            options: [
-              "Cooler temperatures slow ripening, building more acidity and denser beans",
-              "Thinner air accelerates ripening, producing softer and heavier cups",
-              "Increased sunlight raises caffeine content substantially in the seed",
-              "Lower rainfall forces a second harvest later in the growing year",
-            ],
-            correctIndex: 0,
-            explanation:
-              "Slower ripening builds sugars and the acids behind brightness, and produces a denser bean that roasts differently. Altitude is a proxy for temperature, so it is evidence rather than a verdict.",
-            sourceLessonSlug: "coffee-altitude-and-place",
-          },
-          {
-            prompt: "Warming pushes coffee's viable altitude band upward. Why does the growing area shrink?",
-            options: [
-              "Because coffee cannot be grown above two thousand metres at all",
-              "Because a mountain narrows as it rises, so there is less land at each band",
-              "Because higher land is legally protected in every producing country",
-              "Because the beans lose all commercial value above a certain height",
-            ],
-            correctIndex: 1,
-            explanation:
-              "The suitable zone contracts rather than relocating intact, and it cannot move sideways into land already farmed or forested. That geometry drives the interest in fine robusta and rust-resistant hybrids.",
-            sourceLessonSlug: "coffee-altitude-and-place",
           },
           {
             prompt: "What distinguishes a washed coffee from a natural one?",
@@ -952,90 +1270,142 @@ ${flightCard(FLIGHT_3, ALT)}
               "Washed coffees are rinsed after roasting to remove surface oils",
               "Natural coffees are fermented and washed coffees never ferment at all",
               "Washed coffees use only arabica while naturals use only robusta",
-              "Washed coffees have the fruit removed before drying, naturals dry whole",
+              "Washed coffee loses its fruit before drying; natural dries whole",
             ],
             correctIndex: 3,
             explanation:
-              "Washed tends to show origin more transparently, natural adds body and pronounced fruit. Every process involves fermentation to some degree, which is why the real axis is how much, with how much oxygen, and for how long.",
-            sourceLessonSlug: "coffee-processing",
-          },
-          {
-            prompt: "Which stage does the course say ruins more coffee than any other, despite rarely being discussed?",
-            options: [
-              "Drying, which must be slow and even to a stable moisture content",
-              "Hulling, which cracks beans if the machinery is poorly calibrated",
-              "Sorting, where defective beans are separated by density",
-              "Shipping, where humidity fluctuates inside the container",
-            ],
-            correctIndex: 0,
-            explanation:
-              "Dry too fast and the bean is damaged, too slow and mold and off-flavors develop, unevenly and the coffee will not store. Most defects a taster meets were born during drying.",
+              "In the washed process the fruit is pulped off and the beans ferment under water before drying; in the natural process the whole fruit dries, which combines fermentation and drying. Both ferment. A 2023 study reports washed coffee lighter in body and higher in acidity.",
             sourceLessonSlug: "coffee-processing",
           },
           {
             prompt: "Why does this course refuse to state the temperature of first crack?",
             options: [
               "Because the figure is a trade secret held by roasting equipment makers",
-              "Because it varies by machine, probe placement, batch size and bean",
+              "The SCA's standard sets roast level by color, not temperature",
               "Because first crack is a visual event rather than a thermal one",
               "Because temperature has no relationship to roast development at all",
             ],
             correctIndex: 1,
             explanation:
-              "A single number would be confident, useless precision. The course teaches the audible landmark instead, the same discipline it applies to any value owned by an external source.",
+              "The SCA's standard defines the cupping roast by the ground coffee's color, a lightness of 26 to 29 or 63 on the Agtron Gourmet scale, and none of the course's sources gives the cracking a temperature. The cracking is a sound you hear, not something you see.",
             sourceLessonSlug: "coffee-roasting",
           },
           {
             prompt: "What is an under-developed roast, and how does it taste?",
             options: [
-              "A roast stopped before first crack, tasting intensely bitter and smoky",
-              "A roast held past second crack, tasting of ash with no acidity left",
-              "A roast browned outside but raw inside, tasting of cereal and grass",
-              "A roast cooled too slowly, tasting flat with no aroma whatsoever",
+              "A roast taken very dark, tasting smoky, ashy and bitter",
+              "A roast rested 8 to 24 hours before cupping, as the standard asks",
+              "A roast not taken far enough, with earthy and grassy notes",
+              "A green bean that was never roasted and is blended in for body",
             ],
             correctIndex: 2,
             explanation:
-              "It happens when the roast moves too fast, and it produces a papery sourness easy to mistake for a bad bean or a bad brew. Color reports only the surface, which is why development matters more than color.",
+              "In a study of under-roasting, raising the temperature turned earthy, grassy and nutshell notes down and burnt and bitter ones up. Smoky, ashy and bitter is the dark end. Resting 8 to 24 hours is what the SCA asks of every cupping sample.",
             sourceLessonSlug: "coffee-roasting",
           },
           {
-            prompt: "What are quakers?",
+            prompt: "According to World Coffee Research, when did the Gesha variety rise to prominence?",
             options: [
-              "Pale, underripe beans tasting of peanut and cardboard",
-              "Beans that crack audibly a second time during a dark roast",
-              "Broken bean fragments produced during the hulling process",
-              "Beans deliberately left unroasted and blended in for body",
+              "In 2005, at the Best of Panama",
+              "In 1935, as a selection from a single tree in Kenya",
+              "In the 1930s, when it was first planted on Panama's farms",
+              "In 2024, when the SCA published its Coffee Value Assessment",
             ],
             correctIndex: 0,
             explanation:
-              "They fail to brown, so they are visible in a light roast and can be picked out by hand in seconds before grinding, which is a cheap habit worth having.",
-            sourceLessonSlug: "coffee-roasting",
+              "The catalog says Gesha was collected in Ethiopia in the 1930s and rose to prominence in 2005 at the Best of Panama competition. The 1935 Kenyan selection from a single tree is SL28.",
+            sourceLessonSlug: "coffee-species-and-varieties",
           },
           {
-            prompt: "What is the honest question to ask about a heavily manipulated anaerobic ferment?",
+            prompt: "What does World Coffee Research's catalog record about SL28?",
             options: [
-              "Whether the producer holds a certification for the technique",
-              "Whether there is enough coffee underneath to carry the process",
-              "Whether the lot scored above ninety on the classic cupping form",
-              "Whether the fermentation used commercial or ambient yeast",
+              "A Robusta line selected for farms at low altitude",
+              "Selected in 1935 from one tree of Tanganyika Drought Resistant",
+              "A blackcurrant flavor note that every SL28 coffee shows in the cup",
+              "Collected wild in Ethiopia and made famous by a competition in Panama",
             ],
             correctIndex: 1,
             explanation:
-              "It is the same question the wine course asks about heavy new oak. Some are extraordinary and some are covering for ordinary coffee, and the process becoming louder than the origin is the tell.",
+              "SL28 was selected in 1935 from a single tree in a population called Tanganyika Drought Resistant. The catalog rates its quality potential at high altitude as Exceptional and gives no flavor note. Collected in Ethiopia, famous in Panama, is Gesha.",
+            sourceLessonSlug: "coffee-species-and-varieties",
+          },
+          {
+            prompt: "What did a 2024 study of coffee grown at different altitudes in Yunnan find?",
+            options: [
+              "Altitude made no difference to any part of the cupping score",
+              "Every sugar and acid measured rose steadily with altitude",
+              "Higher farms grew coffee with less caffeine and no acidity",
+              "Aroma and flavor scores rose with altitude; acids and sugars showed no clear trend",
+            ],
+            correctIndex: 3,
+            explanation:
+              "Hu and colleagues found cupping aroma and flavor rising with altitude, but no obvious trend in organic acids or monosaccharides. A Réunion study found more glucose higher up, so the chemistry is not settled.",
+            sourceLessonSlug: "coffee-altitude-and-place",
+          },
+          {
+            prompt: "What is the honey, or semi-dry, process?",
+            options: [
+              "Beans soaked in honey before roasting",
+              "Whole fruit dried for weeks, then peeled",
+              "The fruit is pulped off and the beans dry with some mucilage still on",
+              "The beans ferment under water for a day and are then washed clean",
+            ],
+            correctIndex: 2,
+            explanation:
+              "In the semi-dry or honey method, berries are de-pulped and dried while the beans are still partly covered by mucilage, a hybrid of the wet and dry methods. Whole fruit drying is natural; fermenting under water and washing is washed.",
             sourceLessonSlug: "coffee-processing",
           },
           {
-            prompt: "How much should variety drive a coffee shopping strategy?",
+            prompt: "Why does a 2020 genome study say Arabica breeders must look to its parent species?",
             options: [
-              "It should be the primary filter, ahead of roast date and process",
-              "It matters most at the extremes, such as Gesha and SL28, and least in the middle",
-              "It is irrelevant, since all arabica varieties taste identical when roasted",
-              "It matters only for robusta, where varietal differences are largest",
+              "Arabica cannot be grown from seed",
+              "One polyploidization event left Arabica with very little genetic variation",
+              "Both of Arabica's parent species died out in the wild long ago",
+              "Arabica already has more caffeine than breeders want",
             ],
             correctIndex: 1,
             explanation:
-              "Process and roast are louder than variety in coffee. Gesha and the Kenyan SL selections are the recognisable exceptions, and the middle of the range does not reward variety-led buying.",
+              "Scalabrin and colleagues traced Arabica to a single polyploidization event, which explains its extremely low genetic variation, and stress the need to bring in new variability from the diploid progenitors. Those parent species, C. canephora and C. eugenioides, still exist.",
             sourceLessonSlug: "coffee-species-and-varieties",
+          },
+          {
+            prompt: "In Costa Rica's ICAFE document, what is the grade Strictly Hard Bean tied to?",
+            options: [
+              "Named regions growing at 1,200 to 1,700 meters",
+              "A score of 80 or above on the old 100-point cupping form",
+              "Any coffee roasted to a dark color before export",
+              "Beans small enough to pass a 20-mesh sieve",
+            ],
+            correctIndex: 0,
+            explanation:
+              "ICAFE lists Strictly Hard Bean for named regions, such as Los Santos, at altitude 1,200 to 1,700 m. The 80-point line belongs to the old SCAA cupping form, and the 20-mesh sieve to the cupping grind.",
+            sourceLessonSlug: "coffee-altitude-and-place",
+          },
+          {
+            prompt: "Where did a 2015 climate study project coffee's losses to be highest?",
+            options: [
+              "On high mountain farms close to the summits",
+              "At low latitudes and low altitudes",
+              "Evenly in every producing region, by the same share",
+              "Only in regions that grow Robusta rather than Arabica",
+            ],
+            correctIndex: 1,
+            explanation:
+              "Bunn and colleagues projected about a 50 percent loss of suitable area across emission scenarios, with impacts highest at low latitudes and low altitudes and less pronounced higher up.",
+            sourceLessonSlug: "coffee-altitude-and-place",
+          },
+          {
+            prompt: "What happened to the sugar content of coffee beans as roasts got darker, in a 2023 study?",
+            options: [
+              "It rose, which is why dark roasts taste sweeter",
+              "It stayed the same at every roast level the study tested",
+              "It decreased as the roast degree increased",
+              "It all turned into caffeine during the roast",
+            ],
+            correctIndex: 2,
+            explanation:
+              "Rune and colleagues report that the sugar content decreased with increasing roast degree. Caffeine is thermally stable and is not made from sugar in the roaster.",
+            sourceLessonSlug: "coffee-roasting",
           },
         ],
       },
@@ -1044,140 +1414,182 @@ ${flightCard(FLIGHT_3, ALT)}
     // ══════════════ MODULE 4 · BREWING ══════════════
     {
       slug: "coffee-extraction",
-      title: "14 · Extraction, the one idea that fixes most bad coffee",
+      title: "14 · Strength and extraction: the two numbers behind every brew",
       section: "Module 4 · Brewing",
+      objectives: [
+        { text: "Define strength and extraction yield, and give the Golden Cup window for each." },
+        { text: "Match a taste (sour, bitter and roasty, weak and sweet) to the numbers the studies tie it to." },
+        { text: "Say which lever changes strength and which changes extraction, in drip and in immersion." },
+      ],
+      successCriteria: ["You can taste a brew and say whether the next change should be the ratio or the grind and contact time."],
       recallContent: [
         {
-          prompt: "Name the two chemical processes that build flavour during roasting, and the tension between them.",
+          prompt: "Name the two reactions that build flavor during roasting, and what happens to the bean's sugar.",
           answer:
-            "Maillard reactions between sugars and amino acids, and caramelisation of sugars. Both generate aroma compounds and both consume the sugars responsible for sweetness, so the roaster has to go far enough to develop flavor without spending all the sweetness.",
+            "Caramelization and the Maillard reaction, which uses amino acids and sucrose. The sugar content falls as the roast gets darker, so little of it is left in the cup.",
         },
       ],
-      body: `Brewing is dissolving. Water passes through ground coffee and takes soluble compounds with it, and almost everything that goes wrong at home is a question of how much it took.
+      body: `Every brewed coffee can be described by two numbers. Keeping them apart is the one idea that fixes the most bad coffee.
 
-**Two numbers describe any brew.**
+## The two numbers
 
-- **Extraction yield:** what percentage of the coffee's mass ended up dissolved in the cup. Take too little and you get the sour, thin, salty flavors that come out first. Take too much and you also pull the bitter, harsh, drying compounds that come out last.
-- **Strength:** how concentrated the resulting liquid is, measured as total dissolved solids. Strength is about how it hits you, yield is about WHICH compounds you got.
-
-Those are independent. A weak cup can be over-extracted and a strong cup can be under-extracted, which is why "make it stronger" so often makes coffee worse: people grind finer, pull more of the bitter end, and get a strong cup of the wrong compounds.
-
-**The window.** The Specialty Coffee Association's brewing control work puts a widely used target range at roughly **18 to 22 percent extraction yield**, with strength around **1.15 to 1.35 percent** dissolved solids for filter coffee. Treat those as a WINDOW rather than a target, and treat your own preference inside it as the real answer.
-
-**What you can actually taste**
-
-| Symptom | Diagnosis | Fix |
+| | What it measures | The Golden Cup window |
 | --- | --- | --- |
-| Sour, thin, salty, finishes fast, empty | Under-extracted | Grind finer, brew longer, hotter water, more agitation |
-| Bitter, hollow, drying, lingers unpleasantly | Over-extracted | Grind coarser, brew shorter, slightly cooler water, less agitation |
-| Weak but not sour | Under-DOSED | Use more coffee, do not grind finer |
-| Strong but harsh | Over-extracted at a high dose | Coarsen the grind first, before touching the dose |
+| **Strength** | How concentrated the brew is: the dissolved solids in it, called TDS | 1.15 to 1.35 percent (11.5 to 13.5 g per liter) |
+| **Extraction yield** | How much of the coffee's own mass ended up dissolved in the brew | 18 to 22 percent |
 
-That third and fourth row are where most people go wrong, because strength and extraction get confused.
+The window comes from the **Golden Cup Standard** of the Specialty Coffee Association of America (SCAA), whose cupping protocol the SCA's 2024 standard supersedes (Specialty Coffee Association of America, 2015b, p. 2). The same standard gives a brew ratio of 55 g of coffee per liter of water, plus or minus 10 percent; water at 93°C, plus or minus 3, at the grounds; and a contact time matched to the grind: "1-4 minutes Fine, 4-6 minutes Drip, 6-8 minutes Coarse". It also asks for turbulence, mixing, so the grounds extract evenly. A later study notes that a strength near 1.25 percent and an extraction near 20 percent have long been "identified as 'ideal'" (Liang et al., 2021).
 
-**The four levers, in the order to reach for them**
+## What each number tastes like
 
-1. **Grind size.** The dominant variable, because it changes surface area and how fast water moves through.
-2. **Time.** How long the water and coffee are in contact.
-3. **Temperature.** Hotter dissolves faster. Water just off the boil is a reasonable default for most filter methods.
-4. **Agitation.** Stirring or pouring turbulence speeds extraction and evens it out.
+Liang, Chan and Ristenpart (2021) summarize earlier tasting experiments this way: "higher TDS is strongly associated with increased bitterness, smoky, and roast-like aromas; higher TDS and low E is associated with higher sourness and citrus; while lower TDS is associated with increased sweetness and tea-like/floral" notes. (E is extraction yield.)
 
-**Ratio is separate.** Coffee to water, commonly somewhere around 1:15 to 1:18 by weight for filter, sets STRENGTH. Change the ratio to make a cup more or less intense, change the grind to fix how it tastes.
+An earlier version of this course taught that a bitter, drying cup is "over-extracted". The studies above tie bitterness to strength instead, so the table changed:
+
+| You taste | What the studies tie it to | What to try |
+| --- | --- | --- |
+| **Sour and citrus-sharp, in a strong cup** | High strength with low extraction | Extract more: in a drip brewer, grind finer or give it longer contact |
+| **Bitter, smoky, roast-heavy** | High strength | More water for the same coffee: change the ratio |
+| **Weak, but sweet, tea-like or floral** | Low strength | If you want it stronger, more coffee for the same water |
+
+## Which lever does what
+
+- **The ratio sets strength.** In their experiments, "the brewer can arbitrarily vary the strength of the brew ... simply by altering the brew ratio" (Liang et al., 2021).
+- **In an immersion brewer**, where the grounds sit in all the water, extraction settled near 21 percent whatever the ratio, and the balance point was "insensitive to grind size, roast level, and brew temperature" between 80 and 99°C. At that point, extraction "is adjustable only by altering the ingredients" (Liang et al., 2021). So if your immersion brew tastes underdone, let it steep to the end before blaming the grind.
+- **In a drip brewer**, where water passes through the bed, the grind controls how long the water stays in contact with the coffee, which is why the Golden Cup pairs each grind with a contact time. Flight 4 lets you taste that directly.
 
 ${flightCard(FLIGHT_4, ALT)}
 
-:::reveal Someone says their coffee is too weak, so they grind finer and now it tastes bitter and drying. Diagnose the sequence of errors. ||| They confused strength with extraction. Weak-but-not-sour is an under-DOSING problem, fixed by using more coffee or a tighter ratio, so the correct move was to change the ratio. Grinding finer instead increased extraction, pulling the bitter and drying compounds that come out last, which produced a cup that is now over-extracted as well as being the wrong fix for the original complaint.
+:::reveal A strong drip brew tastes sour and citrus-sharp. Which number is low, and what do you change? ||| Extraction is low (with strength high, in the studies Liang and colleagues summarize). Extract more: grind finer or give the brew longer contact. If it is bitter and roasty instead, the strength is high, so change the ratio.
 
 ## Sources
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices
-- Folmer, B. (Ed.). (2017). *The craft and science of coffee*. Academic Press.`,
+- ${SCAA_GOLDEN_CUP_2015} Locator: p. 2, the standard's numbered points. [Found with AI]
+- ${LIANG_2021} Locator: Introduction (tastes); abstract and Results (immersion experiments). [Found with AI]`,
     },
     {
       slug: "coffee-water-and-method",
       title: "15 · Water, and choosing a method",
       section: "Module 4 · Brewing",
-      body: `**A cup of coffee is about ninety-eight percent water**, and most people spend nothing on it and everything on beans. That ratio is backwards.
+      objectives: [
+        { text: "Show from the Golden Cup window that a filter cup is almost entirely water." },
+        { text: "Read a water's figures against the 2009 water standard and the 2024 cupping table." },
+        { text: "Describe immersion, drip and espresso by how water meets the coffee." },
+      ],
+      successCriteria: ["You can complete Flight 5 and explain, with figures, why the same beans taste different at two houses."],
+      body: `## A cup of coffee is almost all water
 
-**What water does.** Minerals in water actively participate in extraction: certain ions bind and carry flavor compounds, so water with almost nothing in it extracts poorly and produces a hollow, oddly sour cup. Water with too much, especially high carbonate hardness, buffers the coffee's acidity away and leaves it flat, as well as scaling your equipment.
+If a filter brew is 1.15 to 1.35 percent dissolved coffee (lesson 14), the rest, about 98.7 to 98.9 percent, is water. So the water you use is most of what you drink.
 
-**What to aim for.** The SCA publishes a water standard for brewing, and the practically useful version is: aim for a moderate mineral content, low carbonate hardness, no chlorine, no off-odors. If you want one number to steer by, a total dissolved solids figure in the neighborhood of 150 mg per liter is the commonly cited target, and the range around it matters more than the number itself. Local water varies enormously, which is exactly why the same beans taste different at your house and your friend's.
+## Two standards for brewing water
 
-**Practical fixes, cheapest first.** A simple carbon filter removes chlorine, which is the single most common water fault. If your water is very hard, cutting it with distilled or using a bottled water with printed mineral content is a large upgrade. Do not use distilled alone.
-
-**Choosing a method.** Every method is a set of choices about the four levers from Lesson 14.
-
-| Method | How it extracts | What it suits |
+| | SCAA water standard, 2009 | SCA cupping standard, 2024 |
 | --- | --- | --- |
-| **Pour over / filter cone** | Percolation, water passes through | Clarity and acidity. The most revealing method, and the least forgiving |
-| **Immersion (French press, cupping)** | Coffee steeps in all the water | Body and forgiveness. A metal filter lets oils and fines through |
-| **Aeropress and similar** | Immersion plus pressure through a filter | Flexibility, travel, and a very wide range of recipes |
-| **Moka pot** | Steam pressure through a fine bed | Intensity, and easy to scorch |
-| **Espresso** | About nine bars of pressure, very fine grind, short time | Concentration and texture, and the most equipment-dependent by far |
-| **Cold brew** | Long immersion at low temperature | Low acidity and low bitterness, because cold water extracts less of both |
+| **Total dissolved solids** | Target 150 mg/L, acceptable from 75 to 250 | Not set |
+| **Calcium hardness** | | 50 to 175 ppm (as calcium carbonate) |
+| **Alkalinity** | | At or near 40 to 70 ppm (as calcium carbonate) |
+| **pH** | | 6 to 8 |
+| **Chlorine** | | None |
 
-**A note on espresso, since people assume it is the goal.** It is the most demanding, most expensive and least forgiving method, and it amplifies grinder quality more than anything else. If you want better coffee tomorrow, improve your filter brewing. If you want a hobby, buy the espresso machine, and buy the grinder first.
+Sources: Specialty Coffee Association of America (2009, p. 2); Specialty Coffee Association (2024, p. 11). For your own water, check a bottle's label or ask your water utility for these figures.
+
+## How much do minerals matter to extraction?
+
+Here the research disagrees, so this course gives both sides.
+
+- A 2014 study, which modeled how dissolved minerals bind coffee compounds, concluded that "Mg2+-rich water is paramount if increasing extraction yield is important", and also that "there is not one particular composition of water that produces consistently flavorsome extractions" (Hendon et al., 2014, p. 4).
+- A 2024 experiment measured the acids extracted into coffee brewed with waters of different mineral content and found that their extraction "proceeds independent of the water composition" at the levels tested (Bratthäll et al., 2024).
+
+What is not in dispute is that water changes the cup you drink. Flight 5 lets you taste that without settling the argument.
+
+## Methods, by how the water meets the coffee
+
+| Method | How it works | What the sources say |
+| --- | --- | --- |
+| **Immersion** (French press, cupping bowl, steeping brewers) | The grounds sit in all the water for the whole brew | Extraction settles near 21 percent; the ratio sets strength (Liang et al., 2021) |
+| **Drip** (pour-over cones, batch brewers) | Water passes through a bed of grounds and out | Grind and contact time are paired: fine 1 to 4 minutes, drip grind 4 to 6, coarse 6 to 8 (Specialty Coffee Association of America, 2015b) |
+| **Espresso** | Hot water forced through a packed bed of fine grounds | The method's usual description is 9 to 10 bar of pressure; the authors of a 2020 study brewed at 6 bar in their own work (Cameron et al., 2020, p. 631) |
+
+Which method is best is a matter of taste, not of standards. The question to ask of any method is how it sets the ratio, the grind and the contact time, because those are the levers from lesson 14.
 
 ${flightCard(FLIGHT_5, ALT)}
 
-:::reveal Why does coffee brewed with distilled water taste hollow and oddly sour rather than simply pure? ||| Because minerals actively participate in extraction: certain ions bind and carry flavor compounds out of the grounds, so water with nothing in it extracts poorly. The result is a cup missing the compounds that would have given it sweetness and body, which reads as hollow, and with the sour early-extracting notes left relatively exposed. Pure water is not neutral, it is an ingredient doing its job badly.
-
 ## Sources
-- Specialty Coffee Association. (n.d.). *Water quality standard*. https://sca.coffee/research/protocols-best-practices
-- Hendon, C. H., Colonna-Dashwood, L., & Colonna-Dashwood, M. (2014). The role of dissolved cations in coffee extraction. *Journal of Agricultural and Food Chemistry, 62*(21), 4947-4950. https://doi.org/10.1021/jf501687c`,
+- ${SCAA_GOLDEN_CUP_2015} Locator: p. 2 (strength window; grind and contact time). [Found with AI]
+- ${SCAA_WATER_2009} Locator: p. 2, the standard's table. [Found with AI]
+- ${SCA_102} Locator: p. 11, Table 2: Specifications of Water for Cupping. [Found with AI]
+- ${HENDON_2014} Locator: PDF p. 4, Conclusions. [Found with AI]
+- ${BRATTHALL_2024} Locator: abstract. [Found with AI]
+- ${LIANG_2021} Locator: abstract. [Found with AI]
+- ${CAMERON_2020} Locator: p. 631. [Found with AI]`,
     },
     {
       slug: "coffee-freshness-and-storage",
       title: "16 · Freshness, storage, and the roast date",
       section: "Module 4 · Brewing",
-      body: `**The single most useful thing on a bag is a roast date**, and most coffee sold does not carry one. A best-before date twelve months out tells you the seller is not thinking about freshness, which is itself the information you needed.
+      objectives: [
+        { text: "Describe what staling does to coffee, citing the storage studies." },
+        { text: "Explain degassing, and why grinding just before brewing matters." },
+        { text: "Store an opened bag the way a 2022 study found best, and say what the sources leave open about cold storage." },
+      ],
+      successCriteria: ["You can complete Flight 6 and describe staleness from your own notes."],
+      body: `## What staling tastes like
 
-**What staling actually is.** Two processes, running at once. Oxidation degrades the aroma compounds, and the volatile compounds simply escape. Neither makes coffee taste rotten. Both make it taste like LESS: aroma flattens, sweetness fades, and eventually a papery or cardboard note appears.
+A review of coffee flavor studies reports what storage does (Seninde & Chambers, 2020, §5.2):
 
-**The rough timeline, and why it is rough.** Whole beans in a sealed bag hold up for weeks. Ground coffee stales in days, because grinding multiplies the exposed surface area enormously. Brewed coffee degrades within the hour, and reheating it does not help. Anyone who gives you exact numbers is overstating a curve that depends on roast level, packaging, process and storage.
+- **Ground dark-roast coffee** grew more sour over six days.
+- **Vacuum-packed roasted coffee**, at 18 months, had more "sourness and bitterness, staleness, woody" character than fresh.
+- **Green coffee stored 15 months** brewed "woody and stale", with "lower coffee flavor".
 
-**Degassing, the other end.** Freshly roasted coffee releases carbon dioxide for days. Too much of it makes the bed erupt during brewing and extract unevenly, so very fresh coffee often tastes uneven and sour. Most filter coffee is better a few days off roast, and espresso often wants longer. This is why bags have one-way valves: they let carbon dioxide out without letting oxygen in.
+So staleness is less of what made the coffee good, plus woody and stale notes and more sourness. It is easy to miss without a fresh cup beside it, which is why Flight 6 puts them together.
 
-**Storage, ranked by how much it matters**
+## Degassing
 
-1. **Buy less, more often.** No storage method beats not needing storage.
-2. **Airtight and opaque, at room temperature.** Oxygen and light are the enemies.
-3. **Do not keep it in the fridge.** It is humid and full of odors, and coffee takes on both.
-4. **The freezer is genuinely good, with one rule.** Freezing whole beans in airtight portions preserves them well. The rule is: take out only what you will use and do not refreeze, because each cycle condenses moisture onto the beans.
-5. **Grind immediately before brewing.** This is worth more than every other storage decision combined.
+Roasting makes carbon dioxide, and the beans keep releasing it for about a month as whole beans (Smrke et al., 2022). Grinding lets most of it out at once: in a 2018 study, up to 75 percent of the gas left within 90 seconds of grinding (Smrke et al., 2018, p. 6). That is one reason to grind just before you brew, and the reason a just-roasted coffee bubbles hard when water hits it. The SCA's standard rests cupping samples 8 to 24 hours after roasting (Specialty Coffee Association, 2024, p. 9).
 
-**What this means at the shop.** Look for a roast date, buy a quantity you will finish in two to three weeks, and buy whole beans. Those three habits cost nothing and will improve your coffee more than moving up a price tier.
+## Storing an opened bag
+
+A 2022 study opened bags of coffee and stored the beans in different ways. "The screw cap packaging was the best performing storage method. Using a clip, re-closing with tape or transferring beans into a container resulted in a faster loss of freshness" (Smrke et al., 2022). The SCA stores its cupping samples airtight, "in a cool, dark place" (Specialty Coffee Association, 2024, p. 9).
+
+**What the sources leave open: the fridge and the freezer.** The 2015 SCAA protocol kept cupping samples "not refrigerated or frozen" (Specialty Coffee Association of America, 2015a, p. 3). A research lab, by contrast, vacuum-sealed its roasted coffee and froze it at −20°C to hold it steady between experiments (Liang et al., 2021). Neither is a study of home storage, so this course sets no fridge or freezer rule. If you freeze coffee, test it against a fresh bag in Flight 6's way.
 
 ${flightCard(FLIGHT_6, ALT)}
 
-:::reveal Why is the freezer acceptable for coffee storage while the fridge is not, and what is the one rule? ||| The fridge is humid and full of strong odors, and coffee readily takes on both, so it damages the beans while barely slowing staling. A freezer, by contrast, slows the chemistry substantially and works well for whole beans in airtight portions. The rule is to take out only what you will use and never refreeze, because each cycle to room temperature and back condenses moisture onto the beans.
-
 ## Sources
-- Folmer, B. (Ed.). (2017). *The craft and science of coffee*. Academic Press.
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices`,
+- ${SENINDE_2020} Locator: §5.2, "Impact of Shelf Life". [Found with AI]
+- ${SMRKE_2022} Locator: abstract; Introduction (degassing). [Found with AI]
+- ${SMRKE_2018} Locator: PDF p. 6, results on ground coffee. [Found with AI]
+- ${SCA_102} Locator: p. 9, 5.1.3 (storage, rest after roasting). [Found with AI]
+- ${SCAA_CUPPING_2015} Locator: p. 3, sample storage. [Found with AI]
+- ${LIANG_2021} Locator: Methods (sample preparation). [Found with AI]`,
     },
     {
       slug: "coffee-brewing-drill",
       title: "17 · Drill: diagnose the cup",
       section: "Module 4 · Brewing",
-      body: `Read the symptom, name the diagnosis or the fix. Type short answers, checked forgivingly.
+      objectives: [
+        { text: "Name the number behind a taste, and the lever that changes it, without looking back." },
+        { text: "Recall the storage, freshness and defect facts from lessons 12 to 16." },
+      ],
+      successCriteria: ["Eight of ten answers correct."],
+      body: `Read the symptom, name the cause or the fix. Type short answers, checked forgivingly.
 
-This is the drill that pays for the course. Diagnosing a cup is the difference between owning a coffee habit and being at its mercy.`,
+Diagnosing a cup is the difference between owning a coffee habit and being at its mercy. Every answer is in lessons 12 to 16.`,
       exercise: {
-        instructions: "Answer in a few words. Where a fix is asked for, name the lever and the direction.",
+        instructions: "Answer in a few words. Where a lever is asked for, name the lever and, if asked, the direction.",
         items: [
           {
-            prompt: "The cup is sour, thin, salty, and finishes almost immediately. Diagnosis?",
-            answer: "under-extracted",
-            accept: ["under extraction", "underextracted", "under-extraction"],
+            prompt: "A strong cup tastes sour and citrus-sharp. In the studies Liang and colleagues summarize, which number is low: strength or extraction?",
+            answer: "extraction",
+            accept: ["extraction yield", "the extraction", "low extraction", "extraction is low"],
             explanation:
-              "Sour, thin and salty are the compounds that come out first. The brew stopped before the sweeter, rounder compounds were dissolved.",
+              "Higher strength with low extraction is associated with sourness and citrus. Extract more: grind finer or give it longer contact.",
           },
           {
-            prompt: "The cup is bitter, hollow, and leaves your gums dry and rough. Diagnosis?",
-            answer: "over-extracted",
-            accept: ["over extraction", "overextracted", "over-extraction"],
+            prompt: "A cup tastes bitter, smoky and roast-heavy. Which number do the same studies tie that to?",
+            answer: "strength",
+            accept: ["high strength", "tds", "high tds", "the strength", "total dissolved solids"],
             explanation:
-              "Drying astringency plus hollow bitterness is the late-extracting end. The water dissolved compounds you did not want.",
+              "Higher TDS is strongly associated with bitterness and smoky, roast-like aromas. More water for the same coffee lowers it.",
           },
           {
             prompt: "Same coffee, same grind, but you want a more intense cup. Which lever, and which direction?",
@@ -1187,62 +1599,59 @@ This is the drill that pays for the course. Diagnosing a cup is the difference b
               "change the ratio",
               "tighter ratio",
               "more coffee, tighter ratio",
+              "more coffee",
             ],
             explanation:
-              "Intensity is strength, which the ratio sets. Grinding finer would change extraction instead and risks pulling bitter compounds.",
+              "Intensity is strength, and the ratio sets strength. Liang and colleagues found the brewer can vary strength simply by altering the brew ratio.",
           },
           {
-            prompt: "A cup tastes hollow and oddly sour, and the same beans taste fine at a friend's house. First suspect?",
+            prompt: "The cup tastes off, and the same beans taste fine at a friend's house. Which ingredient do you compare first?",
             answer: "the water",
-            accept: ["water", "water mineral content", "your water"],
+            accept: ["water", "water mineral content", "your water", "the water's minerals"],
             explanation:
-              "Minerals participate in extraction. Very soft or distilled water extracts poorly, and very hard water buffers acidity away.",
+              "A filter cup is about 98.7 to 98.9 percent water, so the water is most of what you drink. Compare its figures against the 2009 standard and the 2024 cupping table.",
           },
           {
-            prompt: "Which single lever should you reach for FIRST when a cup tastes wrong?",
-            answer: "grind size",
-            accept: ["the grind", "grind", "particle size"],
+            prompt: "Coffee roasted yesterday makes the grounds bubble hard when the water hits them. What gas is still leaving the beans?",
+            answer: "carbon dioxide",
+            accept: ["co2", "carbon dioxide gas", "co₂"],
             explanation:
-              "Grind dominates because it changes surface area and flow rate at once. Time, temperature and agitation are the follow-up levers.",
+              "Roasting makes carbon dioxide, and whole beans keep releasing it for about a month. The SCA rests its cupping samples 8 to 24 hours after roasting.",
           },
           {
-            prompt: "Coffee roasted yesterday brews with a violently bubbling bed and tastes uneven and sour. Cause?",
-            answer: "degassing, too much carbon dioxide",
-            accept: ["degassing", "carbon dioxide", "co2 still escaping", "too fresh"],
+            prompt: "What does the SCA's physical form call a green bean from fruit picked before it ripened?",
+            answer: "immature",
+            accept: ["immature / unripe", "unripe", "immature bean", "immature beans", "immature/unripe", "immature or unripe"],
             explanation:
-              "Freshly roasted coffee releases carbon dioxide for days, which disrupts the bed and produces uneven extraction. Rest it a few days.",
+              "Immature / Unripe is a category 2 defect on the physical form. In one study such beans gave a more bitter and astringent flavor profile.",
           },
           {
-            prompt: "Pale beans in a light roast that taste of peanut and cardboard. What are they called?",
-            answer: "quakers",
-            accept: ["quaker", "quaker beans"],
+            prompt: "A bag shows only a best-before date a year away. Which date is missing?",
+            answer: "the roast date",
+            accept: ["roast date", "roasting date", "date of roasting", "the roasting date"],
             explanation:
-              "Underripe or defective beans that fail to brown. Visible in a light roast, and worth picking out by hand before grinding.",
+              "Without a roast date you cannot tell how far the coffee has degassed or staled. Read it first on any bag.",
           },
           {
-            prompt: "A bag shows only a best-before date twelve months away. What does that tell you?",
-            answer: "the seller is not thinking about freshness",
-            accept: [
-              "it is probably old",
-              "no roast date, likely stale",
-              "freshness is not a priority for the seller",
-            ],
+            prompt: "After opening a bag, which way of closing it did a 2022 storage study find best?",
+            answer: "screw cap",
+            accept: ["a screw cap", "screw-cap", "screw cap packaging", "the screw cap"],
             explanation:
-              "The absence of a roast date is itself the information. Whole beans hold up for weeks, not a year, and ground coffee stales in days.",
+              "Smrke and colleagues found screw cap packaging the best performing storage method. A clip, tape, or moving the beans to a container lost freshness faster.",
           },
           {
-            prompt: "Name the storage location the course tells you to avoid outright.",
-            answer: "the fridge",
-            accept: ["fridge", "refrigerator", "the refrigerator"],
+            prompt: "A coarse-ground drip brew runs through fast and tastes sour. Which lever do you change: the grind or the ratio?",
+            answer: "the grind",
+            accept: ["grind", "grind finer", "finer grind", "the grind, finer", "make the grind finer"],
             explanation:
-              "Humid and full of odors, both of which coffee takes on, while barely slowing staling. The freezer is fine for airtight portions never refrozen.",
+              "Sour with low extraction calls for more extraction. In a drip brewer the grind controls contact time: the Golden Cup pairs a coarse grind with 6 to 8 minutes.",
           },
           {
-            prompt: "Your brew is strong but harsh. Which lever do you change before touching the dose?",
-            answer: "grind coarser",
-            accept: ["coarser grind", "make the grind coarser", "coarsen the grind"],
+            prompt: "A cup leaves your gums dry and rough after you spit. Which section of the descriptive form does that go in?",
+            answer: "mouthfeel",
+            accept: ["mouth feel", "the mouthfeel", "mouth-feel"],
             explanation:
-              "Harshness is over-extraction, which the grind controls. Cutting the dose first would make a weaker cup that is still over-extracted.",
+              "The SCA's standard files astringency, the mouth-drying property, under mouthfeel. It is a feel, not the bitter taste.",
           },
         ],
       },
@@ -1251,284 +1660,384 @@ This is the drill that pays for the course. Diagnosing a cup is the difference b
       slug: "coffee-quiz-4",
       title: "18 · Knowledge check: brewing",
       section: "Module 4 · Brewing",
+      objectives: [{ text: "Check that you can use the Golden Cup numbers, the extraction studies, and the water and storage findings." }],
+      successCriteria: ["Seven of ten correct in an attempt."],
       quiz: {
         passingScore: 70,
         shuffleOptions: true,
+        questionsPerAttempt: 10,
         questions: [
           {
             prompt: "What is the difference between extraction yield and strength?",
             options: [
-              "Yield is which compounds you got, strength is how concentrated the liquid is",
+              "Yield is how much coffee dissolved; strength is how concentrated",
               "Yield measures caffeine, strength measures total dissolved solids",
               "Yield applies to filter brewing, strength applies only to espresso",
               "They are two names for the same measurement taken at different times",
             ],
             correctIndex: 0,
             explanation:
-              "They are independent, which is why a weak cup can be over-extracted and a strong one under-extracted. Confusing them is why 'make it stronger' so often makes coffee worse.",
+              "Extraction yield is how much of the coffee's mass ended up dissolved; strength is the dissolved solids in the brew. The Golden Cup gives windows for both, and in immersion experiments the ratio changed strength while extraction stayed near 21 percent.",
             sourceLessonSlug: "coffee-extraction",
           },
           {
             prompt: "A cup is sour, thin, salty and finishes fast. What is the fix?",
             options: [
               "Grind coarser and shorten the brew time",
-              "Grind finer, brew longer, or use hotter water",
-              "Use less coffee for the same volume of water",
-              "Switch to a darker roast of the same coffee",
+              "Extract more: grind finer, or give it longer contact",
+              "Brew with water at about 60°C instead",
+              "Stir in sugar until the sourness is completely covered up",
             ],
             correctIndex: 1,
             explanation:
-              "Those flavors are the early-extracting compounds, so the brew stopped too soon. Increasing extraction pulls the sweeter, rounder compounds that come later.",
+              "Sourness goes with low extraction in the studies Liang and colleagues summarize, so extract more. A coarser grind, a shorter time or water far below the Golden Cup's 93°C all extract less, and sugar hides the taste without fixing the brew.",
             sourceLessonSlug: "coffee-extraction",
-          },
-          {
-            prompt: "Which lever should you reach for first when a cup tastes wrong?",
-            options: [
-              "Water temperature, since it dissolves compounds fastest",
-              "Agitation, since stirring evens out the extraction",
-              "Grind size, since it changes surface area and flow rate at once",
-              "The brewing device, since methods differ more than settings do",
-            ],
-            correctIndex: 2,
-            explanation:
-              "Grind dominates extraction. Time, temperature and agitation are real levers and they are the follow-up adjustments once the grind is close.",
-            sourceLessonSlug: "coffee-extraction",
-          },
-          {
-            prompt: "Why does distilled water make a hollow, oddly sour cup?",
-            options: [
-              "Because it boils at a lower temperature than mineral water",
-              "Because it carries no minerals to bind and carry flavor compounds",
-              "Because it dissolves too much, causing rapid over-extraction",
-              "Because it reacts with the paper filter to produce off flavors",
-            ],
-            correctIndex: 1,
-            explanation:
-              "Minerals actively participate in extraction. Pure water is not neutral, it is an ingredient doing its job badly, which is why the same beans differ house to house.",
-            sourceLessonSlug: "coffee-water-and-method",
           },
           {
             prompt: "What does staling do to coffee?",
             options: [
-              "Makes it taste rancid and visibly changes the color of the beans",
-              "Increases bitterness sharply while leaving aroma intact",
-              "Raises acidity as the oils oxidise into organic acids",
-              "Makes it taste like less: aroma flattens, sweetness fades, paper appears",
+              "Nothing, as long as the bag stays sealed",
+              "It makes the coffee brighter and fruitier",
+              "It raises the caffeine as the beans dry out",
+              "Stale, woody, sour notes grow",
             ],
             correctIndex: 3,
             explanation:
-              "Staling is an absence rather than a flavor, which is why it is easy to miss without a fresh comparison. Ground coffee stales in days because grinding multiplies exposed surface area.",
+              "Storage studies report more sourness and bitterness, staleness and woody notes over time, even in vacuum-packed coffee at 18 months. Caffeine is thermally stable and does not rise as beans age.",
             sourceLessonSlug: "coffee-freshness-and-storage",
           },
           {
             prompt: "Which storage advice does the course give?",
             options: [
-              "Airtight, opaque, room temperature, grind just before brewing",
-              "Refrigerate in the original bag once it has been opened",
+              "A tight-closing pack, cool and dark; grind just before brewing",
+              "Leave the bag open so the beans can finish degassing",
               "Decant into a clear glass jar so you can monitor the bean color",
               "Grind the whole bag at once to minimize exposure during use",
             ],
             correctIndex: 0,
             explanation:
-              "The fridge is humid and full of odors coffee absorbs. Freezing works for airtight portions that are never refrozen, and grinding fresh outweighs every other storage decision.",
+              "A 2022 study found screw cap packaging best, and moving beans into a container or closing with a clip worse. The SCA stores samples airtight in a cool, dark place, and grinding releases up to 75 percent of the trapped gas within 90 seconds.",
             sourceLessonSlug: "coffee-freshness-and-storage",
           },
           {
-            prompt: "Which brewing method does the course call the most revealing and least forgiving?",
+            prompt: "What extraction and strength window does the SCAA's Golden Cup Standard give?",
             options: [
-              "French press immersion with a metal filter",
-              "Cold brew over an extended low temperature immersion",
-              "Pour over percolation through a filter cone",
-              "Moka pot extraction driven by steam pressure",
-            ],
-            correctIndex: 2,
-            explanation:
-              "Percolation through a paper filter gives clarity and shows acidity, which also means it exposes every error. Immersion methods are more forgiving and give more body.",
-            sourceLessonSlug: "coffee-water-and-method",
-          },
-          {
-            prompt: "What does the course advise someone who wants better coffee tomorrow?",
-            options: [
-              "Buy an espresso machine, since espresso extracts most completely",
-              "Improve filter brewing first, since espresso is the least forgiving method",
-              "Switch to darker roasts, which are more tolerant of technique errors",
-              "Increase the dose substantially and keep every other variable fixed",
+              "8 to 12 percent extraction at 3 to 5 percent strength",
+              "18 to 22 percent extraction at 1.15 to 1.35 percent strength",
+              "30 to 35 percent extraction at 0.5 to 0.7 percent strength",
+              "Exactly 20 percent extraction, no more and no less, at any strength",
             ],
             correctIndex: 1,
             explanation:
-              "Espresso is the most demanding, most expensive and most equipment-dependent method, and it amplifies grinder quality above all. It is a hobby rather than a shortcut to a better cup.",
-            sourceLessonSlug: "coffee-water-and-method",
+              "The Golden Cup's window is a strength of 1.15 to 1.35 percent from an extraction yield of 18 to 22 percent. It is a window to steer within, not a single target.",
+            sourceLessonSlug: "coffee-extraction",
           },
           {
-            prompt: "Very fresh coffee brews unevenly with a violently bubbling bed. Why?",
+            prompt: "What water temperature at the grounds does the Golden Cup Standard call for?",
             options: [
-              "Carbon dioxide still escaping from the beans disrupts extraction",
-              "The oils have not yet migrated to the surface of the bean",
-              "The beans retain too much moisture from the cooling process",
-              "Fresh grounds are harder and resist water penetration entirely",
+              "93°C, plus or minus 3",
+              "Exactly 100°C, at a full rolling boil",
+              "About 70°C, the temperature at which cuppers start tasting",
+              "Room temperature, as in a cold brew",
             ],
             correctIndex: 0,
             explanation:
-              "Degassing continues for days after roasting, which is why bags have one-way valves and why most filter coffee is better a few days off roast than the morning after.",
-            sourceLessonSlug: "coffee-freshness-and-storage",
+              "The standard says 200°F plus or minus 5, which is 93.0°C plus or minus 3, at the point of contact. 70°C is when a cupper begins tasting, not brewing.",
+            sourceLessonSlug: "coffee-extraction",
           },
           {
-            prompt: "Roughly what extraction yield window does the SCA's brewing control work identify?",
+            prompt: "What brew ratio does the Golden Cup Standard recommend?",
             options: [
-              "About 8 to 12 percent of the coffee's mass dissolved",
-              "About 18 to 22 percent of the coffee's mass dissolved",
-              "About 30 to 35 percent of the coffee's mass dissolved",
-              "About 45 to 50 percent of the coffee's mass dissolved",
+              "10 g of coffee per liter",
+              "55 g of coffee per liter of water, plus or minus 10 percent",
+              "150 g of coffee per liter, for a stronger cup",
+              "One scoop per cup, whatever the scoop's size",
             ],
             correctIndex: 1,
             explanation:
-              "Paired with a strength of roughly 1.15 to 1.35 percent dissolved solids for filter. Both are a window to steer within rather than a single correct target.",
+              "The standard gives 55 g per liter, plus or minus 10 percent. The ratio sets strength, so it is the lever for a stronger or weaker cup.",
             sourceLessonSlug: "coffee-extraction",
+          },
+          {
+            prompt: "In a 2021 full-immersion study, what happened to extraction yield when the brew ratio changed?",
+            options: [
+              "It doubled whenever the ratio was halved",
+              "It stayed near 21 percent; the strength changed instead",
+              "It fell to zero at the weakest ratio",
+              "It rose and fell with the water temperature alone",
+            ],
+            correctIndex: 1,
+            explanation:
+              "Liang and colleagues found extraction yield independent of the brew ratio, at about 21 percent, and the balance point insensitive to grind, roast and temperature from 80 to 99°C. The ratio changed strength.",
+            sourceLessonSlug: "coffee-extraction",
+          },
+          {
+            prompt: "What total dissolved solids target did the SCAA's 2009 water standard set for brewing water?",
+            options: [
+              "Zero, since pure water is the ideal",
+              "150 mg/L, within a range of 75 to 250",
+              "1,000 mg/L or more, for a much fuller body",
+              "Whatever the local tap happens to provide",
+            ],
+            correctIndex: 1,
+            explanation:
+              "The 2009 standard's target is 150 mg/L with an acceptable range of 75 to 250. The 2024 cupping standard steers by calcium hardness, alkalinity and pH instead.",
+            sourceLessonSlug: "coffee-water-and-method",
+          },
+          {
+            prompt: "What did a 2024 experiment find about water minerals and the extraction of coffee's acids?",
+            options: [
+              "Hard water extracted every acid twice as fast",
+              "Distilled water extracted no acids at all",
+              "Their extraction proceeded largely independent of the water composition",
+              "Only magnesium-free water extracted any acid",
+            ],
+            correctIndex: 2,
+            explanation:
+              "Bratthäll and colleagues found the extraction of the acids proceeds independent of the water composition at the levels tested. A 2014 modeling study argued minerals matter, so the lesson gives both.",
+            sourceLessonSlug: "coffee-water-and-method",
+          },
+          {
+            prompt: "For about how long do whole roasted beans keep releasing carbon dioxide, according to a 2022 study?",
+            options: [
+              "Minutes",
+              "About a month",
+              "About ten years, as long as the bag stays sealed",
+              "None is released until the beans are ground",
+            ],
+            correctIndex: 1,
+            explanation:
+              "Smrke and colleagues describe whole beans degassing for about a month. Grinding speeds it up: up to 75 percent of the gas left ground coffee within 90 seconds in a 2018 study.",
+            sourceLessonSlug: "coffee-freshness-and-storage",
+          },
+          {
+            prompt: "How much of its trapped gas did ground coffee release within 90 seconds of grinding, in a 2018 study?",
+            options: [
+              "Up to 75 percent",
+              "None at all",
+              "Less than one percent",
+              "All of it, and then it kept making more",
+            ],
+            correctIndex: 0,
+            explanation:
+              "Smrke and colleagues measured up to 75 percent of the gas released within 90 seconds of grinding, which is one reason to grind just before brewing.",
+            sourceLessonSlug: "coffee-freshness-and-storage",
           },
         ],
       },
     },
 
-    // ══════════════ MODULE 5 · BUYING, ETHICS, DEDUCTION ══════════════
+    // ══════════════ MODULE 5 · BUYING AND DEDUCTION ══════════════
     {
       slug: "coffee-reading-a-bag",
-      title: "19 · Reading a bag, and what certifications fix",
+      title: "19 · Reading a bag, and what certifications do",
       section: "Module 5 · Buying and deduction",
+      objectives: [
+        { text: "Read a bag in a useful order, using the fields of the SCA's extrinsic form." },
+        { text: "Say what the Kona, Jamaica Blue Mountain and Colombian origin names legally promise." },
+        { text: "Explain what the two fair trade minimum prices are, and what one study found they do and do not change." },
+      ],
+      successCriteria: ["You can read a real bag aloud and say which claims are law, which are certified, and which are the seller's own words."],
       recallContent: [
         {
-          prompt: "State the two numbers that describe any brew, and why confusing them makes coffee worse.",
+          prompt: "State the two numbers that describe any brew, and which lever sets each.",
           answer:
-            "Extraction yield, the percentage of the coffee's mass dissolved into the cup, and strength, how concentrated the resulting liquid is. They are independent, so someone wanting a stronger cup who grinds finer instead of changing the ratio ends up with a strong cup of the bitter, late-extracting compounds.",
+            "Strength, the dissolved solids in the brew (Golden Cup window 1.15 to 1.35 percent), which the ratio sets; and extraction yield, the share of the coffee's mass dissolved (18 to 22 percent), which in a drip brewer the grind and contact time control.",
         },
       ],
-      body: `**Read a bag in this order.** Roast date first, because everything else is moot if the coffee is old. Then origin specificity: a country is weak, a region is better, a named cooperative or farm and a lot number is a seller telling you they know where it came from. Then process, then variety, then altitude. Ignore the adjectives on the front.
+      body: `A coffee bag carries three kinds of claim: things the law defines, things a certifier checks, and things the seller says. Reading a bag well means knowing which is which.
 
-**What the words legally promise, which in most markets is very little.** Unlike wine, coffee has almost no appellation law. There are exceptions worth knowing: **Jamaica Blue Mountain**, **Kona** and **Colombian coffee** all have protection schemes, and Kona in particular has been the subject of repeated fraud litigation over blends labeled to imply far more Kona content than they contained. But there is no general framework, and the words "artisan," "small batch," "gourmet," "premium" and "specialty roasted" mean nothing enforceable.
+## What to read, in order
 
-**The certifications, and what each one actually addresses**
+1. **The roast date.** Freshness changes the whole cup (lesson 16). A bag with only a best-before date has left out the one date you need.
+2. **How specific the origin is.** The SCA's extrinsic form asks for country, region, farm or cooperative, producer, species, variety and harvest (Specialty Coffee Association, 2024-2025, p. 4). The more of those a bag fills in, the more there is to check.
+3. **Process.** Washed, natural, or a description (lesson 11).
+4. **Variety and altitude.** Useful, and read as lessons 9 and 10 taught: evidence, not a promise.
+5. **The price paid at the farm gate,** if the seller publishes it. The extrinsic form has a line for it. It is the only figure on a bag that says what the farmer was paid.
 
-| Mark | What it addresses | What it does not |
+Adjectives such as *premium* and *artisan* are the seller's own words. No source this course uses defines them.
+
+## Origin names that are law
+
+| Name | What the law says |
+| --- | --- |
+| **Kona** (Hawaii) | A blend may not use a Hawaii origin name unless it holds at least "ten per cent coffee by weight from that geographic origin" until June 30, 2027, and "fifty-one per cent" on or after July 1, 2027 (Hawaii Revised Statutes § 486-120.6(d)(2)). The rule changes while this course is live. |
+| **Jamaica Blue Mountain** | Coffee "grown in the Blue Mountain area of Jamaica", an area the regulations map out; a blend must hold at least 30 percent; selling other coffee under a "Blue Mountain" name without the regulator's written consent is an offence (Jamaica Agricultural Commodities Regulatory Authority Regulations, 2018, regs. 2 and 21; First Schedule) |
+| **Colombian** | In the US, "COLOMBIAN" is a certification mark owned by the Republic of Colombia, live and renewed on January 18, 2022 (U.S. Patent and Trademark Office, n.d.). In the EU, "Café de Colombia" is a protected geographical indication (Commission Regulation (EC) No 1050/2007, 2007, Annex) |
+
+**A case worth knowing.** In 2019, Kona coffee farmers sued sellers of coffee labeled "Kona", alleging "that the products carrying the Kona label actually contain little to no coffee from the Kona District" (*Corker v. Costco*, 2019, p. 2). Several defendants settled, and the court's final judgment records that the settling defendants "made no admissions" (*Corker v. Costco*, 2022, p. 2). So: an allegation, and settlements, not a finding of fraud.
+
+## What the fair trade minimums are
+
+Two different organizations run fair trade coffee programs, with different floors. Do not mix them up.
+
+| | Fairtrade International | Fair Trade USA |
 | --- | --- | --- |
-| **Fairtrade** | A minimum price floor and a community premium, paid to certified cooperatives | Guarantee cup quality, or cover farms outside cooperatives |
-| **Organic** | Prohibited inputs and certified practice | Say anything about price paid, labor, or quality |
-| **Rainforest Alliance** | Environmental and some social criteria | Set a price floor |
-| **Direct trade** | A roaster's own claim about buying relationships | Anything verifiable, since it is not a certification and has no standard |
-| **Smallholder / cooperative language** | Often accurate | Carry any audited meaning by itself |
+| **Washed Arabica, conventional** | USD 2.00 a pound from 1 December 2026 (USD 1.80 before) | USD 1.40 a pound; USD 2.00 for new contracts signed on or after February 1, 2027 |
+| **Natural Arabica, conventional** | USD 1.95 from 1 December 2026 (USD 1.75 before) | |
+| **Premium on top** | USD 0.20 a pound | USD 0.20 a pound |
+| **Organic** | Plus USD 0.40 | Plus USD 0.30 |
+| **Who it covers** | Small producer organizations | Its certified producers |
 
-**The honest summary:** certifications address specific problems, none of them addresses all of them, and none is a quality mark. The most informative thing on a specialty bag is usually not a logo but a price paid and a lot traceable to a producer, which a growing number of roasters publish voluntarily.
+Sources: Fairtrade International (2026, pp. 9 to 10), the table of 16 November 2026, which is updated in place; Fair Trade USA (2026). Both are floors under the price, not quality marks: neither says anything about how the coffee tastes.
 
-**Why your five-dollar cup does not reach the farmer.** Episode 1 covered this economically. The mechanism worth adding here: most commodity coffee is priced against the **"C" futures contract**, a global benchmark that moves on weather, speculation and macro conditions rather than on any individual farmer's costs. When the C price sits below the cost of production, farmers sell at a loss, and that has happened repeatedly. Specialty buying escapes this partially by negotiating differentials above the C price, and fully only when a buyer prices against the cost of production instead.
+**What a floor does and does not do.** A survey of 177 households in Nicaragua found that those tied to Fair Trade cooperatives had "positive impacts in education, infrastructure investment, and monetary savings", while "low incomes, high emigration, and food insecurity, persisted among all small-scale producers" (Bacon et al., 2008, p. 259). That is one study, in one country, but it is a fair summary of what a floor can and cannot carry.
 
-**What that means for you, practically.** Paying more does not automatically help a farmer, because the extra money may stop anywhere along the chain. What reliably helps is buying from sellers who publish what they paid and to whom. Those sellers are increasingly easy to find, and the question is easy to ask.
+The extrinsic form lists other certifications too, such as 4C, Organic and Rainforest Alliance (Specialty Coffee Association, 2024-2025, p. 4). Each certifies its own standard. Read the certifier's own page for what that is.
 
-:::reveal A bag says "premium artisan small-batch specialty roasted." Rank how much information that sentence contains, and say what you would look for instead. ||| It contains essentially none: not one of those words is enforceable or defined in most markets. What to look for instead, in order: a roast date, then how specifically the origin is named (country is weak, region better, a named cooperative or farm with a lot number best), then the process, then the variety and altitude. A published price paid to the producer is more informative than any front-label adjective or certification logo.
+## The C price, and why the farm sees it last
+
+The best-known benchmark is the **Arabica C price** (Panhuysen & De Vries, 2026, p. 6). Arabica futures trade on the ICE exchanges, and in February 2025 they reached "an unprecedented $4.40 per pound" (p. 12). By November 2026, the International Coffee Organization reported New York ICE Arabica at 268.98 US cents a pound and London ICE Robusta at 138.94; its composite indicator price averaged 246.00 cents, down 5.8 percent from October (International Coffee Organization, 2026, pp. 1 to 2).
+
+That price does not track any farm's costs. The Coffee Barometer 2026 says farmgate prices "rise more slowly than retail prices, but fall more sharply", and that prices "are shaped by supply imbalances, speculative capital and shipping costs: not by the cost of producing coffee sustainably for people and planet" (Panhuysen & De Vries, 2026, p. 13). [Episode 1](${BVC_01}) tells that story in full.
 
 ## Sources
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices
-- Fairtrade International. (n.d.). *Coffee standards and minimum prices*. https://www.fairtrade.net
-- International Coffee Organization. (n.d.). *Statistics and the ICO composite indicator price*. https://ico.org`,
+- ${SCA_CVA_FORMS} Locator: p. 4, extrinsic assessment. [Found with AI]
+- ${HRS_486} Locator: subsection (d)(2)(A) and (B). [Found with AI]
+- ${JACRA_2018} Locator: reg. 2 (PDF pp. 1 to 2); reg. 21(1) (PDF p. 11); First Schedule (PDF p. 16). [Found with AI]
+- ${USPTO_COLOMBIAN} Locator: the Status and Owner sections. [Found with AI]
+- ${EU_1050_2007} Locator: Annex, p. 8, "COLOMBIA / Café de Colombia (PGI)". [Found with AI]
+- ${CORKER_2019} Locator: Dkt. 155 at 2. [Found with AI]
+- ${CORKER_2022} Locator: Dkt. 663 at 1 and 2. [Found with AI]
+- ${FI_PRICES} Locator: pp. 9 to 10, coffee. [Found with AI]
+- ${FTUSA_2026} Locator: "Fair Trade Coffee Program Updates", October 16, 2026. [Found with AI]
+- ${BACON_2008} Locator: abstract, p. 259; Conclusions. Tier C: cite only.
+- ${ICO_NOV_2026} Locator: p. 1 (composite indicator); p. 2 (ICE Arabica and Robusta).
+- ${BAROMETER_2026} Locator: p. 6 (the Arabica C price); p. 12 (February 2025 futures); p. 13 (price transmission).`,
     },
     {
       slug: "coffee-faults-and-defects",
       title: "20 · Defects worth recognizing",
       section: "Module 5 · Buying and deduction",
-      body: `A defect is not "a coffee I dislike." Knowing the specific ones lets you return a bag with confidence and, just as importantly, not blame a roaster for a brewing error.
+      objectives: [
+        { text: "Name the three defects on the SCA's affective form, and tell a taint from a fault." },
+        { text: "Describe the potato taste defect: what it smells like, where it is common, and what is not yet known." },
+        { text: "Tell a defect apart from a descriptor you may simply dislike." },
+      ],
+      successCriteria: ["You can sort a list of cup characteristics into defects and non-defects, naming the form or source for each."],
+      body: `A **defect**, in the SCA's standard, is a characteristic "broadly considered as undesirable" in coffee (Specialty Coffee Association, 2024, p. 8). That is narrower than "something I do not like".
 
-**1. Staleness.** The commonest by far. Flat aroma, faded sweetness, papery or cardboard notes. Covered in Lesson 16.
+## Where defects live on the forms
 
-**2. Over-extraction and under-extraction.** Also extremely common, and not the coffee's fault. Diagnosed in Lesson 14. Always rule these out before blaming the bag.
+| Form | What it records |
+| --- | --- |
+| **Physical** (green coffee) | Defective beans in a 350 g sample. Category 1 includes Full Black, Full Sour, Dried Cherry and Fungus Damage; Category 2 includes Partial Black, Partial Sour, Floater, **Immature / Unripe**, Withered, and Broken / Chipped / Cut |
+| **Affective** (the cup) | Up to five defective cups, and the defect named: **Moldy**, **Phenolic** or **Potato** |
 
-**3. Ferment.** An overpowering sour, vinegary, rotten-fruit or solvent character, from fermentation that went too far or in the wrong direction at origin. Distinguish it carefully from the deliberate fruit of a well made natural: intentional ferment is integrated and pleasant, defective ferment is sharp, hollow and makes you want to stop drinking.
+Source: Specialty Coffee Association (2024-2025, pp. 1 and 3).
 
-**4. Phenolic.** A medicinal, plastic, disinfectant note. Unmistakable once met, and always a defect.
+The older SCAA protocol drew a useful line: a **taint** is noticeable but not overwhelming, a **fault** is overwhelming or makes the cup unpalatable. Its examples: "sour," "rubbery," "ferment," "phenolic" (Specialty Coffee Association of America, 2015a, p. 9).
 
-**5. Potato defect.** A raw potato smell, associated with damage from the antestia bug and found particularly in coffees from the Great Lakes region of Africa. It affects individual beans, so it can appear in one cup and not the next, which is exactly why cuppers brew several cups of the same coffee.
+## The potato taste defect
 
-**6. Mold and mustiness.** Damp, cellar-like, dusty. Usually a drying or storage failure, and the reason drying is the stage that ruins the most coffee.
+World Coffee Research describes it (World Coffee Research, 2023, pp. 4 to 5):
 
-**7. Baked or scorched roast.** Baked coffee is flat and papery with no sweetness, from a roast that stalled and dragged. Scorched shows dark spots and a burnt, acrid edge, from too much heat too fast. Both are roasting errors rather than bean problems.
+- Affected beans "smell like freshly peeled potatoes when roasted and ground".
+- It is "very often encountered in coffee from the Great Lakes region of Central Africa, mainly Rwanda, Burundi, Congo, Uganda".
+- "A single bean exhibiting PTD can ruin an entire bag of coffee." It sits in single beans, which is one reason a cupping brews five cups of each coffee (lesson 5).
+- It is linked to two compounds, 2-isopropyl-3-methoxypyrazine and 2-isobutyl-3-methoxypyrazine, and "the exact biochemical mechanism behind PTD are still under study".
 
-**8. Quakers.** Pale, underripe beans tasting of peanut and cardboard, from Lesson 12.
+**What causes it is not settled.** A 2022 study notes that "although several causes for PTD have been proposed, none of them have been confirmed"; the antestia bug "has also been implicated", and the authors offer a fungal link of their own as a hypothesis (Hale et al., 2022).
 
-**And the things that are NOT defects.** Oils on the surface of a dark roast are normal for that roast level. Fine sediment in a French press cup is the method, not a fault. Coffee tasting different from the tasting notes on the bag is normal too: those notes were written by someone else's palate on someone else's equipment, and they are a starting point rather than a promise.
+## Other faults you will meet
 
-**How to complain usefully.** Give the roast date, the brew method, the ratio, the grind setting and what you tasted. A good roaster will engage seriously with that and dismiss "it tastes bad," and both responses are reasonable.
+- **Immature beans:** in one study, "a more bitter and astringent flavor profile" (Seninde & Chambers, 2020, §4.1).
+- **Roast faults:** underdeveloped, burnt or baked, which the SCA keeps out of cupping (lesson 12).
+- **Staleness:** woody and stale notes and more sourness with time (lesson 16). Not on the defect boxes, but worth recognizing.
 
-:::reveal A coffee tastes sharply sour and solvent-like. How do you decide whether that is a defect or a brewing error before contacting the roaster? ||| Rule out under-extraction first, since sour and thin is its signature: grind finer, brew longer or use hotter water and taste again. If the sourness persists across a properly extracted brew and is accompanied by a hollow, vinegary or solvent character that makes you want to stop drinking, it is more likely a ferment defect. The distinction from a well made natural is integration: intentional fruit is pleasant and integrated, defective ferment is sharp and hollow.
+## Not defects
+
+- **A descriptor you dislike.** *Fermented* is a box on the descriptive form under *Sour/Fermented* (Specialty Coffee Association, 2024-2025, p. 2). Record it there first; judge separately, on the affective form, whether it is pleasant or a fault.
+- **Oil on the surface of a dark roast.** None of the CVA's forms lists it as a defect.
+
+:::reveal A coffee tastes sharply sour and fermented. How do you decide whether that is a defect? ||| Describe first: mark Sour and Fermented on the descriptive form. Then judge on the affective form. If it is overwhelming or makes the cup unpalatable, that is what the old protocol called a fault. Also check the brew: sourness with a strong, under-extracted cup is a brewing problem (lesson 14), not the coffee's.
 
 ## Sources
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices
-- Folmer, B. (Ed.). (2017). *The craft and science of coffee*. Academic Press.`,
+- ${SCA_102} Locator: p. 8, definition of defect. [Found with AI]
+- ${SCA_CVA_FORMS} Locator: p. 1 (physical defects); p. 2 (descriptive flavor groups); p. 3 (affective defects). [Found with AI]
+- ${SCAA_CUPPING_2015} Locator: p. 9, Defects. [Found with AI]
+- ${WCR_PTD} Locator: PDF pp. 4 to 5. [Found with AI]
+- ${HALE_2022} Locator: Background. [Found with AI]
+- ${SENINDE_2020} Locator: §4.1, "Impact of Climatic Factors". [Found with AI]`,
     },
     {
       slug: "coffee-origins-blind",
       title: "21 · The origins, and calling them blind",
       section: "Module 5 · Buying and deduction",
-      body: `Rough reference points. Every one has exceptions, and the exceptions are increasing as processing spreads and producers experiment.
+      objectives: [
+        { text: "Use a few sourced reference points for origins, and say what each rests on." },
+        { text: "Call a coffee blind in order (roast, then process, then region) and record errors by type." },
+      ],
+      successCriteria: ["You can complete Flight 7 and write the one observation that should have redirected each wrong call."],
+      body: `Origin is the hardest thing to call blind, because the same country grows many coffees and processes them many ways. So this lesson gives a few **reference points**, each with its source, and an order of deduction that puts origin last.
 
-| Origin | Common reference profile |
-| --- | --- |
-| **Ethiopia** | Floral, citrus and stone fruit when washed, intense berry when natural. Tea-like body. The species' homeland and its genetic reservoir |
-| **Kenya** | Blackcurrant, tomato-like savory acidity, heavy and structured. SL28 and SL34 drive the signature |
-| **Rwanda and Burundi** | Floral and clean, with the potato defect as a known risk |
-| **Colombia** | Balanced, caramel sweetness, moderate to bright acidity. Enormous internal variation by region |
-| **Brazil** | Low acidity, heavy body, chocolate and nuts. Mostly natural or pulped natural, and the volume backbone of the world |
-| **Guatemala, Honduras, El Salvador, Costa Rica** | Balanced and clean, chocolate and orchard fruit, often altitude graded |
-| **Indonesia (Sumatra)** | Earthy, savory, herbal, very low acidity, heavy body, from wet hulling |
-| **Yemen** | Wild, dried fruit, spice, funk. Historically central and now scarce |
+## Reference points, and what each rests on
 
-**How to run a blind, and what to expect.** The order of difficulty is the important part: **process is easiest, roast level next, origin hardest.** Anyone who reliably calls farms blind is doing something other than what they claim.
+| Origin | What a source says | Source |
+| --- | --- | --- |
+| **Ethiopia** | The wild home of Arabica, in highland forests at about 950 to 1,950 m | Davis et al. (2012) |
+| **Kenya** | A coffee the old SCAA protocol used as its example of one "expected to be high in Acidity" | Specialty Coffee Association of America (2015a, p. 7) |
+| **Sumatra** | The same protocol's example of a coffee expected "low in Acidity" and high in body | Specialty Coffee Association of America (2015a, pp. 7 to 8) |
+| **Colombia** | All Arabica: the USDA's November 2026 report puts Colombia's Robusta production at zero | U.S. Department of Agriculture, Foreign Agricultural Service (2026, p. 2) |
+| **Costa Rica** | Grades named regions at 1,200 to 1,700 m as Strictly Hard Bean | Instituto del Café de Costa Rica (n.d., pp. 4 to 5) |
+| **Rwanda, Burundi, Congo, Uganda** | Where the potato taste defect is "very often encountered" | World Coffee Research (2023, p. 4) |
 
-**The deduction order**
+These are expectations to test, not fingerprints. Process (lesson 11) and roast (lesson 12) can move any coffee a long way from its reference point.
 
-1. **Roast level.** Look at the beans if you can, and taste for the acidity-versus-roast-character trade.
-2. **Process.** Washed reads clean and transparent, natural reads heavy and fruit forward.
-3. **Body and acidity together.** High acid with light body points one direction, low acid with heavy body another.
-4. **Only then, origin**, and prefer a REGION to a country when the evidence is thin. "East African" is a better answer than a confident wrong Kenya.
-5. **Commit in writing before you speak,** and name your second choice plus the observation that would have switched you.
+## The order of deduction
 
-**Record errors by type, not by coffee.** "I keep calling naturals washed when they are lightly roasted" is actionable. "I said Colombia and it was Guatemala" is not.
+1. **Roast first.** You can see it and taste it: color, the roast notes from lesson 12, and how much acidity is left.
+2. **Process second.** The direction of acidity and body (lesson 11), and how much the cup tastes of fruit or of fermentation.
+3. **Region last, and hedge it.** Say "East Africa" before you say "Kenya" unless the evidence is strong.
+
+Commit to all three in writing before anyone reveals anything, reveal every cup at once, and record each miss **by type**: "I call naturals washed when the roast is light" is something you can fix; "I said Colombia and it was Guatemala" is not. [How to Taste Anything, lesson 10](${HTTA_LESSON("taste-grid-note-and-triangle")}) covers writing a note you can defend line by line.
 
 ${flightCard(FLIGHT_7, ALT)}
 
-:::reveal Why is process easier to call blind than origin, and what does that tell you about how to write a blind conclusion? ||| Because process changes the cup along a small number of loud, consistent axes: washed reads clean and transparent, natural reads heavier and fruit forward. Origin varies enormously within a single country and increasingly overlaps as producers adopt each other's processing, so the signal is weaker and noisier. It means a blind conclusion should commit confidently to process and roast, and hedge deliberately on origin by naming a region rather than a country when the evidence is thin.
+:::reveal Why does this course call roast and process before region? ||| Roast and process change a cup in directions the sources describe and you can taste, while one country grows many coffees processed many ways. Calling the readable things first, and hedging region, keeps one early guess from steering everything else.
 
 ## Sources
-- Folmer, B. (Ed.). (2017). *The craft and science of coffee*. Academic Press.
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices`,
+- ${DAVIS_2012} Locator: Introduction, paragraphs 1 and 2. [Found with AI]
+- ${SCAA_CUPPING_2015} Locator: pp. 7 to 8, Acidity and Body. [Found with AI]
+- ${USDA_COLOMBIA} Locator: p. 2, the production table.
+- ${ICAFE} Locator: PDF pp. 4 to 5. [Found with AI]
+- ${WCR_PTD} Locator: PDF p. 4. [Found with AI]`,
     },
     {
       slug: "coffee-quiz-5",
       title: "22 · Knowledge check: buying and deduction",
       section: "Module 5 · Buying and deduction",
+      objectives: [{ text: "Check that you can read a bag's claims, name the defects, and run a blind call in order." }],
+      successCriteria: ["Seven of ten correct in an attempt."],
       quiz: {
         passingScore: 70,
         shuffleOptions: true,
+        questionsPerAttempt: 10,
         questions: [
           {
             prompt: "What should you read first on a bag of coffee?",
             options: [
-              "The roast date, because everything else is moot if it is old",
+              "The roast date, since staling changes the whole cup",
               "The tasting notes, since they describe what you will experience",
               "The certification logos, which indicate the quality tier",
               "The roaster's name, which is the most reliable quality signal",
             ],
             correctIndex: 0,
             explanation:
-              "After the roast date comes origin specificity, then process, then variety and altitude. Front-label adjectives such as artisan and premium mean nothing enforceable.",
+              "Staling brings stale, woody and sour notes, and degassing runs about a month, so the roast date frames everything else. Certifications are price and practice standards, not quality tiers.",
             sourceLessonSlug: "coffee-reading-a-bag",
           },
           {
             prompt: "What does Fairtrade certification address?",
             options: [
               "A verified cup quality score above the specialty threshold",
-              "A price floor and community premium for certified cooperatives",
+              "A minimum price and a premium for certified producer groups",
               "A guarantee that the roaster paid above the market rate",
               "An independent audit of the roasting process and freshness",
             ],
             correctIndex: 1,
             explanation:
-              "It is a price and premium mechanism, not a quality mark, and it covers certified cooperatives rather than every farm. No certification addresses all the problems at once.",
+              "Fairtrade International's table sets minimum prices and a USD 0.20 premium for small producer organizations. It says nothing about how the coffee tastes, and one study found low incomes persisted among all small-scale producers.",
             sourceLessonSlug: "coffee-reading-a-bag",
           },
           {
@@ -1536,25 +2045,25 @@ ${flightCard(FLIGHT_7, ALT)}
             options: [
               "The retail ceiling price set by importing countries for green coffee",
               "The certified minimum price agreed under the organic standard",
-              "A global futures benchmark moving on weather and speculation",
+              "The benchmark price for Arabica, moved by supply and speculation",
               "The average price paid by specialty roasters for traceable lots",
             ],
             correctIndex: 2,
             explanation:
-              "It moves independently of any individual farmer's costs, so when it sits below the cost of production, farmers sell at a loss. Specialty buying escapes it only partially, through negotiated differentials.",
+              "The Coffee Barometer names the Arabica C price and says prices are shaped by supply imbalances, speculative capital and shipping costs, not by the cost of producing coffee. Farmgate prices rise more slowly than retail prices and fall more sharply.",
             sourceLessonSlug: "coffee-reading-a-bag",
           },
           {
             prompt: "Why can one cup of a coffee show the potato defect while the next does not?",
             options: [
               "The defect develops only in cups left to cool below room temperature",
-              "It affects individual beans, which is why cuppers brew several cups",
+              "It sits in single beans, so one cup can catch it and the next not",
               "It appears only when the grind is finer than filter setting",
               "It is caused by the water rather than by the coffee itself",
             ],
             correctIndex: 1,
             explanation:
-              "The defect is associated with antestia bug damage and travels with individual beans. It is the clearest practical justification for the uniformity attribute in cupping.",
+              "World Coffee Research says a single bean with the potato defect can ruin an entire bag. That bean-by-bean pattern is one reason a cupping brews five cups and counts defective ones.",
             sourceLessonSlug: "coffee-faults-and-defects",
           },
           {
@@ -1563,11 +2072,11 @@ ${flightCard(FLIGHT_7, ALT)}
               "By the color of the brewed liquid in the cup",
               "Defective ferment appears only in washed coffees",
               "A natural coffee never shows any fruit character at all",
-              "Intentional fruit is integrated and pleasant, defective ferment is sharp and hollow",
+              "Mark fermented as a flavor first; judge separately if it is a fault",
             ],
             correctIndex: 3,
             explanation:
-              "Both involve fermentation, so the presence of fruit is not the signal. Integration is: defective ferment reads vinegary and solvent-like and makes you want to stop drinking.",
+              "Fermented is a box on the descriptive form; whether it is pleasant or a fault is judged on the affective form. The old protocol called a defect a fault when it was overwhelming or made the cup unpalatable. Both naturals and washed coffees ferment.",
             sourceLessonSlug: "coffee-faults-and-defects",
           },
           {
@@ -1575,51 +2084,25 @@ ${flightCard(FLIGHT_7, ALT)}
             options: [
               "Oil on the surface of a dark roasted bean",
               "A medicinal, disinfectant-like phenolic note",
-              "A damp, cellar-like mustiness in the aroma",
-              "A flat, papery cup with no sweetness from a stalled roast",
+              "A moldy, damp-cellar smell in the cup",
+              "A baked character from a roast that went wrong",
             ],
             correctIndex: 0,
             explanation:
-              "Surface oil is normal at that roast level, as is sediment in a French press cup. Phenolic, mustiness and a baked roast are all genuine faults.",
+              "None of the CVA's forms lists surface oil as a defect. Phenolic and moldy are defect boxes on the affective form, and the SCA keeps baked roasts out of cupping.",
             sourceLessonSlug: "coffee-faults-and-defects",
-          },
-          {
-            prompt: "What is the correct order of difficulty when calling a coffee blind?",
-            options: [
-              "Origin is easiest, then variety, then process, then roast level",
-              "Process is easiest, then roast level, then origin",
-              "Variety is easiest, then origin, then process, then roast",
-              "All four are equally difficult for a trained taster",
-            ],
-            correctIndex: 1,
-            explanation:
-              "Process changes the cup along a few loud axes, roast level is readable from the acidity and roast-character trade, and origin varies enormously within a country and increasingly overlaps between them.",
-            sourceLessonSlug: "coffee-origins-blind",
-          },
-          {
-            prompt: "Which origin profile is described as earthy, savoury, herbal, low acid and heavy bodied?",
-            options: [
-              "Kenya, driven by the SL28 and SL34 selections",
-              "Ethiopia, the genetic homeland of the species",
-              "Sumatra, a result of the wet hulling process",
-              "Costa Rica, where coffee is graded by altitude",
-            ],
-            correctIndex: 2,
-            explanation:
-              "Wet hulling, or giling basah, produces the classic Indonesian profile. Kenya is blackcurrant and savory acidity, Ethiopia floral or berry depending on process.",
-            sourceLessonSlug: "coffee-origins-blind",
           },
           {
             prompt: "What is the most informative thing a specialty roaster can put on a bag, per this course?",
             options: [
-              "A published price paid and a lot traceable to a producer",
+              "The price paid at the farm gate, for a lot traced to a producer",
               "A certification logo from a recognized international scheme",
               "A cupping score printed to one decimal place",
               "A detailed list of tasting notes from the head roaster",
             ],
             correctIndex: 0,
             explanation:
-              "Paying more does not automatically reach a farmer, since the extra can stop anywhere along the chain. Sellers who publish what they paid and to whom are the reliable signal.",
+              "The SCA's extrinsic form has a line for the farm gate price, and it is the only figure on a bag that says what the farmer was paid. Farmgate prices rise more slowly than retail and fall more sharply.",
             sourceLessonSlug: "coffee-reading-a-bag",
           },
           {
@@ -1627,13 +2110,91 @@ ${flightCard(FLIGHT_7, ALT)}
             options: [
               "As a running accuracy percentage across all sessions",
               "By coffee, so you can avoid origins you consistently misjudge",
-              "By type, such as consistently calling naturals washed at light roasts",
+              "By type, such as calling naturals washed at light roasts",
               "Only when the error concerns origin, since process is easy",
             ],
             correctIndex: 2,
             explanation:
-              "Errors cluster by type, and a short list of your own recurring ones is the fastest improvement available. 'I said Colombia and it was Guatemala' is not actionable.",
+              "A recurring error type is something you can fix. A single wrong country, with no pattern behind it, is not actionable.",
             sourceLessonSlug: "coffee-origins-blind",
+          },
+          {
+            prompt: "Under Hawaii's labeling law, how much Kona coffee must a blend called Kona hold from July 1, 2027?",
+            options: [
+              "At least 51 percent by weight",
+              "At least 10 percent, the same as before",
+              "Any amount, as long as the bag says blend",
+              "100 percent: blends may not use the name at all",
+            ],
+            correctIndex: 0,
+            explanation:
+              "Hawaii Revised Statutes § 486-120.6 requires 10 percent until June 30, 2027, and 51 percent on or after July 1, 2027.",
+            sourceLessonSlug: "coffee-reading-a-bag",
+          },
+          {
+            prompt: "Under Jamaica's 2018 regulations, how much Blue Mountain coffee must a Blue Mountain blend hold?",
+            options: [
+              "Any amount at all",
+              "At least 30 percent",
+              "At least 90 percent by weight",
+              "None, if the roaster is outside Jamaica",
+            ],
+            correctIndex: 1,
+            explanation:
+              "The regulations require a blend to hold at least 30 percent, and make selling other coffee under a Blue Mountain name without the regulator's written consent an offence.",
+            sourceLessonSlug: "coffee-reading-a-bag",
+          },
+          {
+            prompt: "Who owns the COLOMBIAN certification mark in the United States?",
+            options: [
+              "The Republic of Colombia",
+              "The Specialty Coffee Association",
+              "Whichever importer first registers a Colombian lot",
+              "Nobody: the name of a country cannot be protected in the US",
+            ],
+            correctIndex: 0,
+            explanation:
+              "The USPTO record shows a certification mark owned by the Republic of Colombia, live and renewed in 2022. In the EU, Café de Colombia is a protected geographical indication.",
+            sourceLessonSlug: "coffee-reading-a-bag",
+          },
+          {
+            prompt: "Which three defects does the SCA's affective form name?",
+            options: [
+              "Moldy, phenolic and potato",
+              "Sour, bitter and salty",
+              "Acidity, body and sweetness",
+              "Washed, natural and decaffeinated",
+            ],
+            correctIndex: 0,
+            explanation:
+              "The affective form's defect boxes are Moldy, Phenolic and Potato. Sour, bitter and salty are tastes; washed, natural and decaffeinated are the extrinsic form's process boxes.",
+            sourceLessonSlug: "coffee-faults-and-defects",
+          },
+          {
+            prompt: "What is known about the cause of the potato taste defect?",
+            options: [
+              "It is proven to come from roasting too slowly",
+              "Several causes have been proposed, and none has been confirmed",
+              "It is caused only by hard brewing water",
+              "It comes from adding potato starch during processing",
+            ],
+            correctIndex: 1,
+            explanation:
+              "Hale and colleagues write that several causes have been proposed and none confirmed; the antestia bug has been implicated. World Coffee Research says the exact mechanism is still under study.",
+            sourceLessonSlug: "coffee-faults-and-defects",
+          },
+          {
+            prompt: "What did a 2008 survey of 177 Nicaraguan coffee households find about Fair Trade cooperatives?",
+            options: [
+              "Members were lifted out of every hardship the survey measured",
+              "Gains in education, investment and savings, while low incomes persisted for all",
+              "No difference of any kind between members and non-members",
+              "Members' coffee scored higher in cupping",
+            ],
+            correctIndex: 1,
+            explanation:
+              "Bacon and colleagues found positive impacts in education, infrastructure investment and savings, while low incomes, high emigration and food insecurity persisted among all small-scale producers. It is one study in one country.",
+            sourceLessonSlug: "coffee-reading-a-bag",
           },
         ],
       },
@@ -1643,78 +2204,130 @@ ${flightCard(FLIGHT_7, ALT)}
       title: "23 · Capstone: buy, brew, and defend three coffees",
       section: "Module 5 · Buying and deduction",
       lessonType: "assignment",
-      body: `One assignment, three bags, and a written defense. Nobody can complete it by reading, and the caffeine-free path completes it fully.
+      objectives: [
+        { text: "Buy three coffees for stated reasons, and cup them to the course's protocol." },
+        { text: "Dial in a brew for each, explaining each change as strength or extraction." },
+        { text: "Call one coffee blind, and say what you can establish about who was paid what." },
+      ],
+      successCriteria: ["A submission that covers all six parts, defends every mark with a sensation or a source, and names at least one thing that went wrong."],
+      body: `One assignment, three bags, and a written defense. Nobody can complete it by reading, and the lower-caffeine path completes it fully.
 
-**The brief.** You are choosing coffee for yourself for a month, with a total budget of sixty US dollars for three bags. Buy, brew, cup and defend.
+**The brief.** You are choosing coffee for yourself for a month. Set a budget for three bags; at this course's December 2026 estimates, about sixty US dollars covers three specialty bags. Buy, brew, cup and defend.
 
 **What to submit.**
 
-**1. Three bags, with reasoning.** For each: what you bought, what it cost, and WHY, citing at least one thing you read off the label using Lesson 19's order (roast date, origin specificity, process, variety, altitude). At least one bag must come from a seller who publishes something about what they paid or who they bought from, and you must say what they published.
+**1. Three bags, with reasoning.** For each: what you bought, what it cost, and WHY, citing at least one thing you read off the label in lesson 19's order (roast date, origin, process, variety and altitude, farm gate price). Say for each claim whether it is law, certified, or the seller's own words.
 
-**2. A full cupping of all three**, on the protocol from Module 2: fragrance, aroma at the crust break, then acidity, sweetness, body, bitterness, aftertaste and clean cup, scored at three temperatures as they cool. Scores defended by sensation, not by expectation.
+**2. A cupping of all three**, on the protocol from Module 2, scaled to your cups. Describe first: fragrance, aroma at the break, flavor, aftertaste, acidity, sweetness, mouthfeel, and two main tastes. Then judge: a 1-to-9 impression of quality, and how many of your cups were not uniform. Taste in at least three rounds as the cups cool.
 
-**3. A dialled-in brew recipe for each.** Dose, water, ratio, grind setting, temperature, time. Show at least one adjustment you made and WHY, in the diagnostic language of Lesson 14: what you tasted, what you changed, what happened.
+**3. A dialed-in brew recipe for each.** Dose, water, ratio, grind, temperature, time. Show at least one change you made and WHY, in lesson 14's terms: what you tasted, whether you read it as strength or extraction, what you changed, and what happened.
 
-**4. A blind call on one of the three.** Have someone pour it among two others, or shuffle bagged samples yourself. Work the deduction order from Lesson 21, commit in writing to roast level, process and rough origin, then reveal. If you were wrong, name the ONE observation that should have redirected you.
+**4. A blind call on one of the three.** Have someone pour it among two others, or shuffle samples yourself. Work lesson 21's order, commit in writing to roast, process and rough region, then reveal. If you were wrong, name the ONE observation that should have redirected you.
 
-**5. The economics, honestly.** For one of your three bags, write what you can actually establish about who was paid what. If the answer is "nothing is published and I could not find out," that is a legitimate and useful finding, and saying so scores as well as a fully traceable lot.
+**5. The money, honestly.** For one bag, write what you can establish about who was paid what. If nothing is published and you could not find out, say so: that is a legitimate finding and scores as well as a fully traceable lot.
 
 **6. Your price ceiling.** Across the three, where did more money stop buying you pleasure? Give a number and the evidence.
 
-**The caffeine-free version.** Identical structure, using decaf for all three, which is straightforward for process and roast comparisons and increasingly easy to source as single origins. Where you cannot find a decaf equivalent, substitute a tea of contrasting origin and processing and say what you substituted and why. Graded identically.
+**The lower-caffeine version.** The same structure with three decaf coffees, which works for process and roast comparisons. Where you cannot find a decaf to match, use a caffeine-free herbal tea of a contrasting kind and say what you substituted and why. Graded the same way.
 
-**What a strong submission looks like.** Specific, evidenced, and honest about at least one thing that went wrong. A submission where every brew was perfect on the first attempt did not really test anything.`,
+**What a strong submission looks like.** Specific, evidenced, and honest about at least one thing that went wrong. A submission where every brew was perfect on the first try did not test anything.`,
     },
     {
       slug: "coffee-review-and-sources",
       title: "24 · Cumulative review and sources",
       section: "Module 5 · Buying and deduction",
-      body: `**Acidity is a virtue.** Bright and juicy, from organic acids. What people dislike and call acidic is usually under-extraction, which is a brewing fault.
+      objectives: [
+        { text: "Restate the course's main findings, each with its source." },
+        { text: "Find any source in the bibliography, with where to look in it." },
+      ],
+      successCriteria: ["You can answer the review card without looking back, and find the source for any claim in the bibliography."],
+      body: `**Acidity is a sour taste, judged for amount and character.** The 2024 standard defines it that way; the old protocol called it brightness when favorable and sour when not. Lighter roasts keep more citric and malic acid.
 
-**Dark roast is not stronger**, it is roastier. Caffeine is fairly stable through roasting, and darker roasting burns off origin character.
+**Dark roast is not higher in caffeine.** Caffeine is thermally stable; dark roasts taste more smoky, ashy and bitter.
 
-**Cupping fixes every variable** so the difference you taste belongs to the coffee: 8.25 g per 150 ml, coarse grind, four-minute steep, break the crust with your nose over the cup, taste repeatedly as it cools. Specialty means 80 or above on the classic hundred-point form, and the newer Coffee Value Assessment separates describing from judging.
+**Cupping holds everything still.** 8.25 g per 150 mL, a grind slightly coarser than paper-filter drip, water at 93 ± 3°C, a crust unbroken for 3 to 5 minutes, a break with your nose over the cup, tasting from about 70°C in at least three rounds, five cups of each coffee.
 
-**Bitterness is a taste, astringency is a texture.** Rough, drying gums after the cup is one of the most reliable signs of over-extraction.
+**Describe, then judge.** The CVA's descriptive form records what is there; the affective form records your 1-to-9 impression of quality. The 80-point specialty line belongs to the old form.
 
-**Two species.** Arabica for acidity and complexity, robusta for body, bitterness and about double the caffeine. Arabica's hybrid origin left it genetically narrow, which is why it is fragile.
+**Bitterness is a taste; astringency is a feel,** filed under mouthfeel.
 
-**Altitude is a proxy for temperature.** Cooler ripens slower, which builds acidity and density. Warming shrinks the suitable area rather than moving it, because a mountain narrows as it rises.
+**Two species.** Robusta has about 1.4 to 1.8 times Arabica's caffeine and stands more heat; Arabica's single origin left it with very little genetic variation.
 
-**Process is a set of dials**, not a ranking: how much fermentation, with how much oxygen, for how long, and then how the fruit came off. Drying ruins more coffee than any other stage.
+**Altitude is a stand-in for temperature,** and the studies of what it does to sugars and acids disagree. Climate change is projected to cut suitable area by about half, most at low latitudes and altitudes.
 
-**Roasting is the loudest decision**, and development matters more than color. A dark surface can hide a raw interior.
+**Process:** natural dries the whole fruit, washed ferments the pulped beans under water, honey dries them with some mucilage on. All of them ferment.
 
-**Extraction and strength are independent.** Sour and thin means extract more, bitter and drying means extract less, weak but not sour means use more coffee. Reach for grind first.
+**Roast level is set by color,** not by a temperature or a crack. The standard rejects underdeveloped, burnt and baked batches.
 
-**Water is ninety-eight percent of the cup.** Too few minerals extracts poorly, too many buffers acidity away.
+**Strength and extraction are different numbers.** The ratio sets strength. Sour goes with low extraction at high strength; bitter and roasty goes with high strength; weaker goes sweeter. Golden Cup: 1.15 to 1.35 percent strength, 18 to 22 percent extraction, 55 g per liter, 93°C.
 
-**Freshness has a floor and a ceiling.** Rest a few days off roast, then use it within weeks, grind immediately, and never use the fridge.
+**A filter cup is about 99 percent water,** and whether minerals change extraction itself is still argued.
 
-**Certifications address specific problems and none is a quality mark.** A published price paid beats every logo.
+**Freshness has a floor and a ceiling.** Whole beans degas for about a month; grinding releases most of the gas in minutes; a screw-cap pack kept its coffee freshest in one study.
 
-**Blind, call process first, roast second, origin last**, prefer a region to a country, and record errors by type.
+**Origin names can be law** (Kona, Jamaica Blue Mountain, Colombian), **certifications set floors** (two different fair trade minimums), and the C price does not track a farm's costs.
 
-:::reveal Without looking back, state the three diagnoses from the extraction table and the fix for each. ||| Sour, thin, salty and fast-finishing means UNDER-extracted, so extract more: grind finer, brew longer, hotter water, more agitation. Bitter, hollow, drying and lingering means OVER-extracted, so extract less: grind coarser, brew shorter, slightly cooler water. Weak but not sour means under-DOSED, so change the ratio and use more coffee rather than grinding finer, because that is a strength problem rather than an extraction one.
+**Blind: roast, then process, then region, hedged,** and record errors by type.
+
+:::reveal Without looking back, name the three tastes in lesson 14's table, the number each is tied to, and the lever for each. ||| Sour and citrus-sharp in a strong cup: low extraction, so extract more (finer grind or longer contact in a drip brewer). Bitter, smoky and roasty: high strength, so more water for the same coffee. Weak but sweet: low strength, so more coffee if you want it stronger.
 
 ## Sources
 
-**Protocol and trade**
-- Fairtrade International. (n.d.). *Coffee standards and minimum prices*. https://www.fairtrade.net
-- International Coffee Organization. (n.d.). *Statistics and the ICO composite indicator price*. https://ico.org
-- Specialty Coffee Association. (n.d.). *Protocols and best practices*. https://sca.coffee/research/protocols-best-practices
-- Specialty Coffee Association. (n.d.). *Coffee value assessment*. https://sca.coffee/value-assessment
-- Specialty Coffee Association & World Coffee Research. (2016). *The coffee taster's flavor wheel*. https://sca.coffee/research/coffee-tasters-flavor-wheel
-- World Coffee Research. (n.d.). *Arabica coffee varieties*. https://varieties.worldcoffeeresearch.org
+**Cupping and the forms**
+- ${SCA_102} Tier B, link. Locator: pp. 5 and 8 to 11. [Found with AI]
+- ${SCA_CVA_FORMS} Tier A, may be reproduced without modification. Locator: pp. 1 to 4. [Found with AI]
+- ${SCA_CVA_PAGE} Tier B, link. Locator: the page's opening section. [Found with AI]
+- ${SCA_QGRADER} Tier B, link. Locator: the page's opening section. [Found with AI]
+- ${SCAA_CUPPING_2015} Tier B, link to the archived copy. Locator: pp. 3 to 10. [Found with AI]
+- ${GIULIANO_2021} Tier B, link. Locator: pp. 2 and 10. [Found with AI]
 
-**Science**
-- Bunn, C., Läderach, P., Ovalle Rivera, O., & Kirschke, D. (2015). A bitter cup: Climate change profile of global production of Arabica and Robusta coffee. *Climatic Change, 129*(1-2), 89-101. https://doi.org/10.1007/s10584-014-1306-x
-- Buck, L., & Axel, R. (1991). A novel multigene family may encode odorant receptors: A molecular basis for odor recognition. *Cell, 65*(1), 175-187. https://doi.org/10.1016/0092-8674(91)90418-X
-- Folmer, B. (Ed.). (2017). *The craft and science of coffee*. Academic Press.
-- Hendon, C. H., Colonna-Dashwood, L., & Colonna-Dashwood, M. (2014). The role of dissolved cations in coffee extraction. *Journal of Agricultural and Food Chemistry, 62*(21), 4947-4950. https://doi.org/10.1021/jf501687c
-- Lawless, H. T., & Heymann, H. (2010). *Sensory evaluation of food: Principles and practices* (2nd ed.). Springer.
-- Nobel Assembly at Karolinska Institutet. (2004). *The Nobel Prize in Physiology or Medicine 2004*. https://www.nobelprize.org/prizes/medicine/2004/summary/
-- Scalabrin, S., Toniutti, L., Di Gaspero, G., Scaglione, D., Magris, G., Vidotto, M., Pinosio, S., Cattonaro, F., Magni, F., Jurman, I., Cerutti, M., Liverani, F. S., Navarini, L., Del Terra, L., Pellegrino, G., Ruosi, M. R., Vitulo, N., Valle, G., Pallavicini, A., … Morgante, M. (2020). A single polyploidization event at the origin of the tetraploid genome of Coffea arabica is responsible for the extremely low genetic variation in wild and cultivated germplasm. *Scientific Reports, 10*, 4642. https://doi.org/10.1038/s41598-020-61216-7`,
+**Titles in other trades**
+- ${CICERONE} Tier B, link. Locator: the page's first section. [Found with AI]
+- ${SSI} Tier B, link. Locator: the home page's introduction. [Found with AI]
+
+**Caffeine**
+- ${FDA_CAFFEINE} Tier A, US federal work. Locator: the paragraphs on the 400 mg level and on decaf. [Found with AI]
+- ${OLECHNO_2021} Tier A, CC BY 4.0. Locator: sections 1, 2.1 and 2.5. [Found with AI]
+
+**The bean: species, place, process, roast**
+- ${SCALABRIN_2020} Tier A, CC BY 4.0. Locator: abstract. [Found with AI]
+- ${DAVIS_2012} Tier A, CC BY 4.0. Locator: Introduction, paragraphs 1 and 2. [Found with AI]
+- ${BUNN_2015} Tier A, CC BY 4.0. Locator: abstract, p. 89; section 1, p. 90. [Found with AI]
+- ${HU_2024} Tier A, CC BY 4.0. Locator: abstract.
+- ${WCR_GEISHA} Tier B, link. Locator: the history section. [Found with AI]
+- ${WCR_SL} Tier B, link. Locator: each page's History section and quality rating. [Found with AI]
+- ${ICAFE} Tier B, link. Locator: PDF pp. 4 to 5. [Found with AI]
+- ${SHEN_2023} Tier A, CC BY 4.0. Locator: section 1, p. 2. [Found with AI]
+- ${SENINDE_2020} Tier A, CC BY 4.0. Locator: §1.3, §2, §4.1, §5.2, §6.1 and §6.4. [Found with AI]
+- ${RUNE_2023} Tier A, CC BY 4.0. Locator: abstract and highlights. [Found with AI]
+
+**Brewing, water and storage**
+- ${SCAA_GOLDEN_CUP_2015} Tier B, link to the archived copy. Locator: p. 2. [Found with AI]
+- ${LIANG_2021} Tier A, CC BY 4.0. Locator: abstract; Introduction; Methods. [Found with AI]
+- ${SCAA_WATER_2009} Tier B, link to the archived copy. Locator: p. 2. [Found with AI]
+- ${HENDON_2014} Tier B, link. Locator: PDF p. 4. [Found with AI]
+- ${BRATTHALL_2024} Tier B, link. Locator: abstract. [Found with AI]
+- ${CAMERON_2020} Tier B, link. Locator: p. 631. [Found with AI]
+- ${SMRKE_2022} Tier A, CC BY 4.0. Locator: abstract; Introduction. [Found with AI]
+- ${SMRKE_2018} Tier B, link. Locator: PDF p. 6. [Found with AI]
+
+**Defects**
+- ${WCR_PTD} Tier B, link (non-commercial license). Locator: PDF pp. 4 to 5. [Found with AI]
+- ${HALE_2022} Tier A, CC BY 4.0. Locator: Background. [Found with AI]
+
+**Labels, law and money**
+- ${HRS_486} Tier B, link. Locator: subsection (d)(2)(A) and (B). [Found with AI]
+- ${CORKER_2019} Tier B, link. Locator: Dkt. 155 at 2. [Found with AI]
+- ${CORKER_2022} Tier B, link. Locator: Dkt. 663 at 1 and 2. [Found with AI]
+- ${JACRA_2018} Tier B, link. Locator: regs. 2 and 21(1); First Schedule. [Found with AI]
+- ${EU_1050_2007} Tier B, link. Locator: Annex, p. 8. [Found with AI]
+- ${USPTO_COLOMBIAN} Tier A, linked rather than hosted. Locator: the Status and Owner sections. [Found with AI]
+- ${USDA_COLOMBIA} Tier A, US federal work. Locator: p. 2.
+- ${FI_PRICES} Tier B, link. Locator: pp. 9 to 10. [Found with AI]
+- ${FTUSA_2026} Tier B, link. Locator: "Fair Trade Coffee Program Updates". [Found with AI]
+- ${BACON_2008} Tier C, cite only. Locator: abstract, p. 259; Conclusions.
+- ${ICO_NOV_2026} Tier B, link. Locator: pp. 1 to 2.
+- ${BAROMETER_2026} Tier B, link. Locator: pp. 6, 12 and 13.`,
     },
   ],
 };
