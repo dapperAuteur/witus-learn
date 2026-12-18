@@ -298,7 +298,7 @@ const BACKLOG: Record<string, string> = {
   // series is ever registered in the file this check scans.
   "bvc-taster-wine": "OUT OF SCOPE, vocational and 21+, no K-12 academic standard claimed",
   "bvc-taster-how-to-taste":
-    "Adult sensory-method course, half written (2026-12-17: modules 1 to 3 of 6). Not yet analysed. Lessons 2 and 3 (taste receptors, smell by two routes, the tongue-map history) are a real candidate for a middle-school life-science standard on sensory receptors; map it once the course is finished and the claim can be checked against what it then teaches.",
+    "Adult sensory-method course, all six modules written 2026-12-17, held until its read-through and vetting. Not yet analysed, and the brief claims no K-12 standard. Candidates if it is ever mapped: lessons 2 and 3 (taste receptors, smell by two routes, the tongue-map history) for a middle-school life-science standard on sensory receptors, and lesson 10 (the triangle test judged against chance) for a statistics standard on chance and simulation; each would be checked against what the lessons teach before it is claimed.",
   // WELL program (plans/67): adult professional education, PRIVATE owner-only study courses.
   // Seeded from scripts/seed-well.ts, so `registered` below does not see them and these entries
   // are inert; written here because this is where the next author looks for the standards

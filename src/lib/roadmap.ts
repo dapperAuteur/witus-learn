@@ -2365,16 +2365,21 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   helpers \`standardsHref\` / \`courseJurisdictions\` plus 5 isolation tests. No migration.
 
 ## Content
-- 🔧 **TASTE-00 BVC Taster: How to Taste Anything, modules 1 to 3** (\`feat/bvc-taster-how-to-taste\`, no migration; a
-  merge's \`seed:sommelier\` run adds it held and unpublished). BAM, 2026-12-16: "create the taster course first"; the
+- 🔧 **TASTE-00 BVC Taster: How to Taste Anything** (modules 1 to 3 merged 2026-12-17; modules 4 to 6 on
+  \`feat/bvc-taster-how-to-taste-modules-4-6\`, no migration; each merge's \`seed:sommelier\` run updates it, held and
+  unpublished). BAM, 2026-12-16: "create the taster course first"; the
   sources packet was approved 2026-12-17 (task 471). The method under every Taster, taught with foods and soft drinks:
   what the course is and the real credential titles (lesson 1), taste, smell by two routes and astringency as touch
   (2), the tongue map's history from Hänig's 1901 thresholds to Boring's 1942 replot (3), a five-taste calibration set
   (4), and what smell-training research shows (5), with three flights, two key-terms lessons, three quizzes and a
   glossary. Free, not age-gated, series position 00. A1 (Pires et al. 2020), a source added during writing, was approved
   by BAM the same day ("A1 approved"), and BAM read modules 1 to 3 in the PDF reading copy and approved them (the D4
-  read-through for those lessons). Still to come, after BAM's go: modules 4 to 6 (expectation, words and method, the
-  capstone) and their read-through.
+  read-through for those lessons). Modules 4 to 6, written 2026-12-17 on BAM's go: color, price and labels (6), a fair
+  tasting (7), why trades built flavor vocabularies (8), the sensory standards and panels (9), the grid, the defended
+  note and the triangle test with a luck table (10), and a capstone (11), with flights 4 to 6, a cumulative review and a
+  final check; 23 glossary terms. Still to come: BAM's read-through of modules 4 to 6, then vetting. BAM, 2026-12-17,
+  "yes to option b": the Tasters assume this course, each keeping its lesson 1 and Flight 0 and recapping the
+  physiology with a link here, starting with the Coffee Taster's rebuild.
 - 🔧 **Rubric v1.7 lint gates: AI tells, lesson objectives, standards per lesson** (\`feat/lint-rubric-v1-7\`,
   migration \`0085_lesson_objectives\`, applied by \`migrate-production.yml\`). From the IMS review of the Speedway course
   (2026-11-16). \`pnpm check:ai-tells\` (gate D4) ratchets the blog's stock-phrase list per course against a baseline
