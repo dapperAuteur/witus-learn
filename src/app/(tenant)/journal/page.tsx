@@ -90,7 +90,7 @@ export default async function JournalPage() {
               <Link href="/journal/print" className="inline-flex min-h-11 items-center underline">
                 Print or save as PDF
               </Link>
-              <a href="/api/journal/export" className="inline-flex min-h-11 items-center underline">
+              <a href="/api/journal/export" download className="inline-flex min-h-11 items-center underline">
                 Download as JSON
               </a>
             </div>

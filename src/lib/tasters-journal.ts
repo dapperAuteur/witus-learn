@@ -2,9 +2,10 @@
 // no env, no React.
 //
 // ONE LAYOUT, THREE OUTPUTS. This module is the layout's single definition. The printable ebook
-// (scripts/build-tasters-journal.ts) prints these fields as blank boxes; the in-app journal page, when it is
-// built, renders the same fields as inputs; the branded book is the ebook's PDF, printed. A learner who
-// starts in the book and moves to the app finds the same boxes in the same order.
+// (scripts/build-tasters-journal.ts) prints these fields as blank boxes; the in-app journal (/journal,
+// src/components/tasting-journal/entry-form.tsx) renders the same fields as inputs; the branded book is the
+// ebook's PDF, printed. A learner who starts in the book and moves to the app finds the same boxes in the same
+// order.
 //
 // THE JOURNAL TEACHES NOTHING THE COURSES DO NOT. Every grid below is copied from the lesson named on its
 // subject, in that lesson's order and words, as the lesson stood on 2026-12-17. When a lesson's grid
