@@ -7,21 +7,35 @@
 // et al. 2020, added during writing, approved the same day).
 // Research notes: plans/future-courses/bvc-taster/research/bvc-taster-how-to-taste-notes.md.
 //
-// BUILD STATE (2026-12-17): modules 1 to 3 written (lessons 1 to 5, their key terms and quizzes), approved by BAM
-// and merged (held). Modules 4 to 6 (the mind in the cup, words and method, the capstone) started the same day on
-// BAM's go ("start modules 4 to 6"). The brief's question 2 is answered: option (b), "the Tasters assume this
+// BUILD STATE (2026-12-17): all six modules written. Modules 1 to 3 (lessons 1 to 5, their key terms and quizzes)
+// approved by BAM and merged (held). Modules 4 to 6 (lessons 6 to 11: the mind in the cup, words and method, the
+// capstone; flights 4 to 6; two key-terms lessons; quizzes 4 and 5; the cumulative review and a final check) written
+// the same day on BAM's go ("start modules 4 to 6"), from approved packet entries only. Lesson 7 uses no new source:
+// BAM's note on the packet's "Still to open" table says "I'll try to find these later. Use in next version.", so its
+// rules rest on Pinto 2025 and Spencer 2016 (new uses of approved entries, listed in the packet for BAM). The brief's question 2 is answered: option (b), "the Tasters assume this
 // course" (BAM, 2026-12-17: "yes to option b"). Each Taster keeps its lesson 1 and its Flight 0, and its physiology
 // lesson becomes a short recap linking here, starting with the Coffee Taster's rebuild; Wine and Chocolate follow as
 // each is rebuilt. The CYOA introduction to the Tasters (the brief's answer 1) is built on that.
 //
 // Read-through (rubric D4): modules 1 to 3 read by BAM on 2026-12-17, every lesson, flight, key-terms lesson and
 // quiz with its answers, in the PDF reading copy (`pnpm export:pdf bvc-taster-how-to-taste`), and approved ("I read
-// content/pdf/bvc-taster-how-to-taste.pdf. its approved."). Modules 4 to 6 need their own before vetting (E1).
+// content/pdf/bvc-taster-how-to-taste.pdf. its approved."). Modules 4 to 6: not yet read through; needed before
+// vetting (E1).
 //
 // Sourcing discipline (the load-bearing part of this file):
 //   * Only what the packet's sources say is asserted. The papers the packet marks "Abstract only" (Small 2005,
-//     Shepherd 2006, Spence 2015b, Chandrashekar 2006, Hummel 2009, Sorokowska 2017, Parr 2002 in modules 1 to 3)
-//     are used only for what their abstracts say.
+//     Shepherd 2006, Spence 2015b, Chandrashekar 2006, Hummel 2009, Sorokowska 2017, Parr 2002 in modules 1 to 3;
+//     Morrot 2001, Plassmann 2008, Spence 2015a, Meilgaard 1979 and Noble 1987 in modules 4 to 6) are used only for
+//     what their abstracts say, each re-read on 2026-12-17 (PubMed for Morrot and Plassmann, the Semantic Scholar
+//     API for the rest). Noble 1984 is cited for its date and title only.
+//   * Modules 4 to 6 rest mostly on two full texts, both re-read 2026-12-17: Spencer et al. (2016), PMC5215420
+//     (CC BY-NC-ND, linked, never hosted), and Pinto et al. (2025) from BAM's copy (CC BY 4.0; printed page = PDF
+//     page + 9). No flavor wheel is reproduced: lesson 8 links Spencer's Figure 5 and the WCR lexicon page.
+//   * The ISO standards (lesson 9) are sold. They are named with their editions and scopes, read on the previews in
+//     BAM's folder, and the course never teaches from their text; ISO 8586's definitions of an assessor and its
+//     "measuring instrument" phrase are the only words quoted.
+//   * The triangle-test luck table (lesson 10) is arithmetic on Pinto's one-in-three chance, worked in the lesson so
+//     a learner can check it: 1/27; 7/27; 13/729; 73/729.
 //   * The tongue map (lesson 3) is taught from Spence (2022), CC BY 4.0, re-read in full on 2026-12-17 (NCBI
 //     E-utilities, PMC8956797) and every quote matched to its section. Bartoshuk (1978, 1993), Collings (1974),
 //     Feeney and Hayes (2014) and Marshall (2013) are cited "as cited in" Spence, because only Spence was read.
@@ -266,11 +280,13 @@ export const HOW_TO_TASTE_GLOSSARY: { term: string; definition: string }[] = [
   { term: "Coded sample", definition: "A sample marked with a code instead of its name, so the taster cannot know what it is until the helper reveals the key (Pinto et al., 2025). Lesson 7." },
   { term: "Adaptation", definition: "A smell or taste seeming weaker under steady exposure. With fatigue and carryover, one of the effects that can bias a tasting (Spencer et al., 2016; Pinto et al., 2025). Lesson 7." },
   { term: "Carryover", definition: "What one sample leaves behind that changes how the next one tastes; one reason serving order is randomized (Spencer et al., 2016; Pinto et al., 2025). Lesson 7." },
+  { term: "Fatigue", definition: "A palate that has tasted too much to judge well; with adaptation and carryover, one of the effects that can bias a tasting (Spencer et al., 2016; Pinto et al., 2025). Lesson 7." },
   { term: "Lexicon", definition: "A list of the words used to describe a product, with a description of each and instructions for preparing a reference for it (Spencer et al., 2016). Lesson 8." },
   { term: "Flavor wheel", definition: "A lexicon arranged in rings, broad words at the center and the most specific at the outer ring. The beer, wine and coffee trades each built one (Spencer et al., 2016). Lesson 8." },
   { term: "Reference standard", definition: "A physical sample that defines a word, so that two tasters who use the word mean the same thing (Noble et al., 1987; World Coffee Research, n.d.). Lesson 8." },
   { term: "Sensory assessor", definition: "Any person taking part in a sensory test. A trained assessor has been trained for a method (ISO 8586:2023). Lesson 9." },
   { term: "Difference test", definition: "A test of whether two samples can be told apart, without asking which is better; the triangle test is one (Pinto et al., 2025). Lessons 9 and 10." },
+  { term: "Chance level", definition: "In a triangle test, one correct answer in three: what a guess gets when there is no difference at all. A result counts only when it beats luck by enough (Pinto et al., 2025). Lesson 10." },
   { term: "Triangle test", definition: "Three coded samples, two identical and one different, tasted in a given order; the taster names the odd one. Luck alone picks it one time in three (Pinto et al., 2025; ISO 4120:2021). Lesson 10." },
 ];
 
@@ -1191,6 +1207,580 @@ Flights 5 and 6 and the capstone all use it.
             explanation:
               "The paper's worked example shows judgments spread across many people give a far more reliable answer, because of \"the risk that the single assessor might be insensitive and, therefore, merely guessing\". It does not say repeats break a standard or that adaptation always arrives by round two.",
             sourceLessonSlug: "taste-a-fair-tasting",
+          },
+        ],
+      },
+    },
+
+    // ═══════════════════════════════════════════════════════════════════════════════════════
+    // MODULE 5 · Words and method
+    // ═══════════════════════════════════════════════════════════════════════════════════════
+    {
+      slug: "taste-vocabularies-and-wheels",
+      title: "8 · Why vocabularies and wheels exist",
+      section: "Module 5 · Words and method",
+      objectives: [
+        { text: "Say why the beer, wine and coffee trades built shared vocabularies, and what a lexicon adds to a list of words." },
+        { text: "Use a flavor wheel from the inside out, backing each specific word with a reference you have smelled." },
+      ],
+      successCriteria: ["You complete Flight 5 with every specific word backed by a reference.", "You can answer the Module 5 quiz's questions on lesson 8."],
+      body: `**Two tasters can agree about a sample and still disagree about the words.** Every trade that tastes for a living has met that problem, and each reached for the same fix: a shared vocabulary.
+
+## Beer, 1979
+
+The oldest of the three here is the brewers'. In 1979, joint working groups of the European Brewery Convention, the American Society of Brewing Chemists and the Master Brewers Association of the Americas published a flavor terminology built for two needs: to let brewers "communicate effectively about flavour", and to name and define "each separately identifiable flavour note in beer". It held 44 terms for the first need and 78 more for the second (Meilgaard et al., 1979, abstract).
+
+## Wine, 1984 and 1987
+
+Noble and colleagues proposed a standardized system of wine aroma terms in 1984 (Noble et al., 1984). In 1987 they published "a modified version of the wine aroma wheel", built "to clarify and improve the proposed list", and suggested reference standards to define its terms (Noble et al., 1987, abstract).
+
+## Coffee, 2016
+
+The Specialty Coffee Association of America's original Coffee Taster's Flavor Wheel was more than twenty years old when a team at the University of California, Davis, rebuilt it (Spencer et al., 2016, abstract). The new wheel came from a lexicon of about 110 attributes developed with trained panels at Kansas State University and Texas A&M University. Seventy-two experts sorted the lexicon's flavor words into groups online, without tasting anything, and statistics on how they grouped them set the wheel's clusters and levels (Spencer et al., 2016, abstract and Introduction).
+
+The authors say what a wheel is for: "The words (attributes) in a flavor wheel serve to standardize training and aid in education and discussion." They also list earlier wheels for "beer, wine, tea, spices, and even drinking water" (Spencer et al., 2016, Introduction).
+
+## Words tied to things
+
+A wheel is the part you see. Underneath it is a **lexicon**: "a list of vocabulary developed using sensory descriptive analysis methods used to describe a product, along with descriptions of each attribute and reference preparation instructions" (Spencer et al., 2016, Introduction, citing Lawless and Civille).
+
+The reference is what makes a word shareable. A **reference standard** is a physical sample that defines a word, so two tasters who use the word mean the same thing by it. The coffee lexicon, created at the Sensory Analysis Center at Kansas State University, "identifies 110 flavor, aroma, and texture attributes present in coffee, and provides references for measuring their intensity". Its second version, published in October 2017, added new references for 24 attributes that can be found worldwide, and World Coffee Research makes it free to download and print for personal use (World Coffee Research, n.d.): [the Sensory Lexicon page](https://worldcoffeeresearch.org/resources/sensory-lexicon).
+
+This course does not reproduce any wheel: each belongs to the trade that built it. The 2016 coffee paper is free to read and prints the new wheel as its Figure 5: [Spencer et al. (2016) on PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC5215420/).
+
+## Inside out
+
+On a wheel, broad words sit at the center and the most specific ones on the outer ring (Spencer et al., 2016, Discussion). Use it from the inside out. Start with a broad word you are sure of, such as fruity. Go one ring out, to citrus, only when you can. Stop at the outer ring, at lemon, only when a reference you have smelled matches. A broad word that is right is worth more than a specific word that is a guess.
+
+## Your own references
+
+You do not need a laboratory. A pantry reference kit is a set of smells you can name for certain because you put them in the cups yourself: lemon zest, a slice of banana, a spoon of honey, a pinch of cinnamon, a crushed herb leaf. Flight 5 uses one.
+
+## Further reading for club members of age
+
+Better Vice Club's Episode 9, *Wine: Blood of the Earth*, has a lesson called "The Language of Wine", on wine criticism as a genre that builds the experience out of words. That episode sits behind the club's age check and this course does not, so it is further reading, not a prerequisite.
+
+${flightCard(FLIGHT_E, ALT)}
+
+:::reveal What two needs did the 1979 beer terminology meet? ||| Letting brewers communicate about flavor (44 terms), and naming and defining each separately identifiable flavor note in beer (78 more terms).
+
+:::reveal What makes a word in a lexicon shareable between two tasters? ||| A reference: a physical sample, with instructions for preparing it, that defines the word, so both tasters mean the same thing by it.
+
+:::reveal Why use a wheel from the inside out? ||| Broad words sit at the center and specific ones on the outer ring. Starting broad keeps you right, and you go further out only when a reference backs the more specific word.
+
+## Sources
+- ${MEILGAARD_1979} Locator: abstract. [Found with AI]
+- ${NOBLE_1984} Locator: title (date only). [Found with AI]
+- ${NOBLE_1987} Locator: abstract. [Found with AI]
+- ${SPENCER_2016} Locator: abstract; Introduction; Discussion; Figure 5. [Found with AI]
+- ${WCR_LEXICON} Locator: the page's opening paragraphs. [Found with AI]`,
+    },
+    {
+      slug: "taste-standards-and-panels",
+      title: "9 · The standards and the panels",
+      section: "Module 5 · Words and method",
+      objectives: [
+        { text: "Name three international sensory-analysis standards and say what each covers." },
+        { text: "Explain what a trained sensory panel is, and how an analytical test differs from an affective one." },
+      ],
+      successCriteria: ["You can answer the Module 5 quiz's questions on lesson 9."],
+      body: `**Behind the trades' wheels sits a quieter set of rules: international standards for sensory analysis.** You do not need to buy one to take this course. It is enough to know what they cover and what a trained panel is.
+
+## Three standards worth knowing by name
+
+| Standard | What it covers | Edition |
+| --- | --- | --- |
+| **ISO 5492** | The vocabulary of sensory analysis: the agreed meanings of its terms | Second edition, October 2008, amended December 2016 |
+| **ISO 8586** | How to select and train sensory assessors | Second edition, April 2023, replacing the 2012 edition |
+| **ISO 4120** | The triangle test: a procedure for finding out whether people perceive a difference, or a similarity, between samples of two products | Third edition, March 2021, replacing the 2004 edition |
+
+ISO 8586 sets out criteria for choosing, and procedures for training, "trained sensory assessors and expert sensory assessors for food and beverages, as well as home and personal care products" (ISO 8586:2023, clause 1). The standards are sold, and this course names them so you know they exist. It does not teach from their text.
+
+## What a panel is
+
+In ISO 8586, a **sensory assessor** is "any person taking part in a sensory test", and a trained assessor is one who has been trained for a method or methods (ISO 8586:2023, clauses 3.1 and 3.3). The standard's introduction calls a sensory panel a true "measuring instrument", whose results depend on its members (ISO 8586:2023, Introduction).
+
+That is the shift from tasting for yourself to tasting as a panel. A panel is not a group of people who like the product. Pinto and colleagues divide sensory tests into "analytical tests (trained panels) and affective tests (consumers)". A **difference test** is analytical: it asks whether a sample can be told apart from another, not whether anyone likes it (Pinto et al., 2025, p. 11).
+
+## Panels are tested too
+
+A measuring instrument has to be checked. Pinto and colleagues describe a proficiency program for wine laboratories that has run since 2009: between 2009 and 2022, 54 organizations and 831 assessors took triangle tests on smells at rising strengths. Each assessor could follow their own results over time under a private code (Pinto et al., 2025, pp. 10, 12 and 13). Their performance improved, "especially when they face the same challenge a second time" (lesson 5).
+
+## What you can borrow at home
+
+- **One word for one thing.** Write down what you mean by each word you use, and tie it to a reference (lesson 8).
+- **Calibrate before you judge,** and keep a log (lessons 4 and 5).
+- **Test for a difference before you argue about which is better** (lesson 10).
+
+:::reveal What does ISO 8586 cover? ||| Criteria for selecting, and procedures for training, trained and expert sensory assessors, for food and beverages and for home and personal care products.
+
+:::reveal How does an analytical test differ from an affective test? ||| Analytical tests use trained panels; affective tests use consumers. A difference test, which asks whether samples can be told apart, is analytical.
+
+## Sources
+- ${ISO_4120} Locator: cover and Foreword (preview PDF pp. 1 and 4); clause 1, Scope (preview PDF p. 5).
+- ${ISO_5492} Locator: cover page of the amendment.
+- ${ISO_8586} Locator: cover and Foreword; Introduction; clauses 1, 3.1 and 3.3 (preview PDF pp. 1, 5, 7 and 9).
+- ${PINTO_2025} Locator: printed pp. 10 to 13 (PDF pp. 1 to 4).`,
+    },
+    {
+      slug: "taste-grid-note-and-triangle",
+      title: "10 · The grid for anything, the written note, and the triangle test",
+      section: "Module 5 · Words and method",
+      objectives: [
+        { text: "Taste anything with the seven-step grid and write a note in which every line points at a sensation." },
+        { text: "Run a triangle test and judge its count against what luck alone would give." },
+      ],
+      successCriteria: ["You complete Flight 6 and write a grid note on each product.", "You can answer the Module 5 quiz's questions on lesson 10."],
+      body: `**Everything so far comes together in two tools:** a grid that tells you what to notice, in order, and a test that tells you whether a difference is real.
+
+## The grid
+
+Taste in the same order every time, so nothing gets skipped.
+
+| Step | What you note | Lessons |
+| --- | --- | --- |
+| **Look** | Color and clarity. Note them, then set them aside: they set expectations | 6 |
+| **Sniff** | Smell through the nose (orthonasal). A broad word first, then narrower only with a reference | 2 and 8 |
+| **Taste** | The five basic tastes, each with an intensity from 0 to 5 | 2 and 4 |
+| **Breathe out** | Smell from inside the mouth (retronasal): what arrives when you breathe out with the sample in your mouth | 2 |
+| **Feel** | Touch: astringency, and weight in the mouth | 2 and 4 |
+| **Finish** | What stays after you swallow or spit, and for how long | this lesson |
+| **Conclude** | One sentence of description. Then, separately, how much you like it | 9 |
+
+## A note you can defend
+
+Every line of a note should point at something you sensed, so that someone else could check it. Give tastes a number. Give specific smells the reference that backs them. Keep what the sample is apart from whether you like it, the way panels keep analytical and affective tests apart. Then cross out any word you cannot point to.
+
+> **Sample 742 (an apple).** Look: pale flesh (set aside). Sniff: fruity, sweet; honey, matched to the honey cup, 1 of 5. Taste: sweet 3, sour 2, bitter 0, salty 0, umami 0. Breathe out: fruity, a faint lemon matched to the zest, 1 of 5. Feel: crisp and juicy, no astringency. Finish: the sourness fades first and the sweetness stays. Description: a sweet apple, low in sourness, with a faint honey note. Liking, separately: 6 of 9.
+
+## The triangle test
+
+Two products, three cups: "two are identical, and one is different". The taster tastes "in the order given" and answers one question: "Which sample is different?" (Pinto et al., 2025, p. 13). ISO 4120 is the international standard for the method (ISO 4120:2021).
+
+The test tells you whether people can perceive a difference. It "does not identify or determine the difference's nature, size, or direction" (Pinto et al., 2025, p. 13): not what the difference is, not how big it is, and not which product is better.
+
+Two rules make it work:
+
+- **No "no difference" answers.** "Responses indicating 'no difference' are not counted as valid." A taster who cannot find the odd sample should guess, "as the analysis accounts for the possibility of correct responses occurring by chance" (Pinto et al., 2025, p. 13).
+- **Codes and a random order for each taster,** from lesson 7.
+
+## Luck, counted
+
+If there is no difference at all, a taster still picks the odd cup one time in three: "The probability of giving a correct answer (p) is one-third" (Pinto et al., 2025, p. 13). So the question is never "did anyone get it right?" It is "did more people get it right than luck would give?" Panels answer it with the binomial distribution, and difference tests usually draw the line at a 5 percent significance level: the result counts when luck alone would produce it less than 5 times in 100 (Pinto et al., 2025, pp. 10 and 11).
+
+You can work out the small cases yourself by multiplying one-in-three chances:
+
+| Tasters | Correct answers | How often luck alone gives at least that many |
+| --- | --- | --- |
+| 3 | 3 of 3 | 1 time in 27 (1/3 × 1/3 × 1/3) |
+| 3 | 2 or 3 of 3 | 7 times in 27, about 1 in 4 |
+| 6 | 5 or 6 of 6 | 13 times in 729, about 1 in 56 |
+| 6 | 4 or more of 6 | 73 times in 729, about 1 in 10 |
+
+Read it this way. With three tasters, only a clean sweep clears the 5 percent line. With six, five right answers clear it; four right answers come from luck alone about one time in ten, which is not enough.
+
+## What a small test cannot show
+
+- **A "yes" says people could tell the products apart.** It does not say what the difference is, or which product is better.
+- **A "no" from three or six tasters does not prove the products are the same.** A small test can miss a real difference. Pinto and colleagues show how much more reliable the answer becomes when judgments are spread across many people (Pinto et al., 2025, p. 26).
+- **One person repeating the test is weaker evidence than several people once,** because one person may simply be insensitive to this difference (Pinto et al., 2025, p. 26).
+
+${flightCard(FLIGHT_F, ALT)}
+
+:::reveal Three tasters all pick the odd cup. How often would luck alone do that? ||| One time in 27: one chance in three, three times over (1/3 × 1/3 × 1/3).
+
+:::reveal Why must a taster who cannot tell still choose a cup? ||| Because the analysis already allows for guessing: a guess is right one time in three, and the luck table counts that. A "no difference" answer is not counted.
+
+:::reveal Your triangle test finds a difference. Which product is better? ||| The test cannot say. It shows only that the products can be told apart, not what the difference is, how big it is, or which way it runs. Liking is a separate question.
+
+## Sources
+- ${ISO_4120} Locator: clause 1, Scope (preview PDF p. 5).
+- ${PINTO_2025} Locator: printed pp. 10, 11, 13 and 26 (PDF pp. 1, 2, 4 and 17).`,
+    },
+    {
+      slug: "taste-key-terms-words",
+      title: "Key terms: words and method",
+      section: "Module 5 · Words and method",
+      objectives: [{ text: "Define each Module 5 term in your own words and name the lesson that teaches it." }],
+      successCriteria: ["You can answer each recall card before revealing it."],
+      body: `Every term here is also in the course glossary.
+
+| Term | Meaning | Lesson |
+| --- | --- | --- |
+| **Lexicon** | A list of the words used to describe a product, with a description of each and instructions for preparing a reference for it (Spencer et al., 2016) | 8 |
+| **Flavor wheel** | A lexicon arranged in rings: broad words at the center, the most specific at the outer ring (Spencer et al., 2016) | 8 |
+| **Reference standard** | A physical sample that defines a word, so two tasters mean the same thing by it (Noble et al., 1987; World Coffee Research, n.d.) | 8 |
+| **Sensory assessor** | Any person taking part in a sensory test; a trained assessor has been trained for a method (ISO 8586:2023) | 9 |
+| **Difference test** | A test of whether two samples can be told apart, without asking which is better (Pinto et al., 2025) | 9 and 10 |
+| **Triangle test** | Three coded samples, two identical, tasted in a given order; the taster names the odd one (Pinto et al., 2025; ISO 4120:2021) | 10 |
+| **Chance level** | In a triangle test, one correct answer in three, which a guess gets with no difference at all (Pinto et al., 2025) | 10 |
+
+## Sources
+- ${ISO_4120} Locator: clause 1, Scope (preview PDF p. 5).
+- ${ISO_8586} Locator: clauses 3.1 and 3.3 (preview PDF p. 9).
+- ${NOBLE_1987} Locator: abstract. [Found with AI]
+- ${PINTO_2025} Locator: printed pp. 11 and 13 (PDF pp. 2 and 4).
+- ${SPENCER_2016} Locator: Introduction; Discussion. [Found with AI]
+- ${WCR_LEXICON} Locator: the page's opening paragraphs. [Found with AI]`,
+      recallContent: [
+        { prompt: "What does a lexicon add to a plain list of words?", answer: "A description of each word and instructions for preparing a reference for it, so tasters can tie each word to a sample." },
+        { prompt: "On a flavor wheel, where are the broad words and where are the specific ones?", answer: "Broad words at the center, the most specific at the outer ring. Use it from the inside out." },
+        { prompt: "In a triangle test, how often does a guess pick the odd sample?", answer: "One time in three." },
+        { prompt: "With six tasters, how many correct answers clear the 5 percent line?", answer: "Five or six. Four correct answers come from luck alone about one time in ten." },
+      ],
+    },
+    {
+      slug: "taste-quiz-5",
+      title: "Quiz: words and method",
+      section: "Module 5 · Words and method",
+      objectives: [{ text: "Check that you can explain flavor vocabularies, the sensory standards and the triangle test." }],
+      successCriteria: ["Six of eight correct."],
+      quiz: {
+        shuffleOptions: true,
+        passingScore: 75,
+        questions: [
+          {
+            prompt: "What two needs did the 1979 beer flavor terminology set out to meet?",
+            options: [
+              "Talking about flavor, and naming each flavor note",
+              "Ranking beers for competitions, and setting minimum prices for them",
+              "Training home brewers, and labeling beer for shoppers in stores",
+              "Replacing the wine wheel, and adding the coffee trade's terms",
+            ],
+            correctIndex: 0,
+            explanation:
+              "Meilgaard and colleagues built it to let brewers communicate effectively about flavor (44 terms) and to name and define each separately identifiable flavor note in beer (78 more). The beer terminology came before the wine wheel, and nothing in it ranks beers or sets prices.",
+            sourceLessonSlug: "taste-vocabularies-and-wheels",
+          },
+          {
+            prompt: "What does a lexicon add to a plain list of flavor words?",
+            options: [
+              "A score for how pleasant each flavor tastes to experts and to consumers",
+              "A description of each word and how to prepare its reference",
+              "A ranking of which words experts use most often",
+              "A translation into several languages, so the trades share it",
+            ],
+            correctIndex: 1,
+            explanation:
+              "A lexicon is \"a list of vocabulary ... along with descriptions of each attribute and reference preparation instructions\" (Spencer et al., 2016). The reference is what lets two tasters mean the same thing by a word.",
+            sourceLessonSlug: "taste-vocabularies-and-wheels",
+          },
+          {
+            prompt: "In Flight 5 you smell something like lemon in an apple but none of your reference cups matches it. What should your note say?",
+            options: [
+              "Lemon, because a taster's first impression is usually the right one",
+              "Nothing about the smell at all",
+              "Lemon, marked 5 of 5 so that it stands out clearly in the note",
+              "A broader word you are sure of, such as fruity or citrus",
+            ],
+            correctIndex: 3,
+            explanation:
+              "Use the wheel from the inside out: go to a specific word only when a reference backs it. A broad word that is right beats a specific guess, and saying nothing throws away what you did sense.",
+            sourceLessonSlug: "taste-vocabularies-and-wheels",
+          },
+          {
+            prompt: "What does ISO 8586 cover?",
+            options: [
+              "The vocabulary of sensory analysis",
+              "The triangle test procedure",
+              "Selecting and training sensory assessors",
+              "The shape of an official tasting glass",
+            ],
+            correctIndex: 2,
+            explanation:
+              "ISO 8586:2023 covers criteria for selecting, and procedures for training, trained and expert sensory assessors. The vocabulary is ISO 5492 and the triangle test is ISO 4120.",
+            sourceLessonSlug: "taste-standards-and-panels",
+          },
+          {
+            prompt: "According to Pinto et al. (2025), what kind of test is a difference test?",
+            options: [
+              "An affective test, run with consumers to find which sample they like",
+              "An analytical test, run to find whether samples can be told apart",
+              "A preference test that a panel of experts scores for quality",
+              "A pricing test that compares a sample with its market rivals",
+            ],
+            correctIndex: 1,
+            explanation:
+              "The paper divides sensory tests into analytical tests (trained panels) and affective tests (consumers). Difference tests are analytical: they ask whether a sample can be distinguished, not whether anyone likes it.",
+            sourceLessonSlug: "taste-standards-and-panels",
+          },
+          {
+            prompt: "In a triangle test, a taster says \"they all taste the same to me\". What should happen?",
+            options: [
+              "They choose one cup anyway, as a guess",
+              "Their answer is recorded as \"no difference\"",
+              "They are dropped from the panel for that test",
+              "The helper tells them which cup to try again",
+            ],
+            correctIndex: 0,
+            explanation:
+              "\"No difference\" answers are not counted as valid, and a taster who cannot tell should guess, because the analysis already allows for correct answers by chance. The helper never hints, and nobody is dropped for not knowing.",
+            sourceLessonSlug: "taste-grid-note-and-triangle",
+          },
+          {
+            prompt: "Four of six tasters pick the odd cup. What does the luck table say?",
+            options: [
+              "Four of six clears the 5 percent line, so the difference is shown",
+              "Luck alone gives four or more about one time in ten, so it is not enough",
+              "Any result above one in three proves the products differ",
+              "Six tasters are too few for any triangle test to tell us anything at all",
+            ],
+            correctIndex: 1,
+            explanation:
+              "Four or more correct out of six happens by luck alone 73 times in 729, about one in ten, which is above the 5 percent line; five or six would clear it. A small test can still show a difference, as long as the count is judged against luck.",
+            sourceLessonSlug: "taste-grid-note-and-triangle",
+          },
+          {
+            prompt: "Your triangle test shows that tasters can tell the regular crackers from the reduced-salt ones. What else does it show?",
+            options: [
+              "Which of the two crackers the tasters prefer",
+              "How large the difference in saltiness is",
+              "Which cracker is the higher quality product",
+              "Nothing more: only that the two can be told apart",
+            ],
+            correctIndex: 3,
+            explanation:
+              "The triangle test \"does not identify or determine the difference's nature, size, or direction\" (Pinto et al., 2025). Preference and size are separate questions that need other tests.",
+            sourceLessonSlug: "taste-grid-note-and-triangle",
+          },
+        ],
+      },
+    },
+
+    // ═══════════════════════════════════════════════════════════════════════════════════════
+    // MODULE 6 · Close
+    // ═══════════════════════════════════════════════════════════════════════════════════════
+    {
+      slug: "taste-capstone",
+      title: "11 · Capstone: taste something new, with the whole method",
+      section: "Module 6 · Close",
+      lessonType: "assignment",
+      objectives: [
+        { text: "Run the full method on a food or drink you have never compared: calibration, a fair set-up, grid notes, a triangle test and a two-part conclusion." },
+        { text: "Defend every line of a tasting note by pointing at a sensation or a reference." },
+      ],
+      successCriteria: ["Your submission has all six parts, and every specific word in your notes points at a reference or a sensation."],
+      body: `One assignment, three samples, and notes you can defend line by line. Nobody can finish it by reading, and every part works with foods you can eat.
+
+**The brief.** Pick one kind of food or drink you have never compared side by side: apples, honeys, olive oils, plain yogurts, teas, cheeses, breads. Choose three samples of it, as different as you can find. Then run the whole method.
+
+**What to submit.**
+
+**1. A calibration warm-up.** Before you start, run a short version of Flight 2: one cup each of sweet, sour, salty and bitter. Say which taste you noticed first today.
+
+**2. A fair set-up.** Use the checklist from lesson 7: the same cups, codes, a helper who keeps the key, and a random order. Say who helped; a role is enough (a housemate, a friend).
+
+**3. Three grid notes.** One for each sample, on the grid from lesson 10. Every specific word must be backed by a reference you smelled, as in Flight 5. Cross out any word you could not back.
+
+**4. One triangle test.** On the two samples that seemed closest, with as many tasters as you can find. Report the count and judge it against the luck table in lesson 10.
+
+**5. A conclusion in two parts.** First a description of how the three differ. Then, separately, which you liked and why.
+
+**6. One thing that went wrong.** Every real tasting has one. Name it and say what you would change next time.
+
+**If you cannot have a particular food,** choose a kind you can: the method needs no particular product. **If you taste alone,** run the triangle test as six rounds on different days with someone else setting up the cups, and say why that is weaker evidence than six people (lesson 7).
+
+**What a strong submission looks like.** Specific, with every word backed by something you sensed or smelled, honest about what went wrong, and clear about what the triangle test can and cannot show. A submission where everything worked the first time probably did not test much.`,
+    },
+    {
+      slug: "taste-review-and-sources",
+      title: "Cumulative review and sources",
+      section: "Module 6 · Close",
+      objectives: [{ text: "Recall the course's main findings and say which source carries each." }],
+      successCriteria: ["You can answer each self-check before revealing it."],
+      body: `**Flavor is built from five tastes, smell by two routes, and touch.** Sweet, sour, bitter, salty and umami each have their own receptor cells (Chandrashekar et al., 2006). Smell reaches you through the nose and from inside the mouth, and the brain treats the two routes differently (Small et al., 2005). Astringency is a feeling, not a taste (Pires et al., 2020). "Most of taste is smell" points the right way, but no study supports a figure such as 75 to 95 percent (Spence, 2015b).
+
+**The tongue map is wrong.** It came from Boring's 1942 replotting of Hänig's 1901 threshold data. Every basic taste can be detected across the tongue, and the small regional differences that do exist are not zones (Spence, 2022).
+
+**Calibrate before you judge.** Five tastes at three strengths, astringency and weight in the mouth, in your own words first (lesson 4).
+
+**Smell training was studied in patients with smell loss,** who improved on smell tests (Hummel et al., 2009; Sorokowska et al., 2017). Experts beat novices at recognizing wine odors, not at detecting them (Parr et al., 2002). Recognition is learned.
+
+**Color, price and labels change what people report.** A white wine dyed red was described as a red wine (Morrot et al., 2001); a higher price raised reported pleasantness and a brain measure linked to it (Plassmann et al., 2008); color is the strongest cue a product itself gives (Spence, 2015a).
+
+**A fair tasting puts any difference down to the samples:** the same cups, codes, a random order, a helper with the key, notes before talk (Pinto et al., 2025). Adaptation, carryover and fatigue are why the order is randomized (Spencer et al., 2016).
+
+**A word is only as good as its reference.** Beer (1979), wine (1987) and coffee (2016) each built a shared vocabulary; a lexicon ties each word to a reference you can prepare (Meilgaard et al., 1979; Noble et al., 1987; Spencer et al., 2016). Use a wheel from the inside out.
+
+**The triangle test asks one question:** can people tell these apart? A guess is right one time in three, so the count is judged against luck (Pinto et al., 2025; ISO 4120:2021).
+
+:::reveal Without looking back, name the five basic tastes and the one sensation the calibration set treats as touch. ||| Sweet, sour, bitter, salty and umami. Astringency is the one treated as touch.
+
+:::reveal Three tasters, three correct answers in a triangle test. How often does luck alone do that, and does it clear the 5 percent line? ||| One time in 27, which is under 5 times in 100, so it clears the line. Two of three would not: luck gives that about one time in four.
+
+:::reveal Why does a wheel work from the inside out? ||| Broad words sit at the center and specific ones on the outer ring. You go to a specific word only when a reference you have smelled backs it.
+
+## Sources
+
+Every source this course cites, with the lessons that cite it. Each lesson's own list gives the exact page or section.
+
+- ${BUCK_AXEL_1991} Locator: lesson 2. [Found with AI]
+- ${CHANDRASHEKAR_2006} Locator: lessons 2 to 4. [Found with AI]
+- ${CICERONE} Locator: lesson 1. [Found with AI]
+- ${HUMMEL_2009} Locator: lesson 5. [Found with AI]
+- ${IFST} Locator: lesson 1. [Found with AI]
+- ${ISO_5492} Locator: lesson 9.
+- ${ISO_4120} Locator: lessons 9 and 10.
+- ${ISO_8586} Locator: lesson 9.
+- ${MEILGAARD_1979} Locator: lesson 8. [Found with AI]
+- ${MORROT_2001} Locator: lesson 6. [Found with AI]
+- ${NOBEL_2004} Locator: lesson 2. [Found with AI]
+- ${NOBLE_1984} Locator: lesson 8. [Found with AI]
+- ${NOBLE_1987} Locator: lesson 8. [Found with AI]
+- ${PARR_2002} Locator: lesson 5. [Found with AI]
+- ${PINTO_2025} Locator: lessons 5, 7, 9 and 10.
+- ${PIRES_2020} Locator: lessons 2 and 4. [Found with AI]
+- ${PLASSMANN_2008} Locator: lesson 6. [Found with AI]
+- ${SSI} Locator: lesson 1. [Found with AI]
+- ${SHEPHERD_2006} Locator: lesson 2. [Found with AI]
+- ${SMALL_2005} Locator: lesson 2. [Found with AI]
+- ${SOROKOWSKA_2017} Locator: lesson 5. [Found with AI]
+- ${SCA_QGRADER} Locator: lesson 1. [Found with AI]
+- ${SPENCE_2015A} Locator: lesson 6. [Found with AI]
+- ${SPENCE_2015B} Locator: lesson 2. [Found with AI]
+- ${SPENCE_2022} Locator: lessons 3 and 4. [Found with AI]
+- ${SPENCER_2016} Locator: lessons 7 and 8. [Found with AI]
+- ${WCR_LEXICON} Locator: lesson 8. [Found with AI]`,
+    },
+    {
+      slug: "taste-final-check",
+      title: "Final check",
+      section: "Module 6 · Close",
+      objectives: [{ text: "Check that you can use the whole method, from where flavor comes from to judging a triangle test." }],
+      successCriteria: ["Seven of ten correct."],
+      quiz: {
+        shuffleOptions: true,
+        passingScore: 70,
+        questions: [
+          {
+            prompt: "Finishing this course lets you call yourself what?",
+            options: [
+              "Nothing new: it is not a credential",
+              "A Certified Taster, under the course's own title",
+              "An IFST-certified taster",
+              "A Q Grader in training, pending the exam",
+            ],
+            correctIndex: 0,
+            explanation:
+              "Lesson 1 says the course is not a credential and not exam preparation. The IFST level is named only as a yardstick, and the Q Grader is a license issued by the Specialty Coffee Association.",
+            sourceLessonSlug: "taste-how-this-works",
+          },
+          {
+            prompt: "What is retronasal smell?",
+            options: [
+              "Smell that reaches you through the nostrils when you sniff a glass",
+              "Smell that reaches you from inside the mouth as you eat or drink",
+              "A smell remembered from an earlier tasting",
+              "Taste picked up by receptors at the back of the tongue",
+            ],
+            correctIndex: 1,
+            explanation:
+              "Retronasal smell comes from inside the mouth, and its odors are referred to the mouth, so they feel like taste (Small et al., 2005). Smell through the nostrils is orthonasal.",
+            sourceLessonSlug: "taste-smell-twice",
+          },
+          {
+            prompt: "What does the evidence in lesson 3 say replaced the tongue map?",
+            options: [
+              "A five-zone map with umami added at the center",
+              "Proof that only the nose, not the tongue, can detect bitterness",
+              "Each basic taste detected across the whole tongue",
+              "A newer map in which bitter is tasted only at the tip of the tongue",
+            ],
+            correctIndex: 2,
+            explanation:
+              "Receptor cells for each basic taste are found across the tongue (Chandrashekar et al., 2006), and the regional differences that remain are small (Spence, 2022). No newer map of zones replaced the old one.",
+            sourceLessonSlug: "taste-the-tongue-map",
+          },
+          {
+            prompt: "Why does Flight 2 steep black tea for two, five and ten minutes?",
+            options: [
+              "To find the steeping time that tastes best",
+              "To compare three different kinds of black tea leaf side by side",
+              "To raise the caffeine to a level you can taste",
+              "To separate bitterness from the drying feel of astringency",
+            ],
+            correctIndex: 3,
+            explanation:
+              "Longer steeping gives more bitterness and more of the drying, rough feeling, so the flight asks you to note the taste and the feeling separately. Liking is not the point, the leaf is the same in every cup, and caffeine is not what you are tasting for.",
+            sourceLessonSlug: "taste-calibration-set",
+          },
+          {
+            prompt: "Who improved in the smell-training studies in lesson 5?",
+            options: [
+              "Healthy adults, who doubled their sensitivity within twelve weeks of training",
+              "Every patient studied, whose smell loss was cured",
+              "Patients with smell loss, who scored better on smell tests",
+              "Wine experts, whose detection thresholds fell with training",
+            ],
+            correctIndex: 2,
+            explanation:
+              "The studies trained patients with smell loss, who improved on smell tests (Hummel et al., 2009; Sorokowska et al., 2017). They say nothing about healthy adults, cure no one, and the wine experts in Parr et al. (2002) had thresholds like the novices'.",
+            sourceLessonSlug: "taste-can-smell-be-trained",
+          },
+          {
+            prompt: "Why does lesson 6 say the fix for expectation is not to try harder?",
+            options: [
+              "Because the cues worked on careful tasters too, so the set-up has to hide them",
+              "Because experts are immune and only beginners are fooled",
+              "Because expectation improves a tasting and should be kept",
+              "Because color and price have no measurable effect",
+            ],
+            correctIndex: 0,
+            explanation:
+              "Nobody in the studies was careless: a panel of 54 tasters described a dyed white wine as red. So a fair tasting hides color, price and labels instead of relying on willpower.",
+            sourceLessonSlug: "taste-color-price-labels",
+          },
+          {
+            prompt: "Which of these is carryover?",
+            options: [
+              "A smell fading while you keep sniffing it",
+              "A taster tiring after too many samples",
+              "What one sample leaves behind that changes the next",
+              "A label's effect on what a taster writes",
+            ],
+            correctIndex: 2,
+            explanation:
+              "Carryover is what one sample leaves behind. A smell fading under steady exposure is adaptation, tiring is fatigue, and a label's effect is expectation (lesson 6).",
+            sourceLessonSlug: "taste-a-fair-tasting",
+          },
+          {
+            prompt: "On a flavor wheel, where are the most specific words?",
+            options: [
+              "At the center, where you start",
+              "On the outer ring",
+              "Spread evenly across every ring of the wheel",
+              "In a separate list printed beside the wheel",
+            ],
+            correctIndex: 1,
+            explanation:
+              "Broad words sit at the center and the most specific on the outer ring (Spencer et al., 2016), which is why the wheel is used from the inside out.",
+            sourceLessonSlug: "taste-vocabularies-and-wheels",
+          },
+          {
+            prompt: "What does ISO 4120 describe?",
+            options: [
+              "The vocabulary of sensory analysis",
+              "How to select and train sensory assessors",
+              "The design of a tasting room",
+              "The triangle test",
+            ],
+            correctIndex: 3,
+            explanation:
+              "ISO 4120:2021 is the triangle test. The vocabulary is ISO 5492 and assessor selection and training is ISO 8586.",
+            sourceLessonSlug: "taste-standards-and-panels",
+          },
+          {
+            prompt: "With three tasters in a triangle test, what result clears the 5 percent line?",
+            options: [
+              "Two of the three picking the odd cup",
+              "All three picking the odd cup",
+              "Any one taster picking it twice in a row",
+              "No result, since three tasters can never show a difference",
+            ],
+            correctIndex: 1,
+            explanation:
+              "Luck alone gives three of three one time in 27, under 5 in 100. Two of three happens by luck about one time in four, and one taster's repeats are weaker evidence than several tasters.",
+            sourceLessonSlug: "taste-grid-note-and-triangle",
           },
         ],
       },
