@@ -18,9 +18,12 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   How to Taste Anything, a page for each Taster flight, and eight blank two-page entries each for Anything else, Coffee
   and Chocolate. Wine is a separate insert for readers 21 and older. Every box comes from one module that the in-app
   journal will also render, and a test pins each grid to the lesson it is copied from. Built by \`pnpm journal:build\`.
-- ⚪ **The Taster's Journal in the app** (plan 107 section 4, next after the reviewer page): a private page where a
-  learner records each tasting on the same boxes as the book, with a printable PDF and a JSON export; one migration
-  for the entries table, private to each learner, with an isolation test.
+- 🔧 **My Tasting Journal in the app** (\`feat/tasters-journal-app\`, migration 0091; plan 107 section 4). BAM,
+  2026-12-18: "build the in-app journal for every signed-in learner with Wine shown only to readers past the 21+ age."
+  At /journal, from the account menu: one private entry per tasting on the same boxes as the book (Anything else,
+  Coffee, Chocolate, and Wine only after the visitor confirms 21 on the school), with a print page for Save as PDF and
+  a JSON export. On where a school turns it on (Better Vice Club by the migration). Private to each learner on each
+  school, with an isolation test. Next: a Learner lesson in Using Learn.WitUS that teaches it.
 - ✅ **A contact log with follow-up dates in My Field Log** (\`feat/field-log-contact-log\`, migration 0090; live
   2026-12-15, main 3760e28b). BAM, 2026-12-15: "yes, build the contact log with follow-up dates." Each stop records how
   someone was reached, the day, what happened, a next step and a follow-up date. Open follow-ups show above the tabs and

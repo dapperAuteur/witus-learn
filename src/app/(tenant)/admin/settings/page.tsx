@@ -31,6 +31,7 @@ export default async function SettingsPage() {
     paths: tenant.flags.paths === true,
     leadFunnel: tenant.flags.leadFunnel === true,
     reviewPage: tenant.flags.reviewPage !== false,
+    tastersJournal: tenant.flags.tastersJournal === true,
   };
 
   return (

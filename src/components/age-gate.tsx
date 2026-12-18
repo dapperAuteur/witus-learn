@@ -23,11 +23,15 @@ export function AgeGate({
   hasSafety,
   support = false,
   minAge = DEFAULT_AGE_GATE_MIN_AGE,
+  what = "This course is",
 }: {
   brand: string;
   hasSafety: boolean;
   support?: boolean;
   minAge?: AgeGateMinAge;
+  /** What the 21+ gate stands in front of, as the start of its first sentence. A course by default; the
+   *  Tasting Journal's wine pages pass their own ("The wine pages of this journal are"). */
+  what?: string;
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -55,7 +59,7 @@ export function AgeGate({
       </div>
       {minAge === 21 ? (
         <p className="text-neutral-600 dark:text-neutral-300">
-          This course is for adults 21 and older. By entering you confirm you are 21 or older and
+          {what} for adults 21 and older. By entering you confirm you are 21 or older and
           understand this is educational content, not medical, legal, or harm-avoidance advice.
         </p>
       ) : (

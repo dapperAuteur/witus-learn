@@ -143,6 +143,7 @@ export const TUTORIAL_SCRIPTS: TutorialScript[] = [
   placeholder("sources-found-with-ai", "Sources found with AI, and why no AI is ever a source"),
   placeholder("tours-from-field-log", "Tours from the field: a Field Log capture in a tour lesson"),
   placeholder("field-log-contact-log", "The contact log and follow-up dates in My Field Log"),
+  placeholder("my-tasting-journal", "My Tasting Journal: an entry on a Taster grid, then print it"),
   placeholder("launch-to-do-list", "The launch to-do list, and the warning before a course goes live"),
   placeholder("quick-recall", "Quick recall"),
   placeholder("ai-tools-embeddings-audit", "The AI instructor tools"),
