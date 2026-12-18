@@ -261,9 +261,11 @@ async function main() {
     tenantId: bvc,
     instructorId,
     slug: "bvc-taster-coffee",
-    // Insert-only (a re-seed never rewrites a hold); the existing row gets it from
-    // plans/sql/2026-12-08-bvc-episode-holds/. Rebuild wave from plan 101 section 4b.
-    publishHoldReason: preMethodHoldReason("BVC-1"),
+    // Rebuilt to the method 2026-12-17 (task 477), so a NEW row is held as a rebuilt course rather than as the
+    // pre-method edition. Insert-only: the production row keeps the pre-method hold it was given on 2026-12-08
+    // until the owner releases it on /teach after the read-through (task 477).
+    publishHoldReason:
+      "Rebuilt to the method (brief approved 2026-12-16, sources packet and tasting addendum approved 2026-12-17). Held while it is read through; not yet vetted.",
     seriesOrder: 2,
     seriesCode: "TASTE",
     seriesPosition: "02",

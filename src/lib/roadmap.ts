@@ -2365,8 +2365,8 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   helpers \`standardsHref\` / \`courseJurisdictions\` plus 5 isolation tests. No migration.
 
 ## Content
-- 🔧 **TASTE-02 BVC Taster: Coffee, rebuilt on its approved sources** (\`feat/bvc-taster-coffee-rebuild\`, no
-  migration; the merge's \`seed:sommelier\` run updates it in place, held and unpublished). BAM, 2026-12-17: "yes start
+- ✅ **TASTE-02 BVC Taster: Coffee, rebuilt on its approved sources** (\`feat/bvc-taster-coffee-rebuild\`, no
+  migration; merged 2026-12-17 as 0ad8f9a9 and seeded in place, held; citations regenerated the same day). BAM, 2026-12-17: "yes start
   the coffee taster rebuild". Same 24 lessons, slugs and eight flights, rewritten on the approved packet and tasting
   addendum: cupping to SCA Standard 102-2024 and the four Coffee Value Assessment forms, with the old 100-point form
   taught as history; brewing on the SCAA Golden Cup Standard and Liang et al. (2021), whose findings replace the old
@@ -2376,7 +2376,7 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   cited. 35 seeded quiz questions kept exactly as they were (prompt, option order, answer), 16 retired because no
   approved source supports their prompts, 27 sourced questions added; objectives on every lesson and a 33-term
   glossary. The Wine and Chocolate Tasters' credential tables now say the SCA issues the Q Grader license. Still to
-  come: BAM's read-through (task 477), then vetting.
+  come: BAM's read-through (task 477), releasing the old pre-method hold the production row still carries, then vetting.
 - 🔧 **TASTE-00 BVC Taster: How to Taste Anything** (all six modules merged 2026-12-17, the last three as 378bc739,
   no migration; held and unpublished). BAM, 2026-12-16: "create the taster course first"; the
   sources packet was approved 2026-12-17 (task 471). The method under every Taster, taught with foods and soft drinks:
