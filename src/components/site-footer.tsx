@@ -4,7 +4,7 @@ import { brandName } from "@/lib/branding";
 import { DISCLAIMER_SHORT } from "@/lib/disclaimer";
 import { SchoolDisclaimerNotice } from "@/components/school-disclaimer-notice";
 import { hasSupportPage } from "@/lib/support-resources";
-import { REVIEW_PAGE_PATH, REVIEW_PAGE_TITLE, reviewPageEnabled } from "@/lib/review-page";
+import { REVIEW_PAGE_TITLE, reviewPageEnabled } from "@/lib/review-page";
 
 // Per-tenant footer. Legal links come from tenants.legal — no cross-app footer
 // ("your account also works on …"); each brand stands alone.
@@ -39,7 +39,7 @@ export function SiteFooter({ tenant }: { tenant: TenantRecord }) {
               the link follows the same switch as the page and is never a dead 404. */}
           {reviewPageEnabled(tenant.flags) ? (
             <li>
-              <Link className="hover:underline" href={REVIEW_PAGE_PATH}>
+              <Link className="hover:underline" href="/review">
                 {REVIEW_PAGE_TITLE}
               </Link>
             </li>
