@@ -43,3 +43,4 @@ export * from "./account-settings";
 export * from "./course-offers";
 export * from "./path-certificates";
 export * from "./rebuild-notes";
+export * from "./tasting-journal";

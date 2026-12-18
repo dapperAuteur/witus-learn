@@ -1,3 +1,4 @@
+import { journalEnabled } from "@/lib/tasting-journal-entry";
 import Link from "next/link";
 import { tenantUsesWitusSso } from "@/lib/witus-host";
 import { witusEndSessionEndpoint } from "@/lib/env";
@@ -137,6 +138,8 @@ export async function SiteHeader({ tenant }: { tenant: TenantRecord }) {
         { href: "/family", label: "Family", badge: pings?.asParent },
         { href: "/my-courses", label: "My Courses" },
         { href: "/field-log", label: "My Field Log" },
+        // Private tasting notes on the Taster grids, only on a school that has them on (plan 107 section 4).
+        ...(journalEnabled(tenant.flags) ? [{ href: "/journal", label: "My Tasting Journal" }] : []),
         { href: "/downloads", label: "Downloads", hardNav: true },
         // Name, username, email, sign out, ask to delete (BAM, 2026-11-10). Every signed-in person.
         { href: "/account", label: "Account settings" },

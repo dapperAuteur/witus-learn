@@ -53,6 +53,10 @@ export interface TenantFlags {
   /** The volunteer reviewer page, /review ("Help review a course", plan 107). ON unless set to false:
    *  every school lists its own courses waiting for review, and a school's admin can turn it off. */
   reviewPage?: boolean;
+  /** "My Tasting Journal", /journal (plan 107 section 4): a signed-in learner's private tasting notes on the
+   *  grids the Taster courses teach. OFF unless set to true, because it only makes sense on a school that
+   *  hosts those courses (Better Vice Club, turned on by migration 0091). */
+  tastersJournal?: boolean;
   /** Gamification dose: "off" (none), "light" (streak/mastery — default), "full" (+ XP/levels/badges,
    *  and leaderboards when that surface ships). Adult brands (e.g. BVC) may prefer "light" or "off". */
   gamification?: "off" | "light" | "full";

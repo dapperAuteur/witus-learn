@@ -30,7 +30,7 @@ export const RESERVED_USERNAMES: ReadonlySet<string> = new Set([
   // Top-level pages and route groups under src/app and src/app/(tenant).
   "account", "academic-standards", "admin", "api", "audit", "bundles", "civics", "cohorts", "course", "courses",
   "dashboard", "demo", "downloads", "e", "ebooks", "embed", "episode", "explore", "family", "field-log", "for",
-  "globe", "great-migration-map", "help", "instructors", "join", "kids", "languages", "live", "login", "my-courses",
+  "globe", "great-migration-map", "help", "instructors", "join", "journal", "kids", "languages", "live", "login", "my-courses",
   "offline", "paths", "platform", "privacy", "review", "roadmap", "safety", "sale", "schools", "series", "teach", "terms",
   "verify",
   // Names that read as the platform speaking, or that a route could take later.

@@ -22,6 +22,7 @@ const Schema = z.object({
   paths: z.boolean().optional(),
   leadFunnel: z.boolean().optional(),
   reviewPage: z.boolean().optional(),
+  tastersJournal: z.boolean().optional(),
 });
 
 // PATCH /api/admin/tenant — update the CURRENT tenant's branding + flags. Tenant is
@@ -51,6 +52,7 @@ export async function PATCH(req: Request) {
   if (d.paths !== undefined) flags.paths = d.paths;
   if (d.leadFunnel !== undefined) flags.leadFunnel = d.leadFunnel;
   if (d.reviewPage !== undefined) flags.reviewPage = d.reviewPage;
+  if (d.tastersJournal !== undefined) flags.tastersJournal = d.tastersJournal;
 
   await db
     .update(tenants)

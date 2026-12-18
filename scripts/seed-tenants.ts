@@ -71,7 +71,7 @@ const TENANTS: SeedTenant[] = [
       colors: { accent: "#993C1D", accentFg: "#ffffff" },
     },
     legal: { termsUrl: "/terms", privacyUrl: "/privacy", safetyUrl: "/safety" },
-    flags: { commodityMap: true, paths: true, leadFunnel: true, firstParty: true },
+    flags: { commodityMap: true, paths: true, leadFunnel: true, firstParty: true, tastersJournal: true },
     hosts: [
       { host: "bvc.localhost", isPrimary: true },
       { host: "bettervice.club", isPrimary: false },
