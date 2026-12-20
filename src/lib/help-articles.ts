@@ -869,6 +869,71 @@ anyone: you make the contact by email, by phone or in person, then write down wh
 **Export JSON** and **Print / PDF** both include the contact log, so check before you share either one.`,
   },
   {
+    slug: "my-tasting-journal",
+    title: "My Tasting Journal: keep your tasting notes on the grids the Taster courses teach",
+    category: "Courses",
+    keywords: [
+      "tasting journal",
+      "journal",
+      "taster",
+      "tasting notes",
+      "tasting",
+      "coffee",
+      "chocolate",
+      "wine",
+      "cupping",
+      "score",
+      "liking",
+      "21",
+      "age",
+      "print",
+      "export",
+      "json",
+    ],
+    body: `# My Tasting Journal
+
+On a school that teaches tasting, such as Better Vice Club, a signed-in learner has **My Tasting Journal** in the
+account menu, at **/journal**. One entry is one tasting.
+
+## Start an entry
+
+Pick a page: **Anything else**, **Coffee**, **Chocolate** or **Wine**. Each page is the grid its course teaches, in
+the order the lesson teaches it, with the lesson's own words about what to notice at each step. Anything else uses
+the seven-step grid from *How to Taste Anything*, for honey, apples, olive oil or anything a Taster course does not
+cover.
+
+Every entry opens with the same boxes (date, place, product, maker, origin, the price you paid, the course and
+flight, a sample code) and closes with "Would I buy it again?", a notes box and an optional link to your own photo.
+We keep the link, not the photo. Fill in what you noticed and leave the rest blank: a half-filled entry saves, and
+you can come back to it.
+
+## Description first, then the score
+
+Each grid ends the way the courses teach: one sentence of description, and then, kept apart from it, a score from
+1 to 9. Coffee's score is the impression of quality, with the cupping form's words at 1, 5 and 9. The others ask how
+much you like it, which is a different question from how good it is.
+
+## The wine pages are for readers 21 and older
+
+The Wine page appears only after you confirm you are 21 or older on this school, the same confirmation a 21+ course
+asks for. The confirmation is kept in your browser, so on a new browser, or after clearing cookies, you confirm again.
+Until then any wine entries you wrote stay saved but hidden.
+
+## Private to you
+
+No page shows your entries to anyone but you: not other learners, not teachers. The journal is notes, not messages.
+
+## Print or download
+
+From the journal, **Print or save as PDF** lays every entry out for your browser's Print, then Save as PDF; an entry's
+own page prints just that one. **Download as JSON** gives you every entry in a file you keep.
+
+## For school admins
+
+The journal is off on a new school. Turn it on in **Admin, Settings**, "My Tasting Journal", only where the Taster
+courses live, since its pages are their grids.`,
+  },
+  {
     slug: "quick-recall",
     title: "Add Quick-recall self-test prompts",
     category: "Teaching",

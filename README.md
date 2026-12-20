@@ -484,10 +484,23 @@ insert for readers 21 and older, plus the HTML each was printed from in `content
 `--entries N` to change the number of blank entries per subject (default 8).
 
 Every box comes from [src/lib/tasters-journal.ts](src/lib/tasters-journal.ts), the one definition the in-app
-journal page will also render, and every flight page from the course's own exported flights (`COFFEE_FLIGHTS`
+journal (below) also renders, and every flight page from the course's own exported flights (`COFFEE_FLIGHTS`
 and its siblings), so the book cannot drift from the courses. [tests/tasters-journal.test.ts](tests/tasters-journal.test.ts)
 pins each subject's grid to the lesson it is copied from; change a lesson's grid and the test fails until the
 journal follows. The build refuses a page that overflows its box, an em or en dash, or an AI-tell phrase.
+
+### My Tasting Journal in the app (`/journal`)
+
+The same boxes as inputs, for every signed-in learner on a school with `flags.tastersJournal` on (Better Vice Club,
+turned on by migration 0091; any other school's admin can turn it on in Admin, Settings). One row of
+`tasting_journal_entries` is one tasting, private to its writer on that school: every query filters tenant and user,
+and a miss is a 404 ([tests/isolation/tasting-journal.db.test.ts](tests/isolation/tasting-journal.db.test.ts)).
+Answers are checked against the subject's layout before every write
+([src/lib/tasting-journal-entry.ts](src/lib/tasting-journal-entry.ts)): unknown boxes, options and out-of-range scores
+are refused, empty ones dropped. Wine renders, saves and exports only after the visitor confirms 21 on the school, the
+same per-school cookie a 21+ course sets. `/journal/print` lays entries out for the browser's Save as PDF;
+`/api/journal/export` downloads them as JSON. A photo is a link to the learner's own copy, never uploaded. Help
+article: "My Tasting Journal".
 
 ## Course categories (a course may appear in more than one)
 
