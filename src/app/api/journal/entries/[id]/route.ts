@@ -4,6 +4,8 @@ import { deleteJournalEntry, getJournalEntry, updateJournalEntry } from "@/db/qu
 import { isJournalSubjectId, canUseJournalSubject, cleanPhotoUrl, validateJournalValues } from "@/lib/tasting-journal-entry";
 import { journalSubject } from "@/lib/tasters-journal";
 import { journalAccess } from "@/lib/tasting-journal-access";
+import { listEntryRecordings } from "@/db/queries/tasting-journal-recordings";
+import { destroyRecordingFiles } from "@/lib/tasting-recordings-server";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -45,11 +47,21 @@ export async function PATCH(req: Request, { params }: Params) {
   return json({ id: updated.id });
 }
 
-// DELETE /api/journal/entries/[id]: delete the entry for good.
+// DELETE /api/journal/entries/[id]: delete the entry for good. An entry with recordings (the owner's, plan 108) has
+// its files destroyed first: the database cascade removes the rows but cannot reach Cloudinary, so if a file will not
+// go, nothing is deleted and the writer is told to try again.
 export async function DELETE(_req: Request, { params }: Params) {
   const { id } = await params;
   const found = await ownEntry(id);
   if ("error" in found) return found.error;
+  try {
+    for (const recording of await listEntryRecordings(found.sdb.tenantId, found.session.user.id, id)) {
+      await destroyRecordingFiles(recording);
+    }
+  } catch (e) {
+    const why = e instanceof Error ? e.message : "a recording's file could not be deleted.";
+    return errorJson(`Nothing was deleted: ${why} Try again.`, 502);
+  }
   const gone = await deleteJournalEntry(found.sdb.tenantId, found.session.user.id, id);
   return gone ? json({ ok: true }) : errorJson("Not found", 404);
 }

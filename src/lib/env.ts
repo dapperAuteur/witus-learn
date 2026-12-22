@@ -201,6 +201,11 @@ export const hasMistral = Boolean(env.MISTRAL_API_KEY);
 export const hasCloudinary = Boolean(
   env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_UPLOAD_PRESET,
 );
+/** Signed Cloudinary calls can run: private ("authenticated") uploads, signed playback links and deletes, used by
+ *  the owner's tasting recordings (plan 108). The key must be allowed to upload and delete. */
+export const hasCloudinarySigning = Boolean(
+  env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET,
+);
 /** At least one chat-LLM provider is configured (the tutor can run). */
 export const hasAiProvider = Boolean(
   env.GOOGLE_GEMINI_API_KEY ||

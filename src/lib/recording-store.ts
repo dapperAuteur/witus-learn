@@ -2,13 +2,17 @@
 // immediately (survives tab close / connection loss) and drained to Cloudinary when back online.
 // One pending recording per lesson, keyed by lessonId. A recording is one or more ordered PARTS
 // (a long take is split into <cap parts at record time). No external dependency — raw IndexedDB.
+// The owner's tasting recorder (plan 108) shares the store: its key is "tasting:<entryId>" in the
+// same `lessonId` slot (the store's keyPath), which no lesson id can collide with (lesson ids are UUIDs).
 
 const DB_NAME = "witus-recordings";
 const STORE = "pending";
 const VERSION = 1;
 
 export interface PendingRecording {
+  /** The store key: a lesson's id, or "tasting:<entryId>" for a tasting take. */
   lessonId: string;
+  /** The lesson's course id, or "tasting-journal" for a tasting take. */
   courseId: string;
   /** Ordered parts, each under the upload cap. A normal take is a single part. */
   parts: Blob[];
@@ -17,6 +21,9 @@ export interface PendingRecording {
   mode?: "audio" | "video";
   durationSeconds: number;
   createdAt: number;
+  /** A tasting take only: the server-side recording this take is uploading into, saved once it exists so a retry
+   *  continues the same recording instead of starting a second one. */
+  uploadId?: string;
 }
 
 // Legacy records (pre-multi-part) stored a single `blob`. Normalize them to `parts` on read.

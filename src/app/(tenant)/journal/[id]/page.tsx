@@ -2,21 +2,26 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { requireTenant } from "@/lib/tenant";
-import { getSession } from "@/lib/session";
+import { getSession, isPlatformOwner } from "@/lib/session";
+import { hasCloudinarySigning } from "@/lib/env";
 import { getJournalEntry } from "@/db/queries/tasting-journal";
+import { listEntryRecordings } from "@/db/queries/tasting-journal-recordings";
+import { toRecordingView } from "@/lib/tasting-recordings";
 import { journalSubject } from "@/lib/tasters-journal";
 import { JOURNAL_TITLE, canUseJournalSubject, entryHeadline, isJournalSubjectId } from "@/lib/tasting-journal-entry";
 import { journalAccess } from "@/lib/tasting-journal-access";
 import { JournalEntryForm } from "@/components/tasting-journal/entry-form";
 import { DeleteEntryButton } from "@/components/tasting-journal/delete-entry-button";
 import { JournalWineGate } from "@/components/tasting-journal/gates";
+import { TastingRecordingsPanel } from "@/components/tasting-journal/recordings-panel";
 
 type Params = { params: Promise<{ id: string }> };
 
 export const metadata: Metadata = { title: `Entry, ${JOURNAL_TITLE}`, robots: { index: false } };
 
 // One of the learner's own entries, open for editing. Another learner's entry, another school's, and an unknown
-// id are all the same 404 (tests/isolation/tasting-journal.db.test.ts).
+// id are all the same 404 (tests/isolation/tasting-journal.db.test.ts). The platform owner also gets the
+// recordings panel (plan 108); nobody else sees it, and every route behind it checks again.
 export default async function JournalEntryPage({ params }: Params) {
   const { id } = await params;
   const tenant = await requireTenant();
@@ -28,6 +33,8 @@ export default async function JournalEntryPage({ params }: Params) {
   if (!entry || !isJournalSubjectId(entry.subject)) notFound();
   const subject = journalSubject(entry.subject);
   if (!canUseJournalSubject(subject, access.confirmed21)) return <JournalWineGate tenant={tenant} />;
+  const isOwner = await isPlatformOwner(session.user.id);
+  const recordings = isOwner ? (await listEntryRecordings(tenant.id, session.user.id, entry.id)).map(toRecordingView) : [];
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
@@ -57,8 +64,9 @@ export default async function JournalEntryPage({ params }: Params) {
         initialValues={entry.values}
         initialPhotoUrl={entry.photoUrl}
       />
+      {isOwner ? <TastingRecordingsPanel entryId={entry.id} recordings={recordings} ready={hasCloudinarySigning} /> : null}
       <div className="mt-10 border-t border-neutral-200 pt-6 dark:border-neutral-800">
-        <DeleteEntryButton entryId={entry.id} />
+        <DeleteEntryButton entryId={entry.id} recordings={recordings.length} />
       </div>
     </main>
   );
