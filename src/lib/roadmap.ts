@@ -24,10 +24,12 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   Coffee, Chocolate, and Wine only after the visitor confirms 21 on the school), with a print page for Save as PDF and
   a JSON export. On where a school turns it on (Better Vice Club by the migration). Private to each learner on each
   school, with an isolation test. Next: a Learner lesson in Using Learn.WitUS that teaches it.
-- ❓ **Recording tastings, audio or video, for the owner only** (plan 108, task 482). BAM, 2026-12-21: "I'd like to be
-  able to document tastings (audio or video) only I, admin, should have that feature." Proposed: the existing lesson
-  recorder on BAM's own journal entries, stored as private Cloudinary files that play only through links the app signs;
-  one migration. Waiting on six decisions.
+- 🔧 **Recording tastings, audio or video, for the owner only** (\`feat/owner-tasting-recordings\`, plan 108, migration
+  0092; built 2026-12-22, waiting on merge, task 485). BAM, 2026-12-21: "I'd like to be able to document tastings (audio
+  or video) only I, admin, should have that feature"; 2026-12-22: "yes to all six". A Recordings panel on the owner's
+  own journal entries, audio by default, any number of takes. Files are private Cloudinary files that play only
+  through links the app signs; deleting a recording or its entry deletes the files. Blocked on a Cloudinary key that
+  may upload (task 484): the key in hand may delete but not upload.
 - ✅ **A contact log with follow-up dates in My Field Log** (\`feat/field-log-contact-log\`, migration 0090; live
   2026-12-15, main 3760e28b). BAM, 2026-12-15: "yes, build the contact log with follow-up dates." Each stop records how
   someone was reached, the day, what happened, a next step and a follow-up date. Open follow-ups show above the tabs and

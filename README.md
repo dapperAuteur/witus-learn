@@ -502,6 +502,28 @@ same per-school cookie a 21+ course sets. `/journal/print` lays entries out for 
 `/api/journal/export` downloads them as JSON. A photo is a link to the learner's own copy, never uploaded. Help
 article: "My Tasting Journal".
 
+#### Recording tastings, for the platform owner only (plan 108, migration 0092)
+
+On his own entry pages the platform owner gets a **Recordings** panel: record the tasting as audio (the default) or
+video, any number of takes per entry. Nobody else sees the panel, and every route behind it answers 404 to anyone
+but the owner. It is deliberately not in the help center, since learners never see it.
+
+- **Capture** is the lesson recorder's engine ([src/components/take-recorder.tsx](src/components/take-recorder.tsx)):
+  each take is saved on the device first (IndexedDB, key `tasting:<entryId>`), split into parts under the 99 MB
+  upload cap, and uploaded when online. A dropped connection resumes where it stopped.
+- **Files are private.** Each part uploads to Cloudinary as type `authenticated`, through an upload the server signs
+  for a name it picks (`witus/journal-recordings/<entryId>/<recordingId>-partN`), so its plain URL is refused. The
+  server files a part in `tasting_journal_recordings` only after Cloudinary's response signature checks out. The
+  player asks `/api/journal/recordings/[id]/media`, which checks the owner and redirects to a signed link. On the
+  current plan a signed link never expires, so one is never written into a page, a print-out or the export.
+- **Delete means gone.** Deleting a recording, or its entry, destroys every part's file first. If Cloudinary does not
+  confirm, nothing is deleted.
+- **Needs** `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`, for a key that may
+  upload and delete. `pnpm check:cloudinary-private` (add `--env .env.prod` for production's values) uploads one second
+  of silence privately, checks that the plain URL is refused and a signed link plays, then deletes it.
+- Signing: [src/lib/cloudinary-signing.ts](src/lib/cloudinary-signing.ts), pinned to Cloudinary's worked examples.
+  Isolation: [tests/isolation/tasting-journal-recordings.db.test.ts](tests/isolation/tasting-journal-recordings.db.test.ts).
+
 ## Course categories (a course may appear in more than one)
 
 A course has **one primary category** (`courses.category`) and **up to five additional ones**
