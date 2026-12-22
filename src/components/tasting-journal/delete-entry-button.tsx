@@ -3,17 +3,20 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
-/** Delete one journal entry for good, after a confirmation. */
-export function DeleteEntryButton({ entryId }: { entryId: string }) {
+/** Delete one journal entry for good, after a confirmation. With recordings (the owner's, plan 108) the
+ *  confirmation says their files go too. */
+export function DeleteEntryButton({ entryId, recordings = 0 }: { entryId: string; recordings?: number }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState("");
   const onClick = () => {
-    if (!window.confirm("Delete this entry? It cannot be brought back.")) return;
+    const also = recordings > 0 ? ` Its ${recordings === 1 ? "recording" : `${recordings} recordings`} will be deleted from storage too.` : "";
+    if (!window.confirm(`Delete this entry? It cannot be brought back.${also}`)) return;
     startTransition(async () => {
       const res = await fetch(`/api/journal/entries/${entryId}`, { method: "DELETE" });
       if (!res.ok) {
-        setError("Could not delete. Try again.");
+        const body = (await res.json().catch(() => null)) as { error?: string } | null;
+        setError(res.status === 502 && body?.error ? body.error : "Could not delete. Try again.");
         return;
       }
       router.push("/journal");

@@ -53,16 +53,35 @@ async function getConfig(): Promise<CloudinaryConfig> {
   return (await res.json()) as CloudinaryConfig;
 }
 
-// A single (possibly ranged) POST to Cloudinary. Resolves the secure_url on the final chunk.
+/** Where one upload goes: Cloudinary's upload endpoint, and the form fields every request (and every chunk) carries:
+ *  the unsigned preset for public media, or the server-signed fields for a private file (plan 108). */
+export interface UploadTarget {
+  url: string;
+  fields: Record<string, string>;
+}
+
+/** The fields of Cloudinary's final upload response this app reads. */
+export interface CloudinaryUploadResult {
+  secure_url?: string;
+  public_id?: string;
+  version?: number;
+  signature?: string;
+  format?: string;
+  bytes?: number;
+  type?: string;
+  done?: boolean;
+}
+
+// A single (possibly ranged) POST to Cloudinary. Resolves the response body on the final chunk, null before it.
 function postChunk(
-  cloudName: string,
+  url: string,
   form: FormData,
   headers: Record<string, string>,
   onLoaded: (loaded: number) => void,
-): Promise<string | null> {
+): Promise<CloudinaryUploadResult | null> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", `https://api.cloudinary.com/v1_1/${cloudName}/auto/upload`);
+    xhr.open("POST", url);
     for (const [k, v] of Object.entries(headers)) xhr.setRequestHeader(k, v);
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) onLoaded(e.loaded);
@@ -70,8 +89,9 @@ function postChunk(
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 300) {
         try {
-          const body = JSON.parse(xhr.responseText) as { secure_url?: string };
-          resolve(body.secure_url ?? null); // null on a non-final chunk (Cloudinary returns "done" later)
+          const body = JSON.parse(xhr.responseText) as CloudinaryUploadResult;
+          // A non-final chunk answers without a URL (and "done": false); the final one is the full response.
+          resolve(body.secure_url || body.done === true ? body : null);
         } catch {
           reject(new Error("Unexpected upload response."));
         }
@@ -94,8 +114,57 @@ function postChunk(
   });
 }
 
+/** Send a file to a Cloudinary upload target: one request up to CHUNK_BYTES, a chunked upload above it (same
+ *  X-Unique-Upload-Id on every chunk, a Content-Range on each, the same fields on each). Resolves the final response.
+ *  Rejects (UploadTooLargeError) above the plan cap. `onProgress` reports 0-100 across the whole file. */
+async function sendToCloudinary(
+  file: Blob,
+  filename: string,
+  target: UploadTarget,
+  onProgress?: (percent: number) => void,
+): Promise<CloudinaryUploadResult> {
+  if (file.size > MAX_UPLOAD_BYTES) throw new UploadTooLargeError(file.size);
+  const total = file.size;
+  const formFor = (blob: Blob) => {
+    const form = new FormData();
+    form.append("file", new File([blob], filename, { type: file.type || "application/octet-stream" }));
+    for (const [k, v] of Object.entries(target.fields)) form.append(k, v);
+    return form;
+  };
+
+  // Small file → one request (existing behaviour).
+  if (total <= CHUNK_BYTES) {
+    const body = await postChunk(target.url, formFor(file), {}, (loaded) =>
+      onProgress?.(Math.round((loaded / total) * 100)),
+    );
+    if (!body) throw new Error("Upload finished without a URL.");
+    return body;
+  }
+
+  // Large file → chunked upload. Same X-Unique-Upload-Id across all chunks; Content-Range per chunk.
+  const uploadId = `witus-${Date.now()}-${Math.floor(Math.random() * 1e9)}`;
+  let uploaded = 0;
+  let final: CloudinaryUploadResult | null = null;
+
+  for (let start = 0; start < total; start += CHUNK_BYTES) {
+    const end = Math.min(start + CHUNK_BYTES, total);
+    const base = uploaded;
+    const body = await postChunk(
+      target.url,
+      formFor(file.slice(start, end)),
+      { "X-Unique-Upload-Id": uploadId, "Content-Range": `bytes ${start}-${end - 1}/${total}` },
+      (loaded) => onProgress?.(Math.round(((base + loaded) / total) * 100)),
+    );
+    uploaded = end;
+    if (body) final = body;
+  }
+
+  if (!final) throw new Error("Upload finished without a URL.");
+  return final;
+}
+
 /**
- * Upload a file/blob to Cloudinary and return its secure URL.
+ * Upload a file/blob to Cloudinary as PUBLIC media (the unsigned preset) and return its secure URL.
  * Rejects (UploadTooLargeError) if it exceeds the plan cap. Uses chunked upload above CHUNK_BYTES.
  * `onProgress` reports 0–100 across the whole file.
  * `publicId` (optional) sets a human-readable Cloudinary public_id (path) so the asset is findable
@@ -109,49 +178,28 @@ export async function uploadToCloudinary(
   publicId?: string,
 ): Promise<string> {
   if (file.size > MAX_UPLOAD_BYTES) throw new UploadTooLargeError(file.size);
-
   const { cloudName, uploadPreset } = await getConfig();
-  const total = file.size;
   const cleanId = publicId ? buildPublicId(publicId) : undefined;
-  const addFields = (form: FormData) => {
-    form.append("upload_preset", uploadPreset);
-    if (cleanId) form.append("public_id", cleanId);
-  };
+  const body = await sendToCloudinary(
+    file,
+    filename,
+    {
+      url: `https://api.cloudinary.com/v1_1/${cloudName}/auto/upload`,
+      fields: { upload_preset: uploadPreset, ...(cleanId ? { public_id: cleanId } : {}) },
+    },
+    onProgress,
+  );
+  if (!body.secure_url) throw new Error("Upload finished without a URL.");
+  return body.secure_url;
+}
 
-  // Small file → one request (existing behaviour).
-  if (total <= CHUNK_BYTES) {
-    const form = new FormData();
-    form.append("file", new File([file], filename, { type: file.type || "application/octet-stream" }));
-    addFields(form);
-    const url = await postChunk(cloudName, form, {}, (loaded) =>
-      onProgress?.(Math.round((loaded / total) * 100)),
-    );
-    if (!url) throw new Error("Upload finished without a URL.");
-    return url;
-  }
-
-  // Large file → chunked upload. Same X-Unique-Upload-Id across all chunks; Content-Range per chunk.
-  const uploadId = `witus-${Date.now()}-${Math.floor(Math.random() * 1e9)}`;
-  let uploaded = 0;
-  let finalUrl: string | null = null;
-
-  for (let start = 0; start < total; start += CHUNK_BYTES) {
-    const end = Math.min(start + CHUNK_BYTES, total);
-    const chunk = file.slice(start, end);
-    const form = new FormData();
-    form.append("file", new File([chunk], filename, { type: file.type || "application/octet-stream" }));
-    addFields(form);
-    const base = uploaded;
-    const url = await postChunk(
-      cloudName,
-      form,
-      { "X-Unique-Upload-Id": uploadId, "Content-Range": `bytes ${start}-${end - 1}/${total}` },
-      (loaded) => onProgress?.(Math.round(((base + loaded) / total) * 100)),
-    );
-    uploaded = end;
-    if (url) finalUrl = url;
-  }
-
-  if (!finalUrl) throw new Error("Upload finished without a URL.");
-  return finalUrl;
+/** Upload to a target the SERVER signed (a private file, plan 108) and return Cloudinary's full response, which the
+ *  server then checks against the response signature. */
+export function uploadSignedToCloudinary(
+  file: Blob,
+  filename: string,
+  target: UploadTarget,
+  onProgress?: (percent: number) => void,
+): Promise<CloudinaryUploadResult> {
+  return sendToCloudinary(file, filename, target, onProgress);
 }
