@@ -36,7 +36,8 @@ export function signParams(params: Record<string, string | number | boolean>, ap
  *
  * The encoding is accepted as hex OR URL-safe base64 because Cloudinary's page contradicts itself (read
  * 2026-12-22): its prose says "SHA-1 hexadecimal result", its Ruby sample base64-encodes the digest, and its printed
- * example matches neither for its own input. `pnpm check:cloudinary-private` prints which one a real upload sends.
+ * example matches neither for its own input. A real upload on 2026-12-22 sent hex (`pnpm check:cloudinary-private`
+ * prints which one it sees); base64 stays accepted, since both need the secret to forge.
  */
 export function verifyUploadResponse(
   response: { publicId: string; version: string | number; signature: string },

@@ -66,6 +66,8 @@ export async function uploadTastingTake(
     const result = await uploadSignedToCloudinary(rec.parts[i], `tasting-part${part}.${ext}`, target, (p) =>
       onProgress(Math.round(((i + p / 100) / n) * 100)),
     );
+    // Cloudinary's reply for an authenticated file carries a secure_url that is ALREADY SIGNED (seen 2026-12-22), so
+    // it would play for anyone who had it. It is dropped here: never sent to the server, never stored.
     const filed = await postJson(`/api/journal/recordings/${id}/parts`, {
       part,
       publicId: result.public_id,

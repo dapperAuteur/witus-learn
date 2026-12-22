@@ -520,7 +520,8 @@ but the owner. It is deliberately not in the help center, since learners never s
   confirm, nothing is deleted.
 - **Needs** `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`, for a key that may
   upload and delete. `pnpm check:cloudinary-private` (add `--env .env.prod` for production's values) uploads one second
-  of silence privately, checks that the plain URL is refused and a signed link plays, then deletes it.
+  of silence privately, checks that URLs built without the secret are refused and a signed link plays, then deletes
+  it. (Cloudinary's own upload reply carries an already-signed link for a private file; the browser drops it.)
 - Signing: [src/lib/cloudinary-signing.ts](src/lib/cloudinary-signing.ts), pinned to Cloudinary's worked examples.
   Isolation: [tests/isolation/tasting-journal-recordings.db.test.ts](tests/isolation/tasting-journal-recordings.db.test.ts).
 
