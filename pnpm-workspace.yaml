@@ -17,3 +17,11 @@ minimumReleaseAgeExclude:
   - posthog-js@1.445.1
 patchedDependencies:
   '@react-pdf/hyphenate@0.1.0': patches/@react-pdf__hyphenate@0.1.0.patch
+# Security floors (2026-12-22). semver below 6.3.2 and 7.8.6 is in a published advisory, and Dependabot's security
+# update could not lift the copies that @babel/core, @babel/helper-compilation-targets and
+# @typescript-eslint/typescript-estree resolve (their ranges, ^6.3.1 and ^7.7.3, already allow the fixed versions;
+# pnpm kept the locked ones). Only the vulnerable ranges are overridden. Remove once a fresh lockfile resolves to
+# fixed versions without these lines.
+overrides:
+  'semver@>=6.0.0 <6.3.2': 6.3.2
+  'semver@>=7.0.0 <7.8.6': 7.8.6
