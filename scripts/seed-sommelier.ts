@@ -265,7 +265,7 @@ async function main() {
     // pre-method edition. Insert-only: the production row keeps the pre-method hold it was given on 2026-12-08
     // until the owner releases it on /teach after the read-through (task 477).
     publishHoldReason:
-      "Rebuilt to the method (brief approved 2026-12-16, sources packet and tasting addendum approved 2026-12-17). Held while it is read through; not yet vetted.",
+      "Rebuilt to the method (brief approved 2026-12-16, sources packet and tasting addendum approved 2026-12-17, read through and approved 2026-12-21). Held until it is vetted.",
     seriesOrder: 2,
     seriesCode: "TASTE",
     seriesPosition: "02",
