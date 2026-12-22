@@ -130,7 +130,7 @@ describe("the rebuild roadmap", () => {
     // Registered 2026-12-17, so it is a row now, and it waits on nothing else. All six modules merged the same
     // day (task 476), so it moved on to review while the Coffee Taster is rebuilt on it.
     expect(byslug["bvc-taster-how-to-taste"].stage).toBe("in-review");
-    expect(byslug["bvc-taster-coffee"].stage).toBe("building");
+    expect(byslug["bvc-taster-coffee"].stage).toBe("in-review"); // read through and approved 2026-12-21 (task 477)
     expect(byslug["bvc-taster-how-to-taste"].dependsOn).toBeUndefined();
   });
 });

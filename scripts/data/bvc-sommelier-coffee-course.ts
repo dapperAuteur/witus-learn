@@ -13,8 +13,9 @@
 // BUILD STATE (2026-12-17): rebuilt in place on BAM's go ("yes start the coffee taster rebuild"), after How to Taste
 // Anything. Same slug, same 24 lessons in the same order, same 8 flights, so enrollments and progress survive the
 // re-seed. Option (b) of the How to Taste Anything brief (BAM, 2026-12-17: "yes to option b"): lesson 3 is now a short
-// recap linking to that course's lessons 2 to 4, and keeps Flight 0. Read-through (rubric D4): not yet given; needed
-// before vetting (E1).
+// recap linking to that course's lessons 2 to 4, and keeps Flight 0. Read-through (rubric D4): read by BAM in the
+// reading copy (`content/pdf/bvc-taster-coffee.pdf`, 88 pages) and approved on 2026-12-21 (task 477, step 1:
+// "APPROVED"), with the packet's "Also used for" block (step 2: "APPROVED"). Vetting (E1) is next.
 //
 // Sourcing discipline (the load-bearing part of this file):
 //   * Cupping is taught from SCA Standard 102-2024 (T1) and the CVA forms (T2), re-read from BAM's copies on
