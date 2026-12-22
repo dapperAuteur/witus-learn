@@ -5,25 +5,29 @@
 export const ROADMAP = `# Learn.WitUS, Roadmap
 
 ## Platform
-- 🔧 **"Help review a course", a volunteer reviewer page on every school** (\`feat/review-page\`, no migration; plan
-  107 section 2). BAM, 2026-12-17: "start the reviewer page". \`/review\` lists the school's own courses waiting for
+- ✅ **"Help review a course", a volunteer reviewer page on every school** (\`feat/review-page\`, no migration; plan
+  107 section 2; live 2026-12-20, main d522bf29). BAM, 2026-12-17: "start the reviewer page". \`/review\` lists the school's own courses waiting for
   review, says what reviewing involves (one course, read-only, nothing recorded) and links each course to its Coming
   soon page with the offer form open and "vet it" picked, so offers land on the instructor's existing panel and the page
   stores nothing. Courses held for a particular reviewer say who is needed, in public wording rather than the hold's
   own text; an edition whose hold says not to vet it is left off. In both footers and the sitemap, with its own social
   card; a school's admin can turn it off under Brand settings. Tenant-scoped, with an isolation test.
-- 🔧 **The Taster's Journal ebook** (\`feat/tasters-journal-ebook\`, no migration; plan 107 section 4). BAM,
+- ✅ **The Taster's Journal ebook** (\`feat/tasters-journal-ebook\`, no migration; plan 107 section 4; on main 2026-12-20, d522bf29; BAM's read is task 479). BAM,
   2026-12-17: "start the ... tasting ebook". A fill-in journal at US half letter, ready to print as the branded book
   for live tastings: how to use it, the grid for each subject, a calibration log and two weeks of smell training from
   How to Taste Anything, a page for each Taster flight, and eight blank two-page entries each for Anything else, Coffee
   and Chocolate. Wine is a separate insert for readers 21 and older. Every box comes from one module that the in-app
   journal will also render, and a test pins each grid to the lesson it is copied from. Built by \`pnpm journal:build\`.
-- 🔧 **My Tasting Journal in the app** (\`feat/tasters-journal-app\`, migration 0091; plan 107 section 4). BAM,
+- ✅ **My Tasting Journal in the app** (\`feat/tasters-journal-app\`, migration 0091; plan 107 section 4; live on bettervice.club 2026-12-20, main d522bf29, migration run). BAM,
   2026-12-18: "build the in-app journal for every signed-in learner with Wine shown only to readers past the 21+ age."
   At /journal, from the account menu: one private entry per tasting on the same boxes as the book (Anything else,
   Coffee, Chocolate, and Wine only after the visitor confirms 21 on the school), with a print page for Save as PDF and
   a JSON export. On where a school turns it on (Better Vice Club by the migration). Private to each learner on each
   school, with an isolation test. Next: a Learner lesson in Using Learn.WitUS that teaches it.
+- ❓ **Recording tastings, audio or video, for the owner only** (plan 108, task 482). BAM, 2026-12-21: "I'd like to be
+  able to document tastings (audio or video) only I, admin, should have that feature." Proposed: the existing lesson
+  recorder on BAM's own journal entries, stored as private Cloudinary files that play only through links the app signs;
+  one migration. Waiting on six decisions.
 - ✅ **A contact log with follow-up dates in My Field Log** (\`feat/field-log-contact-log\`, migration 0090; live
   2026-12-15, main 3760e28b). BAM, 2026-12-15: "yes, build the contact log with follow-up dates." Each stop records how
   someone was reached, the day, what happened, a next step and a follow-up date. Open follow-ups show above the tabs and
