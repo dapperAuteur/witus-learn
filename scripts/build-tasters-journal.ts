@@ -243,16 +243,37 @@ function howToPage(paragraphs: readonly string[], extra: string): Page {
   };
 }
 
-function calibrationPage(round: string): Page {
+/** How to fill in the calibration log, row by row. BAM, 2026-12-22: the book "needs instructions on how to use
+ *  table ... specifically the umami and weight rows". The cups mean different things in different rows (three
+ *  strengths, three steeping times, a pair to compare), and one printed line cannot cover all three. Each line
+ *  restates a step of Flight 2's own procedure and alternates in the course file; none adds a claim. */
+const CALIBRATION_HOW: readonly string[] = [
+  "**Sweet, sour, salty.** Taste the three cups weakest first and tick the first cup where the taste became clear.",
+  "**Bitter and astringency.** Both rows use the same three cups of tea. Bitter: tick the first cup that tastes bitter. Astringency: tick the first cup that leaves your gums or tongue dry or rough after you swallow or spit. The ticks can land on different cups.",
+  "**Umami.** Two cups, so Cup 3 stays empty. Taste the warm broth, then water salted to about the same saltiness. If the broth gives you something the salt water does not, tick the broth and name that something under Your word. If they seem the same, write \"same\". Keeping salt low? Skip the salt water and taste the broth alone.",
+  "**Weight.** Two cups again. Sip skim milk, then whole milk, or a thin and then a thick unsweetened plant drink. No tick here: under Your word, write what changed and whether it is a taste, a smell or a feeling of weight.",
+  "**Your word** is your own, not a word from a wine or coffee note.",
+];
+
+function calibrationPage(round: "first" | "later"): Page {
   const flight = HOW_TO_TASTE_FLIGHTS.find((f) => f.n === 2)!;
-  const row = (taste: string, cols: [string, string, string]) =>
-    `<tr><th>${esc(taste)}</th>${cols.map((c) => `<td><span class="small">${esc(c)}</span></td>`).join("")}<td></td></tr>`;
+  // A null cup is a row with no third cup (umami and weight compare two): shaded, so it reads as not used.
+  const row = (taste: string, cols: [string, string, string | null]) =>
+    `<tr><th>${esc(taste)}</th>${cols
+      .map((c) => (c === null ? `<td class="unused"></td>` : `<td><span class="small">${esc(c)}</span></td>`))
+      .join("")}<td></td></tr>`;
+  const how =
+    round === "first"
+      ? `<div class="calhow"><p class="small"><strong>How to fill this in.</strong> Each row names its own cups in small print.</p><ul class="small">${CALIBRATION_HOW.map(
+          (p) => `<li>${prose(p)}</li>`,
+        ).join("")}</ul></div>`
+      : `<p class="small">Run Flight 2 again and fill this in the same way as the first log, which has the row by row instructions. A tick on an earlier cup than last time means you noticed that taste at a weaker strength.</p>`;
   return {
     id: `calibration-${round}`,
     title: round === "first" ? "Calibration log" : undefined,
     html: `<div class="fhead">How to Taste Anything, Flight 2</div><h3>Calibration log: ${esc(round === "first" ? "the first time" : "a month later")}</h3><p class="small">${esc(
       flight.teaches,
-    )} Tick the cup where each taste first became clear, then write your own word for it.</p>${field({
+    )}</p>${field({
       kind: "text",
       key: "date",
       label: "Date",
@@ -263,9 +284,9 @@ function calibrationPage(round: string): Page {
       row("Salty", ["weakest", "", "strongest"]),
       row("Bitter", ["tea, 2 min", "5 min", "10 min"]),
       row("Astringency", ["tea, 2 min", "5 min", "10 min"]),
-      row("Umami", ["broth", "salt water", ""]),
-      row("Weight", ["skim milk", "whole milk", ""]),
-    ].join("")}</tbody></table>`,
+      row("Umami", ["broth", "salt water", null]),
+      row("Weight", ["skim milk", "whole milk", null]),
+    ].join("")}</tbody></table>${how}`,
   };
 }
 
@@ -472,8 +493,11 @@ table { border-collapse: collapse; width: 100%; }
 .flt td.notes { width: 1.7in; }
 .flt td.like { width: 0.55in; }
 .flt tbody tr { height: 0.62in; }
-.calib tbody tr { height: 0.55in; }
+.calib tbody tr { height: 0.5in; }
 .calib th { width: 0.85in; font: 600 7.5pt Helvetica, Arial, sans-serif; }
+.calib td.unused { background: #e6e6e6; }
+.calhow ul { margin: 0.02in 0 0; padding-left: 0.16in; }
+.calhow li { margin-bottom: 0.03in; }
 .smell tbody tr { height: 0.215in; }
 .smell td, .smell th { padding: 0.02in 0.04in; }
 .blind { margin-top: 0.08in; }
