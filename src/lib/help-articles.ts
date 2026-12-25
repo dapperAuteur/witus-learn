@@ -304,6 +304,24 @@ that takes offers to test or review it and is listed on the volunteer review pag
 every lesson to everyone. Making an unvetted course public asks for an override and a reason, which is
 stored with the change.
 
+**Who vetted it, and why.** Every change to a course's vetting is recorded: who made it, in what role,
+when, and the reason if one was given. Both **Mark this course vetted** and **Mark unvetted…** have an
+optional box for the reason. The Visibility box shows the latest change. A course vetted before
+December 25, 2026 says it was vetted on that date and that who did it was not recorded, because the
+record started that day.
+
+## Sharing a course for feedback
+
+A course that anyone can already read (public, published, vetted or opened while unvetted, free, not on
+hold) has a **Share for feedback** box on its workspace, just under **Visibility**. Copy the link and
+send it to whoever you would like to hear from. It opens the course page with a short note asking them
+to sign in and use **Suggest a correction, comment, or question** at the foot of any lesson. What they
+send lands on your **Feedback** page (\`/teach/feedback\`), like every learner's note.
+
+The link gives nobody extra access, and the course is not listed anywhere new. For a course that is
+not vetted yet, the box says so and points you to **Invite someone to review this course** on the
+same page: a review invite is what lets someone read an unvetted course.
+
 ## Opening a course before its review finishes ("live but unvetted", owner only)
 
 Sometimes a course should open now, review still in progress. Next to the vetting buttons on

@@ -1575,6 +1575,18 @@ whenever something is waiting, and any unvetted course carries an owner-only CTA
 the course manager, with a one-click **Mark this course vetted** button, so review happens where
 the course is rather than after a walk to another surface.
 
+Every vetting change is recorded in `course_vetting_changes` (migration 0093): who, in what role,
+when, the stamp before and after, and an optional reason, written in the same transaction as the
+change by the course PATCH ([src/db/queries/course-vetting.ts](src/db/queries/course-vetting.ts)) and
+by the Better Vice Club seeder when it closes a shared copy. The course workspace's **Visibility** box
+shows the latest change ([src/lib/vetting-changes.ts](src/lib/vetting-changes.ts)) and has **Mark
+unvetted…** for a vetted course.
+
+**Share for feedback.** A course strangers can already read gets a copyable link on its workspace
+(`?feedback=1` on the course page) that shows a note pointing readers at the lesson feedback box,
+which lands on `/teach/feedback`. It grants nothing and lists the course nowhere new; an unvetted
+course is pointed at review invites instead ([src/lib/feedback-share.ts](src/lib/feedback-share.ts)).
+
 ## Review boards collapse by course
 
 `/admin/citations`, `/audit/citations` and `/admin/research` group by course and start collapsed,
