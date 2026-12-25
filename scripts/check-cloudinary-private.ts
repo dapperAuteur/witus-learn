@@ -3,7 +3,9 @@
 // Proves, against the real Cloudinary account, everything the owner's tasting recordings rely on (plan 108):
 //  1. the API key may upload a file as type "authenticated" through a server-signed upload;
 //  2. Cloudinary's response signature verifies (and which encoding it uses, since its docs disagree);
-//  3. the file's plain URL is refused;
+//  3. the URLs a stranger could build without the secret are refused (authenticated and upload paths, with and
+//     without a version). Not Cloudinary's own secure_url: for an authenticated file it comes back already signed,
+//     which the first run of this check mistook for the plain URL (2026-12-22);
 //  4. a signed link plays it;
 //  5. a signed destroy removes it, and a second destroy answers "not found".
 // It uploads ONE second of silence (16 KB) to witus/journal-recordings/selftest/ and deletes it before it exits,
@@ -87,8 +89,18 @@ async function main() {
       `Cloudinary sent ${encoding}`,
     );
 
-    const plain = await fetch(String(b.secure_url));
-    record("3. plain URL refused", plain.status !== 200, `HTTP ${plain.status}`);
+    // Cloudinary's own secure_url for an authenticated file may already carry a signature (s--...--), so it is
+    // not the plain URL. Test the URLs a stranger could build without the secret instead.
+    const returnedIsSigned = /\/s--[A-Za-z0-9_-]{8}--\//.test(String(b.secure_url));
+    console.log(`      (the secure_url Cloudinary returned is ${returnedIsSigned ? "already signed" : "unsigned"})`);
+    const unsigned = [
+      `https://res.cloudinary.com/${cloud}/video/authenticated/v${b.version}/${publicId}.${b.format}`,
+      `https://res.cloudinary.com/${cloud}/video/authenticated/${publicId}.${b.format}`,
+      `https://res.cloudinary.com/${cloud}/video/upload/v${b.version}/${publicId}.${b.format}`,
+      `https://res.cloudinary.com/${cloud}/video/upload/${publicId}.${b.format}`,
+    ];
+    const statuses = await Promise.all(unsigned.map(async (u) => (await fetch(u)).status));
+    record("3. unsigned URLs refused", statuses.every((st) => st !== 200), `HTTP ${statuses.join(", ")} (authenticated with and without version, upload with and without version)`);
 
     const signed = await fetch(signedDeliveryUrl({ cloudName: cloud!, resourceType: "video", publicId, format: b.format }, secret!));
     record("4. signed link plays", signed.status === 200, `HTTP ${signed.status}, ${signed.headers.get("content-type")}`);

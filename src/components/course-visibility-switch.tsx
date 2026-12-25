@@ -10,6 +10,11 @@ import { quizLengthWarning } from "@/lib/quiz-integrity";
 // latter); the route re-checks the role and re-computes readiness from the stored rows, so what this
 // panel shows is a preview, never the decision.
 //
+// The vetting line under the status says what going public will show (BAM, 2026-12-22: the "Vetted" tick
+// in the confirmation read as "this will mark it vetted" on a course vetted months before). A vetted course
+// gets a Mark unvetted control here, so it can go public as a Coming soon page that takes review offers
+// (and is listed on /review) without the walk to the /teach list's bulk action.
+//
 // Make public opens a confirmation that lists the readiness checks. When the course is not ready the
 // confirm button stays disabled until the actor ticks the override and writes a reason, which is
 // stored with the change along with their role. Make private takes the course down in one confirmed
@@ -39,6 +44,8 @@ export function CourseVisibilitySwitch({
   const [reason, setReason] = useState("");
   const [state, setState] = useState<"idle" | "saving" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
+  const [unvetOpen, setUnvetOpen] = useState(false);
+  const [unvetState, setUnvetState] = useState<"idle" | "saving" | "error">("idle");
 
   const isLive = visibility === "public" && isPublished;
   const needsOverride = open === "make-public" && !readiness.ready;
@@ -71,6 +78,27 @@ export function CourseVisibilitySwitch({
     router.refresh();
   }
 
+  async function markUnvetted() {
+    setUnvetState("saving");
+    // The course PATCH turns `vetted: false` into vetted_at = NULL for the owner or this school's brand_admin
+    // (the only people this panel renders for) and silently drops it for anyone else.
+    const r = await fetch(`/api/courses/${courseId}`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ vetted: false }),
+    }).catch(() => null);
+    // A 200 is not proof: the route answers 200 with `course: null` when no row was written, and with the
+    // course unchanged when it drops `vetted` for someone who may not vet. Trust only the returned row.
+    const body = (await r?.json().catch(() => null)) as { course?: { vettedAt: string | null } | null } | null;
+    if (!r?.ok || !body?.course || body.course.vettedAt !== null) {
+      setUnvetState("error");
+      return;
+    }
+    setUnvetState("idle");
+    setUnvetOpen(false);
+    router.refresh();
+  }
+
   const check = (ok: boolean, label: string) => (
     <li className="flex gap-2">
       <span aria-hidden="true">{ok ? "✓" : "✗"}</span>
@@ -100,6 +128,54 @@ export function CourseVisibilitySwitch({
               : "This course is private and unpublished: only its instructor, this school's admins and the platform owner can open it."
             : `This course is ${visibility}${isPublished ? ", published" : ", unpublished"}.`}
       </p>
+      <p className="mt-1 text-neutral-700 dark:text-neutral-300">
+        {readiness.vetted
+          ? "Vetted: when it is public, every lesson is open to everyone."
+          : "Not vetted yet: when it is public, visitors see its Coming soon page, where they can offer to test or review it, and it is listed on the volunteer review page."}
+      </p>
+      {readiness.vetted ? (
+        unvetOpen ? (
+          <div role="group" aria-label="Mark unvetted" className="mt-2 rounded-md border border-neutral-300 bg-neutral-50 p-3 dark:border-neutral-700 dark:bg-neutral-900">
+            <p>
+              Mark this course unvetted? Its lessons close to strangers (people already enrolled keep access), and once
+              it is public it shows the Coming soon page that takes review offers. Mark vetted puts it back.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => void markUnvetted()}
+                disabled={unvetState === "saving"}
+                className="inline-flex min-h-11 items-center rounded-md border border-neutral-500 px-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 pointer-coarse:min-h-12"
+              >
+                {unvetState === "saving" ? "Saving…" : "Confirm: mark unvetted"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setUnvetOpen(false);
+                  setUnvetState("idle");
+                }}
+                className="inline-flex min-h-11 items-center rounded-md border border-neutral-400 px-3 focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:min-h-12 dark:border-neutral-600"
+              >
+                Cancel
+              </button>
+            </div>
+            {unvetState === "error" ? (
+              <p role="alert" className="mt-2 text-red-700 dark:text-red-400">
+                Could not mark it unvetted. Try again.
+              </p>
+            ) : null}
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setUnvetOpen(true)}
+            className="mt-2 inline-flex min-h-11 items-center text-sm underline focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            Mark unvetted…
+          </button>
+        )
+      ) : null}
 
       <div className="mt-3 flex flex-wrap gap-2">
         {!isLive ? (
@@ -132,7 +208,12 @@ export function CourseVisibilitySwitch({
             <>
               <p className="mt-1">This publishes the course and sets it public in one step. Release readiness:</p>
               <ul className="mt-2 space-y-1">
-                {check(readiness.vetted, readiness.vetted ? "Vetted" : "Not vetted yet")}
+                {check(
+                  readiness.vetted,
+                  readiness.vetted
+                    ? "Already marked vetted, so every lesson opens to everyone"
+                    : "Not vetted yet, so it opens as a Coming soon page that takes review offers",
+                )}
                 {check(!readiness.held, readiness.held ? `On hold: ${readiness.holdReason}` : "No publish hold")}
                 {hasMarkers
                   ? check(
