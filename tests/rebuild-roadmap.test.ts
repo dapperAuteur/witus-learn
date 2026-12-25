@@ -102,10 +102,11 @@ describe("the rebuild roadmap", () => {
     expect(a.dependsOn).toBeNull();
   });
 
-  it("numbers the waves in BAM's order: BVC 1 to 3, the Wine Taster, Two Racetracks, then the entity wave", () => {
+  it("numbers the waves in BAM's order: BVC 1 to 3, Monodrama I (moved up 2026-12-25), the Wine Taster, Two Racetracks, then the entity wave", () => {
     const ordered = REBUILD_WAVES.filter((w) => w.priority).sort((a, b) => a.priority! - b.priority!);
     expect(ordered.map((w) => w.priority)).toEqual(ordered.map((_, i) => i + 1));
-    expect(ordered.slice(0, 6).map((w) => w.id)).toEqual(["bvc-1", "bvc-2", "bvc-3", "sommelier", "two-racetracks", "entity"]);
+    expect(ordered.slice(0, 7).map((w) => w.id)).toEqual(["bvc-1", "bvc-2", "bvc-3", "monodrama", "sommelier", "two-racetracks", "entity"]);
+    expect(REBUILD_WAVES.find((w) => w.id === "monodrama")!.courses.map((c) => c.slug)).toEqual(["monodrama-writing"]);
   });
 
   it("leaves the Speedway pilot and the tasting backlog outside the numbered order", () => {
