@@ -652,6 +652,13 @@
       "when": 1797915956011,
       "tag": "0092_tasting_journal_recordings",
       "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1798240214280,
+      "tag": "0093_course_vetting_changes",
+      "breakpoints": true
     }
   ]
 }

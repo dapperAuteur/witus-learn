@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { LaunchTodo } from "@/lib/launch-todos";
 import { LaunchTodoWarning, focusLater, shouldWarnBeforeLaunch } from "@/components/launch-todo-warning";
 
@@ -36,13 +36,16 @@ export function VetCourseCta({
   const [state, setState] = useState<"idle" | "saving" | "done" | "error">("idle");
 
   const [warning, setWarning] = useState(false);
+  // Optional, kept with who and when in the vetting record (course_vetting_changes; BAM, 2026-12-25).
+  const [note, setNote] = useState("");
+  const noteId = useId();
   async function markVetted() {
     setWarning(false);
     setState("saving");
     const r = await fetch(`/api/courses/${courseId}`, {
       method: "PATCH",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ vetted: true }),
+      body: JSON.stringify({ vetted: true, ...(note.trim() ? { vettingReason: note.trim() } : {}) }),
     }).catch(() => null);
     if (!r?.ok) {
       setState("error");
@@ -64,6 +67,21 @@ export function VetCourseCta({
       {state === "saving" ? "Marking…" : state === "done" ? "Marked vetted ✓" : "Mark this course vetted"}
     </button>
   );
+
+  const noteField =
+    state === "done" ? null : (
+      <label htmlFor={noteId} className="flex min-w-0 flex-1 basis-56 flex-col text-sm">
+        <span className="text-neutral-700 dark:text-neutral-300">What did you check? (optional, kept with who and when)</span>
+        <input
+          id={noteId}
+          type="text"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          maxLength={1000}
+          className="mt-1 min-h-11 rounded-md border border-neutral-300 bg-white px-2 dark:border-neutral-700 dark:bg-neutral-950"
+        />
+      </label>
+    );
 
   const status =
     state === "error" ? (
@@ -95,7 +113,8 @@ export function VetCourseCta({
     ) : null;
   if (variant === "inline") {
     return (
-      <div className="mt-3 flex flex-wrap items-center gap-3">
+      <div className="mt-3 flex flex-wrap items-end gap-3">
+        {warningPanel ? null : noteField}
         {warningPanel ?? button}
         {status}
       </div>
@@ -115,7 +134,8 @@ export function VetCourseCta({
         except you and people already enrolled sees the Coming soon page instead of the lessons.
         Vetting is your confirmation that you reviewed it against its sources.
       </p>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
+      <div className="mt-3 flex flex-wrap items-end gap-3">
+        {warningPanel ? null : noteField}
         {warningPanel ?? button}
         <Link
           href="/teach?status=unvetted"

@@ -13,6 +13,8 @@ import { assessPriceChange, type PriceType } from "@/lib/price-change";
 import { normalizeAdditionalCategories } from "@/lib/course-categories";
 import { patchOpensPrivate } from "@/lib/course-visibility";
 import { deleteCourse, updateCourse } from "@/db/queries/authoring";
+import { updateCourseRecordingVetting, type VettingActor } from "@/db/queries/course-vetting";
+import { normalizeVettingReason, MAX_VETTING_REASON } from "@/lib/vetting-changes";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -56,6 +58,9 @@ const PatchSchema = z.object({
   // timestamp: the server stamps vetted_at itself, so a client can't backdate a review (the date is
   // a trust signal shown to educators). Stripped below for anyone else. false = back to "Coming soon".
   vetted: z.boolean().optional(),
+  // Why the vetting changed, kept in course_vetting_changes with who and when (BAM, 2026-12-25). Optional, and
+  // never a column: deleted from the patch like `vetted`. Ignored unless `vetted` changes something.
+  vettingReason: z.string().max(MAX_VETTING_REASON * 2).optional(),
   // Platform-owner only: closes the course to the school's brand_admins (courses.owner_only).
   // Stripped below for anyone else, the way isFeatured is.
   ownerOnly: z.boolean().optional(),
@@ -146,11 +151,22 @@ export async function PATCH(req: Request, { params }: Params) {
   // boolean into the column here, never trusting a client timestamp, and keep an existing vetted_at
   // as-is so re-vetting an already-vetted course doesn't move the recorded review date (bulk "Mark
   // vetted" over a mixed selection is common).
+  // Who changed it, in what role, and why go into course_vetting_changes in the same transaction as the change
+  // (updateCourseRecordingVetting below), so every vetting change from here on has a record.
+  let vettingActor: VettingActor | null = null;
+  const vettingReason = normalizeVettingReason(parsed.data.vettingReason);
+  delete patch.vettingReason; // never a column
   if ("vetted" in patch) {
     const wantVetted = patch.vetted === true;
     delete patch.vetted; // never reaches the UPDATE: `vetted` is not a column
     if (await isTenantAdmin(session, sdb.tenantId)) {
       patch.vettedAt = wantVetted ? (course.vettedAt ?? new Date()) : null;
+      vettingActor = {
+        before: course.vettedAt,
+        actorUserId: session.user.id,
+        actorRole: (await isPlatformOwner(session.user.id)) ? "platform_owner" : "brand_admin",
+        reason: vettingReason,
+      };
     }
   }
   // Owner-only is the platform owner's to set or clear: it is what keeps a private review copy away
@@ -244,7 +260,9 @@ export async function PATCH(req: Request, { params }: Params) {
     patch.additionalCategories = normalizeAdditionalCategories(nextPrimary, requested);
   }
 
-  const updated = await updateCourse(sdb.tenantId, id, patch);
+  const updated = vettingActor
+    ? await updateCourseRecordingVetting(sdb.tenantId, id, patch, vettingActor)
+    : await updateCourse(sdb.tenantId, id, patch);
 
   // Publishing (re)indexes the CYOA crossroads embeddings (Mistral, lesson_embeddings.embedding_v2)
   // so CYOA routing reflects the latest lessons without a manual "Generate embeddings" click; only new

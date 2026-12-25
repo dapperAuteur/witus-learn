@@ -26,6 +26,7 @@ export function CourseVisibilitySwitch({
   ownerOnly = false,
   readiness,
   failingQuizzes = 0,
+  vettingRecord = null,
 }: {
   courseId: string;
   visibility: string;
@@ -35,6 +36,8 @@ export function CourseVisibilitySwitch({
   readiness: PublicReadiness;
   /** Measured quizzes failing the length check: a note in the Make public confirmation, never a gate. */
   failingQuizzes?: number;
+  /** Who last changed the vetting, when and why (describeVettingRecord, src/lib/vetting-changes.ts), or null. */
+  vettingRecord?: string | null;
 }) {
   const quizNote = quizLengthWarning(failingQuizzes);
   const router = useRouter();
@@ -46,6 +49,7 @@ export function CourseVisibilitySwitch({
   const [error, setError] = useState<string | null>(null);
   const [unvetOpen, setUnvetOpen] = useState(false);
   const [unvetState, setUnvetState] = useState<"idle" | "saving" | "error">("idle");
+  const [unvetReason, setUnvetReason] = useState("");
 
   const isLive = visibility === "public" && isPublished;
   const needsOverride = open === "make-public" && !readiness.ready;
@@ -85,7 +89,7 @@ export function CourseVisibilitySwitch({
     const r = await fetch(`/api/courses/${courseId}`, {
       method: "PATCH",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ vetted: false }),
+      body: JSON.stringify({ vetted: false, ...(unvetReason.trim() ? { vettingReason: unvetReason.trim() } : {}) }),
     }).catch(() => null);
     // A 200 is not proof: the route answers 200 with `course: null` when no row was written, and with the
     // course unchanged when it drops `vetted` for someone who may not vet. Trust only the returned row.
@@ -96,6 +100,7 @@ export function CourseVisibilitySwitch({
     }
     setUnvetState("idle");
     setUnvetOpen(false);
+    setUnvetReason("");
     router.refresh();
   }
 
@@ -133,6 +138,7 @@ export function CourseVisibilitySwitch({
           ? "Vetted: when it is public, every lesson is open to everyone."
           : "Not vetted yet: when it is public, visitors see its Coming soon page, where they can offer to test or review it, and it is listed on the volunteer review page."}
       </p>
+      {vettingRecord ? <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">{vettingRecord}</p> : null}
       {readiness.vetted ? (
         unvetOpen ? (
           <div role="group" aria-label="Mark unvetted" className="mt-2 rounded-md border border-neutral-300 bg-neutral-50 p-3 dark:border-neutral-700 dark:bg-neutral-900">
@@ -140,6 +146,16 @@ export function CourseVisibilitySwitch({
               Mark this course unvetted? Its lessons close to strangers (people already enrolled keep access), and once
               it is public it shows the Coming soon page that takes review offers. Mark vetted puts it back.
             </p>
+            <label className="mt-2 block">
+              <span className="font-medium">Why (optional, kept with who and when)</span>
+              <textarea
+                value={unvetReason}
+                onChange={(e) => setUnvetReason(e.target.value)}
+                rows={2}
+                maxLength={1000}
+                className="mt-1 w-full rounded-md border border-neutral-300 bg-white p-2 dark:border-neutral-700 dark:bg-neutral-950"
+              />
+            </label>
             <div className="mt-2 flex flex-wrap gap-2">
               <button
                 type="button"

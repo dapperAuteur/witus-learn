@@ -6,6 +6,10 @@ import { getScopedDb } from "@/db/scoped";
 import { canOpenCourseWorkspace } from "@/lib/api";
 import { exportAccess, publicReadiness, visibilityActorRole } from "@/lib/course-visibility";
 import { CourseVisibilitySwitch } from "@/components/course-visibility-switch";
+import { latestVettingChange } from "@/db/queries/course-vetting";
+import { describeVettingRecord } from "@/lib/vetting-changes";
+import { FeedbackSharePanel } from "@/components/feedback-share-panel";
+import { feedbackShareBlocker, feedbackSharePath } from "@/lib/feedback-share";
 import { getMembership, getSession, isPlatformOwner } from "@/lib/session";
 import { VetCourseCta } from "@/components/vet-course-cta";
 import { hasStripe } from "@/lib/env";
@@ -13,7 +17,7 @@ import { getUsername, listLessons, listModules, listTenantInstructors } from "@/
 import { listLinkUsage } from "@/db/queries/link-clicks";
 import { countCourseNotifySignups } from "@/db/queries/leads";
 import { countActiveEnrollments } from "@/db/queries/enrollment";
-import { isUnvetted } from "@/lib/vetting";
+import { isUnvetted, isVettingLocked } from "@/lib/vetting";
 import { getCourseRecallStats } from "@/db/queries/recall";
 import { CourseSettingsForm } from "@/components/course-settings-form";
 import { LessonsManager } from "@/components/lessons-manager";
@@ -272,8 +276,17 @@ export default async function ManageCoursePage({ params }: { params: Promise<{ c
             ownerOnly={course.ownerOnly}
             readiness={publicReadiness(course, signoffReadiness)}
             failingQuizzes={failingQuizzes.length}
+            vettingRecord={describeVettingRecord(course.vettedAt, await latestVettingChange(sdb.tenantId, course.id))}
           />
         ) : null}
+
+        {/* Share for feedback (src/lib/feedback-share.ts; BAM, 2026-12-25): a link for a course strangers can
+            already read. Right under Visibility so it is found; an unvetted course is pointed at review invites. */}
+        <FeedbackSharePanel
+          sharePath={feedbackSharePath(coursePagePath(course, instructorUsername))}
+          blocker={feedbackShareBlocker(course)}
+          inviteLink={isVettingLocked(course)}
+        />
 
         {owner ? (
           <ArchiveEditionPanel
