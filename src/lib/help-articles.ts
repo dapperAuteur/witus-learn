@@ -297,6 +297,13 @@ review, and the small **🕒 coming soon** tag on a row tells you at a glance.
 
 Marking a course vetted a second time does **not** change the date it was first vetted.
 
+**One course at a time, from its own page.** The **Visibility** box on a course's workspace
+(\`/teach/<course>\`) says whether the course is vetted and what going public will show. A vetted course
+has a **Mark unvetted…** link there. Use it when a course should go public as a **Coming soon** page
+that takes offers to test or review it and is listed on the volunteer review page, instead of opening
+every lesson to everyone. Making an unvetted course public asks for an override and a reason, which is
+stored with the change.
+
 ## Opening a course before its review finishes ("live but unvetted", owner only)
 
 Sometimes a course should open now, review still in progress. Next to the vetting buttons on
