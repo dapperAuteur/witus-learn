@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { requireTenant } from "@/lib/tenant";
-import { getSession } from "@/lib/session";
+import { getSession, isPlatformOwner } from "@/lib/session";
 import { listJournalEntries } from "@/db/queries/tasting-journal";
 import { JOURNAL_SUBJECTS, journalSubject } from "@/lib/tasters-journal";
 import {
@@ -38,6 +38,9 @@ export default async function JournalPage() {
     (e) => isJournalSubjectId(e.subject) && canUseJournalSubject(journalSubject(e.subject), access.confirmed21),
   );
   const hidden = all.length - visible.length;
+  // The owner-only recorder (plan 108) lives on an entry's own page, below its form. BAM looked for it here
+  // first (2026-12-22), so the list says where it is. Same check as the entry page; nobody else sees this line.
+  const isOwner = await isPlatformOwner(session.user.id);
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
@@ -46,6 +49,12 @@ export default async function JournalPage() {
         One entry for each tasting, on the same grid the courses teach: notice in order, describe first, and only
         then say how much you liked it. Your entries are private: nobody else on {tenant.name} can see them.
       </p>
+      {isOwner ? (
+        <p className="mt-3 rounded-md bg-neutral-100 p-3 text-sm dark:bg-neutral-900">
+          <strong>Recording a tasting</strong> (only you see this): a recording belongs to an entry, so start or open
+          an entry, then choose <strong>Record this tasting</strong> at the top of its page.
+        </p>
+      ) : null}
 
       <section aria-labelledby="new-entry" className="mt-8">
         <h2 id="new-entry" className="text-lg font-semibold">

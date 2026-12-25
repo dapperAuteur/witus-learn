@@ -49,6 +49,11 @@ export default async function JournalEntryPage({ params }: Params) {
           : ""}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
+        {isOwner ? (
+          <a href="#recordings" className="inline-flex min-h-11 items-center font-semibold underline">
+            Record this tasting
+          </a>
+        ) : null}
         <Link href={`/journal/print?entry=${entry.id}`} className="inline-flex min-h-11 items-center underline">
           Print this entry
         </Link>

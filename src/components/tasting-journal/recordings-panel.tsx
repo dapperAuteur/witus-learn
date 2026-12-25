@@ -35,7 +35,11 @@ export function TastingRecordingsPanel({
   const onUploaded = useCallback(() => router.refresh(), [router]);
 
   return (
-    <section aria-labelledby="recordings-heading" className="mt-10 border-t border-neutral-200 pt-6 dark:border-neutral-800">
+    <section
+      id="recordings"
+      aria-labelledby="recordings-heading"
+      className="mt-10 scroll-mt-4 border-t border-neutral-200 pt-6 dark:border-neutral-800"
+    >
       <h2 id="recordings-heading" className="text-lg font-semibold">
         Recordings
       </h2>
