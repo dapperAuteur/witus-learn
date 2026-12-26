@@ -183,6 +183,8 @@ const bvcEpisode = (slug: string, title: string, extra: Partial<RebuildCourse> =
 // Two Racetracks: "Indy 500 2 race tracks" is the Two Racetracks curriculum (BAM, 2026-12-10: "didnt mean after 2027
 // race, I was referencing the 2 Race Tracks curriculum"), so Two Racetracks does not wait on the Speedway pilot.
 // The Speedway pilot is already under way, so it and the backlog are listed last, outside the order.
+// BAM, 2026-12-25: "move up rebuild of monodrama" and "rebuild before I share with reviewer". Monodrama I is wave 4,
+// ahead of the Wine Taster (now 5) and Two Racetracks (now 6), because he has a reviewer waiting for it.
 export const REBUILD_WAVES: RebuildWave[] = [
   {
     priority: 1,
@@ -240,16 +242,35 @@ export const REBUILD_WAVES: RebuildWave[] = [
   },
   {
     priority: 4,
+    id: "monodrama",
+    title: "Monodrama I: Writing the Solo Piece",
+    status: "Moved up by BAM on 2026-12-25 (\"move up rebuild of monodrama\"), ahead of the Wine Taster and Two Racetracks, and rebuilt before any reviewer sees it (\"rebuild before I share with reviewer\"). Sources packet sent 2026-12-25 (task 489): 26 sources, 15 decisions.",
+    why: "BAM has found a reviewer for it. The August 2026 edition predates the course method, so it is rebuilt first and the reviewer reads the edition that will ship. It is course 1 of the Storytelling series: Monodrama II and the core course build on the spine vocabulary it sets, which the rebuild keeps.",
+    courses: [
+      {
+        slug: "monodrama-writing",
+        title: "Monodrama I: Writing the Solo Piece",
+        school: LEARN,
+        stage: "packet-sent",
+        task: "task 489",
+        bam: "Approve, change or drop the 26 entries, answer the 15 decisions and pick shape A or B (task 489); then the brief; share with your reviewer once the rebuild ships",
+        claude: "The brief from the approved packet, scored with the rubric; then the build once the brief is approved",
+        note: "Unvetted since 2026-12-25 and public as a Coming soon page. Its reviewer reads the rebuilt edition.",
+      },
+    ],
+  },
+  {
+    priority: 5,
     id: "sommelier",
     title: "BVC Sommelier: the Wine Taster",
-    status: "After BVC-3 (BAM, 2026-12-09: \"add sommelier course to after BVC\").",
+    status: "After BVC-3 (BAM, 2026-12-09: \"add sommelier course to after BVC\") and Monodrama I, which BAM moved up on 2026-12-25.",
     why: "Plan 53's sommelier course, the first of the tasting courses: WSET-2 depth, 21 and over with a no-alcohol sensory path in every drill, Tier 2 sources for every health fact. It assumes the Season 2 wine episode, so it follows the three BVC waves and takes its own packet (sensory science, appellation decrees and the EU register, labeling law).",
     courses: [
       { slug: "bvc-taster-wine", title: "BVC Taster: Wine", school: BVC, stage: "queued", claude: "Its own sources packet, in story form where a document carries the lesson (an appellation decree, a label), after BVC-3", dependsOn: "BVC-3's packets and the Season 2 wine episode's rebuild" },
     ],
   },
   {
-    priority: 5,
+    priority: 6,
     id: "two-racetracks",
     title: "Two Racetracks",
     status: "Packet sent; waiting on the owner's answers (task 427). Next after the Wine Taster, in your order of 2026-12-09; the tasting backlog is considered once it is built.",
@@ -259,7 +280,7 @@ export const REBUILD_WAVES: RebuildWave[] = [
     ],
   },
   {
-    priority: 6,
+    priority: 7,
     id: "entity",
     title: "How a Business Is Formed, with Cooperatives",
     status: "After Two Racetracks (BAM, 2026-12-09).",
@@ -276,7 +297,7 @@ export const REBUILD_WAVES: RebuildWave[] = [
     ],
   },
   {
-    priority: 7,
+    priority: 8,
     id: "wave-1-rest",
     title: "The rest of Wave 1",
     status: "Five packets approved, two waiting; they follow BVC, the Wine Taster, Two Racetracks and the business wave (BAM, 2026-12-09).",
@@ -292,7 +313,7 @@ export const REBUILD_WAVES: RebuildWave[] = [
     ],
   },
   {
-    priority: 8,
+    priority: 9,
     id: "state-civics",
     title: "State civics, one series",
     status: "After the rest of Wave 1.",

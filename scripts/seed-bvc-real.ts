@@ -281,7 +281,22 @@ async function main() {
         .limit(1);
       const patch = copy ? copyVettingPatch(vetting.get(c.reg.slug) ?? null, copy) : null;
       if (patch) {
-        await db.update(schema.courses).set(patch).where(eq(schema.courses.id, copyId));
+        // A copy that loses its vetted stamp gets a vetting record, like every vetting change (course_vetting_changes,
+        // BAM 2026-12-25), in the same transaction as the change.
+        await db.transaction(async (tx) => {
+          await tx.update(schema.courses).set(patch).where(eq(schema.courses.id, copyId));
+          if (copy!.vettedAt != null) {
+            await tx.insert(schema.courseVettingChanges).values({
+              tenantId: c.tenantId,
+              courseId: copyId,
+              actorUserId: null,
+              actorRole: "seed",
+              fromVettedAt: copy!.vettedAt,
+              toVettedAt: null,
+              reason: "Closed to match the unvetted Better Vice Club original (scripts/seed-bvc-real.ts).",
+            });
+          }
+        });
         console.log(`  ~ ${share.slug}/${c.reg.slug}: closed to match the unvetted Better Vice Club original`);
       }
     }

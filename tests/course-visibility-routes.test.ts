@@ -38,6 +38,7 @@ const mocks = vi.hoisted(() => ({
   listLessonReviews: vi.fn(),
   applyCourseVisibilityChange: vi.fn(),
   updateCourse: vi.fn(),
+  updateCourseRecordingVetting: vi.fn(),
   after: vi.fn(),
 }));
 
@@ -63,6 +64,7 @@ vi.mock("@/db/queries/authoring", () => ({
   instructorSlugTaken: vi.fn(),
   isTenantInstructorMember: vi.fn(),
 }));
+vi.mock("@/db/queries/course-vetting", () => ({ updateCourseRecordingVetting: mocks.updateCourseRecordingVetting }));
 vi.mock("@/lib/ai/reindex", () => ({ reindexCourseEmbeddings: vi.fn() }));
 // The real readiness math, wrapped so the hold-release tests can stand in a course whose reviewer
 // markers are all cleared without building lesson rows.
@@ -140,6 +142,7 @@ beforeEach(() => {
   mocks.listLessonReviews.mockResolvedValue([]);
   mocks.applyCourseVisibilityChange.mockImplementation(async (_t: string, _c: string, _a: string, p: object) => ({ ...BASE, ...p }));
   mocks.updateCourse.mockImplementation(async (_t: string, _id: string, p: object) => ({ ...BASE, ...p }));
+  mocks.updateCourseRecordingVetting.mockImplementation(async (_t: string, _id: string, p: object) => ({ ...BASE, ...p }));
 });
 
 describe("POST /api/courses/[id]/visibility", () => {
@@ -320,17 +323,32 @@ describe("PATCH /api/courses/[id]: vetting and owner-only", () => {
   it("lets this school's brand_admin mark a course vetted (the server stamps the time)", async () => {
     as("brand_admin");
     mocks.getCourseById.mockResolvedValue({ ...BASE, vettedAt: null });
-    expect((await patch({ vetted: true })).status).toBe(200);
-    const p = mocks.updateCourse.mock.calls[0][2];
+    expect((await patch({ vetted: true, vettingReason: "  Read every lesson  " })).status).toBe(200);
+    // A vetting change goes through the recording write (course_vetting_changes), never the plain one.
+    expect(mocks.updateCourse).not.toHaveBeenCalled();
+    const [, , p, actor] = mocks.updateCourseRecordingVetting.mock.calls[0];
     expect(p.vettedAt).toBeInstanceOf(Date);
     expect(p).not.toHaveProperty("vetted");
+    expect(p).not.toHaveProperty("vettingReason");
+    expect(actor).toMatchObject({ before: null, actorRole: "brand_admin", reason: "Read every lesson" });
+  });
+
+  it("records the platform owner unvetting, with the stamp it had", async () => {
+    const stamp = new Date("2026-08-18T18:42:10Z");
+    mocks.getCourseById.mockResolvedValue({ ...BASE, vettedAt: stamp });
+    expect((await patch({ vetted: false })).status).toBe(200);
+    const [, , p, actor] = mocks.updateCourseRecordingVetting.mock.calls[0];
+    expect(p.vettedAt).toBeNull();
+    expect(actor).toMatchObject({ before: stamp, actorRole: "platform_owner", reason: null });
   });
 
   it("still drops vetting from the course's own instructor", async () => {
     as("instructor");
     mocks.getCourseById.mockResolvedValue({ ...BASE, vettedAt: null });
-    expect((await patch({ vetted: true, title: "T" })).status).toBe(200);
+    expect((await patch({ vetted: true, title: "T", vettingReason: "mine" })).status).toBe(200);
+    expect(mocks.updateCourseRecordingVetting).not.toHaveBeenCalled();
     expect(mocks.updateCourse.mock.calls[0][2]).not.toHaveProperty("vettedAt");
+    expect(mocks.updateCourse.mock.calls[0][2]).not.toHaveProperty("vettingReason");
   });
 
   it("strips owner-only from a brand_admin, and takes it from the owner", async () => {

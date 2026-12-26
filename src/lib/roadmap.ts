@@ -24,12 +24,19 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   Coffee, Chocolate, and Wine only after the visitor confirms 21 on the school), with a print page for Save as PDF and
   a JSON export. On where a school turns it on (Better Vice Club by the migration). Private to each learner on each
   school, with an isolation test. Next: a Learner lesson in Using Learn.WitUS that teaches it.
-- 🔧 **Recording tastings, audio or video, for the owner only** (\`feat/owner-tasting-recordings\`, plan 108, migration
-  0092; built 2026-12-22, waiting on merge, task 485). BAM, 2026-12-21: "I'd like to be able to document tastings (audio
-  or video) only I, admin, should have that feature"; 2026-12-22: "yes to all six". A Recordings panel on the owner's
-  own journal entries, audio by default, any number of takes. Files are private Cloudinary files that play only
-  through links the app signs; deleting a recording or its entry deletes the files. Blocked on a Cloudinary key that
-  may upload (task 484): the key in hand may delete but not upload.
+- ✅ **Recording tastings, audio or video, for the owner only** (\`feat/owner-tasting-recordings\`, plan 108, migration
+  0092; on main 2026-12-22, 751a2539; recording works from the 2026-12-25 deploy, 2a7b3435, the first with the new
+  Cloudinary key). BAM, 2026-12-21: "I'd like to be able to document tastings (audio or video) only I, admin, should
+  have that feature"; 2026-12-22: "yes to all six". A Recordings panel on the owner's own journal entries, reached from
+  a Record this tasting link at the top of each entry, audio by default, any number of takes. Files are private
+  Cloudinary files that play only through links the app signs; deleting a recording or its entry deletes the files.
+- 🔧 **A record of every vetting change, and Share for feedback** (\`feat/vetting-record-and-share-link\`, migration
+  0093). BAM, 2026-12-25: record who vetted or unvetted a course, when and why ("yes"), and "share vetted courses with
+  others to get more feedback. make that an option" (the private link, "yes"). Each change to a course's vetting keeps
+  who, role, the stamp before and after and an optional reason; the course's Visibility box shows the latest. The
+  migration also clears the three stamps left from 2026-08-18 ("mark unvetted, need to be rebuilt under new
+  criteria"), each with a record. A course anyone can already read gets a Share for feedback link that points readers
+  at the lesson feedback box; an unvetted course is pointed at review invites.
 - ✅ **A contact log with follow-up dates in My Field Log** (\`feat/field-log-contact-log\`, migration 0090; live
   2026-12-15, main 3760e28b). BAM, 2026-12-15: "yes, build the contact log with follow-up dates." Each stop records how
   someone was reached, the day, what happened, a next step and a follow-up date. Open follow-ups show above the tabs and

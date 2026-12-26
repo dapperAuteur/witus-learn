@@ -98,7 +98,7 @@ export function CourseAuditorsPanel({
   }
 
   return (
-    <section className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
+    <section id="invite-reviewers" className="scroll-mt-4 rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
       <h2 className="font-semibold">Invite someone to review this course</h2>
       <p className="mt-1 text-sm text-neutral-600">
         A reviewer can read every lesson of this course while it is still &ldquo;Coming soon&rdquo;.

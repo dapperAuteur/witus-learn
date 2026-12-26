@@ -52,6 +52,7 @@ import { CourseQuizIntegrity } from "@/components/course-quiz-integrity";
 import { CourseSearch } from "@/components/course-search";
 import { CourseNotesPanel } from "@/components/course-notes-panel";
 import { ComingSoonCourseFace } from "@/components/coming-soon-course";
+import { FEEDBACK_PARAM, arrivedForFeedback, feedbackShareBlocker, feedbackSharePath } from "@/lib/feedback-share";
 import { UnvettedDisclosure } from "@/components/unvetted-disclosure";
 import { CertAffiliationNotice } from "@/components/cert-affiliation-notice";
 import { SeriesContinuesNotice } from "@/components/series-continues-notice";
@@ -72,6 +73,7 @@ import { CourseSupportNotice } from "@/components/support-notice";
 import { supportEmphasis } from "@/lib/support-resources";
 
 type Params = { params: Promise<{ username: string; courseSlug: string }> };
+type PageProps = Params & { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { username, courseSlug } = await params;
@@ -94,8 +96,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 // Canonical pretty URL: /{instructor-username}/{course-slug}. Tenant + username
 // scoped, so a foreign tenant's pretty URL 404s. Shows the syllabus with per-
 // lesson lock/complete state.
-export default async function CourseBySlugPage({ params }: Params) {
+export default async function CourseBySlugPage({ params, searchParams }: PageProps) {
   const { username, courseSlug } = await params;
+  const query = await searchParams;
   const view = await loadCourseView(username, courseSlug);
   if (!view) notFound();
 
@@ -448,6 +451,29 @@ export default async function CourseBySlugPage({ params }: Params) {
         {isEditor && !course.isPublished ? " · Draft (only you can see this)" : null}
         {isEditor && course.visibility === "private" ? " · 🔒 Private (owner only)" : null}
       </p>
+      {/* Share for feedback (src/lib/feedback-share.ts): shown only to a visitor who arrived by the owner's link, and
+          only while the lessons are open to them, so the note never points at a locked door. */}
+      {arrivedForFeedback(query[FEEDBACK_PARAM]) && feedbackShareBlocker(course) === null ? (
+        <aside
+          aria-label="Feedback on this course"
+          className="mt-4 rounded-lg border border-neutral-300 bg-neutral-50 p-4 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+        >
+          <p className="font-semibold">You were asked for feedback on this course.</p>
+          <p className="mt-1 text-neutral-700 dark:text-neutral-300">
+            Read any lesson, then open <strong>Suggest a correction, comment, or question</strong> at the foot of the
+            lesson. It goes to the instructor.
+            {view.session ? null : (
+              <>
+                {" "}
+                <Link href={`/login?next=${encodeURIComponent(feedbackSharePath(coursePagePath(course, username)))}`} className="underline">
+                  Sign in
+                </Link>{" "}
+                first: the box shows only to signed-in readers.
+              </>
+            )}
+          </p>
+        </aside>
+      ) : null}
       {isEditor && course.publishHoldReason ? (
         <div
           role="alert"
