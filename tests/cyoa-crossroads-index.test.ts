@@ -156,22 +156,29 @@ describe("crossroads status counts lessons with no v2 vector or a stale hash", (
   });
 });
 
+// vi.mock is hoisted to the top of the file wherever it is written, so this mock of @/db/client has
+// always applied to the whole file. It sits at the top level because Vitest 4 warns about a nested
+// vi.mock or vi.hoisted (and says a future version will make it an error). Only the block below reads
+// clientSent and clientRows.
+const clientSent = vi.hoisted(() => [] as Sent[]);
+const clientRows = vi.hoisted(() => ({ next: [] as unknown[][] }));
+vi.mock("@/db/client", async () => {
+  const { drizzle } = await import("drizzle-orm/pg-proxy");
+  const schema = await import("@/db/schema");
+  return {
+    db: drizzle(
+      async (sql, params, method) => {
+        clientSent.push({ sql, params, method });
+        return { rows: clientRows.next };
+      },
+      { schema },
+    ),
+  };
+});
+
 describe("crossroads reads use embedding_v2 and keep the tenant filter", () => {
-  const sent = vi.hoisted(() => [] as Sent[]);
-  const rows = vi.hoisted(() => ({ next: [] as unknown[][] }));
-  vi.mock("@/db/client", async () => {
-    const { drizzle } = await import("drizzle-orm/pg-proxy");
-    const schema = await import("@/db/schema");
-    return {
-      db: drizzle(
-        async (sql, params, method) => {
-          sent.push({ sql, params, method });
-          return { rows: rows.next };
-        },
-        { schema },
-      ),
-    };
-  });
+  const sent = clientSent;
+  const rows = clientRows;
   beforeEach(() => {
     sent.length = 0;
     rows.next = [];
