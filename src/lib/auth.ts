@@ -12,6 +12,7 @@ import { sendEmail } from "./mailer";
 import { getTenantByHost } from "./tenant";
 import { computeTrustedOrigins } from "./auth-origins";
 import { kidLoginPlugin } from "./kid-login-plugin";
+import { MAGIC_LINK_EXPIRES_IN_SECONDS, MAGIC_LINK_EXPIRES_IN_WORDS } from "./magic-link-expiry";
 import { demoLoginPlugin } from "./demo-login-plugin";
 
 /** Origins allowed to drive auth. DYNAMIC: every brand has its own domain(s), so we
@@ -39,6 +40,8 @@ export const auth = betterAuth({
   // granted separately (instructor onboarding / brand-admin assignment).
   plugins: [
     magicLink({
+      // Without this the plugin uses its 5-minute default while the email promises 10 (2026-12-26).
+      expiresIn: MAGIC_LINK_EXPIRES_IN_SECONDS,
       sendMagicLink: async ({ email, url }, request) => {
         // Brand the email per the tenant whose domain the request came from, so
         // BVC sign-in mail never says Learn.WitUS / CentenarianOS. Point the link
@@ -52,7 +55,7 @@ export const auth = betterAuth({
         await sendEmail({
           to: email,
           subject: `Your ${brand} sign-in link`,
-          text: `Sign in to ${brand}:\n${link}\n\nThis link expires in 10 minutes. If you didn't request it, ignore this email.`,
+          text: `Sign in to ${brand}:\n${link}\n\nThis link expires in ${MAGIC_LINK_EXPIRES_IN_WORDS}. If you didn't request it, ignore this email.`,
           from: tenant?.email.from,
           replyTo: tenant?.email.replyTo,
           // Mirrored to the WitUS Inbox as metadata only — `link` is a bearer credential (it signs

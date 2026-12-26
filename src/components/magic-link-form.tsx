@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { NEEDS_CONNECTION, isOffline } from "@/lib/needs-connection";
+import { MAGIC_LINK_EXPIRES_IN_WORDS } from "@/lib/magic-link-expiry";
 
 // Magic-link sign-in. The link is sent for the current origin, so the session
 // cookie lands on this tenant's host (see auth.ts rewriteOrigin).
@@ -34,7 +35,7 @@ export function MagicLinkForm({ callbackURL = "/" }: { callbackURL?: string }) {
   if (status === "sent") {
     return (
       <p role="status" aria-live="polite" className="rounded-md bg-neutral-100 p-4 dark:bg-neutral-800">
-        Check your email for a sign-in link. It expires in 10 minutes.
+        Check your email for a sign-in link. It expires in {MAGIC_LINK_EXPIRES_IN_WORDS}.
       </p>
     );
   }
