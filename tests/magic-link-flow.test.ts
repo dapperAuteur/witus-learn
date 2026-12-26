@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { betterAuth } from "better-auth";
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { magicLink } from "better-auth/plugins/magic-link";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { MAGIC_LINK_EXPIRES_IN_SECONDS, MAGIC_LINK_EXPIRES_IN_WORDS } from "@/lib/magic-link-expiry";
 
 // The magic link is the only way most people sign in here (src/lib/auth.ts: passwordless, magic link
 // only). better-auth is security-sensitive and gets patch bumps for advisories (2026-12-26: 1.7.14 to
@@ -17,6 +18,8 @@ import { describe, expect, it } from "vitest";
 //   4. The link works once. A second open, or a made-up token, redirects with INVALID_TOKEN and
 //      sets no session cookie.
 //   5. An expired link is refused the same way.
+//   5b. The link lasts the 10 minutes the email and the form promise: auth.ts passes the shared
+//       lifetime, and the real plugin honors it (works at 9 minutes, refused at 11).
 //   6. A callbackURL on a host that is not trusted is refused (no open redirect, no session).
 
 const BASE = "http://localhost:3000";
@@ -129,6 +132,47 @@ describe("magic-link sign-in against the installed better-auth", () => {
     const bogus = await open(auth, forged.toString());
     expect(new URL(bogus.location ?? "", BASE).searchParams.get("error")).toBe("INVALID_TOKEN");
     expect(bogus.setCookie).not.toMatch(SESSION_COOKIE);
+  });
+
+  it("auth.ts sets the link lifetime from the shared constant, and the email and form state the same value", () => {
+    expect(MAGIC_LINK_EXPIRES_IN_SECONDS).toBe(600);
+    expect(MAGIC_LINK_EXPIRES_IN_WORDS).toBe("10 minutes");
+    const auth = stripComments(readFileSync(join(process.cwd(), "src/lib/auth.ts"), "utf-8"));
+    expect(auth).toMatch(/\bmagicLink\(\s*\{[\s\S]*?\bexpiresIn\s*:\s*MAGIC_LINK_EXPIRES_IN_SECONDS\b/);
+    expect(auth).toMatch(/expires in \$\{MAGIC_LINK_EXPIRES_IN_WORDS\}/);
+    expect(auth).not.toMatch(/expires in \d+ minutes/);
+    const form = stripComments(readFileSync(join(process.cwd(), "src/components/magic-link-form.tsx"), "utf-8"));
+    expect(form).toMatch(/expires in \{MAGIC_LINK_EXPIRES_IN_WORDS\}/);
+    expect(form).not.toMatch(/expires in \d+ minutes/);
+  });
+
+  describe("with the production lifetime", () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+    const MINUTE = 60_000;
+
+    it("a link opened 9 minutes after it was sent still signs the person in", async () => {
+      vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-26T12:00:00Z") });
+      const { auth, sent } = makeAuth({ expiresIn: MAGIC_LINK_EXPIRES_IN_SECONDS });
+      await requestLink(auth, "nine-minutes@example.invalid");
+      vi.setSystemTime(Date.now() + 9 * MINUTE);
+      const r = await open(auth, sent[0].url);
+      expect(r.status).toBe(302);
+      expect(r.location).toBe(`${BASE}/my-courses`);
+      expect(r.setCookie).toMatch(SESSION_COOKIE);
+    });
+
+    it("a link opened 11 minutes after it was sent is refused with no session", async () => {
+      vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-26T12:00:00Z") });
+      const { auth, sent } = makeAuth({ expiresIn: MAGIC_LINK_EXPIRES_IN_SECONDS });
+      await requestLink(auth, "eleven-minutes@example.invalid");
+      vi.setSystemTime(Date.now() + 11 * MINUTE);
+      const r = await open(auth, sent[0].url);
+      expect(r.status).toBe(302);
+      expect(new URL(r.location ?? "", BASE).searchParams.get("error")).toBe("INVALID_TOKEN");
+      expect(r.setCookie).not.toMatch(SESSION_COOKIE);
+    });
   });
 
   it("an expired link is refused with no session", async () => {
