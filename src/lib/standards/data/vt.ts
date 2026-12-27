@@ -56,6 +56,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
 
@@ -70,6 +71,11 @@ export const JURISDICTION: JurisdictionFile = {
       framework: COMMON_CORE_ELA,
       adoption:
         "The Vermont State Board of Education adopted the Common Core State Standards for English language arts and mathematics on August 17, 2010, with implementation in 2013-2014. Vermont adopted the standards as published and did not renumber them, so the shared Common Core ELA file is adopted verbatim with no aliases; the literacy-in-history/social-studies (RH), informational-reading (RI), and writing-in-history (WHST) grade 11-12 strands are the ones this catalog touches, and the text here is the CCSS publisher's verbatim wording (thecorestandards.org). We claim no mathematics standards.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      adoption:
+        "Vermont's Agency of Education states that \"Vermont uses the Standards for English Language Arts and Literacy as laid out by the Common Core State Standards (CCSS) for grades K-12\" and links the Common Core itself (education.vermont.gov, read 2026-12-26), so these six grade 11-12 codes are adopted as published.",
     },
     {
       framework: NGSS,

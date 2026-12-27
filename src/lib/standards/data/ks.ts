@@ -51,6 +51,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
 
@@ -74,6 +75,26 @@ export const JURISDICTION: JurisdictionFile = {
       },
       adoption:
         "Kansas adopted the Common Core State Standards for English language arts as the Kansas College and Career Ready Standards for English Language Arts (KCCRS) and — unlike Oklahoma — never withdrew them; KSDE's own History, Government, and Social Studies document (2013, p. 101) calls the KCCRS “often referred to as the Common Core.” Kansas reproduces the CCSS text VERBATIM but prints the Reading/Writing for Literacy strands under the bare CCSS codes (RH.11-12.6, WHST.11-12.7, …) without the “CCSS.ELA-Literacy” web namespace, so the codes here are aliased to Kansas's printed bare form. We claim no mathematics standards.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      aliases: {
+        "CCSS.ELA-Literacy.RL.11-12.1": "RL.11-12.1",
+      },
+      exclude: {
+        "CCSS.ELA-Literacy.RL.11-12.3":
+          "Kansas's 2023 standards (updated February 2025, p. 82) drop the examples from this standard: \"Analyze the impact of the author’s choices regarding how to develop and relate elements of a story or drama.\" The Common Core wording is not claimed for Kansas.",
+        "CCSS.ELA-Literacy.RL.11-12.5":
+          "Kansas's 2023 standards (updated February 2025, p. 82) drop the examples from this standard, so the Common Core wording is not claimed for Kansas.",
+        "CCSS.ELA-Literacy.RL.11-12.6":
+          "Kansas's 2023 standards (updated February 2025, p. 82) read \"grasping a point of view\" and drop the examples, so the Common Core wording is not claimed for Kansas.",
+        "CCSS.ELA-Literacy.W.11-12.3":
+          "Kansas's 2023 standards (updated February 2025, pp. 86 to 87) reword this standard: part a drops \"and orient\" and \"and its significance\", and part c drops the examples. The Common Core wording is not claimed for Kansas.",
+        "CCSS.ELA-Literacy.W.11-12.5":
+          "Kansas's 2023 standards (updated February 2025, pp. 86 to 87) drop this standard's parenthetical on editing for conventions, so the Common Core wording is not claimed for Kansas.",
+      },
+      adoption:
+        "Kansas now publishes its 2023 English Language Arts Standards (the KSDE document's cover reads \"Updated February 2025\"). We read these six grade 11-12 codes in that document on 2026-12-26 (pp. 82 and 86 to 87): RL.11-12.1 carries the Common Core wording and is shown under Kansas's bare code; the other five are reworded and are not claimed.",
     },
     {
       framework: NGSS,

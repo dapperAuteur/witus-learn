@@ -38,6 +38,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
 
@@ -60,6 +61,19 @@ export const JURISDICTION: JurisdictionFile = {
       },
       adoption:
         "Michigan adopted the Common Core State Standards for English language arts as the Michigan K-12 Standards for English Language Arts, approved by the State Board of Education in 2010. Michigan's document reproduces the CCSS text VERBATIM but prints the strands under the bare CCSS codes (RH.11-12.6, WHST.11-12.7, …) without the “CCSS.ELA-Literacy” web namespace, so the codes here are aliased to Michigan's printed form. We compared the RH/RI/WHST grade 11-12 standards against Michigan's own document (Wayback snapshot 20250430151740, 2025-04-30) and the wording is identical. We claim no mathematics standards.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      aliases: {
+        "CCSS.ELA-Literacy.RL.11-12.1": "RL.11-12.1",
+        "CCSS.ELA-Literacy.RL.11-12.3": "RL.11-12.3",
+        "CCSS.ELA-Literacy.RL.11-12.5": "RL.11-12.5",
+        "CCSS.ELA-Literacy.RL.11-12.6": "RL.11-12.6",
+        "CCSS.ELA-Literacy.W.11-12.3": "W.11-12.3",
+        "CCSS.ELA-Literacy.W.11-12.5": "W.11-12.5",
+      },
+      adoption:
+        "Michigan adopted the Common Core State Standards for English language arts as the Michigan K-12 Standards for English Language Arts in 2010. We read these six grade 11-12 codes in Michigan's own document (ELA_Standards.pdf, Wayback snapshot 20251222012659, pp. 38 and 46) on 2026-12-26 and the wording is identical. Michigan prints the bare codes (RL.11-12.1), so that form is shown here.",
     },
     {
       framework: NGSS,

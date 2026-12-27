@@ -38,6 +38,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
 
@@ -50,6 +51,19 @@ export const JURISDICTION: JurisdictionFile = {
       framework: COMMON_CORE_ELA,
       adoption:
         "Connecticut adopted the Common Core State Standards for English language arts and mathematics in 2010 and implements them as the Connecticut Core Standards (CT Core Standards). Connecticut did not renumber the standards — the CT SDE republishes the CCSS under the CCSS codes — so this framework is adopted verbatim with no aliases. The literacy-in-history/social-studies (RH), informational-reading (RI), and writing-in-history (WHST) grade 11-12 strands are the ones this catalog touches. We claim no mathematics standards.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      aliases: {
+        "CCSS.ELA-Literacy.RL.11-12.1": "11-12.RL.1",
+        "CCSS.ELA-Literacy.RL.11-12.3": "11-12.RL.3",
+        "CCSS.ELA-Literacy.RL.11-12.5": "11-12.RL.5",
+        "CCSS.ELA-Literacy.RL.11-12.6": "11-12.RL.6",
+        "CCSS.ELA-Literacy.W.11-12.3": "11-12.W.3",
+        "CCSS.ELA-Literacy.W.11-12.5": "11-12.W.5",
+      },
+      adoption:
+        "Connecticut implements the Common Core as the CT Core Standards, adopted by the State Board of Education in 2010. We read these six grade 11-12 codes in the CT SDE's \"CT Core Standards for ELA At-A-Glance: Grades 11-12\" (portal.ct.gov, pp. 1 to 3) on 2026-12-26 and the wording is identical apart from the page reference W.11-12.5's parenthetical leaves out. That document prints the codes grade first (11-12.RL.1), so that form is shown here.",
     },
     {
       framework: NGSS,

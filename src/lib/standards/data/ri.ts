@@ -240,6 +240,10 @@ export const JURISDICTION: JurisdictionFile = {
   // Standards we CONSIDERED AND REJECTED — published as loudly as the claims.
   notClaimed: [
     {
+      heading: "Grades 11-12 Reading Literature and Writing (RL.11-12.1, .3, .5, .6; W.11-12.3, .5): not claimed.",
+      body: "Monodrama I: Writing the Solo Piece teaches six Common Core grade 11-12 Reading Literature and Writing standards, and we claim them in states that still print them. Rhode Island moved from the Common Core to the Rhode Island Core Standards for English Language Arts/Literacy on March 9, 2021 (RIDE), adapted from the 2017 Massachusetts framework. We read the six in Rhode Island's June 2021 document (printed pp. 75 and 78): each is reworded (RL.11-12.3 adds poems, RL.11-12.5 adds a new tone or point of view, W.11-12.3 and W.11-12.5 are rewritten), so the Common Core wording is not claimed for Rhode Island.",
+    },
+    {
       heading: "Mathematics — nothing.",
       body: "This catalog does no mathematics instruction, so it meets no Rhode Island Common Core mathematics standard.",
     },

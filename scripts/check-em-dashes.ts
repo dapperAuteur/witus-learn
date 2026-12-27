@@ -102,6 +102,18 @@ const CITATION = /\((?:[A-Z][\w.'’-]+(?:\s*(?:&|and|et al\.?)\s*[A-Z][\w.'’-
  *
  * Matched by LINE SHAPE, not by filename, so an unrelated new dash in that same file still fails.
  */
+/**
+ * The verbatim TEXT of a standard in a shared framework (src/lib/standards/shared/).
+ *
+ * The jurisdiction files (src/lib/standards/data/) are excluded wholesale above. The shared
+ * frameworks are not, because their notes and comments are our own prose and should stay checked.
+ * Only the `text:` field is a transcription: Common Core W.11-12.5 prints "Language standards 1–3
+ * up to and including grades 11–12" with en dashes, and the isolation suite expects the publisher's
+ * words. Matched by path AND line shape, so a dash in a shared framework's note still fails.
+ */
+const SHARED_STANDARDS_DIR = join("src", "lib", "standards", "shared") + "/";
+const STANDARD_TEXT_FIELD = /^\s*text:\s*"/;
+
 const FAA_MODULE_TITLE = /^\s*\d+:\s*"Module \d+ [—–]/;
 const FAA_REVIEW_TITLE = /`Module \$\{m\.moduleOrder\} Review [—–]/;
 
@@ -172,7 +184,10 @@ function scan(files: string[]): Hit[] {
           file,
           line: i + 1,
           text: line.trim(),
-          reason: reasonFor(line, inBlockComment, inSources, i > 0 ? lines[i - 1] : ""),
+          reason:
+            file.startsWith(SHARED_STANDARDS_DIR) && STANDARD_TEXT_FIELD.test(line)
+              ? "verbatim standard text (shared framework)"
+              : reasonFor(line, inBlockComment, inSources, i > 0 ? lines[i - 1] : ""),
         });
       }
       if (opened && !closed) inBlockComment = true;

@@ -56,6 +56,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
 
@@ -75,6 +76,11 @@ export const JURISDICTION: JurisdictionFile = {
       framework: COMMON_CORE_ELA,
       adoption:
         "The Illinois State Board of Education adopted the Common Core State Standards for English language arts and mathematics on June 24, 2010, as the Illinois Learning Standards (the “New Illinois Learning Standards Incorporating the Common Core”), with full implementation in 2013-14. Illinois incorporated the CCSS text verbatim under the same code numbering, so the RH/RI/WHST literacy strands this catalog touches are Illinois's ELA standards. We claim no mathematics standards.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      adoption:
+        "Illinois incorporated the Common Core verbatim as its Illinois Learning Standards for English Language Arts in 2010. ISBE publishes the Common Core document itself (isbe.net, ELA-Standards.pdf, pp. 38 and 46), which we read for these six grade 11-12 codes on 2026-12-26; the wording is identical.",
     },
     {
       framework: NGSS,

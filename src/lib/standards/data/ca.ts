@@ -43,6 +43,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { COMMON_CORE_MATH } from "../shared/common-core-math";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
@@ -54,6 +55,22 @@ export const JURISDICTION: JurisdictionFile = {
       framework: COMMON_CORE_ELA,
       adoption:
         "California adopted the Common Core State Standards in August 2010; SB 1200 (2012) modifications of March 13, 2013, added California-specific standards flagged “CA” in the state's own document (California Common Core State Standards: ELA & Literacy in History/Social Studies, Science, and Technical Subjects). We compared every standard we cite against that document: at grades 11-12 none of the six carries a CA flag and the text is identical — the single variance is a serial comma printed in RI.11-12.6 (“persuasiveness, or beauty”). Mathematics is a SEPARATE adoption, below.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      aliases: {
+        "CCSS.ELA-Literacy.RL.11-12.1": "RL.11-12.1",
+        "CCSS.ELA-Literacy.RL.11-12.5": "RL.11-12.5",
+        "CCSS.ELA-Literacy.RL.11-12.6": "RL.11-12.6",
+        "CCSS.ELA-Literacy.W.11-12.3": "W.11-12.3",
+        "CCSS.ELA-Literacy.W.11-12.5": "W.11-12.5",
+      },
+      exclude: {
+        "CCSS.ELA-Literacy.RL.11-12.3":
+          "California's own document adds to this standard: its grade 11-12 RL.3 reads \"how the characters/archetypes are introduced and developed\" and flags the addition CA (California Common Core State Standards: English Language Arts & Literacy, printed p. 49). Monodrama I does not teach archetypes, so the Common Core wording is not claimed for California.",
+      },
+      adoption:
+        "California adopted the Common Core State Standards in August 2010 and modified them in March 2013 with additions flagged \"CA\". We read these six grade 11-12 codes in California's own document (the CDE PDF, Wayback snapshot 20261221194039, printed pp. 49 and 63) on 2026-12-26: RL.11-12.1, RL.11-12.5, RL.11-12.6, W.11-12.3 and W.11-12.5 carry the Common Core wording (W.11-12.5's parenthetical leaves out the Common Core's page reference); RL.11-12.3 carries a CA addition and is not claimed. California prints the bare codes (RL.11-12.1), so that form is shown here.",
     },
     {
       framework: COMMON_CORE_MATH,

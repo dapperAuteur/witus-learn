@@ -43,6 +43,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
 
@@ -55,6 +56,11 @@ export const JURISDICTION: JurisdictionFile = {
       framework: COMMON_CORE_ELA,
       adoption:
         "New Mexico adopted the Common Core State Standards for English language arts on November 29, 2010 (New Mexico Public Education Department), with full implementation in the 2013-14 school year. New Mexico adopted the CCSS as published, so the shared Common Core ELA file is adopted verbatim, keeping the canonical CCSS codes. New Mexico's own ELA reprint could not be re-fetched this pass (web.ped.nm.gov is behind a captcha challenge and the Internet Archive was offline), so we did not verify New Mexico's printed code style and do not assert an alias — the text here is the CCSS publisher's verbatim wording (thecorestandards.org). We claim no mathematics standards.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      adoption:
+        "New Mexico incorporates the Common Core by reference in rule (6.29.13.10 NMAC, read in a February 2024 Wayback snapshot), and New Mexico's additions do not alter these six grade 11-12 codes. The state's own reprint was not read; the codes are adopted as published.",
     },
     {
       framework: NGSS,

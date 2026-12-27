@@ -44,6 +44,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
 
@@ -57,6 +58,11 @@ export const JURISDICTION: JurisdictionFile = {
       framework: COMMON_CORE_ELA,
       adoption:
         "Delaware adopted the Common Core State Standards for English language arts in 2010 (as a Race to the Top state) and publishes them today as the Delaware ELA/Literacy Standards — the DDOE standards page carries the CCSS's own “must be complemented by a well-developed, content-rich curriculum” framing. The standard text is the Common Core verbatim. We cite the canonical CCSS codes as published by the CCSS Initiative; we could not obtain Delaware's own ELA PDF to confirm whether it reprints the bare strand codes (RH.11-12.6) rather than the CCSS web-namespace form, so we add no aliases — a cosmetic difference that does not change the standard's identity or text. We claim no mathematics standards.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      adoption:
+        "These six grade 11-12 codes rest on the same 2010 adoption as the literacy strands above. Delaware's regulation site and its own ELA document could not be reached on 2026-12-26, so Delaware's printed wording was not read for them; the text here is the Common Core as published.",
     },
     {
       framework: NGSS,

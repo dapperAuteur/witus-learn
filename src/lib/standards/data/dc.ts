@@ -13,6 +13,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
 
@@ -23,6 +24,11 @@ export const JURISDICTION: JurisdictionFile = {
       framework: COMMON_CORE_ELA,
       adoption:
         "OSSE states that “In July 2010, the District of Columbia adopted the Common Core State Standards” for reading and mathematics. The literacy-in-history/social-studies (RH) and writing-in-history (WHST) strands are the ones this curriculum touches. We claim no mathematics standards.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      adoption:
+        "OSSE's English Language Arts page links to its Common Core State Standards page and publishes no reprint (osse.dc.gov, read 2026-12-26), so these six grade 11-12 codes are adopted as published.",
     },
     {
       framework: NGSS,

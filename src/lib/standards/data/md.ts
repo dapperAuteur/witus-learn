@@ -45,6 +45,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
 
@@ -71,6 +72,22 @@ export const JURISDICTION: JurisdictionFile = {
       },
       adoption:
         "Maryland adopted the Common Core State Standards for English language arts as the Maryland College and Career Ready Standards (MCCRS). Maryland's document reproduces the CCSS text VERBATIM but prints the strands under the bare CCSS codes (RH.11-12.6, RH.11-12.8, …) without the “CCSS.ELA-Literacy” web namespace, so the codes here are aliased to Maryland's printed form. We compared the Reading in History/Social Studies grade 11-12 standards against Maryland's own June 2023 Disciplinary Literacy Framework and the wording is identical. We claim no mathematics standards.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      aliases: {
+        "CCSS.ELA-Literacy.RL.11-12.1": "RL.11-12.1",
+        "CCSS.ELA-Literacy.RL.11-12.3": "RL.11-12.3",
+        "CCSS.ELA-Literacy.RL.11-12.5": "RL.11-12.5",
+        "CCSS.ELA-Literacy.W.11-12.3": "W.11-12.3",
+        "CCSS.ELA-Literacy.W.11-12.5": "W.11-12.5",
+      },
+      exclude: {
+        "CCSS.ELA-Literacy.RL.11-12.6":
+          "Maryland's document reads \"grasping a point of view\" where the Common Core reads \"grasping point of view\" (Maryland College and Career Ready Standards, English Language Arts grades 9-12, January 2023, p. 2), so the Common Core wording is not claimed for Maryland.",
+      },
+      adoption:
+        "Maryland adopted the Common Core as the Maryland College and Career Ready Standards. We read these six grade 11-12 codes in MSDE's January 2023 English Language Arts grades 9-12 document (Wayback snapshot 20250902001805, pp. 1 to 2 and 10 to 11) on 2026-12-26: five carry the Common Core wording (W.11-12.5's parenthetical reads \"here\" where the Common Core gives a page) and RL.11-12.6 differs by one word and is not claimed. Maryland prints the bare codes. MSDE posted proposed revised ELA standards in 2025; whether they have been adopted could not be confirmed, so this adoption is rechecked.",
     },
     {
       framework: NGSS,

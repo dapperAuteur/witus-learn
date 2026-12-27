@@ -42,6 +42,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
 
@@ -59,6 +60,11 @@ export const JURISDICTION: JurisdictionFile = {
       framework: COMMON_CORE_ELA,
       adoption:
         "The New Hampshire State Board of Education adopted the Common Core State Standards for English language arts and mathematics on July 13, 2010, and implements them within the NH College and Career Ready Standards (NH CCRS). New Hampshire adopted the standards as published and did not renumber them, so the shared Common Core ELA file is adopted verbatim with no aliases; the literacy-in-history/social-studies (RH), informational-reading (RI), and writing-in-history (WHST) grade 11-12 strands are the ones this catalog touches, and the text here is the CCSS publisher's verbatim wording (thecorestandards.org). We claim no mathematics standards.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      adoption:
+        "New Hampshire adopted the Common Core in 2010 within the NH College and Career Ready Standards. Its standards page could not be reached on 2026-12-26, so these six grade 11-12 codes rest on the same adoption as the literacy strands above; New Hampshire's own document was not read for them.",
     },
     {
       framework: NGSS,

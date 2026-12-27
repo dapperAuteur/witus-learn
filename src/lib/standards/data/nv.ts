@@ -36,6 +36,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
 
@@ -49,6 +50,19 @@ export const JURISDICTION: JurisdictionFile = {
       framework: COMMON_CORE_ELA,
       adoption:
         "The Nevada State Board of Education adopted the Common Core State Standards in October 2010 as the Nevada Academic Content Standards (NVACS). Nevada adopted the CCSS as published, so the shared Common Core ELA file is adopted verbatim, keeping the canonical CCSS codes; the text here is the CCSS publisher's verbatim wording (thecorestandards.org). We claim no mathematics standards.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      aliases: {
+        "CCSS.ELA-Literacy.RL.11-12.1": "RL.11-12.1",
+        "CCSS.ELA-Literacy.RL.11-12.3": "RL.11-12.3",
+        "CCSS.ELA-Literacy.RL.11-12.5": "RL.11-12.5",
+        "CCSS.ELA-Literacy.RL.11-12.6": "RL.11-12.6",
+        "CCSS.ELA-Literacy.W.11-12.3": "W.11-12.3",
+        "CCSS.ELA-Literacy.W.11-12.5": "W.11-12.5",
+      },
+      adoption:
+        "Nevada adopted the Common Core as the Nevada Academic Content Standards in 2010. We read these six grade 11-12 codes in NDE's grades 11 and 12 English Language Arts document (\"Reformatted April 2025\", pp. 3 and 10) on 2026-12-26 and the wording is identical apart from the page reference inside W.11-12.5's parenthetical; Nevada prints the bare codes (RL.11-12.1), so that form is shown here.",
     },
     {
       framework: NGSS,

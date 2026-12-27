@@ -38,6 +38,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { COMMON_CORE_ELA } from "../shared/common-core-ela";
+import { COMMON_CORE_ELA_LITERATURE_WRITING } from "../shared/common-core-ela-literature-writing";
 import { NGSS } from "../shared/ngss";
 import type { JurisdictionFile } from "../types";
 
@@ -61,6 +62,19 @@ export const JURISDICTION: JurisdictionFile = {
       },
       adoption:
         "Wyoming adopted the Common Core State Standards for English Language Arts as the 2011/2012 Wyoming Language Arts Content and Performance Standards; the document's own front matter states that no content or formatting changes would be made in the adoption for Wyoming students, and we confirmed the RH/RI/WHST grade 11-12 strands we cite are present verbatim. Wyoming prints the bare CCSS codes (RH.11-12.6, WHST.11-12.7, …) without the “CCSS.ELA-Literacy” web namespace, so the codes here are aliased to Wyoming's printed form. We claim no mathematics standards.",
+    },
+    {
+      framework: COMMON_CORE_ELA_LITERATURE_WRITING,
+      aliases: {
+        "CCSS.ELA-Literacy.RL.11-12.1": "RL.11-12.1",
+        "CCSS.ELA-Literacy.RL.11-12.3": "RL.11-12.3",
+        "CCSS.ELA-Literacy.RL.11-12.5": "RL.11-12.5",
+        "CCSS.ELA-Literacy.RL.11-12.6": "RL.11-12.6",
+        "CCSS.ELA-Literacy.W.11-12.3": "W.11-12.3",
+        "CCSS.ELA-Literacy.W.11-12.5": "W.11-12.5",
+      },
+      adoption:
+        "Wyoming's Language Arts Content and Performance Standards (the 2011 document the state's rules call the 2012 standards) reproduce the Common Core, and its front matter says no content or formatting changes will be made. We read these six grade 11-12 codes in the 2012 document (printed pp. 38 and 46) and in the 2025 High School Comprehensive WYCPS (pp. 10 and 12 to 13) on 2026-12-26 and the wording is identical apart from the page reference inside W.11-12.5's parenthetical; Wyoming prints the bare codes. The WYCPS says the ELA standards are under review (as of July 2025) and the 2012 set stays in effect until a new set is adopted. A proposed 2025 set renumbers them, so this adoption is rechecked when Wyoming adopts one.",
     },
     {
       framework: NGSS,

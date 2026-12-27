@@ -269,6 +269,10 @@ export const JURISDICTION: JurisdictionFile = {
   // Standards we CONSIDERED AND REJECTED — published as loudly as the claims.
   notClaimed: [
     {
+      heading: "Grades 11-12 Reading Literature and Writing (RL.11-12.1, .3, .5, .6; W.11-12.3, .5): not claimed.",
+      body: "Monodrama I: Writing the Solo Piece teaches six Common Core grade 11-12 Reading Literature and Writing standards, and we claim them in states that still print them. Washington does not, for long: OSPI Bulletin 026-26 (August 6, 2026) issued new K-12 Learning Standards for English Language Arts, to be used through the 2026-27 school year and required for every student in 2027-28. The new grade 11-12 standards are rewritten under new codes (ELA.11-12.R and ELA.11-12.W), and none of the six Common Core texts appears in them, so we claim neither set for Washington until the course is mapped to the new one.",
+    },
+    {
       heading: "Mathematics — nothing.",
       body: "This catalog does no mathematics instruction, so it meets no Common Core mathematics standard Washington adopted.",
     },
