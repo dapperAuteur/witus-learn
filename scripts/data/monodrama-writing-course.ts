@@ -1,659 +1,680 @@
-// Authored "Monodrama I: Writing the Solo Piece" — the first course in the Storytelling series
-// (docs/storytelling-curriculum.md).
+// Authored "Monodrama I: Writing the Solo Piece" (STORY-PER1), the first course on the Performed track of the
+// Storytelling series (docs/storytelling-curriculum.md). Rebuilt from sources forward in December 2026; the
+// August 2026 edition is in git history.
 //
-// WHY THIS COURSE IS FIRST, which is a pedagogical claim rather than a scheduling convenience.
-// One performer, no scene partner, nothing to hide behind. No cutaway, no second character to carry
-// exposition, no ensemble to cover a structural weakness. Every one of the series' six spine terms is
-// exposed in a monodrama, which makes it the purest teaching instrument in the series rather than a
-// niche form. The core "how stories work" course is written LAST, using the vocabulary this course
-// establishes, so it becomes the thing these courses were always pointing at.
+// Brief: plans/future-courses/storytelling/storytelling/2026-12-26-monodrama-writing-rebuild-brief.md (approved
+// by BAM 2026-12-26, task 492: "492 approved, yes to all, start the build"; all seven questions yes).
+// Sources packet: plans/sources-packets/monodrama-writing.md (entries 1 to 26 approved by BAM 2026-12-26, task 489:
+// "489 approved, yes to all, shape B"; entries 27 to 30, the careers sources, added during writing and awaiting
+// his answer in task 494, so the careers section in lesson 16 is not written yet and the course stays in draft).
+// Build notes: plans/sources-packets/_monodrama-writing-build-notes.md.
+// Research tier: 1 (craft and theater history; no health, law or money claims).
+// Audience (brief question 1): grades 11 and 12 in English and theater electives, and adults.
 //
-// THE SPINE VOCABULARY IS FIXED IN docs/storytelling-curriculum.md AND THIS COURSE MAY NOT INVENT
-// SYNONYMS. Six terms: the change, the owner, want and obstacle, withholding, scene and summary, the
-// turn. Where the theatre tradition has its own word (beat, button, reveal), this course names it and
-// maps it onto the six rather than replacing them. That constraint is the whole reason the vocabulary
-// was pinned before any course was written.
+// Read-through (rubric D4): Claude read every lesson, quiz, the drill and the capstone as a learner would while
+// building, 2026-12-26. BAM's read of the PDF reading copy (`pnpm export:pdf monodrama-writing`) is next, then his
+// reviewer's, through Share for feedback (brief question 6). Not yet read by BAM.
 //
-// SOURCING: real plays and real craft literature, cited APA 7. Every play named is one that exists
-// and can be read or watched, with its writer and first-production year. No invented examples, and no
-// invented quotations from playwrights: where this course describes what a play does, it describes
-// structure a reader can verify by reading it.
+// WHY THIS COURSE IS FIRST. One performer, no scene partner, nothing to hide behind. Every one of the series' six
+// terms is exposed in a monodrama, which makes it the series' first teaching instrument rather than a niche form.
+// That is the course's own argument and lesson 1 says so; nothing below presents it as a finding.
+//
+// THE SIX TERMS ARE FIXED IN docs/storytelling-curriculum.md AND THIS COURSE MAY NOT INVENT SYNONYMS: the change,
+// the owner, want and obstacle, withholding, scene and summary, the turn. Theater's own words (reversal,
+// recognition, reveal) are named and mapped onto the six.
+//
+// Sourcing discipline (the load-bearing part of this file):
+//   * Every production fact (who, where, when, how long) comes from the producer's own record or from scholarship:
+//     the Royal Court Living Archive, Concord Theatricals' licensing pages, Playwrights Horizons, the State Theatre
+//     Company South Australia's access guide, Paines Plough, the Christian Science Monitor (1992), the NEH, Elam (2012).
+//   * No play text in copyright is quoted (packet decision 6). The five modern plays are described from their records.
+//     Ball is cited by chapter title only (no page of the book was read). Brook is quoted for his first sentence only,
+//     as his publisher prints it; the old paraphrase of his second sentence is gone.
+//   * Two complete public-domain texts carry the close reading: Strindberg's The Stronger (the Olands' 1912
+//     translation; printed pages from the scan, words matched against Gutenberg #8499 on 2026-12-26) and Browning's
+//     My Last Duchess (RPO, line numbers; re-read 2026-12-26). The Stronger's dashes are never quoted across, so its
+//     printed punctuation is never altered.
+//   * Held out on purpose (research checks in src/lib/research-checks.ts): the DAY of Every Brilliant Thing's first
+//     performance (lessons say "Ludlow Fringe, 2013"); the day of Not I's 1972 premiere (lessons say "1972"); the
+//     year of Butcher's first edition (the citation omits it); the first-production year of The Stronger (none given).
+//   * The runtimes in lesson 12 are each producer's figure as its page gave it on 2026-12-25 (rubric D11); the
+//     course draws no rule from them (packet decision 8).
+//   * Charlotte von Mahlsdorf is named with she and her and described by what the sources record (decision 11).
+//   * Every lesson that discusses Every Brilliant Thing carries a content note (decision 12) linking /support.
+//   * Lesson 7 borrows the Oral History Association's rules and says it borrows them (decision 9); no source says Smith
+//     or Wright followed them, and the lesson does not say they did.
+//   * Every source was first found by an AI search (Claude's, or the AI-written August edition's), so every Sources
+//     line carries [Found with AI]. No AI tool is cited.
+//
+// House rule: no em dashes or en dashes in prose (quotations keep their printed punctuation).
 
 import type { AuthoredCourse } from "./authored-course";
+import { QUIZ_FORM } from "./monodrama-writing-quiz-1";
+import { QUIZ_DECISIONS } from "./monodrama-writing-quiz-2";
+import { QUIZ_BUILDING } from "./monodrama-writing-quiz-3";
+import { QUIZ_FINAL } from "./monodrama-writing-quiz-final";
+
+// ── References (packet entries 1 to 26, APA 7) ──────────────────────────────────────────────────────────────
+// A lesson's ## Sources line adds a Locator and the [Found with AI] tag, in that order.
+
+const ARISTOTLE =
+  "Aristotle. (1999). *The poetics of Aristotle* (S. H. Butcher, Trans.). Project Gutenberg. https://www.gutenberg.org/ebooks/1974 (Original work composed ca. 335 BCE)";
+const ARCHER =
+  "Archer, W. (2004). *Play-making: A manual of craftsmanship*. Project Gutenberg. https://www.gutenberg.org/ebooks/10865 (Original work published 1912)";
+const BALL =
+  "Ball, D. (1983). *Backwards and forwards: A technical manual for reading plays*. Southern Illinois University Press. https://lccn.loc.gov/82019333";
+const BROOK = "Brook, P. (1968). *The empty space*. MacGibbon & Kee. https://lccn.loc.gov/76367365";
+const BONNEY =
+  "Bonney, J. (Ed.). (2000). *Extreme exposure: An anthology of solo performance texts from the twentieth century*. Theatre Communications Group. https://lccn.loc.gov/98049391";
+const BECKETT =
+  "Beckett, S. (1960). *Krapp's last tape, and other dramatic pieces*. Grove Press. https://lccn.loc.gov/60008388";
+const ROYAL_COURT_KRAPP =
+  "Royal Court Theatre. (n.d.-a). *Krapp's Last Tape* [Production record, 1958]. Royal Court Living Archive. Retrieved December 25, 2026, from https://livingarchive.royalcourttheatre.com/plays/krapps-last-tape/";
+const ROYAL_COURT_NOT_I =
+  "Royal Court Theatre. (n.d.-b). *Not I* [Production record, 1973]. Royal Court Living Archive. Retrieved December 25, 2026, from https://livingarchive.royalcourttheatre.com/plays/not-i/";
+const ELAM =
+  "Elam, K. (2012). «Extraordinary silence this evening»: Beckett, the Royal Court Theatre and Krapp's Last Tape. *Status Quaestionis*, (2), 41-51. https://doi.org/10.13133/2239-1983/10064";
+const CONCORD_KRAPP =
+  "Concord Theatricals. (n.d.-a). *Krapp's Last Tape* [Licensing page; a Samuel French Ltd title]. Retrieved December 25, 2026, from https://www.concordtheatricals.co.uk/p/980/krapps-last-tape";
+const CONCORD_NOT_I =
+  "Concord Theatricals. (n.d.-b). *Not I* [Licensing page; a Samuel French Ltd title]. Retrieved December 25, 2026, from https://www.concordtheatricals.co.uk/p/9817/not-i";
+const SMITH =
+  "Smith, A. D. (1993). *Fires in the mirror: Crown Heights, Brooklyn, and other identities*. Anchor Books/Doubleday. https://lccn.loc.gov/93010121";
+const CSM =
+  "Barr, C. (1992, June 15). One-woman gallery of voices. *The Christian Science Monitor*. https://www.csmonitor.com/1992/0615/15101.html";
+const NEH_SMITH =
+  "National Endowment for the Humanities. (n.d.). *Anna Deavere Smith* [Jefferson Lecture 2015 biography]. Retrieved December 25, 2026, from https://www.neh.gov/about/awards/jefferson-lecture/anna-deavere-smith-biography";
+const HUMANITIES =
+  "Adams, W. D. (2015). America, word for word: An interview with 2015 Jefferson Lecturer Anna Deavere Smith. *Humanities*, 36(2). https://www.neh.gov/humanities/2015/marchapril/conversation/america-word-word";
+const SIGNATURE =
+  "Signature Theatre. (2019). *Fires in the Mirror: Study guide*. https://signaturetheatre.org/wp-content/uploads/2024/03/FIMStudyGuide.pdf";
+const WRIGHT =
+  "Wright, D. (2004). *I am my own wife: Studies for a play about the life of Charlotte von Mahlsdorf*. Faber and Faber. https://lccn.loc.gov/2003021583";
+const PLAYWRIGHTS_HORIZONS =
+  "Playwrights Horizons. (n.d.). *I Am My Own Wife* [Production history, 2002-03 season]. Retrieved December 25, 2026, from https://www.playwrightshorizons.org/shows/production-history/2000s/200203/i-am-my-own-wife";
+const PLAYBILL = "Tallmer, J. (2004, January 22). Shades of gray. *Playbill*. https://playbill.com/article/shades-of-gray-com-117502";
+const WINDY_CITY =
+  "Reed, R. (2003, March 12). I Am My Own Wife [Review]. *Windy City Times*. https://windycitytimes.com/2003/03/12/i-am-my-own-wife/";
+const MACMILLAN =
+  "Macmillan, D., with Donahoe, J. (2015). *Every brilliant thing*. Oberon Books. https://eld.bl.uk/catalog/019941923";
+const PAINES_PLOUGH =
+  "Paines Plough. (n.d.). *Every Brilliant Thing*. Retrieved December 25, 2026, from https://painesplough.com/productions/every-brilliant-thing/";
+const STATE_THEATRE =
+  "State Theatre Company South Australia. (2023). *What to expect: Every Brilliant Thing* [Access guide]. https://statetheatrecompany.com.au/wp-content/uploads/2023/04/What-to-Expect-Every-Brilliant-Thing.pdf";
+const STRINDBERG =
+  "Strindberg, A. (1912). The stronger (E. Oland & W. Oland, Trans.). In *Plays: The father, Countess Julie, The outlaw, The stronger* (pp. 1-9, separately paginated). John W. Luce and Company. https://archive.org/details/playsfathercoun00strigoog";
+const BROWNING =
+  "Browning, R. (n.d.). My last duchess (F. E. L. Priestley, Ed.). In *Representative Poetry Online*. University of Toronto Libraries. Retrieved December 25, 2026, from https://rpo.library.utoronto.ca/content/my-last-duchess (Original work published 1842)";
+const OHA_PRINCIPLES =
+  "Oral History Association. (2018a). *OHA principles and best practices*. https://oralhistory.org/principles-and-best-practices-revised-2018/";
+const OHA_ETHICS = "Oral History Association. (2018b). *OHA statement on ethics*. https://oralhistory.org/oha-statement-on-ethics/";
+const LERMAN =
+  "Lerman, L. (n.d.). *Liz Lerman's Critical Response Process®*. Retrieved December 25, 2026, from https://lizlerman.com/critical-response-process/";
+
+/** The help lines page this school carries (src/lib/support-resources.ts), linked from every content note. */
+const CONTENT_NOTE = `> **Content note.** This lesson discusses *Every Brilliant Thing*, a play about depression, self-harm and suicide. If you need to talk to someone now, the [help lines page](/support) lists free, confidential lines.`;
 
 export const MONODRAMA_WRITING_COURSE: AuthoredCourse = {
   title: "Monodrama I: Writing the Solo Piece",
   description:
-    "One performer, no scene partner, nowhere to hide. A monodrama is the hardest place to bury a weak story and therefore the best place to learn how stories actually work. This course teaches the six decisions that survive translation into any medium (the change, the owner, want and obstacle, withholding, scene and summary, the turn) by making you apply them to the form that exposes all six at once. It covers what a solo piece can and cannot do, who the audience is to your speaker and why that question decides everything else, how to build place and time with no set, the reliability problem, structural options from the single-sitting confession to the fractured memory piece, how to end, and how to revise. Worked examples are real plays you can read or watch, from Beckett to Anna Deavere Smith to Duncan Macmillan. Ends with a performable draft. Part one of two: performing and staging it is Monodrama II.",
+    "One performer, no scene partner, nowhere to hide. A monodrama is the hardest place to bury a weak story, which makes it the best place to learn how stories work. This course teaches the six decisions this whole series uses (the change, the owner, want and obstacle, withholding, scene and summary, the turn) on the form that exposes all six at once. You read two complete solo pieces free, Strindberg's The Stronger and Browning's My Last Duchess, and study five modern plays from their producers' own records, from Beckett's Krapp's Last Tape to Anna Deavere Smith's Fires in the Mirror. You decide who your audience is to your speaker, build a place with words on an empty stage, let the audience see more than your speaker does, choose a structure and an ending, revise in five passes, and finish a performable draft. For grades 11 and 12 and adults. Part one of two: performing it is Monodrama II.",
   lessons: [
     // ══════════════ MODULE 1 · THE FORM ══════════════
     {
       slug: "mono-what-this-is",
       title: "1 · Why one performer is the hardest place to hide",
       section: "Module 1 · The form",
-      body: `Most people meet the solo show as a curiosity: the one-hander, the fringe piece, the actor's calling card. That framing is backwards, and it is why this is the first course in the series rather than a late specialism.
+      objectives: [
+        { text: "Explain why a solo piece exposes a weak story, naming two supports a cast gives a writer that a solo piece takes away." },
+        { text: "Tell this course's own argument apart from a claim a source makes." },
+      ],
+      successCriteria: ["You can answer the self-check and the Module 1 quiz items on why the form is a teaching instrument."],
+      body: `Most people meet the solo show as a curiosity: the one-hander, the fringe piece, the actor's calling card. This course starts from the opposite view, and it is worth saying plainly that it is a view, the course's own argument, not a finding from a source.
 
-**A monodrama removes every structural crutch at once.**
+**The argument: a monodrama takes away every structural support at once.**
 
 - No scene partner, so no dialogue to hide exposition inside.
-- No second character, so nobody else can want something on your behalf.
-- No cutaway, no B-plot, no subplot to change the subject when the main one sags.
-- No ensemble, so no one to cover a weak passage with stage business.
+- No second character, so nobody else can want something on your speaker's behalf.
+- No subplot, so nothing can change the subject when the main story sags.
+- No ensemble, so no one can cover a weak passage with stage business.
 
-What is left is the story and one person telling it. If the story does not work, there is nothing on stage to disguise that. **Which makes it the best diagnostic instrument in the form.** Writers who can hold an audience alone can hold one with help. The reverse is not reliably true.
+What is left is the story and one person telling it. If the story does not work, nothing on stage disguises that. That makes the form a good test: **a writer who can hold an audience alone has learned something about holding one with help.** The reverse is not always true. That last sentence is opinion, and you are welcome to argue with it by the end.
+
+**Two voices that agree, in their own words.** William Archer, in *Play-making*, a playwriting manual he signed in London in 1912 and which you can read free, put the whole of drama into one word: "the essence of drama is *crisis*." He went on: "A play is a more or less rapidly-developing crisis in destiny or circumstance, and a dramatic scene is a crisis within a crisis, clearly furthering the ultimate event" (Archer, 1912/2004, ch. III). A solo piece has to make that crisis visible with one body. Samuel Beckett, writing for a single actor in 1958, built his play around what the scholar Keir Elam calls "the image of a solitary figure brightly illuminated on an otherwise dark stage" (Elam, 2012, p. 43). One figure, one light, and nothing else to look at.
 
 **What you will be able to do at the end**
 
-- Name the change and the owner of any story, including your own, in one sentence each.
-- Decide who your audience is to your speaker, which is the question that determines tone, tense, and what may be said aloud.
-- Build a place and a time with language alone, on an empty stage.
-- Choose deliberately between scene and summary instead of drifting into whichever comes easily.
-- Place a turn (the moment the story's direction changes: one of the six shared terms Lesson 2 defines) and write an ending that is about the change rather than merely stopping.
+- Name the change and the owner of any story, your own included, in one sentence each.
+- Decide who your audience is to your speaker, the question that decides tone, tense and what can be said aloud.
+- Read a complete solo piece and find its turn on the page.
+- Build a place and a time with words alone, on an empty stage.
+- Choose between scene and summary on purpose.
+- Place a turn and write an ending about the change, not one that merely stops.
 - Finish a performable draft.
 
-**What this course is not.** It is not a performance course. Standing in a room, direct address as a physical problem, staging with nothing, and rehearsing alone are Monodrama II. It is also not a course in autobiography: your own life is a legitimate source and it is not the only one, and Lesson 4 is blunt about why "it really happened" is not an argument for keeping something.
+**What this course is not.** It is not a performance course: standing in a room, speaking to an audience as a physical act, and rehearsing alone are Monodrama II. It is not a course in autobiography either. Your own life is a fair source and not the only one, and lesson 7 explains why "it really happened" is not a reason to keep something.
 
-**The vocabulary is shared across this whole series and is deliberately small.** Six terms, defined in Lesson 2, used in every course that follows. Where theatre has its own traditional word for one of them, this course names the traditional word and then keeps using the shared one, so that a learner moving from here to the documentary or news courses is not learning a third dialect for the same idea.
+**How the examples work.** Five modern plays are named in this course, and all five are protected by copyright, so this course does not quote their scripts. Everything it says about them (who first performed them, where, when, for how long) comes from the record their producers or scholars published, and each lesson says where. Two complete pieces are free to read today: Strindberg's *The Stronger* and Browning's *My Last Duchess*. You read both in lesson 4, and the course comes back to them again and again.
 
-**A note on the examples.** Every play named in this course exists and can be read or watched. Where the course says a play does something, that is a claim you can check by reading it, which is the only kind of claim worth making about craft.
+**Further reading.** Jo Bonney's anthology *Extreme Exposure* (2000) collects American solo performance texts from the twentieth century. It is a book to buy or borrow; nothing in this course rests on it.
 
-:::reveal Why does this course argue that a solo piece is a better place to LEARN structure than a fully cast play? ||| Because a cast gives you places to hide a weak story: dialogue can bury exposition, a second character can carry the want, a subplot can change the subject, and stage business can cover a sagging passage. A monodrama removes all of those at once, so a structural weakness has nothing in front of it. The story either holds an audience alone or it does not, and that makes the form diagnostic rather than merely difficult.
+:::reveal Why does this course argue that a solo piece is a better place to LEARN structure than a fully cast play? ||| Because a cast gives a writer places to hide a weak story: dialogue can bury exposition, a second character can carry the want, a subplot can change the subject, and stage business can cover a sagging passage. A monodrama takes all of those away at once, so a weakness in the story has nothing in front of it. The story either holds an audience alone or it does not. That is the course's own argument, and it is offered as an argument.
 
 ## Sources
-- Bonney, J. (Ed.). (2000). *Extreme exposure: An anthology of solo performance texts from the twentieth century*. Theatre Communications Group. https://lccn.loc.gov/98049391
-- Brook, P. (1968). *The empty space*. MacGibbon & Kee. https://lccn.loc.gov/76367365`,
+- ${ARCHER} Locator: ch. III, "Dramatic and Undramatic". [Found with AI]
+- ${ELAM} Locator: p. 43 (PDF p. 3). [Found with AI]
+- ${BONNEY} Locator: further reading; nothing in this course is drawn from it. [Found with AI]`,
     },
     {
       slug: "mono-the-six-terms",
       title: "2 · The six words this whole series uses",
       section: "Module 1 · The form",
+      objectives: [
+        { text: "Define the six terms and apply each one to a solo piece.", standardCode: "11-12.RC.3" },
+        { text: "Match Aristotle's reversal and recognition to the turn and to the end of a piece of withholding." },
+        { text: "Explain Archer's difference between interest and curiosity, and how it fits withholding as a question of timing." },
+      ],
+      successCriteria: ["You can answer the self-check and the Module 1 quiz items on the six terms and the older words they map onto."],
       recallContent: [
         {
-          prompt: "Name three structural crutches a monodrama removes, and say what that makes the form useful for.",
+          prompt: "Name three supports a cast gives a writer that a monodrama takes away, and say what that makes the form useful for.",
           answer:
-            "Any three of: dialogue to hide exposition in, a second character to carry the want, a subplot to change the subject, an ensemble to cover a weak passage, and cutaways. Removing them makes the form diagnostic: a structural weakness has nothing standing in front of it.",
+            "Any three of: dialogue to hide exposition in, a second character to carry the want, a subplot to change the subject, an ensemble to cover a weak passage. Taking them away makes the form a test: a weakness in the story has nothing standing in front of it.",
         },
       ],
-      body: `Six terms. Every course in this series uses these words and no synonyms, so that a learner who moves from monodrama to documentary to news storytelling is not relearning the same idea under three names.
+      body: `Six terms. Every course in this series uses these words and no synonyms, so a learner who moves from monodrama to documentary to news storytelling is not relearning one idea under three names.
 
 **1. The change.** What is different at the end from the beginning. **A story with no change is an anecdote.** This is the first question asked of any draft, in any course, and it is the one most drafts fail. "Something happened to me" is not a change. "I stopped believing my father" is.
 
-**2. The owner.** Whose change it is. Not the narrator, not the most interesting person in the room: the one the change happens to. In a monodrama these are usually the same person, which is precisely why the form makes the distinction easy to see when they are not. A speaker can narrate someone else's change, and if they do, you have to know that you are doing it.
+**2. The owner.** Whose change it is. Not the narrator, and not the most interesting person in the room: the one the change happens to. In a monodrama the speaker and the owner are usually the same person, which is exactly why the form shows it so clearly when they are not. A speaker can narrate someone else's change. You will meet one in lesson 4.
 
 **3. Want and obstacle.** What the owner is trying to get, and what is in the way. Both must be concrete enough to point at. "Happiness" is not a want. "To get through the funeral without speaking to my brother" is.
 
-**4. Withholding.** What the audience does not know yet, and when they learn it. This is the engine of attention in every form on the list. An audience leans in because something is missing. In a solo piece it is especially exposed: you have no other character to ask the question the audience is asking, so the decision about when to answer it is entirely yours.
+**4. Withholding.** What the audience does not know yet, and when they learn it. An audience leans in because something is missing. In a solo piece the decision is entirely yours, because no other character is there to ask the question the audience is asking.
 
-**5. Scene and summary.** Scene is real time, shown, with the words as they were said. Summary is compressed, told. **Choosing between them is the most frequent craft decision in any medium**, and in a monodrama a speaker can move between them mid-sentence, which is the form's great advantage and the easiest thing to abuse.
+**5. Scene and summary.** Scene is real time, shown, with the words as they were said. Summary is compressed, told. Choosing between them is a decision you make on every page, and a solo speaker can move between them in the middle of a sentence.
 
-**6. The turn.** The moment the change becomes irreversible. Distinct from the ending, which is what the story says about the change. A piece can have a turn on page three and spend twenty pages on what it means, or it can turn on the last line.
+**6. The turn.** The moment the change becomes irreversible. It is not the ending, which is what the story says about the change. A piece can turn on page three and spend twenty pages on what it means, or turn on the last line.
 
-**Where theatre's own vocabulary fits.** Dramaturgy has good words: *beat*, *button*, *reveal*, *inciting incident*, *reversal*. They are useful and this course will name them. But when they mean one of the six above, the six above is what gets written down. Aristotle's *peripeteia*, the reversal, is a turn. A *reveal* is the end of a piece of withholding. Keeping one set of words is worth more than being able to show off three.
+**The oldest names for two of them.** Aristotle's *Poetics*, in S. H. Butcher's translation, which you can read free, divides a plot at the turn: "By the Complication I mean all that extends from the beginning of the action to the part which marks the turning-point to good or bad fortune. The Unravelling is that which extends from the beginning of the change to the end" (Aristotle, trans. 1999, ch. XVIII). He names two kinds of turn. "Reversal of the Situation is a change by which the action veers round to its opposite," and "Recognition, as the name indicates, is a change from ignorance to knowledge" (ch. XI). In this series a reversal is a **turn**, and a recognition is the **end of a piece of withholding**: the moment someone learns what was kept from them.
 
-:::reveal A drafted piece opens with a woman describing the summer her mother died and ends with her still describing it, movingly. Diagnose it using the six terms. ||| It probably has no CHANGE, which makes it an anecdote rather than a story however well written it is. The test: what is different at the end from the beginning? If the answer is only that the audience now knows more, the change belongs to the audience rather than to the owner. The fix is to find what the summer changed in her (what she stopped believing, started admitting, or could no longer do) and make that the spine, with the death as the circumstance rather than the subject.
+**The oldest objection to withholding.** Archer warned writers in 1912 against confusing withholding with keeping secrets: "dramatic *interest* is entirely distinct from mere *curiosity*, and survives when curiosity is dead." His example: "When Othello comes on the scene, radiant and confident in Desdemona's love, our knowledge of the fate awaiting him makes him a hundred times more interesting than could any mere curiosity as to what was about to happen" (Archer, 1912/2004, ch. IX). He went further, calling the keeping of a real secret from an audience "practically impossible, and, when possible, unworthy of serious art" (ch. XVII).
+
+That does not cancel withholding; it sharpens it. **Withholding is a question of timing**, and Archer's point is that the strongest timing is often to tell the audience early and let them watch a character who does not know. Both choices are withholding decisions: what the audience knows, and when.
+
+**Where theater's own words fit.** Dramaturgy has good words: *beat*, *button*, *reveal*, *reversal*. This course names them. When one of them means one of the six, the six is what gets written down: a reversal is a turn, and a reveal is the end of a piece of withholding. One set of words is worth more than three.
+
+**If you want a manual for reading plays.** David Ball's *Backwards and Forwards* (1983), from his work at the Guthrie Theater, has chapters whose titles name four of these ideas: "Stasis and Intrusion" (ch. 4), "Obstacle, Conflict" (ch. 5), "Forwards: Hungry for Next" (ch. 9) and "Climax" (ch. 19). It is a book to buy or borrow; this course cites it by chapter only.
+
+:::reveal A drafted piece opens with a woman describing the summer her mother died and ends with her still describing it, movingly. Diagnose it using the six terms. ||| It probably has no CHANGE, which makes it an anecdote however well written it is. The test: what is different at the end from the beginning? If the only answer is that the audience now knows more, the change belongs to the audience, not to the owner. The fix is to find what the summer changed in her (what she stopped believing, started admitting, or could no longer do) and make that the spine, with the death as the circumstance rather than the subject.
 
 ## Sources
-- Aristotle. (1996). *Poetics* (M. Heath, Trans.). Penguin. https://lccn.loc.gov/97138026 (Original work composed ca. 335 BCE)
-- Ball, D. (1983). *Backwards and forwards: A technical manual for reading plays*. Southern Illinois University Press. https://lccn.loc.gov/82019333
-- Egri, L. (1946). *The art of dramatic writing*. Simon & Schuster. https://archive.org/details/artofdramaticwri00egririch`,
+- ${ARISTOTLE} Locator: chs. XI and XVIII. [Found with AI]
+- ${ARCHER} Locator: ch. IX, '"Curiosity" and "Interest"', and ch. XVII, "Keeping a Secret". [Found with AI]
+- ${BALL} Locator: chs. 4, 5, 9 and 19, by title. [Found with AI]`,
     },
     {
       slug: "mono-the-forms",
       title: "3 · Four kinds of solo piece, and what each one buys",
       section: "Module 1 · The form",
-      body: `"Monodrama" covers several different machines. Knowing which one you are building saves a great deal of rewriting.
+      objectives: [
+        { text: "Sort a solo piece into one of four kinds and say what each kind buys and costs.", standardCode: "CCSS.ELA-Literacy.RL.11-12.3" },
+        { text: "Describe each worked example from its production record: who first performed it, where and when." },
+      ],
+      successCriteria: ["You can answer the Module 1 quiz items that name a play's kind, its year and its first producer."],
+      body: `${CONTENT_NOTE}
 
-| Form | What it is | What it buys | What it costs |
+"Monodrama" covers several different machines. Knowing which one you are building saves a great deal of rewriting.
+
+| Kind | What it is | What it buys | What it costs |
 | --- | --- | --- | --- |
-| **The dramatic monologue** | One character, in a situation, speaking. The audience overhears | Immediacy, and a clear present-tense situation | Everything must be motivated by the moment. Hard to range across years |
-| **The direct-address solo show** | The performer speaks to the audience, knowing they are there | Enormous flexibility of time and place, and warmth | The audience must be given a role (Lesson 5), or the piece feels like a lecture |
-| **The testimony or verbatim piece** | Built from interview or documentary material, performed by one person | Authority, and a real subject | You do not own the material. The ethics are real and Lesson 6 covers them |
-| **The fractured memory piece** | Non-linear, associative, the speaker circling something | Emotional accuracy about how memory actually works | Very easy to write a piece with no change, only atmosphere |
+| **The dramatic monologue** | One character, in a situation, speaking to someone in the scene. The audience overhears | Immediacy, and a clear present-tense situation | Everything must be motivated by the moment. Hard to range across years |
+| **The direct-address solo show** | The performer speaks to the audience, knowing they are there | Freedom of time and place, and warmth | The audience must be given a role (lesson 6), or the piece feels like a lecture |
+| **The testimony or verbatim piece** | Built from interviews or documents, performed by one person | Authority, and a real subject | You do not own the material. Lesson 7 covers what you owe |
+| **The fractured memory piece** | Out of order, the speaker circling something | Accuracy about how memory works | Very easy to write a piece with no change, only mood |
 
-**Real examples worth knowing, all of which you can read or watch.**
+**Five modern plays worth knowing, from their records.** All five are in copyright, so this course describes them and does not quote them.
 
-- **Krapp's Last Tape** (Beckett, first produced 1958). A man listens to a recording of himself thirty years earlier. The genuine second character is the tape, which is how Beckett gets a two-hander out of one body.
-- **Not I** (Beckett, 1972). A mouth, lit alone, speaking at speed. The extreme end of the form and worth knowing exists, because it marks the boundary.
-- **Fires in the Mirror** (Anna Deavere Smith, 1992). Verbatim theatre built from interviews after the Crown Heights conflict, performed solo across many characters. The clearest bridge in this whole series between storytelling and documentary work.
-- **I Am My Own Wife** (Doug Wright, 2003). One actor, many roles, built from interviews with a real person, and openly about the difficulty of telling that person's story.
-- **Every Brilliant Thing** (Duncan Macmillan with Jonny Donahoe, 2013). Direct address in which the audience is given explicit roles to play. The best available demonstration of Lesson 5.
+- **Krapp's Last Tape** (Samuel Beckett). First performed at the Royal Court Theatre in London on 28 October 1958, with Patrick Magee, directed by George Devine and Donald McWhinnie (Royal Court Theatre, n.d.-a). Beckett wrote it for Magee: the first draft was "provisionally called Magee Monologue" (Elam, 2012, p. 43). The Royal Court's record describes a "69-year-old writer" who "sits alone on his birthday", listening to a tape he made "30 years prior". Elam's reading is the reason it belongs in this lesson: "Beckett turns the machine into a second character, a second self" (p. 44). One actor, about an hour (Concord Theatricals, n.d.-a).
+- **Not I** (Samuel Beckett). First performed in New York at Lincoln Center's Forum Theatre in 1972, with Jessica Tandy as the Mouth and Henderson Forsythe "in the silent role of the Auditor" (Concord Theatricals, n.d.-b). The licensing house lists the cast as one woman and one man and describes the play this way: "a woman's mouth is illuminated only by a single beam of light as she rapidly relates four incidents from her life" (Concord Theatricals, n.d.-b). The Royal Court's record of the London production in 1973 names the second figure, the Auditor, "a silent figure who stands cloaked" (Royal Court Theatre, n.d.-b). It marks the edge of the form: one voice, two figures, and a running time the licensing house lists as ten minutes.
+- **Fires in the Mirror** (Anna Deavere Smith). Performed at the Joseph Papp Public Theater in New York in 1992 (Barr, 1992). It grew out of the events of 1991 in Crown Heights, Brooklyn, when, in the words of the National Endowment for the Humanities, "a seven-year-old African-American boy named Gavin Cato was killed ... by an out-of-control car that was part of a motorcade for a prominent Hasidic rabbi," and Yankel Rosenbaum "was killed nearby in an act of revenge and several days of rioting ensued" (National Endowment for the Humanities, n.d.). Smith interviewed people and performed them herself; as the *Monitor* put it in 1992, "the words of 'Fires in the Mirror' are not Smith's." In 2019 Signature Theatre staged it with "ALL CHARACTERS PLAYED BY Michael Benjamin Washington" (Signature Theatre, 2019, p. 3): a solo script can outlive its first performer.
+- **I Am My Own Wife** (Doug Wright). A trial run in Chicago early in 2003 (Reed, 2003), then Playwrights Horizons in New York from May to August 2003, directed by Moises Kaufman, with Jefferson Mays. The theater calls it "a tour de force for one actor" (Playwrights Horizons, n.d.). It is built from Wright's interviews with Charlotte von Mahlsdorf, who, as one reviewer put it, "was a real person, who managed to survive Nazism and Communism" (Reed, 2003).
+- **Every Brilliant Thing** (Duncan Macmillan with Jonny Donahoe). First performed at the Ludlow Fringe in 2013, "a Paines Plough and Pentabus Theatre Company production" (State Theatre Company South Australia, 2023; Paines Plough, n.d.). One actor tells the story "with the assistance of audience members" (State Theatre Company South Australia, 2023).
 
-**Choosing.** Ask what the material needs rather than what sounds impressive. If the story lives in one hour of one night, the dramatic monologue is doing you a favor. If it ranges over decades, direct address will stop you fighting the form. If it is somebody else's testimony, you are in the third row of the table and the ethics arrive with it.
+**And two you can read today, free.** *The Stronger* (August Strindberg, in Edith and Warner Oland's 1912 translation) has two actresses in a café and only one of them speaks. *My Last Duchess* (Robert Browning, 1842) is a dramatic monologue in verse: a duke speaks to a visitor who never answers. Both sit in the first row of the table. Lesson 4 reads them whole.
 
-:::reveal Your material ranges over twenty years and needs the speaker to comment on their younger self. Which form fits, and what does it obligate you to do? ||| Direct address, because a dramatic monologue has to motivate everything from the present situation and would fight a twenty-year range. What it obligates you to do is decide who the audience IS to the speaker: direct address without a defined listener drifts into lecture. Krapp's Last Tape solves the same problem differently, by making a tape recorder the second presence, which is worth studying if you want the range without breaking the fourth wall.
+**Choosing.** Ask what the material needs, not what sounds impressive. If the story lives in one hour of one night, the dramatic monologue is doing you a favor. If it ranges over decades, direct address will stop you fighting the form. If it is somebody else's testimony, you are in the third row of the table, and the duties in lesson 7 come with it.
+
+:::reveal Your material ranges over twenty years and needs the speaker to comment on their younger self. Which kind fits, and what does it require you to decide? ||| Direct address, because a dramatic monologue has to motivate everything from the present situation and would fight a twenty-year range. It requires you to decide who the audience IS to the speaker, because direct address with no defined listener drifts into lecture. Krapp's Last Tape solves the same problem another way: Beckett gives the old man a tape of his younger voice, which Elam calls "a second character, a second self". Study it if you want the range without speaking to the audience.
 
 ## Sources
-- Beckett, S. (1958). *Krapp's last tape*. Faber & Faber. https://archive.org/details/krappslasttapeem00beck
-- Bonney, J. (Ed.). (2000). *Extreme exposure: An anthology of solo performance texts from the twentieth century*. Theatre Communications Group. https://lccn.loc.gov/98049391
-- Smith, A. D. (1993). *Fires in the mirror: Crown Heights, Brooklyn and other identities*. Anchor Books. https://lccn.loc.gov/93010121
-- Wright, D. (2004). *I am my own wife*. Faber & Faber. https://lccn.loc.gov/2003021583`,
+- ${ROYAL_COURT_KRAPP} Locator: "Play Details" and "Synopsis". [Found with AI]
+- ${ROYAL_COURT_NOT_I} Locator: "Synopsis". [Found with AI]
+- ${ELAM} Locator: pp. 43 to 44 (PDF pp. 3 to 4). [Found with AI]
+- ${CONCORD_KRAPP} Locator: the cast and duration listing. [Found with AI]
+- ${CONCORD_NOT_I} Locator: the history paragraph, the summary, and the cast and duration listing. [Found with AI]
+- ${CSM} Locator: the opening paragraphs. [Found with AI]
+- ${NEH_SMITH} Locator: the paragraphs on Fires in the Mirror. [Found with AI]
+- ${SIGNATURE} Locator: p. 3. [Found with AI]
+- ${PLAYWRIGHTS_HORIZONS} Locator: the production header. [Found with AI]
+- ${WINDY_CITY} Locator: the production box and the opening paragraphs. [Found with AI]
+- ${STATE_THEATRE} Locator: the first-performance sentence and the paragraph on the audience. [Found with AI]
+- ${PAINES_PLOUGH} Locator: the "Overview" panel. [Found with AI]
+- ${BECKETT} Locator: the text of Krapp's Last Tape, to read it whole. [Found with AI]
+- ${SMITH} Locator: the published text, to read it whole. [Found with AI]
+- ${WRIGHT} Locator: the published text, to read it whole. [Found with AI]
+- ${MACMILLAN} Locator: the published text, to read it whole. [Found with AI]`,
+    },
+    {
+      slug: "mono-read-two-pieces",
+      title: "4 · Read two whole solo pieces",
+      section: "Module 1 · The form",
+      objectives: [
+        {
+          text: "Name the change, the owner, the listener and the turn in The Stronger and My Last Duchess, citing the page or the line.",
+          standardCode: "11-12.RC.1",
+        },
+        { text: "Explain what a silent listener does in each piece.", standardCode: "CCSS.ELA-Literacy.RL.11-12.1" },
+      ],
+      successCriteria: ["Your answers to the four self-checks point to the same pages and lines the answers do."],
+      body: `Every modern play in lesson 3 has to be bought or seen. These two do not. Read both in full before you go on: *The Stronger* is nine printed pages, *My Last Duchess* is 56 lines. Keep them open; the rest of the course points back to them.
+
+**Where to read them**
+
+- *The Stronger*, by August Strindberg, in Edith and Warner Oland's translation (Boston: John W. Luce and Company, 1912). The scanned 1912 volume is on the Internet Archive (the play is printed pages 1 to 9, which are pages 209 to 218 of the scan), and the same translation is Project Gutenberg eBook 8499.
+- *My Last Duchess*, by Robert Browning, on Representative Poetry Online, edited by F. E. L. Priestley, with line numbers and notes. The editor notes that it was "First published in Dramatic Lyrics, 1842; given its present title in 1849."
+
+**While you read, answer four questions for each piece.** Who is the owner? What is the change? Who is listening, and what do they do? Where is the turn? Write your answers down before you open the checks below.
+
+**The Stronger: what to notice.** The cast list names "MME. X., an actress, married" and "MLLE. Y., an actress, unmarried", and a waitress. The place is "The corner of a ladies' cafe", on "Christmas eve". Mlle. Y. never speaks a word. Every line given to her is a stage direction: she "Looks up scornfully," "Makes a startled gesture," "Shrieks with laughter." The 1912 publisher's note calls the play "a splendid test of the dramatic ability of the actors, only one of whom speaks," because the author "has boldly thrown on the other the burden of maintaining her share in the development of the action by pantomime, facial expression, and an occasional laugh." Notice, too, what Mme. X. says early, while she unpacks the slippers she embroidered for her husband: "I can't bear tulips, but he wants tulips on everything."
+
+**My Last Duchess: what to notice.** The speaker is the Duke of Ferrara. His listener never speaks either, but the Duke keeps telling us he is there: "Will 't please you sit and look at her?" (l. 5); "Sir, 'twas not / Her husband's presence only" (ll. 13 to 14); "Will 't please you rise?" (l. 47). Near the end we learn who the listener is and why he has come: "The Count your Master's known munificence / Is ample warrant that no just pretence / Of mine for dowry will be disallowed" (ll. 49 to 51). The Duke is negotiating his next marriage.
+
+:::reveal In The Stronger, where is the turn, and how do you know? ||| On printed page 5. Mme. X. has been chattering about her husband and the past, and she says she has never thought about it until this moment; the stage direction reads "[Rises suddenly.]" and she asks, "Why are you silent? You haven't said a word this whole time, but you have let me go on talking!" From here she cannot un-know it: the tulips, the summers at the lake, even her son's name all turn out to have come from the woman across the table. The change becomes irreversible while she is speaking, which only a solo speaker can do in front of us.
+
+:::reveal In The Stronger, who owns the change, and what is it? ||| Mme. X. owns it. She arrives pitying Mlle. Y., discovers in the middle of her own talk that her husband's tastes, and hers, came from her rival, and leaves declaring, "Perhaps, take it all in all, I am at this moment the stronger one" (p. 8), going "home to love him" (p. 9). Whether she IS the stronger one is the question the title leaves to you. That doubt is the reliability problem of lesson 9, on nine pages.
+
+:::reveal In My Last Duchess, where is the turn, and whose change is it? ||| The turn is at lines 45 to 46: "This grew; I gave commands; / Then all smiles stopped together." The change belongs to the Duchess, not the speaker: she goes from a living woman who smiled at everyone to a portrait on a wall. The Duke narrates her change. That is the case lesson 2 promised, a speaker telling someone else's story, and the Duke never says what his commands were. As the poem's editor puts it, "What Ferrara's commands were, he does not say."
+
+:::reveal What does each silent listener do for the piece? ||| In The Stronger, Mlle. Y.'s silence is the engine: Mme. X. reads meaning into every look and laugh, and her own words convict her ("You haven't said a word this whole time, but you have let me go on talking!", p. 5). In My Last Duchess, the listener gives the Duke a reason to speak at all: he is a servant of the Count whose daughter the Duke means to marry next (ll. 49 to 53), so every line about the last Duchess is also a warning to the next one. Neither listener says a word; both decide what the speech is FOR.
+
+## Sources
+- ${STRINDBERG} Locator: printed pp. 1 to 9 (scan pp. 209 to 218); the turn on p. 5; "the stronger one" on p. 8; the exit on p. 9. Same translation: Project Gutenberg eBook 8499, https://www.gutenberg.org/ebooks/8499. [Found with AI]
+- ${BROWNING} Locator: ll. 5, 13 to 14, 45 to 47, 49 to 53, and the editor's notes and commentary. [Found with AI]`,
     },
     {
       slug: "mono-quiz-1",
-      title: "4 · Knowledge check: the form",
+      title: "5 · Knowledge check: the form",
       section: "Module 1 · The form",
-      quiz: {
-        passingScore: 70,
-        shuffleOptions: true,
-        questions: [
-          {
-            prompt: "Why does this series treat the monodrama as a teaching instrument rather than a niche form?",
-            options: [
-              "It removes every crutch, so a weak story has nothing to hide behind",
-              "It is the cheapest form to produce, so more writers can attempt it",
-              "It is the oldest dramatic form and therefore the most fundamental",
-              "It requires less rehearsal than an ensemble piece of the same length",
-            ],
-            correctIndex: 0,
-            explanation:
-              "No dialogue to bury exposition in, no second character to carry the want, no subplot to change the subject, no ensemble to cover a sagging passage. What is left is the story and one person telling it.",
-            sourceLessonSlug: "mono-what-this-is",
-          },
-          {
-            prompt: "What distinguishes a story from an anecdote in this series' vocabulary?",
-            options: [
-              "A story is performed while an anecdote is only written down",
-              "A story has a change: something is different at the end",
-              "A story is longer than roughly ten minutes of stage time",
-              "A story is invented while an anecdote actually happened",
-            ],
-            correctIndex: 1,
-            explanation:
-              "The change is the first question asked of any draft in any course in this series, and it is the one most drafts fail. Something happening is not a change.",
-            sourceLessonSlug: "mono-the-six-terms",
-          },
-          {
-            prompt: "Who is 'the owner' of a story?",
-            options: [
-              "The writer, who holds the copyright in the finished text",
-              "The performer, who carries the piece in front of an audience",
-              "The narrator, since a monodrama is told in a single voice",
-              "The person the change happens to, who need not be the narrator",
-            ],
-            correctIndex: 3,
-            explanation:
-              "In a monodrama the narrator and the owner are usually the same person, which is exactly why the form makes it obvious when they are not. A speaker can narrate someone else's change, and if so you need to know you are doing it.",
-            sourceLessonSlug: "mono-the-six-terms",
-          },
-          {
-            prompt: "What is 'the turn', and how does it differ from the ending?",
-            options: [
-              "The moment the change becomes irreversible; the ending says what it means",
-              "The last line of the piece, after which the lights go down",
-              "The point at which the speaker first addresses the audience directly",
-              "The interval, which divides a solo piece into two movements",
-            ],
-            correctIndex: 0,
-            explanation:
-              "A piece can turn on page three and spend twenty pages on the consequences, or turn on the final line. Aristotle's peripeteia, the reversal, is the same idea under an older name.",
-            sourceLessonSlug: "mono-the-six-terms",
-          },
-          {
-            prompt: "What does 'withholding' mean in this vocabulary?",
-            options: [
-              "Cutting material from a draft that does not earn its place",
-              "Refusing to answer audience questions during a performance",
-              "What the audience does not know yet, and when they learn it",
-              "Holding a pause before delivering an important line",
-            ],
-            correctIndex: 2,
-            explanation:
-              "It is the engine of attention in every form in this series. An audience leans in because something is missing, and a solo piece has no second character to voice the question the audience is asking.",
-            sourceLessonSlug: "mono-the-six-terms",
-          },
-          {
-            prompt: "Which solo form best suits material ranging across decades?",
-            options: [
-              "The dramatic monologue, which grounds everything in one situation",
-              "The direct-address solo show, which moves freely through time",
-              "The verbatim piece, which is built from interview material",
-              "The fractured memory piece, which avoids chronology entirely",
-            ],
-            correctIndex: 1,
-            explanation:
-              "A dramatic monologue must motivate everything from the present moment, so a long range fights the form. Direct address buys that flexibility, at the cost of having to decide who the audience is to the speaker.",
-            sourceLessonSlug: "mono-the-forms",
-          },
-          {
-            prompt: "In Krapp's Last Tape, what functions as the second presence on stage?",
-            options: [
-              "An offstage voice performed by a second actor",
-              "The audience, whom Krapp addresses throughout",
-              "A projected film of the character as a younger man",
-              "A tape Krapp recorded of himself thirty years earlier",
-            ],
-            correctIndex: 3,
-            explanation:
-              "Beckett gets something close to a two-hander out of a single body by making the recording the other party. It is the standard solution to wanting range without breaking the fourth wall.",
-            sourceLessonSlug: "mono-the-forms",
-          },
-          {
-            prompt: "What does the course say about theatre's traditional vocabulary such as beat and reveal?",
-            options: [
-              "Name them, then keep using the six shared terms they map onto",
-              "Avoid them entirely, since they belong to an older tradition",
-              "Use them in place of the six terms, which are for beginners",
-              "They describe technical staging and have no bearing on writing",
-            ],
-            correctIndex: 0,
-            explanation:
-              "A reveal is the end of a piece of withholding; a reversal is a turn. Keeping one set of words across the whole series is worth more than demonstrating three dialects for the same idea.",
-            sourceLessonSlug: "mono-the-six-terms",
-          },
-          {
-            prompt: "Which piece is described as the bridge between this series' storytelling and documentary tracks?",
-            options: [
-              "Not I, for its lone lit mouth speaking at speed",
-              "Every Brilliant Thing, for its use of the audience",
-              "Fires in the Mirror, built from Crown Heights interviews",
-              "Krapp's Last Tape, for its use of recorded material",
-            ],
-            correctIndex: 2,
-            explanation:
-              "Anna Deavere Smith's verbatim theatre performs real interview material solo across many characters, which is precisely where dramatic craft and documentary discipline meet.",
-            sourceLessonSlug: "mono-the-forms",
-          },
-          {
-            prompt: "What must a want be, to be usable?",
-            options: [
-              "Achievable within the runtime of the finished piece",
-              "Concrete enough to point at, rather than an abstraction",
-              "Something the audience is likely to share personally",
-              "Stated aloud by the speaker in the opening minutes",
-            ],
-            correctIndex: 1,
-            explanation:
-              "Happiness is not a want. Getting through the funeral without speaking to my brother is. The same test applies to the obstacle, which must also be concrete.",
-            sourceLessonSlug: "mono-the-six-terms",
-          },
-        ],
-      },
+      objectives: [{ text: "Check that you can use the six terms, sort the four kinds, and read the two free texts closely." }],
+      successCriteria: ["Eight of ten correct (80 percent)."],
+      quiz: QUIZ_FORM,
     },
 
     // ══════════════ MODULE 2 · THE DECISIONS ══════════════
     {
       slug: "mono-who-is-the-audience",
-      title: "5 · Who is the audience to your speaker?",
+      title: "6 · Who is the audience to your speaker?",
       section: "Module 2 · The decisions",
+      objectives: [
+        { text: "Choose an address for a speaker and say what it makes possible and impossible.", standardCode: "11-12.W.3" },
+        { text: "Answer Archer's objection to the soliloquy for your own draft: why this person speaks aloud, and to whom." },
+      ],
+      successCriteria: ["You can write the address line for a draft and answer the Module 2 quiz items on the five addresses."],
       recallContent: [
         {
           prompt: "Name the four kinds of solo piece and one thing each buys you.",
           answer:
-            "The dramatic monologue buys immediacy and a clear present situation. The direct-address solo show buys flexibility of time and place. The testimony or verbatim piece buys authority and a real subject. The fractured memory piece buys emotional accuracy about how memory works.",
+            "The dramatic monologue buys immediacy and a clear present situation. The direct-address solo show buys freedom of time and place. The testimony or verbatim piece buys authority and a real subject. The fractured memory piece buys accuracy about how memory works.",
         },
       ],
-      body: `This is the question that decides more than any other, and most drafts have never answered it.
+      body: `${CONTENT_NOTE}
 
-Your speaker is talking. **To whom?** Not in the abstract. In the room, tonight, who does the speaker think those several hundred people are?
+This is the question that decides more than any other, and most drafts have never answered it. Your speaker is talking. **To whom?** Not in general: in the room, tonight, who does the speaker think those people are?
+
+**The oldest objection, and why it is your first question.** Archer, writing in 1912 about the plays of his day, was blunt: "In modern serious drama, therefore, the soliloquy can only be regarded as a disturbing anachronism." He allowed one excuse, that a speech alone is "an externalization of thought which would in reality remain unuttered," and one exception: a character in "such a crisis" may "risk a soliloquy, not only without reproach, but with conspicuous psychological justification" (Archer, 1912/2004, ch. XXIII). Every solo piece since has had to answer him. **Why is this person speaking aloud, and to whom?** If you can answer that, the objection falls away.
 
 **The options, and what each one does to the writing**
 
-| The audience is... | What becomes possible | What becomes impossible |
-| --- | --- | --- |
-| **Nobody. They overhear** | Total privacy. The speaker can be wrong about themselves | Direct appeal. Nothing can be asked of the audience |
-| **A specific person** (a jury, a therapist, a child, the dead) | Enormous focus. Every line is aimed | Anything the speaker would not say to that person |
-| **A general listener** ("you") | Warmth, and range across time | Precision. Very easy to slide into lecture |
-| **Themselves** | Self-deception becomes visible and dramatic | Sustained plot. It tends toward circling |
-| **A crowd with a job** (they hold cards, they answer) | Genuine event, genuine risk | Control. The piece must survive their choices |
+| The audience is... | What becomes possible | What becomes impossible | A piece that does it |
+| --- | --- | --- | --- |
+| **Nobody. They overhear** | Total privacy. The speaker can be wrong about themselves | Asking anything of the audience | Krapp, alone with his tapes on his birthday |
+| **A specific person in the scene** | Focus. Every line is aimed | Anything the speaker would not say to that person | The Duke's "Sir" in *My Last Duchess*; Mlle. Y. in *The Stronger* |
+| **A general listener** ("you") | Warmth, and range across time | Precision. Easy to slide into lecture | Most direct-address shows |
+| **Themselves** | Self-deception becomes visible | Sustained plot. It tends to circle | A speaker arguing with their own memory |
+| **A crowd with a job** | A real event, and real risk | Control. The piece must survive their choices | *Every Brilliant Thing* |
 
-**Every Brilliant Thing (Macmillan with Donahoe, 2013) is the clearest study of the last row**: audience members are handed roles and lines, so the show is different every night and its subject, keeping someone alive, is enacted rather than described. That is not a gimmick. The form is doing the argument.
+**The last row, from the record.** A producing company's guide to *Every Brilliant Thing* describes it this way: "some audience members are called upon to read out loud items from the list of brilliant things, which have been handed to them by the actor. At other times, audience members are enrolled as characters in the story, and are invited to play a role in a scene. These scenes are improvised, but directed by the actor" (State Theatre Company South Australia, 2023). The play is about keeping someone alive, and the audience takes part in it rather than watching it described. The form is doing the argument.
+
+**The first row, in two free texts.** Notice that the two pieces you read in lesson 4 use the second row, not the first. Mme. X. and the Duke both talk to someone in the scene who never answers. That is the dramatic monologue's oldest trick: a listener who cannot reply makes the speaker reveal more than they mean to.
 
 **The two failure modes.**
 
-**Undefined address** produces the piece that sounds like a very good personal essay read aloud. Fluent, warm, and inert, because nothing is at stake in the telling. If the speaker would say this identically to a mirror, a diary and a stadium, they are not talking to anyone.
+**Undefined address** produces the piece that sounds like a good personal essay read aloud: fluent, warm, and inert, because nothing is at stake in the telling. If the speaker would say this the same way to a mirror, a diary and a stadium, they are not talking to anyone.
 
 **Address that drifts.** Page two is a confession to a jury, page nine is a chat with the crowd, page fourteen is private thought, and none of the shifts are marked. The audience does not consciously notice; they simply stop leaning in.
 
-**Deciding it, practically.** Write the answer at the top of the page before you draft: *"She is talking to the daughter who did not come."* Then every line has a test. Would she say that to her? Would she say it that way? The test does more work than any amount of general advice about voice.
+**Deciding it.** Write the answer at the top of the page before you draft: *"She is talking to the daughter who did not come."* Then every line has a test. Would she say that to her? Would she say it that way?
 
-**And you may change it deliberately.** A piece can begin in private thought and break into direct appeal at the turn. That is powerful precisely because it is a rupture. It works when it is a decision and fails when it is drift.
+**You may change it on purpose.** A piece can begin in private thought and break into direct appeal at the turn. That works when it is a decision and fails when it is drift.
 
-:::reveal A draft is fluent and moving, yet somehow inert on stage, and the writer never defined who the speaker is talking to. Why does an undefined listener make a piece inert? ||| With no defined listener, nothing is at stake in the act of telling: the speaker would say the same words the same way to a mirror, a diary or a stadium, so speaking costs them nothing. Drama needs the telling itself to be difficult or risky. Defining the listener ("she is talking to the daughter who did not come") gives every line a test, would she say that, and would she say it that way, and it makes the speech an action rather than a delivery.
+:::reveal A draft is fluent and moving, yet inert on stage, and the writer never decided who the speaker is talking to. Why does an undefined listener make a piece inert? ||| With no defined listener, nothing is at stake in the act of telling: the speaker would say the same words the same way to a mirror, a diary or a stadium, so speaking costs them nothing. Drama needs the telling itself to be hard or risky, which is how a solo piece answers Archer's objection. Defining the listener ("she is talking to the daughter who did not come") gives every line a test and makes the speech an action, not a delivery.
 
 ## Sources
-- Macmillan, D., with Donahoe, J. (2015). *Every brilliant thing*. Oberon Books.
-- Bonney, J. (Ed.). (2000). *Extreme exposure: An anthology of solo performance texts from the twentieth century*. Theatre Communications Group. https://lccn.loc.gov/98049391`,
+- ${ARCHER} Locator: ch. XXIII, "Dialogue and Details", the passage on the soliloquy. [Found with AI]
+- ${STATE_THEATRE} Locator: the paragraph on the audience. [Found with AI]
+- ${ROYAL_COURT_KRAPP} Locator: "Synopsis". [Found with AI]
+- ${BROWNING} Locator: ll. 5, 13 and 53 to 54. [Found with AI]
+- ${STRINDBERG} Locator: the stage directions for Mlle. Y., pp. 1 to 9. [Found with AI]`,
     },
     {
       slug: "mono-truth-and-permission",
-      title: "6 · True stories, other people, and what you owe them",
+      title: "7 · True stories, other people, and what you owe them",
       section: "Module 2 · The decisions",
-      body: `Most solo pieces draw on something real. That is a strength and it arrives with two problems, one craft and one ethical.
+      objectives: [
+        { text: "Tell shaping real material apart from inventing a real person's words, using a producing theater's definition of verbatim theater." },
+        { text: "Apply the Oral History Association's consent, review and context rules to a plan for an interview-based piece." },
+      ],
+      successCriteria: ["You can answer the Module 2 quiz items on the line between shaping and inventing, and write the capstone's real-people paragraph."],
+      body: `Most solo pieces draw on something real. That is a strength, and it arrives with two problems, one of craft and one of ethics.
 
-**The craft problem: "it really happened" is not an argument.**
+**The craft problem: "it really happened" is not an argument.** Real events come with a built-in defense that ruins drafts. A scene is doing nothing, and the writer keeps it because it is what occurred. But an audience cannot see what occurred, only what is on stage. **Every element still has to earn its place against the change**, as if you had invented it.
 
-Real events come with a built-in defense that ruins drafts. A scene is doing nothing, and the writer keeps it because it is what occurred. But an audience cannot see what occurred, only what is on stage, and the stage does not care about accuracy for its own sake. **Every element still has to earn its place against the change**, exactly as if you had invented it.
+The reverse is also true: **shaping real material is not lying.** Compressing three conversations into one, moving an event, cutting a person: all ordinary and fair. What is not fair is putting words in a real person's mouth and presenting them as what that person said.
 
-The reverse is also true and less often said: **shaping real material is not lying.** Compressing three conversations into one, moving an event, cutting a person, are all standard and legitimate. What is not legitimate is asserting something false about someone who exists.
+**The line, as a producing theater draws it.** Signature Theatre's study guide for *Fires in the Mirror* defines verbatim theater as work that "relies on verbatim (word-for-word) performances of recorded conversations." Its makers "may edit the text down to shape its form. Like in journalism, however, verbatim theatre artists never create new text for the people they portray" (Signature Theatre, 2019, p. 8). That is this course's line too: you may shape; you may not invent a real person's words.
 
-**The line, as this course draws it.** You may shape. You may not fabricate a real person's words or actions and present them as what they said or did. The distinction survives the hardest cases and it is the same one the documentary track uses.
+**How Anna Deavere Smith works.** "I record it, and then I learn what people have told me," she told the chairman of the National Endowment for the Humanities in 2015 (Adams, 2015). The NEH describes her treating an interview the way an actor treats a Shakespeare speech, assuming the story as told, "complete with false starts, coughs, laughter, and so on," is "the truest and best way to present a character," and quotes her: "If they said 'um' . . . I don't take the 'um' out" (National Endowment for the Humanities, n.d.). Keeping the hesitations keeps her visibly in the position of passing words on, not writing them.
 
-**The ethical problem: your story contains other people.**
+**How Doug Wright put himself in the play.** *Playbill* reported in 2004 that Wright "weaves in and out of I Am My Own Wife as both narrator and participant," and quoted him on why the play took eight years: "My ambivalence about the Stasi question is what kept me blocked from writing this play for eight years." Charlotte von Mahlsdorf had shown him her files, and what he found there went against what he had believed about her (Tallmer, 2004). Wright made his own doubt about his subject part of what the audience sees. This course uses she and her for Charlotte von Mahlsdorf, as the play's 2003 Chicago reviewer chose to (Reed, 2003).
 
-Yours is the only consent you hold. Everyone else in your material is a real person who did not choose to be in a play, and some of them will find out.
+**The ethical problem: your story contains other people.** Yours is the only consent you hold. For rules, this course borrows from oral historians, whose profession records people's words for a living, and it says plainly that the rules are borrowed. The Oral History Association adopted its principles and best practices in October 2018 (Oral History Association, 2018a). Their statement on ethics asks that:
 
-Questions worth answering before you draft, not after:
+- "Prior to beginning the interview, the interviewer obtains the narrator's informed consent," and during it communicates "the narrator's right to refuse to answer questions."
+- "the narrator be given the opportunity to review the interview (recording and/or transcript) and approve what was said for public release or other use."
+- whoever uses the words keeps them "true to the words and meanings offered by the narrator" and takes "care to not quote words out of context or otherwise contort the original meaning" (Oral History Association, 2018b).
+
+No source this course read says whether Smith or Wright followed these steps, so this lesson does not claim they did. The rules are offered as your standard. This catalog's course *Oral history* teaches them in full in its lesson 7, "The deed of gift, and the ethics that outlive the interview".
+
+**Questions to answer before you draft, not after.**
 
 - **Are they identifiable?** Not named: identifiable. A sister is identifiable to everyone who knows you have one.
 - **Is the least flattering thing about them necessary to the change?** If it is, it stays. If it is there because it is true and vivid, that is not enough.
-- **Would you perform this with them in the audience?** Not "will they be there." Could you.
-- **Are they able to answer?** The dead and the very young cannot. That does not forbid it and it does raise the standard.
+- **Would you perform this with them in the audience?** Not "will they be there." Could you?
+- **Can they answer?** The dead and the very young cannot. That does not forbid it; it raises the standard.
 
-**Verbatim and testimony work raises the standard again.** If you are building from interviews, you are handling someone's actual words. Anna Deavere Smith's method in *Fires in the Mirror* (1992) is instructive: she performs interview subjects' speech closely, including hesitation, which keeps her visibly in the position of transmitting rather than authoring. Doug Wright's *I Am My Own Wife* (2003) goes further and makes the difficulty of telling its subject's story part of the play, with the writer's own doubt on stage.
-
-**Where this connects to the rest of the series.** The documentary and civic-documentation courses teach the opposite discipline: record what happened and do not shape it. A writer who has felt both pulls is better at each. **Knowing when not to make a story out of something is a craft skill**, not a moral decoration.
-
-:::reveal A vivid scene in your draft shows your father at his worst. It is true and it is the best writing in the piece. What is the test? ||| Whether it is necessary to the change. True and vivid is not sufficient: everything on stage has to earn its place against what the piece is actually about, and real material gets no exemption from that. If the scene carries the change, it stays and you accept what it costs. If it is there because it is strong writing about a real person at their worst, it is doing you a favor and doing him harm, and it goes.
+:::reveal A vivid scene in your draft shows your father at his worst. It is true, and it is the best writing in the piece. What is the test? ||| Whether it is necessary to the change. True and vivid is not enough: everything on stage has to earn its place against what the piece is about, and real material gets no exemption. If the scene carries the change, it stays and you accept what it costs. If it is there because it is strong writing about a real person at his worst, it is doing you a favor and doing him harm, and it goes.
 
 ## Sources
-- Smith, A. D. (1993). *Fires in the mirror: Crown Heights, Brooklyn and other identities*. Anchor Books. https://lccn.loc.gov/93010121
-- Wright, D. (2004). *I am my own wife*. Faber & Faber. https://lccn.loc.gov/2003021583
-- Bonney, J. (Ed.). (2000). *Extreme exposure: An anthology of solo performance texts from the twentieth century*. Theatre Communications Group. https://lccn.loc.gov/98049391`,
+- ${SIGNATURE} Locator: p. 8. [Found with AI]
+- ${HUMANITIES} Locator: Smith's answers on recording and learning interviews. [Found with AI]
+- ${NEH_SMITH} Locator: the paragraphs on her interview method. [Found with AI]
+- ${PLAYBILL} Locator: the paragraphs on the interview transcripts and the Stasi files. [Found with AI]
+- ${WINDY_CITY} Locator: the reviewer's note on referring to the central character in the feminine. [Found with AI]
+- ${OHA_ETHICS} Locator: the paragraphs on informed consent, narrator review, and using oral sources. [Found with AI]
+- ${OHA_PRINCIPLES} Locator: the heading, "Adopted October, 2018", and the list of the documents it holds. [Found with AI]`,
     },
     {
       slug: "mono-place-and-time",
-      title: "7 · Building a world with no set",
+      title: "8 · Building a world with no set",
       section: "Module 2 · The decisions",
-      body: `You have an empty stage, one body, and language. That is more than enough, and the reason is worth understanding rather than taking on faith.
+      objectives: [
+        { text: "Build a place and a time with named details, with nothing on the stage.", standardCode: "11-12.RC.13" },
+        { text: "Write a transition that moves the audience in place or time without a blackout.", standardCode: "11-12.W.3" },
+      ],
+      successCriteria: ["You can answer the Module 2 quiz items on the named detail, the transition signal and the cost of atmosphere."],
+      body: `${CONTENT_NOTE}
 
-**The audience builds the room, and they do it better than a designer could.** Peter Brook's argument in *The Empty Space* (1968) is that a bare stage plus an audience's attention is already theatre. What follows practically is that **a named detail is more powerful than a built set**, because the audience constructs the rest from their own material and what they build is specific to them.
+You have an empty stage, one body, and language. That is enough.
 
-**Three techniques, in ascending order of how much they buy.**
+**The bare stage.** Peter Brook's book *The Empty Space* (1968) opens, as its publisher prints it, with this sentence: "I can take any empty space and call it a bare stage." Start there. What follows for a writer is practical: **a named detail is stronger than a built set**, because the audience builds the rest from their own memories, and what they build belongs to them. That is the course's advice, drawn from the craft, not from Brook's later pages.
 
-**1. The single specified detail.** Not "the kitchen." The cracked tile by the fridge that nobody ever fixed. One detail with texture does more than five general ones, because generality gives the audience nothing to build from.
+**Two plays that light the room in opposite ways.** Beckett's stage for *Krapp's Last Tape* is mostly dark. Elam describes "the image of a solitary figure brightly illuminated on an otherwise dark stage," and notes that Beckett set the play "a late evening in the future" (Elam, 2012, pp. 43 to 44). *Every Brilliant Thing* does the reverse: "The house lights remain on during the performance, as stipulated by the playwright," and the playwright's note says "the play should always be set in the country it's being performed in" (State Theatre Company South Australia, 2023). One play shuts the audience out of the room; the other puts them in it. Both are decisions about place.
 
-**2. The body as the set.** The speaker's physical relationship to a thing that is not there. Reaching up for a shelf tells the audience the height of the room. This is where Monodrama II picks up, and even in writing you can specify it.
+**Three techniques, from least to most powerful.**
 
-**3. Transition by language, not by blackout.** A solo piece can move from a hospital to a beach mid-sentence. The tools are simple and they must be deliberate: a shift in tense, a repeated phrase that returns you, a named object carried across. **A blackout is what you use when you have not solved it.**
+**1. The single named detail.** Not "the kitchen." The cracked tile by the fridge that nobody ever fixed. One detail with texture does more than five general ones, because a general word gives the audience nothing to build with. Mme. X.'s embroidered slippers in *The Stronger* are this kind of detail: a reader can see them, and they come back.
 
-**Time is the same problem and easier.** A monodrama can hold three timeframes at once with nothing but tense. Present tense for now, past for then, and a consistent marker for the third. The rule is consistency: whatever signals "we have moved," use it every time, or the audience stops trusting the signal and simply waits.
+**2. The body as the set.** The speaker's physical relationship to a thing that is not there. Reaching up for a shelf tells the audience the height of the room. Monodrama II works on this; even in writing you can specify it.
 
-**The single most common failure here** is atmosphere without change. Beautifully evoked rooms, weather, a mood, and nothing different at the end. **Atmosphere is not free.** Every minute spent building a world is a minute not spent on the change, and the fractured memory form is where this failure concentrates, because association feels like structure while you are writing it.
+**3. Transition by language, not by blackout.** A solo piece can move from a hospital to a beach in the middle of a sentence. The tools are simple and must be deliberate: a shift in tense, a repeated phrase that returns you, a named object carried across. **A blackout is what you use when you have not solved it.**
 
-:::reveal Your piece moves between a hospital corridor and a childhood kitchen, repeatedly. What must you decide, and what happens if you do not? ||| You must fix one consistent signal for the move (a tense shift, a repeated phrase, a carried object) and use it every single time. If the signal varies, the audience stops trusting it and stops trying to track where they are, at which point they wait politely rather than follow. The second decision is what each location is FOR: if the kitchen only supplies atmosphere and carries no part of the change, it is spending time the change needs.
+**Time is the same problem, and easier.** A monodrama can hold three times at once with nothing but tense: present for now, past for then, and one steady marker for the third. The rule is consistency. Whatever signals "we have moved," use it every time, or the audience stops trusting the signal and simply waits.
+
+**The most common failure here** is atmosphere without change: rooms, weather and mood beautifully evoked, and nothing different at the end. **Atmosphere is not free.** Every minute spent building a world is a minute not spent on the change.
+
+:::reveal Your piece moves between a hospital corridor and a childhood kitchen, again and again. What must you decide, and what happens if you do not? ||| You must fix one consistent signal for the move (a tense shift, a repeated phrase, a carried object) and use it every time. If the signal varies, the audience stops trusting it and stops trying to track where they are; they wait politely instead of following. The second decision is what each place is FOR: if the kitchen only supplies mood and carries no part of the change, it is spending time the change needs.
 
 ## Sources
-- Brook, P. (1968). *The empty space*. MacGibbon & Kee. https://lccn.loc.gov/76367365
-- Beckett, S. (1958). *Krapp's last tape*. Faber & Faber. https://archive.org/details/krappslasttapeem00beck`,
+- ${BROOK} Locator: the opening sentence, as the publisher prints it at https://www.nickhernbooks.co.uk/the-empty-space. [Found with AI]
+- ${ELAM} Locator: pp. 43 to 44 (PDF pp. 3 to 4). [Found with AI]
+- ${STATE_THEATRE} Locator: the paragraphs on the house lights and the setting. [Found with AI]
+- ${STRINDBERG} Locator: the slippers, pp. 1 to 9. [Found with AI]`,
     },
     {
       slug: "mono-scene-and-summary",
-      title: "8 · Scene, summary, and the reliability problem",
+      title: "9 · Scene, summary, and the reliability problem",
       section: "Module 2 · The decisions",
-      body: `**Scene** is real time. The words as they were said, the moment as it happened. **Summary** is compressed: months in a clause, a relationship in a sentence.
+      objectives: [
+        { text: "Decide between scene and summary for a passage, and defend the choice.", standardCode: "11-12.W.3" },
+        {
+          text: "Show where an audience understands more than the speaker, with evidence from the text.",
+          standardCode: "CCSS.ELA-Literacy.RL.11-12.6",
+        },
+      ],
+      successCriteria: ["You can answer the Module 2 quiz items on the scene rule and on reading an unreliable speaker."],
+      body: `**Scene** is real time: the words as they were said, the moment as it happened. **Summary** is compressed: months in a clause, a relationship in a sentence.
 
-Most drafts are too heavy on summary, because summary is what happens when you tell someone about your life. Scene is what happens when you show it, and it costs more words per minute of story, which is exactly why it is worth reserving.
+Most drafts lean too hard on summary, because summary is what happens when you tell someone about your life. Scene is what happens when you show it, and it costs more words per minute of story, which is exactly why it is worth saving.
 
-**The rule that holds.** Scene the moments the change runs through. Summarize everything else. If a passage is not carrying the change, it does not need real time.
+**The rule.** Scene the moments the change runs through. Summarize everything else. If a passage is not carrying the change, it does not need real time.
 
-**What a monodrama can do that almost nothing else can:** move between the two mid-sentence, and let the speaker comment on the scene while playing it. *"He said, and I remember thinking he had never once used my name, he said..."* That is summary, scene and interpretation in one breath. It is the form's greatest advantage.
+**What a monodrama can do that almost nothing else can:** move between the two in the middle of a sentence, and let the speaker comment on a scene while playing it. *"He said, and I remember thinking he had never once used my name, he said..."* is summary, scene and comment in one breath.
 
-**And its greatest temptation.** Because the speaker can always step out and explain, a writer can lean on explanation and never dramatise anything. The audience is told the father was cold rather than shown one cold thing he did. **Telling is faster and weaker**, and in a solo piece nothing stops you doing it for forty minutes.
+**And its biggest temptation.** Because the speaker can always step out and explain, a writer can lean on explanation and never dramatize anything. The audience is told the father was cold instead of being shown one cold thing he did. **Telling is faster and weaker**, and in a solo piece nothing stops you doing it for forty minutes.
 
-**The reliability problem, which is the form's other gift.**
+**The reliability problem, the form's other gift.** Your speaker is the only witness. The audience has no one to check them against. That makes a solo piece the natural home of the unreliable speaker, and it gives you a tool almost nothing else does: **the audience can understand something the speaker does not.**
 
-Your speaker is the only witness. The audience has no one to check them against. This makes a monodrama the natural home for the unreliable narrator, and it gives you a tool nothing else does: **the audience can understand something the speaker does not.**
+You have already watched it happen twice.
 
-That happens when the speaker's account contains evidence against itself. A detail they report without noticing. An insistence repeated too often. A gap they route around every time they approach it.
+- **The Duke.** He claims he lacks "skill / In speech" (*My Last Duchess*, ll. 35 to 36), in a speech that proves the opposite. The poem's editor calls it "an excuse that the poem itself disproves," and says of the whole poem: "The more he talks, the more his contempt and self-justifying anger show, and the more he endears the Duchess to us" (Browning, 1842/n.d.).
+- **Mme. X.** She ends by telling her silent rival, "Perhaps, take it all in all, I am at this moment the stronger one" (*The Stronger*, p. 8). The audience has just watched her discover that her husband, her tastes and her son's name all bear her rival's mark. Is she stronger? She says so; the play leaves you to judge.
+- **And at the edge of the form,** the speaker of Beckett's *Not I*, who, in her licensing publisher's words, "continually denies her participation in the very stories she tells" (Concord Theatricals, n.d.-b): the owner refusing to say "I".
 
-**But it only works if the audience can tell.** Unreliability that nobody detects is not unreliability, it is just a story the writer knows is false. The evidence has to be **on stage and available**, planted early enough that the audience can look back and see it was always there. That is a withholding problem: what does the audience know, and when.
+**It only works if the audience can tell.** Unreliability that nobody detects is not unreliability; it is a story the writer privately knows is false. The evidence has to be on stage, planted early enough that the audience can look back and see it was always there. Archer saw why this works: knowledge beats curiosity, and an audience that knows more than a character watches that character with far more interest (Archer, 1912/2004, ch. IX). That is a withholding decision, made in reverse: what the audience knows that the speaker does not, and when.
 
-:::reveal How do you write a speaker the audience can see through, without the speaker ever admitting anything? ||| Put the evidence in their own account and let them fail to notice it: a detail reported flatly that contradicts their claim, an insistence repeated more often than a secure person would need to, a subject they consistently route around. It has to be planted early enough and clearly enough that the audience can look back and see it was always there. Unreliability the audience cannot detect is not unreliability, it is only a story the writer privately knows is false.
+:::reveal How do you write a speaker the audience can see through, without the speaker ever admitting anything? ||| Put the evidence in their own account and let them fail to notice it: a detail reported flatly that contradicts their claim, an insistence repeated more often than a secure person would need, a subject they always route around. The Duke's "skill / In speech" excuse inside an expert speech is the model. Plant it early and clearly enough that the audience can look back and see it was always there. Unreliability the audience cannot detect is only a story the writer privately knows is false.
 
 ## Sources
-- Ball, D. (1983). *Backwards and forwards: A technical manual for reading plays*. Southern Illinois University Press. https://lccn.loc.gov/82019333
-- Beckett, S. (1958). *Krapp's last tape*. Faber & Faber. https://archive.org/details/krappslasttapeem00beck`,
+- ${BROWNING} Locator: ll. 35 to 36 and the editor's commentary. [Found with AI]
+- ${STRINDBERG} Locator: p. 8. [Found with AI]
+- ${CONCORD_NOT_I} Locator: the summary paragraph. [Found with AI]
+- ${ARCHER} Locator: ch. IX, '"Curiosity" and "Interest"'. [Found with AI]`,
     },
     {
       slug: "mono-quiz-2",
-      title: "9 · Knowledge check: the decisions",
+      title: "10 · Knowledge check: the decisions",
       section: "Module 2 · The decisions",
-      quiz: {
-        passingScore: 70,
-        shuffleOptions: true,
-        questions: [
-          {
-            prompt: "Why does an undefined audience make a fluent draft feel inert?",
-            options: [
-              "Nothing is at stake in the telling, so speaking costs the speaker nothing",
-              "The performer cannot decide where to physically direct their gaze",
-              "Audiences require an explicit welcome before a play can begin",
-              "Undefined address forces the writer into the past tense throughout",
-            ],
-            correctIndex: 0,
-            explanation:
-              "If the speaker would say the same words the same way to a mirror, a diary or a stadium, the act of speaking is not an action. Naming the listener gives every line a test.",
-            sourceLessonSlug: "mono-who-is-the-audience",
-          },
-          {
-            prompt: "What does the course say about shaping real events?",
-            options: [
-              "Real events must be presented exactly as they occurred",
-              "You may shape, not fabricate what a real person said or did",
-              "Any alteration of real events constitutes fabrication",
-              "Real material should be avoided in favor of invention",
-            ],
-            correctIndex: 1,
-            explanation:
-              "Compressing conversations, moving events and cutting people are standard and legitimate. The line is fabricating a real person's words or actions and presenting them as what they said or did.",
-            sourceLessonSlug: "mono-truth-and-permission",
-          },
-          {
-            prompt: "A true, vivid scene shows a real family member at their worst. What decides whether it stays?",
-            options: [
-              "Whether that person has given written permission for it",
-              "Whether it is the strongest writing in the piece",
-              "Whether it is necessary to the change",
-              "Whether the person is likely to attend a performance",
-            ],
-            correctIndex: 2,
-            explanation:
-              "Real material gets no exemption from earning its place. True and vivid is not sufficient; if the scene is not carrying the change it is doing the writer a favor and the subject harm.",
-            sourceLessonSlug: "mono-truth-and-permission",
-          },
-          {
-            prompt: "Why is a single specified detail more effective than a built set?",
-            options: [
-              "Audiences find minimal staging more artistically sophisticated",
-              "Detailed sets distract from the performer's physical work",
-              "Specified details are cheaper to describe in a script",
-              "The audience constructs the rest from their own material",
-            ],
-            correctIndex: 3,
-            explanation:
-              "A bare stage plus attention is already theatre, so a named detail with texture gives the audience something to build from, and what they build is specific to them. Generality gives them nothing.",
-            sourceLessonSlug: "mono-place-and-time",
-          },
-          {
-            prompt: "What is the rule for moving between two locations in a solo piece?",
-            options: [
-              "Fix one consistent signal and use it every single time",
-              "Use a blackout so the audience knows the scene has changed",
-              "Change costume to mark each transition clearly",
-              "Announce the new location aloud before continuing",
-            ],
-            correctIndex: 0,
-            explanation:
-              "A tense shift, a repeated phrase or a carried object all work. If the signal varies the audience stops trusting it and waits instead of following. A blackout is what you use when you have not solved it.",
-            sourceLessonSlug: "mono-place-and-time",
-          },
-          {
-            prompt: "When should a moment be written as scene rather than summary?",
-            options: [
-              "Whenever dialogue was actually spoken in the real event",
-              "When the change runs through it; summarize the rest",
-              "At the beginning and end, with summary in the middle",
-              "Whenever the passage exceeds roughly two minutes",
-            ],
-            correctIndex: 1,
-            explanation:
-              "Scene costs more words per minute of story, which is why it is reserved. If a passage is not carrying the change, it does not need real time.",
-            sourceLessonSlug: "mono-scene-and-summary",
-          },
-          {
-            prompt: "What makes an unreliable narrator work rather than simply be false?",
-            options: [
-              "The speaker eventually admits the deception before the ending",
-              "A second voice contradicts the speaker at key moments",
-              "The evidence is available to the audience, planted early",
-              "The writer states the unreliability in the stage directions",
-            ],
-            correctIndex: 2,
-            explanation:
-              "Unreliability nobody can detect is only a story the writer privately knows is false. The audience must be able to look back and see the evidence was always there, which makes it a withholding problem.",
-            sourceLessonSlug: "mono-scene-and-summary",
-          },
-          {
-            prompt: "What is the greatest temptation created by a speaker who can step out and explain?",
-            options: [
-              "Leaning on explanation and never dramatizing anything",
-              "Addressing the audience too directly and breaking immersion",
-              "Overusing the present tense across the whole piece",
-              "Making the piece longer than an audience will sit for",
-            ],
-            correctIndex: 0,
-            explanation:
-              "Telling is faster and weaker, and in a solo piece nothing stops a writer doing it for forty minutes. The audience is told the father was cold rather than shown one cold thing he did.",
-            sourceLessonSlug: "mono-scene-and-summary",
-          },
-          {
-            prompt: "Which failure does the course say concentrates in the fractured memory form?",
-            options: [
-              "Excessive use of scene at the expense of summary",
-              "Atmosphere without change: nothing different at the end",
-              "Over-defining who the audience is to the speaker",
-              "Relying on blackouts to signal every transition",
-            ],
-            correctIndex: 1,
-            explanation:
-              "Beautifully evoked rooms and moods with nothing different at the end. Atmosphere is not free: every minute building a world is a minute not spent on the change.",
-            sourceLessonSlug: "mono-place-and-time",
-          },
-          {
-            prompt: "Which question about a real person in your material does the course pose?",
-            options: [
-              "Whether they would enjoy the finished piece if they saw it",
-              "Whether they can be renamed to avoid identification",
-              "Whether their appearance can be legally cleared in advance",
-              "Whether you could perform it with them in the audience",
-            ],
-            correctIndex: 3,
-            explanation:
-              "Not whether they will be there: whether you could. Alongside whether they are identifiable, whether the least flattering thing is necessary, and whether they are able to answer.",
-            sourceLessonSlug: "mono-truth-and-permission",
-          },
-        ],
-      },
+      objectives: [{ text: "Check that you can choose an address, handle real people fairly, build a place with words, and read an unreliable speaker." }],
+      successCriteria: ["Eight of ten correct (80 percent)."],
+      quiz: QUIZ_DECISIONS,
     },
 
     // ══════════════ MODULE 3 · BUILDING IT ══════════════
     {
       slug: "mono-structures",
-      title: "10 · Four structures that hold a solo piece up",
+      title: "11 · Four structures that hold a solo piece up",
       section: "Module 3 · Building it",
+      objectives: [
+        { text: "Pick one of four structures for a draft and say what it buys and costs.", standardCode: "11-12.W.3" },
+        {
+          text: "Explain how a play's structure decides what its audience is waiting for, with one of the four texts as evidence.",
+          standardCode: "11-12.RC.3",
+        },
+      ],
+      successCriteria: ["You can answer the Module 3 quiz items on the four structures, and the capstone's structure note names yours."],
       recallContent: [
         {
           prompt: "State the rule for choosing between scene and summary.",
           answer:
-            "Scene the moments the change runs through, and summarize everything else. Scene costs more words per minute of story, so it is reserved for what is carrying the change; a passage that is not carrying it does not need real time.",
+            "Scene the moments the change runs through, and summarize everything else. Scene costs more words per minute of story, so it is saved for what carries the change; a passage that is not carrying it does not need real time.",
         },
       ],
-      body: `Structure is not a template. It is the answer to one question: **what makes the audience keep wanting the next minute?** Four answers that reliably work.
+      body: `${CONTENT_NOTE}
 
-**1. The single sitting.** The whole piece happens in one continuous stretch of real time: a wait, a vigil, a confession, one night. The clock does the work, because something is going to happen at the end of it and the audience knows it.
+Structure is not a template. It is the answer to one question: **what makes the audience want the next minute?** David Ball's manual for reading plays gives that pull a chapter of its own, "Forwards: Hungry for Next" (ch. 9). Here are four answers, each on a piece you can study.
 
-*Buys:* built-in tension, no transitions to solve.
-*Costs:* everything must be motivated by that one situation.
+**1. The single sitting.** The whole piece happens in one continuous stretch of real time: a wait, a vigil, a confession, one chance meeting. *The Stronger* is built this way. One scene, "The corner of a ladies' cafe", on "Christmas eve", and nothing is skipped: the audience watches Mme. X. find out the truth at the speed of her own talk.
 
-**2. The frame and the excavation.** The speaker is in a present-tense situation and keeps going back. The present is the frame; the past is what is really being examined. *Krapp's Last Tape* is exactly this: the frame is a man on his birthday with a tape recorder.
+*Buys:* built-in tension, and no transitions to solve.
+*Costs:* everything must be motivated by that one situation. Strindberg's answer is a rival who shares the café corner and never says a word.
 
-*Buys:* range, plus a present-tense engine.
-*Costs:* the frame has to change too, or the present becomes a device.
+**2. The frame and the excavation.** The speaker is in a present-tense situation and keeps going back. The present is the frame; the past is what is really being examined. *Krapp's Last Tape* is this structure in its plainest form. The Royal Court's record has the old man sitting "alone on his birthday", listening to tapes of his younger self. Elam gives the two ages: "a 69-year-old man" (p. 44) listening "to the voice of a younger, 39-year-old Krapp who is situated in the past, but whom we can hear in the present" (p. 45). The question this structure keeps asking is, in Elam's words, "Who is speaking when?" (p. 45).
 
-**3. The list, the lesson, or the tour.** The speaker has an organizing pretext: a list they are reading, a subject they are explaining, a place they are showing you. *Every Brilliant Thing* uses a list of reasons to stay alive.
+*Buys:* range across years, with a present-tense engine.
+*Costs:* the frame has to change too, or the present becomes a device for delivering the past.
 
-*Buys:* enormous freedom of movement, and a natural relationship with the audience.
+**3. The list, the lesson, or the tour.** The speaker has an organizing pretext: a list they are reading, a subject they are explaining, a place they are showing you. *Every Brilliant Thing* runs on a list. One of its first producers sums it up: "You make a list of everything that's brilliant about the world. Everything worth living for." The same page calls it "A play about depression and the lengths we go to for those we love" (Paines Plough, n.d.). The list is the pretext; what is happening to the people underneath it is the story.
+
+*Buys:* freedom of movement, and an easy relationship with the audience.
 *Costs:* a list is not a story. **The change has to run underneath it**, and if it does not, you have a very good talk.
 
-**4. The circle.** The speaker returns repeatedly to one thing they cannot approach directly, getting closer each time. The structure IS the avoidance.
+**4. The circle.** The speaker keeps returning to one thing they cannot approach directly, getting closer each time. The structure IS the avoidance. The Duke in *My Last Duchess* circles his late wife's looks and smiles; the poem's editor notes that his repeated words "define his idiolect but also his mind, circling back to the same topic again and again" (Browning, 1842/n.d.). He arrives, at lines 45 to 46, at "I gave commands", and even then he does not say what they were.
 
-*Buys:* emotional accuracy about trauma and shame, and a powerful ending when they finally arrive.
-*Costs:* the most failure-prone of the four. Circling without progression is just repetition, and the writer usually cannot tell the difference from inside.
+*Buys:* honesty about how people approach what they cannot say, and a strong ending when they finally arrive.
+*Costs:* in this course's view, the riskiest of the four. Circling without progress is only repetition, and a writer usually cannot tell the difference from inside the draft.
 
-**How to choose.** Ask what your material's engine already is. If there is a deadline, use the single sitting. If the speaker is examining something, use the frame. If the piece wants to move freely, find the pretext. If it is about something unspeakable, the circle is honest, and set yourself a test: **name what is different on each pass.** If you cannot, you are repeating.
+**How to choose.** Ask what your material's engine already is. If there is a deadline or one meeting, use the single sitting. If the speaker is examining something, use the frame. If the piece wants to move freely, find the pretext. If it is about something unspeakable, the circle is honest, and set yourself a test: **name what is different on each pass.** If you cannot, you are repeating.
 
-**The thing all four share** is that the audience always knows what they are waiting for. That is the actual job of structure, and any shape that does it will work.
+**What all four share.** In each one, the audience always knows what it is waiting for: Mme. X. to understand, the old Krapp to hear what his younger self recorded, the list to add up to something, the Duke to say it. That is the job of structure, and any shape that does it will work.
 
-:::reveal Your piece uses a list as its organising pretext and audiences say it is charming but they drift. Diagnose it. ||| The list is probably carrying the piece on its own, with no change running underneath it. A list gives you freedom of movement and a natural relationship with the audience, and it is not a story: nothing about item nine makes an audience need item ten. The fix is to find what is changing in the owner ACROSS the list and make the items reveal it in an order that only works that way, so the sequence becomes necessary rather than pleasant.
+:::reveal Your piece uses a list as its organizing pretext, and audiences say it is charming but they drift. Diagnose it. ||| The list is probably carrying the piece on its own, with no change running underneath it. A list gives you freedom of movement and an easy relationship with the audience, and it is not a story: nothing about item nine makes an audience need item ten. The fix is to find what is changing in the owner ACROSS the list and make the items reveal it in an order that only works that way, so the sequence becomes necessary rather than pleasant. Paines Plough's own summary shows the two layers: the list is "everything worth living for"; the play is "about depression and the lengths we go to for those we love".
 
 ## Sources
-- Ball, D. (1983). *Backwards and forwards: A technical manual for reading plays*. Southern Illinois University Press. https://lccn.loc.gov/82019333
-- Beckett, S. (1958). *Krapp's last tape*. Faber & Faber. https://archive.org/details/krappslasttapeem00beck
-- Macmillan, D., with Donahoe, J. (2015). *Every brilliant thing*. Oberon Books.`,
+- ${BALL} Locator: ch. 9, "Forwards: Hungry for Next", by title. [Found with AI]
+- ${STRINDBERG} Locator: the cast list and the opening scene direction, p. 1. [Found with AI]
+- ${ROYAL_COURT_KRAPP} Locator: "Synopsis". [Found with AI]
+- ${ELAM} Locator: pp. 44 to 45 (PDF pp. 4 to 5). [Found with AI]
+- ${PAINES_PLOUGH} Locator: the "Overview" panel. [Found with AI]
+- ${BROWNING} Locator: ll. 45 to 46 and the editor's commentary on the Duke's repetitions. [Found with AI]`,
     },
     {
       slug: "mono-endings",
-      title: "11 · Endings, and the runtime problem",
+      title: "12 · Endings, and how long a solo piece runs",
       section: "Module 3 · Building it",
-      body: `**An ending is not where the story stops. It is what the story says about the change.**
+      objectives: [
+        { text: "Write an ending that follows from the change instead of stopping or explaining.", standardCode: "11-12.W.3" },
+        {
+          text: "Explain how an author's choice of ending shapes a play's meaning, using The Stronger's last action as evidence.",
+          standardCode: "CCSS.ELA-Literacy.RL.11-12.5",
+        },
+        { text: "Report a play's running time as its producer gives it, without turning four figures into a rule." },
+      ],
+      successCriteria: ["You can answer the Module 3 quiz items on the three failures and the three shapes of an ending, and the capstone's ending meets the rubric."],
+      body: `${CONTENT_NOTE}
 
-The turn is where the change becomes irreversible. The ending is what it meant. Confusing them produces the two commonest failures.
+**An ending is not where the story stops. It is what the story says about the change.**
 
-**Failure one: it stops.** The events conclude and the lights go down, and the audience is left with information rather than a feeling. This is usually a piece that had a turn but never took a position on it.
+The turn is where the change becomes irreversible. The ending is what it meant. Aristotle's definition of an end has two halves: "An end, on the contrary, is that which itself naturally follows some other thing, either by necessity, or as a rule, but has nothing following it." A plot, he goes on, "must neither begin nor end at haphazard" (Aristotle, trans. 1999, ch. VII). An ending has to follow from what came before, and nothing can be left that needs to come after.
 
-**Failure two: it explains.** The speaker tells the audience what the piece was about. Because a solo speaker can always address the audience directly, this is enormously easy to do, and it robs the audience of the one thing they came for, which is arriving at it themselves.
+**Three ways an ending fails.**
 
-**What actually works, in three shapes.**
+**Failure one: it stops.** The events conclude and the lights go down, and the audience is left with information rather than a feeling. Archer told the story of Brieux's early play *Blanchette*, whose first third act was found too cynical and whose second was condemned as an anticlimax, so for a time the play was performed with no third act at all. "It did not end, but simply left off," Archer wrote, and he called the expedient "an evasion, not a solution, of the artist's problem" (Archer, 1912/2004, ch. XXI).
 
-- **The image.** A picture that holds the meaning without stating it, ideally an object or gesture set up earlier so its return does the work.
-- **The small action.** The speaker does one thing that they could not have done at the start. Change made physical, and it is usually the strongest ending available to a solo piece.
-- **The withheld thing, finally said.** If the piece has been circling, arrival is the ending. Works once, and only if the withholding was real.
+**Failure two: it explains.** The speaker tells the audience what the piece was about. Because a solo speaker can always turn and address the audience, this is very easy to do, and it takes away the one thing the audience came for, which is arriving at the meaning themselves.
 
-**The rule against explaining has one exception**, and it is the rupture case: a speaker who has avoided direct address all evening turning to the audience and saying the thing plainly. That lands because the FORM changes, not because the content is stated.
+**Failure three: a death the story has not earned.** Archer again: "A very great play may, and often must, end in death; but you cannot make a play great by simply killing off your protagonist" (ch. XXI). An ending that kills the speaker to avoid deciding what the change meant is the first failure in disguise.
 
-**The runtime problem, which nobody warns writers about.**
+**What works, in three shapes.**
 
-A monodrama is exhausting to watch in a way an ensemble piece is not. One voice, one rhythm, one point of view, and no relief. **Sixty minutes is long. Seventy-five is a lot to ask.** Most successful solo pieces sit between forty-five and ninety, and the ones at the top of that range earn it with variety: shifts of address, of tense, of energy, of who the speaker is being.
+- **The image.** A picture that holds the meaning without stating it, ideally an object or gesture set up earlier so that its return does the work.
+- **The small action.** The speaker does one thing they could not have done at the start: the change made physical. It is often the strongest ending a solo piece has.
+- **The withheld thing, finally said.** If the piece has been circling, arrival is the ending. It works once, and only if the withholding was real.
 
-The practical test: **mark every point in your draft where the texture changes.** If there is a stretch longer than about eight minutes with no shift of any kind, an audience will start to admire the writing rather than follow the story, and admiration is the sound of attention leaving.
+**One ending you can open today.** *The Stronger* ends on an image and a small action at once. Early in the play, unpacking the slippers she embroidered for her husband, Mme. X. says, "I can't bear tulips, but he wants tulips on everything." By the end she knows whose taste the tulips really were. The direction reads "[Rises and picks up slippers.]" (p. 8), she takes them, tulips and all, and her last line is "Now I'm going home to love him. [Goes.]" (p. 9). Nothing is explained. Whether that exit is strength or surrender is left to the audience: it is the question the play's title leaves open.
 
-:::reveal Why is "the small action" often the strongest available ending for a solo piece? ||| Because it makes the change physical and lets the audience arrive at the meaning themselves. The speaker does one thing they could not have done at the start (makes the call, sits down, throws it away), and the audience understands what it costs without being told. It avoids both failure modes at once: it is not merely stopping, because something happens, and it is not explaining, because nothing is stated.
+**The rule against explaining has one exception**, the rupture: a speaker who has avoided direct address all evening turns to the audience and says the thing plainly. That lands because the FORM changes, not because the content is stated.
+
+**How long a solo piece runs.** A monodrama asks a lot of an audience: one voice, one rhythm, one point of view, and no relief from a second actor. Here are the running times of four plays in this course, each as its producer's page gave it when this course checked on December 25, 2026:
+
+| Play | Running time | As given by |
+| --- | --- | --- |
+| *Not I* | "Duration 10 minutes" | its licensing house (Concord Theatricals, n.d.-b) |
+| *Krapp's Last Tape* | "Duration 60 minutes (1 hour)", "No Intermission" | its licensing house (Concord Theatricals, n.d.-a) |
+| *Every Brilliant Thing* | "approximately 75 minutes with no interval" | the State Theatre Company South Australia, for its 2023 production (State Theatre Company South Australia, 2023) |
+| *Fires in the Mirror* | "a 90-minute performance" | *The Christian Science Monitor*, 1992 (Barr, 1992) |
+
+Four plays are not a sample, so this course draws no rule from them about how long most solo pieces run, and a given production may run longer or shorter than its licensing page says. What the figures do show is range: a solo piece can be ten minutes or ninety, and the length is a decision.
+
+**The course's own advice, for any length:** mark every point in your draft where the texture changes, whether that is the address, the tense, the energy, or who the speaker is being. When a reader tells you they drifted, the long unmarked stretches are the first place to look.
+
+:::reveal Why is "the small action" often the strongest ending available to a solo piece? ||| Because it makes the change physical and lets the audience arrive at the meaning themselves. The speaker does one thing they could not have done at the start, and the audience understands what it costs without being told. It avoids the first two failures at once: it is not merely stopping, because something happens, and it is not explaining, because nothing is stated. Mme. X. picking up the slippers and going home "to love him" is the model: one action, and the audience is left to judge it.
 
 ## Sources
-- Ball, D. (1983). *Backwards and forwards: A technical manual for reading plays*. Southern Illinois University Press. https://lccn.loc.gov/82019333
-- Brook, P. (1968). *The empty space*. MacGibbon & Kee. https://lccn.loc.gov/76367365`,
+- ${ARISTOTLE} Locator: ch. VII. [Found with AI]
+- ${ARCHER} Locator: ch. XXI, "The Full Close". [Found with AI]
+- ${STRINDBERG} Locator: the slippers early in the play; pp. 8 to 9 for the ending. [Found with AI]
+- ${CONCORD_NOT_I} Locator: the cast and duration listing. [Found with AI]
+- ${CONCORD_KRAPP} Locator: the cast and duration listing. [Found with AI]
+- ${STATE_THEATRE} Locator: the running-time line. [Found with AI]
+- ${CSM} Locator: the paragraph on the interviews and the 90-minute performance. [Found with AI]
+- ${BALL} Locator: ch. 20, "Beginnings/Endings", by title. [Found with AI]`,
     },
     {
       slug: "mono-revision",
-      title: "12 · Revision: the five passes",
+      title: "13 · Revision: the five passes",
       section: "Module 3 · Building it",
+      objectives: [
+        { text: "Run the five revision passes on a draft, in order.", standardCode: "11-12.W.4" },
+        {
+          text: "Ask a reader the two questions, and say how they differ from Liz Lerman's Critical Response Process.",
+          standardCode: "CCSS.ELA-Literacy.W.11-12.5",
+        },
+      ],
+      successCriteria: ["You can answer the Module 3 quiz items on the order of the passes and the two kinds of feedback, and the capstone's revision record names a real cut."],
       body: `A first draft of a solo piece is almost always too long, too explained, and too kind to its own best writing. Five passes, in order, because the order matters: structure first, sentences last.
 
-**Pass 1: The change.** Write, in one sentence, what is different at the end. If you cannot, stop revising and solve that; nothing else will fix it. Then go through and mark every passage that carries it. What is unmarked is now on trial.
+**Pass 1: The change.** Write, in one sentence, what is different at the end. If you cannot, stop revising and solve that; nothing else will fix it. Then go through and mark every passage that carries the change. What is unmarked is now on trial.
 
 **Pass 2: The address.** Read it as the listener you defined. Would the speaker say this, to them, this way? Mark every line that breaks it. Then check for drift: does the address change without a decision behind it?
 
-**Pass 3: Scene and summary.** Find every summary passage doing work a scene should do, and every scene that is not carrying the change. Convert or cut. This is where the piece usually loses ten minutes and gets better.
+**Pass 3: Scene and summary.** Find every summary passage doing work a scene should do, and every scene that is not carrying the change. Convert or cut. This is where a draft usually gets shorter and better at the same time.
 
-**Pass 4: Explaining.** Hunt for the places you told the audience what to feel or what something meant. Cut them and see whether the piece still lands. It usually does, and the moment usually improves. **Keep the ones where removing them genuinely breaks comprehension**, which is rarer than it feels.
+**Pass 4: Explaining.** Hunt for the places you told the audience what to feel or what something meant. Cut them and see whether the piece still lands. It usually does, and the moment usually improves. **Keep the ones where removing them genuinely breaks understanding**, which is rarer than it feels.
 
-**Pass 5: Sentences.** Only now. Rhythm, cuts, the shape of a line in a mouth. Do this before pass 1 and you will polish material that should not be there, then be unable to cut it because it is beautiful.
+**Pass 5: Sentences.** Only now. Rhythm, cuts, the shape of a line in a mouth. Do this before pass 1 and you will polish material that should not be there, then find you cannot cut it because it is beautiful.
 
-**Then read it aloud, standing, in one go.** Not at a desk. This is the single highest-yield revision act available, and it is the bridge into Monodrama II. Things you will only learn standing up: where you run out of breath, where you get bored of your own voice, where a transition that reads fine has no physical logic, and how long it actually is.
+**Then read it aloud, standing, in one go.** Not at a desk. It is the bridge into Monodrama II. Things you will only learn standing up: where you run out of breath, where you get bored of your own voice, where a transition that reads fine has no physical logic, and how long the piece actually runs.
 
-**Two questions for a reader, and only these two.** Give a draft to someone with: *"Where did you stop following?"* and *"What did you think it was about?"* Everything else invites them to redesign your piece. Those two tell you whether the withholding worked and whether the change landed, which is all you need at this stage.
+**Two questions for a first reader, and only these two.** Give a draft to someone with: *"Where did you stop following?"* and *"What did you think it was about?"* The first tells you whether the withholding worked; the second, whether the change landed. Anything more invites them to redesign your piece.
 
-:::reveal Why does the revision order put sentences last, and what specifically goes wrong if you do them first? ||| Because polishing produces attachment. A passage you have made beautiful is much harder to cut, so if you do sentence work before structural work, you build sunk cost into exactly the material that structural revision would remove. You then find yourself defending a scene because the writing is good rather than because it carries the change, which is the same "it really happened" error in a different costume.
+**A fuller method, when you have a room.** Liz Lerman's Critical Response Process® is a structured feedback session with three roles (the artist or maker, the responders, and a facilitator) and "4 core steps":
+
+1. **Statements of Meaning.** Responders say what was "meaningful, evocative, interesting, exciting, and/or striking" in the work.
+2. **Maker as Questioner.** The maker asks the questions, and responders answer on topic.
+3. **Neutral Questions.** Responders ask questions about the work. "Questions are neutral when they do not have an opinion couched in them."
+4. **Permissioned Opinions.** Responders offer opinions only with the maker's permission, in the form "I have an opinion about _____, would you like to hear it?", and "The artist/maker has the option to say no" (Lerman, n.d.).
+
+**Where the two differ.** The two questions need one reader and two minutes, and they test exactly two things, the withholding and the change, on a first draft. Lerman's process needs a group and a facilitator, starts from what the responders found meaningful, puts the maker's own questions first, and holds opinions back until the maker asks for them. Both protect the writer from having the piece redesigned by someone else: the two questions do it by being narrow, the Critical Response Process by its structure. Use the two questions on a first draft, and the full process when a group can give it the time.
+
+**Revision does not end at the premiere.** Beckett kept revising *Krapp's Last Tape* after it opened. Elam writes that "He was continually changing Krapp's Last Tape, restlessly revising and adapting it for new productions" (p. 45), and that it was "probably the first time that Beckett realised that a text for the stage is not a fixed literary object but a kind of provisional artefact, that has to be reinvented every time it goes on stage" (Elam, 2012, p. 46). A solo script is revised again every time someone stands up to perform it, so your draft is a draft for longer than you think.
+
+**If you want a manual.** Ball's *Backwards and Forwards* closes with a chapter called "Rereading" (ch. 21). This course cites it by title only.
+
+:::reveal Why does the revision order put sentences last, and what goes wrong if you do them first? ||| Because polishing produces attachment. A passage you have made beautiful is much harder to cut, so if you do sentence work before structural work, you build sunk cost into exactly the material that structural revision would remove. You then find yourself defending a scene because the writing is good rather than because it carries the change, which is the "it really happened" error from lesson 7 in a different costume.
 
 ## Sources
-- Ball, D. (1983). *Backwards and forwards: A technical manual for reading plays*. Southern Illinois University Press. https://lccn.loc.gov/82019333
-- Egri, L. (1946). *The art of dramatic writing*. Simon & Schuster. https://archive.org/details/artofdramaticwri00egririch`,
+- ${LERMAN} Locator: the roles and the "4 core steps". [Found with AI]
+- ${ELAM} Locator: pp. 45 to 46 (PDF pp. 5 to 6). [Found with AI]
+- ${BALL} Locator: ch. 21, "Rereading", by title. [Found with AI]`,
     },
     {
       slug: "mono-drill",
-      title: "13 · Drill: diagnose the draft",
+      title: "14 · Drill: diagnose the draft",
       section: "Module 3 · Building it",
-      body: `Short typed answers, checked forgivingly. Each prompt is a real failure that shows up in solo drafts.`,
+      objectives: [{ text: "Diagnose a draft against the six terms and the five passes.", standardCode: "11-12.W.4" }],
+      successCriteria: ["Eight of the ten items answered with the term, the diagnosis or the fix."],
+      body: `Short typed answers, checked forgivingly. Each prompt is a failure that shows up in solo drafts, and each one points back to the lesson that teaches the fix.`,
       exercise: {
         instructions: "Name the term, the diagnosis or the fix, in a few words.",
         items: [
@@ -662,151 +683,305 @@ The practical test: **mark every point in your draft where the texture changes.*
             answer: "the change",
             accept: ["change", "there is no change", "a change"],
             explanation:
-              "A story with no change is an anecdote, however well written. It is the first question asked of any draft in this series.",
+              "A story with no change is an anecdote, however well written. It is the first question asked of any draft in this series (lesson 2).",
           },
           {
             prompt: "The speaker would say these words identically to a mirror or a stadium. What is undefined?",
             answer: "the audience, who the speaker is talking to",
             accept: ["the address", "who they are talking to", "the listener", "the audience"],
             explanation:
-              "With no defined listener nothing is at stake in the telling, so the speech is a delivery rather than an action.",
+              "With no defined listener nothing is at stake in the telling, so the speech is a delivery rather than an action (lesson 6).",
           },
           {
             prompt: "The audience is told the mother was cruel, never shown it. Which pair is out of balance?",
             answer: "scene and summary, too much summary",
             accept: ["scene and summary", "too much summary", "summary over scene"],
             explanation:
-              "Telling is faster and weaker. Scene the moments the change runs through; a solo speaker can explain endlessly, and nothing stops them.",
+              "Telling is faster and weaker. Scene the moments the change runs through; a solo speaker can explain endlessly, and nothing stops them (lesson 9).",
           },
           {
             prompt: "What do you call the moment the change becomes irreversible?",
             answer: "the turn",
-            accept: ["turn", "the turn or peripeteia", "reversal"],
+            accept: ["turn", "the reversal", "reversal"],
             explanation:
-              "Distinct from the ending, which is what the story says about the change. Aristotle's peripeteia is the same idea.",
+              "It is distinct from the ending, which is what the story says about the change. Aristotle's older name for one kind of turn is the reversal, \"a change by which the action veers round to its opposite\" (lesson 2).",
           },
           {
             prompt: "A list-structured piece is charming but audiences drift. What is missing underneath?",
             answer: "the change running under the list",
             accept: ["a change", "the change", "nothing changes across the list"],
             explanation:
-              "A list gives freedom of movement and is not a story. Nothing about item nine makes an audience need item ten unless something is changing across them.",
+              "A list gives freedom of movement and is not a story. Nothing about item nine makes an audience need item ten unless something is changing across them (lesson 11).",
           },
           {
             prompt: "The piece ends with the speaker explaining what it all meant. What should replace it?",
             answer: "an image or a small action",
             accept: ["a small action", "an image", "show it, do not state it", "an action"],
             explanation:
-              "Explaining robs the audience of arriving at it themselves. A small action the speaker could not have done at the start is usually the strongest option.",
+              "Explaining takes away the audience's chance to arrive at the meaning themselves. A small action the speaker could not have done at the start is often the strongest option (lesson 12).",
           },
           {
             prompt: "Your piece moves between two times but the signal keeps changing. What breaks?",
             answer: "the audience stops trusting the signal",
             accept: ["they stop following", "the audience stops tracking", "trust in the signal"],
             explanation:
-              "Fix one consistent marker and use it every time. When it varies, the audience waits politely instead of following.",
+              "Fix one consistent marker and use it every time. When it varies, the audience waits politely instead of following (lesson 8).",
           },
           {
             prompt: "In the revision order, which pass comes LAST and why?",
             answer: "sentences, because polishing creates attachment",
             accept: ["sentences", "sentence work last", "line editing last"],
             explanation:
-              "Polish first and you build sunk cost into material that structural revision should remove, then defend it for being beautiful.",
+              "Polish first and you build sunk cost into material that structural revision should remove, then defend it for being beautiful (lesson 13).",
           },
           {
             prompt: "Name one of the two questions worth asking a first reader.",
             answer: "where did you stop following",
-            accept: [
-              "what did you think it was about",
-              "where they stopped following",
-              "where did you lose the thread",
-            ],
+            accept: ["what did you think it was about", "where they stopped following", "where did you lose the thread"],
             explanation:
-              "Those two test whether the withholding worked and whether the change landed. Anything else invites the reader to redesign your piece.",
+              "Those two test whether the withholding worked and whether the change landed. Anything more invites the reader to redesign your piece (lesson 13).",
           },
           {
             prompt: "A speaker circles a subject repeatedly. What test tells you it is progressing rather than repeating?",
             answer: "name what is different on each pass",
-            accept: [
-              "what changes each time",
-              "say what is new on each pass",
-              "each pass must add something",
-            ],
+            accept: ["what changes each time", "say what is new on each pass", "each pass must add something"],
             explanation:
-              "The circle is the most failure-prone structure, and a writer usually cannot tell repetition from progression from inside the draft.",
+              "The circle is the riskiest structure, and a writer usually cannot tell repetition from progress from inside the draft (lesson 11).",
           },
         ],
       },
     },
     {
+      slug: "mono-quiz-3",
+      title: "15 · Knowledge check: building it",
+      section: "Module 3 · Building it",
+      objectives: [{ text: "Check that you can choose a structure, end on the change, report a runtime honestly, and revise in order." }],
+      successCriteria: ["Eight of ten correct (80 percent)."],
+      quiz: QUIZ_BUILDING,
+    },
+
+    // ══════════════ MODULE 4 · CLOSE ══════════════
+    {
       slug: "mono-capstone",
-      title: "14 · Capstone: a performable draft",
+      title: "16 · Capstone: a performable draft",
       section: "Module 4 · Close",
       lessonType: "assignment",
-      body: `One solo piece, **fifteen to twenty minutes** of stage time, finished enough to stand up and perform. Not a full-length: the short form is where the decisions are visible and where you can actually complete a draft.
+      objectives: [
+        { text: "Finish a performable solo draft with its five supporting notes.", standardCode: "11-12.W.3" },
+        {
+          text: "Write a narrative that orients the listener, sequences events toward a turn, and ends on what the change meant.",
+          standardCode: "CCSS.ELA-Literacy.W.11-12.3",
+        },
+      ],
+      successCriteria: ["Your submission meets every row of the rubric below."],
+      body: `One solo piece, finished enough to stand up and perform. Not a full-length play: the short form is where the decisions are visible and where you can actually complete a draft.
 
-**What to submit.**
+**Choose a length.**
 
-**1. The one-line spine.** Before anything else: *the change* in one sentence, and *the owner* in one phrase. If these are not clear, the rest will not be either, and this is the part most worth getting a second opinion on.
+- **Class track: 8 to 10 minutes** of stage time. Written for a class period and a class's reading load.
+- **Open track: 15 to 20 minutes.** For a writer working alone or toward a festival slot.
 
-**2. The address, named.** Who the audience is to your speaker, in one sentence, written at the top of the script. State also whether it changes at any point and why.
+Both tracks hand in the same six things and are judged on the same rubric.
 
-**3. The draft itself.** Fifteen to twenty minutes. Include whatever staging notes you need to make the text legible, and no more.
+**What to hand in.**
 
-**4. A structure note.** Which of the four structures you used, and what your turn is (which line, and why that is where the change becomes irreversible).
+**1. The one-line spine.** Before anything else: *the change* in one sentence, and *the owner* in one phrase. If these are not clear, the rest will not be either, and this is the part most worth a second opinion.
+
+**2. The address, named.** Who the audience is to your speaker, in one sentence, at the top of the script. Say also whether it changes at any point, and why.
+
+**3. The draft itself.** At your track's length. Include whatever staging notes you need to make the text readable, and no more.
+
+**4. A structure note.** Which of the four structures you used (lesson 11), and where your turn is: which line, and why that is where the change becomes irreversible.
 
 **5. The revision record.** What you cut, and what it cost you to cut it. **Name one passage you removed that you liked**, because that is the pass most writers skip and the one that most improves a draft.
 
-**6. If real people are in it**, a short paragraph on how you handled it: who is identifiable, whether the least flattering material is necessary to the change, and whether you could perform this with them in the room.
+**6. If real people are in it**, a paragraph on how you handled them, against the Oral History Association's points from lesson 7: who is identifiable; whether you sought their consent and told them they could refuse; whether you offered them the chance to review what you wrote; and how you kept their words "true to the words and meanings offered by the narrator" (Oral History Association, 2018b). Say too whether the least flattering material is necessary to the change, and whether you could perform this with them in the room.
 
-**Read it aloud, standing, before you submit.** Not optional, and it will change the draft. Note in your submission what standing up taught you that the page did not.
+**Read it aloud, standing, before you hand it in.** Not optional, and it will change the draft. Say in your submission what standing up taught you that the page did not.
+
+**The rubric.**
+
+| Criterion | Meets the standard when | Standard |
+| --- | --- | --- |
+| Orientation | the opening sets out the situation and its significance, establishes the speaker's point of view, and names or implies the listener | 11-12.W.3a; W.11-12.3a |
+| Sequence | events build on one another toward the turn, and the structure note names the structure and the turn's line | 11-12.W.3b, d; W.11-12.3c |
+| Technique | at least one moment is scened rather than summarized; place and time come from named details, not a set | 11-12.W.3c, e; W.11-12.3b, d |
+| Ending | the ending follows from the change and does not explain itself | 11-12.W.3f; W.11-12.3e |
+| Revision | the record shows a real cut and a new approach tried | 11-12.W.4a; W.11-12.5 |
+| Real people | identifiable people are handled to the OHA points in lesson 7: consent sought, review offered, words not twisted | this course's own standard (no state code) |
+
+**Two things that fail the rubric outright:** a script with no change, and a script that puts invented words in a real, identifiable person's mouth. The first is an anecdote; the second crosses the line lesson 7 draws between shaping and inventing.
 
 **What a strong submission looks like.** A clear change, a listener you can name, at least one moment scened rather than summarized, an ending that does not explain itself, and honesty about what did not work. **A draft with an admitted weakness scores better than one claiming none**, because the first can be revised and the second cannot.
 
-**Monodrama II** takes this draft and puts it on its feet: direct address as a physical problem, staging with nothing, rehearsing alone, and what changes when the audience is real.`,
+**Monodrama II** takes this draft and puts it on its feet: direct address as a physical problem, staging with nothing, rehearsing alone, and what changes when the audience is real.
+
+## Sources
+- ${OHA_ETHICS} Locator: the paragraphs on informed consent, narrator review, and using oral sources. [Found with AI]`,
     },
     {
       slug: "mono-review-and-sources",
-      title: "15 · Cumulative review and sources",
+      title: "17 · Cumulative review and sources",
       section: "Module 4 · Close",
-      body: `**The six terms**, which every course in this series shares: the change (what is different at the end), the owner (whose change it is), want and obstacle (both concrete enough to point at), withholding (what the audience does not know yet, and when), scene and summary (real time versus compressed), and the turn (when the change becomes irreversible).
+      objectives: [{ text: "Open each source this course cites and find the place it points to." }],
+      successCriteria: ["You can follow any locator below to the page, chapter or line it names."],
+      body: `**The six terms**, which every course in this series shares: the change (what is different at the end), the owner (whose change it is), want and obstacle (both concrete enough to point at), withholding (what the audience does not know yet, and when), scene and summary (real time against compressed), and the turn (when the change becomes irreversible).
 
 **A story with no change is an anecdote.** First question, every draft.
 
-**One performer removes every crutch**, which is why this is the first course rather than a late specialism.
+**One performer removes every support a cast gives**, which is this course's argument for teaching the six terms on a monodrama first.
 
-**Four forms:** the dramatic monologue, the direct-address solo show, the verbatim or testimony piece, and the fractured memory piece. Choose by what the material needs.
+**Four kinds:** the dramatic monologue, the direct-address solo show, the testimony or verbatim piece, and the fractured memory piece. Choose by what the material needs.
 
-**Who the audience is to your speaker decides everything else.** Undefined address produces fluent, inert work. Drifting address loses people without their noticing.
+**Two whole pieces, free:** *The Stronger*, which turns on printed page 5, and *My Last Duchess*, which turns at lines 45 to 46. In both, a listener who never speaks decides what the speech is for.
 
-**"It really happened" is not an argument for keeping something**, and shaping real material is not lying. The line is fabricating a real person's words or actions. Your consent is the only one you hold.
+**Who the audience is to your speaker decides everything else**, and it is your answer to Archer's 1912 objection to the soliloquy. Undefined address produces fluent, inert work. Drifting address loses people without their noticing.
 
-**A named detail beats a built set**, because the audience constructs the rest. Fix one transition signal and never vary it.
+**"It really happened" is not an argument for keeping something**, and shaping real material is not lying. The line is inventing a real person's words. For the people in your story, the Oral History Association's consent, review and context rules are the standard this course borrows.
 
-**Scene what the change runs through; summarize the rest.** A solo speaker can always explain, which is the form's greatest temptation.
+**A named detail beats a built set**, because the audience builds the rest. Fix one transition signal and never vary it.
 
-**Unreliability only works if the audience can detect it.** Plant the evidence early.
+**Scene what the change runs through; summarize the rest.** A solo speaker can always explain, which is the form's biggest temptation.
 
-**Four structures:** the single sitting, the frame and excavation, the list or tour, and the circle. All four work by making the audience always know what they are waiting for.
+**Unreliability only works if the audience can detect it.** Plant the evidence early, as Browning does with the Duke's "skill / In speech".
+
+**Four structures:** the single sitting, the frame and the excavation, the list or tour, and the circle. All four work by making the audience always know what it is waiting for.
 
 **An ending is what the story says about the change**, not where it stops. Image, small action, or the withheld thing finally said. Do not explain.
 
-**Sixty minutes is long.** Mark every texture change; a stretch beyond about eight minutes with no shift loses the room.
+**Length is a decision.** The course's examples run from ten minutes to ninety, as their producers list them. Mark every change of texture in your draft.
 
 **Revise structure first, sentences last**, or you will polish what should be cut and then defend it.
 
 :::reveal Without looking back, name the six terms and give the one-sentence test for the first one. ||| The change, the owner, want and obstacle, withholding, scene and summary, and the turn. The test for the change: what is different at the end from the beginning? If the only thing that changed is that the audience now knows more, the change belongs to them rather than to the owner, and what you have is an anecdote rather than a story.
 
+**How to open each source.** Free to read online: Aristotle and Archer (Project Gutenberg), *The Stronger* (the Internet Archive scan and Project Gutenberg eBook 8499), *My Last Duchess* (Representative Poetry Online), Elam's article (open access), and every theater, newspaper, magazine and association page below. Books to buy or borrow from a library: Ball, Brook, Bonney, and the published scripts of the five modern plays (Beckett, Smith, Wright, Macmillan). Each entry says where in the source to look.
+
 ## Sources
-- Aristotle. (1996). *Poetics* (M. Heath, Trans.). Penguin. https://lccn.loc.gov/97138026 (Original work composed ca. 335 BCE)
-- Ball, D. (1983). *Backwards and forwards: A technical manual for reading plays*. Southern Illinois University Press. https://lccn.loc.gov/82019333
-- Beckett, S. (1958). *Krapp's last tape*. Faber & Faber. https://archive.org/details/krappslasttapeem00beck
-- Bonney, J. (Ed.). (2000). *Extreme exposure: An anthology of solo performance texts from the twentieth century*. Theatre Communications Group. https://lccn.loc.gov/98049391
-- Brook, P. (1968). *The empty space*. MacGibbon & Kee. https://lccn.loc.gov/76367365
-- Egri, L. (1946). *The art of dramatic writing*. Simon & Schuster. https://archive.org/details/artofdramaticwri00egririch
-- Macmillan, D., with Donahoe, J. (2015). *Every brilliant thing*. Oberon Books.
-- Smith, A. D. (1993). *Fires in the mirror: Crown Heights, Brooklyn and other identities*. Anchor Books. https://lccn.loc.gov/93010121
-- Wright, D. (2004). *I am my own wife*. Faber & Faber. https://lccn.loc.gov/2003021583`,
+- ${ARISTOTLE} Locator: chs. VII, XI and XVIII. [Found with AI]
+- ${ARCHER} Locator: chs. III, "Dramatic and Undramatic"; IX, '"Curiosity" and "Interest"'; XVII, "Keeping a Secret"; XXI, "The Full Close"; XXIII, "Dialogue and Details". [Found with AI]
+- ${BALL} Locator: chs. 4, 5, 9, 19, 20 and 21, by title; a book to buy or borrow. [Found with AI]
+- ${BROOK} Locator: the opening sentence, as the publisher prints it; a book to buy or borrow. [Found with AI]
+- ${BONNEY} Locator: further reading; a book to buy or borrow. [Found with AI]
+- ${STRINDBERG} Locator: printed pp. 1 to 9 (scan pp. 209 to 218). [Found with AI]
+- ${BROWNING} Locator: ll. 1 to 56 and the editor's notes and commentary. [Found with AI]
+- ${ELAM} Locator: pp. 43 to 46 (PDF pp. 3 to 6). [Found with AI]
+- ${ROYAL_COURT_KRAPP} Locator: "Play Details" and "Synopsis". [Found with AI]
+- ${ROYAL_COURT_NOT_I} Locator: "Synopsis". [Found with AI]
+- ${CONCORD_KRAPP} Locator: the cast and duration listing. [Found with AI]
+- ${CONCORD_NOT_I} Locator: the history paragraph, the summary, and the cast and duration listing. [Found with AI]
+- ${BECKETT} Locator: the published text of Krapp's Last Tape; a book to buy or borrow. [Found with AI]
+- ${CSM} Locator: the opening paragraphs. [Found with AI]
+- ${NEH_SMITH} Locator: the paragraphs on Fires in the Mirror and on her interview method. [Found with AI]
+- ${HUMANITIES} Locator: Smith's answers on recording and learning interviews. [Found with AI]
+- ${SIGNATURE} Locator: pp. 3 and 8. [Found with AI]
+- ${SMITH} Locator: the published text; a book to buy or borrow. [Found with AI]
+- ${PLAYWRIGHTS_HORIZONS} Locator: the production header. [Found with AI]
+- ${PLAYBILL} Locator: the paragraphs on the interview transcripts and the Stasi files. [Found with AI]
+- ${WINDY_CITY} Locator: the production box, the opening paragraphs, and the note on the feminine. [Found with AI]
+- ${WRIGHT} Locator: the published text; a book to buy or borrow. [Found with AI]
+- ${STATE_THEATRE} Locator: the first-performance sentence, the paragraphs on the audience, the house lights and the setting, and the running-time line. [Found with AI]
+- ${PAINES_PLOUGH} Locator: the "Overview" panel. [Found with AI]
+- ${MACMILLAN} Locator: the published text; a book to buy or borrow. [Found with AI]
+- ${OHA_PRINCIPLES} Locator: the heading, "Adopted October, 2018", and the list of the documents it holds. [Found with AI]
+- ${OHA_ETHICS} Locator: the paragraphs on informed consent, narrator review, and using oral sources. [Found with AI]
+- ${LERMAN} Locator: the roles and the "4 core steps". [Found with AI]`,
+    },
+    {
+      slug: "mono-final",
+      title: "18 · Final assessment",
+      section: "Module 4 · Close",
+      objectives: [{ text: "Show that you can use the six terms, read a solo piece closely, and make the writing decisions this course teaches." }],
+      successCriteria: ["Eight of ten correct (80 percent)."],
+      quiz: QUIZ_FINAL,
+    },
+  ],
+
+  // The course glossary (brief question 3, rubric D2a), seeded to course_glossary_terms by seedAuthoredCourse. "Beat" and
+  // "button", named in lesson 2, are left out: no approved source defines them, and the course does not either.
+  glossary: [
+    {
+      term: "the change",
+      definition: "What is different at the end of a story from the beginning. A story with no change is an anecdote.",
+      lessonSlug: "mono-the-six-terms",
+    },
+    {
+      term: "the owner",
+      definition: "Whose change it is: the one the change happens to, who is not always the speaker.",
+      lessonSlug: "mono-the-six-terms",
+    },
+    {
+      term: "want and obstacle",
+      definition: "What the owner is trying to get, and what is in the way. Both must be concrete enough to point at.",
+      lessonSlug: "mono-the-six-terms",
+    },
+    {
+      term: "withholding",
+      definition:
+        "What the audience does not know yet, and when they learn it. A question of timing: telling the audience early and letting them watch a character who does not know is a withholding decision too.",
+      lessonSlug: "mono-the-six-terms",
+    },
+    {
+      term: "scene and summary",
+      definition:
+        "Scene is real time, shown, with the words as they were said; summary is compressed and told. Scene the moments the change runs through, and summarize the rest.",
+      lessonSlug: "mono-scene-and-summary",
+    },
+    {
+      term: "the turn",
+      definition: "The moment the change becomes irreversible. It is not the ending, which is what the story says about the change.",
+      lessonSlug: "mono-the-six-terms",
+    },
+    {
+      term: "reversal",
+      definition:
+        "Aristotle's word, in Butcher's translation, for \"a change by which the action veers round to its opposite\". In this series, a reversal is a turn.",
+      lessonSlug: "mono-the-six-terms",
+    },
+    {
+      term: "recognition",
+      definition:
+        "Aristotle's word, in Butcher's translation, for \"a change from ignorance to knowledge\". In this series, a recognition is the end of a piece of withholding.",
+      lessonSlug: "mono-the-six-terms",
+    },
+    {
+      term: "reveal",
+      definition: "Theater's word for the moment the audience or a character learns what was kept from them: in this series, the end of a piece of withholding.",
+      lessonSlug: "mono-the-six-terms",
+    },
+    {
+      term: "monodrama",
+      definition: "A play for one performer. This course treats it as the form that exposes all six terms at once, because no cast is there to hide a weak story.",
+      lessonSlug: "mono-what-this-is",
+    },
+    {
+      term: "dramatic monologue",
+      definition:
+        "One character, in a situation, speaking to someone in the scene while the audience overhears. Browning's My Last Duchess is one.",
+      lessonSlug: "mono-the-forms",
+    },
+    {
+      term: "direct address",
+      definition: "A performer speaking to the audience, knowing they are there. It needs the audience to be given a role, or it drifts into lecture.",
+      lessonSlug: "mono-the-forms",
+    },
+    {
+      term: "soliloquy",
+      definition:
+        "A speech a character makes alone, speaking thoughts aloud. Archer called it an anachronism in the serious drama of 1912 except in a crisis; a solo piece answers him by deciding why its speaker speaks, and to whom.",
+      lessonSlug: "mono-who-is-the-audience",
+    },
+    {
+      term: "verbatim theater",
+      definition:
+        "Theater built from the recorded words of real people. Its makers may edit to shape the form but, in Signature Theatre's definition, \"never create new text for the people they portray\".",
+      lessonSlug: "mono-truth-and-permission",
+    },
+    {
+      term: "unreliable speaker",
+      definition:
+        "A speaker the audience can see through: the evidence is in their own account, and the audience understands something they do not. It only works if the audience can detect it.",
+      lessonSlug: "mono-scene-and-summary",
     },
   ],
 };
