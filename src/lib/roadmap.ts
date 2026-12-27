@@ -30,8 +30,8 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   have that feature"; 2026-12-22: "yes to all six". A Recordings panel on the owner's own journal entries, reached from
   a Record this tasting link at the top of each entry, audio by default, any number of takes. Files are private
   Cloudinary files that play only through links the app signs; deleting a recording or its entry deletes the files.
-- 🔧 **A record of every vetting change, and Share for feedback** (\`feat/vetting-record-and-share-link\`, migration
-  0093). BAM, 2026-12-25: record who vetted or unvetted a course, when and why ("yes"), and "share vetted courses with
+- ✅ **A record of every vetting change, and Share for feedback** (\`feat/vetting-record-and-share-link\`, migration
+  0093; live 2026-12-26, main 3f603417, migration run). BAM, 2026-12-25: record who vetted or unvetted a course, when and why ("yes"), and "share vetted courses with
   others to get more feedback. make that an option" (the private link, "yes"). Each change to a course's vetting keeps
   who, role, the stamp before and after and an optional reason; the course's Visibility box shows the latest. The
   migration also clears the three stamps left from 2026-08-18 ("mark unvetted, need to be rebuilt under new
