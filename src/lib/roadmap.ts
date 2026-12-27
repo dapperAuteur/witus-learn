@@ -2397,6 +2397,17 @@ export const ROADMAP = `# Learn.WitUS, Roadmap
   helpers \`standardsHref\` / \`courseJurisdictions\` plus 5 isolation tests. No migration.
 
 ## Content
+- 🔧 **STORY-PER1 Monodrama I: Writing the Solo Piece, rebuilt from sources forward** (\`feat/monodrama-writing-rebuild\`,
+  no migration). BAM, 2026-12-26: "492 approved, yes to all, start the build". Eighteen lessons on the approved packet
+  (task 489) and brief (task 492), the old slugs kept: two complete public-domain pieces read in full (Strindberg's The
+  Stronger, Browning's My Last Duchess), five modern plays described only from their producers' records, Archer and
+  Aristotle quoted from Gutenberg, the Oral History Association's consent and review rules borrowed and said to be
+  borrowed, the old runtime rule replaced by four producers' figures with no rule drawn, Lerman's Critical Response
+  Process beside the two reader questions, a Module 3 quiz and a final added (rubric D2), objectives on every lesson,
+  a 15-term glossary through the shared seeder (which now writes an authored course's glossary), and the first per-lesson
+  standards map (Indiana 11-12 RC.1, RC.3, RC.13, W.3, W.4). Still to come: the Common Core RL and W codes once each
+  adopting state's text is checked, the careers section once BAM answers task 494, the Tier A uploads with task 310,
+  BAM's read of the PDF, then his reviewer.
 - ✅ **TASTE-02 BVC Taster: Coffee, rebuilt on its approved sources** (\`feat/bvc-taster-coffee-rebuild\`, no
   migration; merged 2026-12-17 as 0ad8f9a9 and seeded in place, held; citations regenerated the same day). BAM, 2026-12-17: "yes start
   the coffee taster rebuild". Same 24 lessons, slugs and eight flights, rewritten on the approved packet and tasting
