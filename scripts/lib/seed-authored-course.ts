@@ -8,6 +8,7 @@ import { NEW_COURSE_STATE } from "../../src/lib/course-visibility";
 import { keepsCurrentInstructor } from "../../src/lib/course-instructor";
 import { toLessonObjectives } from "../../src/lib/lesson-objectives";
 import { cutLessons, decideSeedAction, seedContentHash, seedContentOf, type SeedContent } from "../../src/lib/seed-drift";
+import { glossaryRows } from "./authored-glossary";
 
 // ── Seed drift report (plans/97 Q5) ─────────────────────────────────────────
 // Every seedAuthoredCourse call in this process adds to it; the seed script prints it at the end and,
@@ -365,6 +366,31 @@ export async function seedAuthoredCourse(
   for (const r of unclaimed) {
     report.unclaimed.push({ courseSlug: slug, lessonSlug: r.slug! });
     console.warn(`  ! ${slug}/${r.slug}: published but not in the file, and no seed wrote it, so it may be a teacher's lesson; left as is`);
+  }
+
+  // Rubric D2a: the course glossary, when the file has one, upserted by (course, term) so a re-seed
+  // updates a definition in place. A term the file drops is left in the table (seeds never delete).
+  if (course.glossary?.length) {
+    const lessonRows = await db
+      .select({ id: schema.lessons.id, slug: schema.lessons.slug })
+      .from(schema.lessons)
+      .where(eq(schema.lessons.courseId, courseId));
+    const lessonIdBySlug = new Map(lessonRows.filter((l) => l.slug).map((l) => [l.slug!, l.id]));
+    const rows = glossaryRows(courseId, course, lessonIdBySlug);
+    await db
+      .insert(schema.courseGlossaryTerms)
+      .values(rows)
+      .onConflictDoUpdate({
+        target: [schema.courseGlossaryTerms.courseId, schema.courseGlossaryTerms.term],
+        set: {
+          definition: sql`excluded.definition`,
+          phonetic: sql`excluded.phonetic`,
+          lessonId: sql`excluded.lesson_id`,
+          sortOrder: sql`excluded.sort_order`,
+          updatedAt: new Date(),
+        },
+      });
+    console.log(`  glossary: ${rows.length} term(s) (upserted)`);
   }
   return courseId;
 }

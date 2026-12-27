@@ -103,8 +103,23 @@ export interface AuthoredLesson {
   successCriteria?: string[];
 }
 
+/** One course glossary row (rubric D2a): shown on the course page, read by the AI tutor, and sent to
+ *  FlashLearn in sets. Written by the shared seeder to `course_glossary_terms`, upserted by (course, term). */
+export interface AuthoredGlossaryTerm {
+  term: string;
+  /** Markdown, one or two sentences, in the course's own words. */
+  definition: string;
+  /** Optional pronunciation guide. */
+  phonetic?: string;
+  /** The lesson that teaches the term; must be a slug in the same course. */
+  lessonSlug?: string;
+}
+
 export interface AuthoredCourse {
   title: string;
   description: string;
   lessons: AuthoredLesson[];
+  /** Optional course glossary (rubric D2a), in display order. Monodrama I (2026-12-26) is the first
+   *  authored course to use it; the Taster courses write theirs in scripts/seed-sommelier.ts. */
+  glossary?: AuthoredGlossaryTerm[];
 }
