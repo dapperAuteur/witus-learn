@@ -11,9 +11,11 @@
 // Research tier: 1 (craft and theater history; no health, law or money claims).
 // Audience (brief question 1): grades 11 and 12 in English and theater electives, and adults.
 //
-// Read-through (rubric D4): Claude read every lesson, quiz, the drill and the capstone as a learner would while
-// building, 2026-12-26. BAM's read of the PDF reading copy (`pnpm export:pdf monodrama-writing`) is next, then his
-// reviewer's, through Share for feedback (brief question 6). Not yet read by BAM.
+// Read-through (rubric D4): Claude read every lesson, the drill and the capstone as a learner would while building,
+// 2026-12-26. The four quiz banks (monodrama-writing-quiz-*.ts, 375 questions) were written the same day against the
+// lesson text and checked by every integrity guard and by sampled reading, not yet item by item. BAM's read of the PDF
+// reading copy (`pnpm export:pdf monodrama-writing`) is task 495, then his reviewer's, through Share for feedback
+// (brief question 6). Not yet read by BAM.
 //
 // WHY THIS COURSE IS FIRST. One performer, no scene partner, nothing to hide behind. Every one of the series' six
 // terms is exposed in a monodrama, which makes it the series' first teaching instrument rather than a niche form.
