@@ -89,7 +89,7 @@ export const QUIZ_FINAL: QuizContent = {
     {
       prompt: "What does lesson 16 ask you to report about reading the draft aloud, standing, before you hand it in?",
       options: [
-        "How many minutes it ran, to prove the track length",
+        "How many drafts came before the one you handed in",
         "Which lines you skipped because they ran too long",
         "What standing up taught you that the page did not",
         "Who listened, so the reader questions can be checked",
@@ -263,7 +263,7 @@ export const QUIZ_FINAL: QuizContent = {
         "The turn is the Unravelling; the ending is Aristotle's Complication",
       ],
       correctIndex: 0,
-      explanation: "The turn is the moment the change becomes irreversible, and the ending is what the story says about the change, so a piece can turn on page three and spend twenty pages on what it means. The end of a secret is a recognition, which may or may not be the turn.",
+      explanation: "The turn is the moment the change becomes irreversible, and the ending is what the story says about the change, so a piece can turn on page three and spend twenty pages on what it means. The end of a secret is a recognition, the end of a piece of withholding.",
       sourceLessonSlug: "mono-the-six-terms",
     },
     {
@@ -371,7 +371,7 @@ export const QUIZ_FINAL: QuizContent = {
         "The Count's: he goes from a stranger to the Duke's ally",
       ],
       correctIndex: 1,
-      explanation: "Lesson 4 says the change belongs to the Duchess, not the speaker: she goes from a living woman who smiled at everyone to a portrait on a wall, and the Duke narrates it. The Duke expects no dowry to be disallowed (ll. 49 to 51); nothing is refused.",
+      explanation: "Lesson 4 says the change belongs to the Duchess, not the speaker: she goes from a living woman who smiled at everyone to a portrait on a wall, and the Duke narrates it. The Duke expects that no just claim of his for dowry will be disallowed (ll. 49 to 51); nothing is refused.",
       sourceLessonSlug: "mono-read-two-pieces",
     },
     {
@@ -395,7 +395,7 @@ export const QUIZ_FINAL: QuizContent = {
         "An inference the text supports but never states outright",
       ],
       correctIndex: 3,
-      explanation: "\"Then all smiles stopped together\" gives the audience evidence to infer what the commands were, while the Duke never says it: the text leaves the matter uncertain and the reader reasons from what is there. The poem never states them, which is exactly what the editor's note points out.",
+      explanation: "Lesson 4 reads lines 45 to 46 as the Duchess's change, from a living woman to a portrait on a wall, while the Duke never says what his commands were: the text leaves the matter uncertain, and the reader reasons from what is there. The poem never states them, which is exactly what the editor's note points out.",
       sourceLessonSlug: "mono-read-two-pieces",
     },
     {
@@ -563,7 +563,7 @@ export const QUIZ_FINAL: QuizContent = {
         "Scene, played out in real time",
       ],
       correctIndex: 1,
-      explanation: "Lesson 9 places Not I at the edge of the reliability problem: the owner refusing to say \"I\", denying that the stories she tells are hers.",
+      explanation: "Lesson 9 lists Not I, at the edge of the form, as a reliability case: the owner refusing to say \"I\", denying that the stories she tells are hers.",
       sourceLessonSlug: "mono-scene-and-summary",
     },
     {

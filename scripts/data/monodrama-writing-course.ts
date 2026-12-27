@@ -13,7 +13,8 @@
 //
 // Read-through (rubric D4): Claude read every lesson, the drill and the capstone as a learner would while building,
 // 2026-12-26. The four quiz banks (monodrama-writing-quiz-*.ts, 375 questions) were written the same day against the
-// lesson text and checked by every integrity guard and by sampled reading, not yet item by item. BAM's read of the PDF
+// lesson text, checked by every integrity guard, then checked item by item against the lessons by two separate read-only
+// passes: every key correct; 27 option and explanation fixes applied (no prompt, option order or key changed). BAM's read of the PDF
 // reading copy (`pnpm export:pdf monodrama-writing`) is task 495, then his reviewer's, through Share for feedback
 // (brief question 6). Not yet read by BAM.
 //

@@ -194,7 +194,7 @@ export const QUIZ_DECISIONS: QuizContent = {
       ],
       correctIndex: 1,
       explanation:
-        "The guide: \"These scenes are improvised, but directed by the actor.\" Nothing is rehearsed with the audience beforehand, and the actor, not a stage manager, directs them.",
+        "The guide: \"These scenes are improvised, but directed by the actor.\" The guide names no script, no rehearsal and no stage manager.",
       sourceLessonSlug: "mono-who-is-the-audience",
     },
     {
@@ -220,7 +220,7 @@ export const QUIZ_DECISIONS: QuizContent = {
       ],
       correctIndex: 3,
       explanation:
-        "The lesson: \"That is the dramatic monologue's oldest trick.\" It is not a soliloquy, because someone is listening, and it is not undefined address, because the listener is named and present.",
+        "The lesson calls it \"the dramatic monologue's oldest trick\". It is not a soliloquy, because someone is listening, and it is not undefined address, because the listener is named and present.",
       sourceLessonSlug: "mono-who-is-the-audience",
     },
     {
@@ -532,7 +532,7 @@ export const QUIZ_DECISIONS: QuizContent = {
       ],
       correctIndex: 3,
       explanation:
-        "\"Yours is the only consent you hold.\" Everyone else in your story has to be asked, which is why the lesson borrows the oral historians' rules.",
+        "\"Yours is the only consent you hold.\" Everyone else in the story is owed care, which is why the lesson borrows the oral historians' rules and asks its four questions before you draft.",
       sourceLessonSlug: "mono-truth-and-permission",
     },
     {
@@ -558,7 +558,7 @@ export const QUIZ_DECISIONS: QuizContent = {
       ],
       correctIndex: 1,
       explanation:
-        "\"The Oral History Association adopted its principles and best practices in October 2018 (Oral History Association, 2018a).\" The statement on ethics the lesson quotes is part of that set.",
+        "\"The Oral History Association adopted its principles and best practices in October 2018 (Oral History Association, 2018a).\" The lesson then quotes their statement on ethics.",
       sourceLessonSlug: "mono-truth-and-permission",
     },
     {
@@ -883,7 +883,7 @@ export const QUIZ_DECISIONS: QuizContent = {
       ],
       correctIndex: 2,
       explanation:
-        "\"The rule is consistency. Whatever signals 'we have moved,' use it every time.\" Varying the signal is exactly what breaks the audience's trust.",
+        "\"The rule is consistency. Whatever signals 'we have moved,' use it every time, or the audience stops trusting the signal and simply waits.\" Varying the signal is exactly what breaks the audience's trust.",
       sourceLessonSlug: "mono-place-and-time",
     },
     {
@@ -1195,7 +1195,7 @@ export const QUIZ_DECISIONS: QuizContent = {
       ],
       correctIndex: 2,
       explanation:
-        "The owner is whose change it is. A speaker who denies her part in her own stories is refusing to own them, which is why the lesson puts her at the edge of the form.",
+        "The owner is whose change it is. A speaker who denies her part in her own stories is refusing to own them.",
       sourceLessonSlug: "mono-scene-and-summary",
     },
     {

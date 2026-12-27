@@ -40,7 +40,7 @@ export const QUIZ_FORM: QuizContent = {
     },
     {
       prompt: "Which sentence in lesson 1 does the course itself label as opinion?",
-      options: ["The reverse is not always true.", "A story with no change is an anecdote.", "The essence of drama is crisis.", "One figure, one light, and nothing else."],
+      options: ["The reverse is not always true.", "A story with no change is an anecdote.", "The essence of drama is crisis.", "It is not a course in autobiography either."],
       correctIndex: 0,
       explanation: "Right after saying a writer who can hold an audience alone has learned something about holding one with help, the lesson adds \"The reverse is not always true\" and calls that last sentence opinion. The line about crisis is Archer's, quoted as his.",
       sourceLessonSlug: "mono-what-this-is",
@@ -119,7 +119,7 @@ export const QUIZ_FORM: QuizContent = {
       prompt: "The course says a writer who can hold an audience alone has learned something about holding one with help. What does it say about the reverse?",
       options: ["It is always true, as Archer proved in his 1912 manual", "It is true only for writers who began with solo work", "It is false, according to Elam's reading of Beckett", "It is not always true, and that is the course's opinion"],
       correctIndex: 3,
-      explanation: "\"The reverse is not always true. That last sentence is opinion, and you are welcome to argue with it.\" Neither Archer nor Elam is cited for it.",
+      explanation: "\"The reverse is not always true. That last sentence is opinion, and you are welcome to argue with it by the end.\" Neither Archer nor Elam is cited for it.",
       sourceLessonSlug: "mono-what-this-is",
     },
     {
@@ -266,7 +266,7 @@ export const QUIZ_FORM: QuizContent = {
       prompt: "In Butcher's Aristotle, what does the Complication cover?",
       options: ["From the beginning of the action to the turning-point", "From the turning-point of fortune through to the end", "From the moment of recognition to the final reversal", "The whole plot, from its first line to its last line"],
       correctIndex: 0,
-      explanation: "The Complication is \"all that extends from the beginning of the action to the part which marks the turning-point.\" From the change to the end is the Unravelling.",
+      explanation: "The Complication is \"all that extends from the beginning of the action to the part which marks the turning-point to good or bad fortune.\" From the change to the end is the Unravelling.",
       sourceLessonSlug: "mono-the-six-terms",
     },
     {
@@ -280,7 +280,7 @@ export const QUIZ_FORM: QuizContent = {
       prompt: "In Archer's Othello example, what makes Othello \"a hundred times more interesting\"?",
       options: ["Our curiosity about what will happen", "His confidence in Desdemona's love", "Our knowledge of the fate awaiting him", "The secret kept from us until the end"],
       correctIndex: 2,
-      explanation: "\"Our knowledge of the fate awaiting him makes him a hundred times more interesting than could any mere curiosity.\" His confidence matters only because we know what he does not.",
+      explanation: "\"Our knowledge of the fate awaiting him makes him a hundred times more interesting than could any mere curiosity as to what was about to happen.\" His confidence matters only because we know what he does not.",
       sourceLessonSlug: "mono-the-six-terms",
     },
     {
@@ -299,7 +299,7 @@ export const QUIZ_FORM: QuizContent = {
     },
     {
       prompt: "A writer tells the audience in the first minute that the speaker's husband is leaving her, while the speaker does not yet know. In this series' terms, what is that?",
-      options: ["A failure of withholding, since nothing is kept from the audience", "A withholding decision: the audience knows, the speaker does not", "A turn, since the change is now irreversible for everyone", "A summary, since the news is told and not shown in real time"],
+      options: ["A failure of withholding, since nothing is kept from the audience", "A withholding decision: the audience knows, the speaker does not", "A turn, since the change is now irreversible for everyone", "A recognition, since the speaker learns what was kept from her"],
       correctIndex: 1,
       explanation: "Both choices are withholding decisions: what the audience knows, and when. Telling early and letting the audience watch a character who does not know is Archer's strongest timing, not a failure of withholding.",
       sourceLessonSlug: "mono-the-six-terms",
@@ -336,7 +336,7 @@ export const QUIZ_FORM: QuizContent = {
       prompt: "A draft opens with a woman describing the summer her mother died and ends with her still describing it, movingly. By the first question the lesson asks of any draft, what is it missing?",
       options: ["An owner", "A listener", "A change", "A setting"],
       correctIndex: 2,
-      explanation: "The first question of any draft is the change: what is different at the end? Here, the only thing that changed is what the audience knows, so the piece is an anecdote. She is there to own a change; she just does not have one yet.",
+      explanation: "The first question of any draft is the change: what is different at the end? If the only thing different at the end is what the audience knows, the change belongs to the audience, not the owner, and the piece is an anecdote. She is there to own a change; she just does not have one yet.",
       sourceLessonSlug: "mono-the-six-terms",
     },
     {
@@ -462,7 +462,7 @@ export const QUIZ_FORM: QuizContent = {
       prompt: "Why does the lesson say Not I \"marks the edge of the form\"?",
       options: ["It has one voice but two figures on stage", "It is the only one of the five in copyright", "It was performed in New York before London", "It runs longer than any other solo piece"],
       correctIndex: 0,
-      explanation: "\"It marks the edge of the form: one voice, two figures.\" All five modern plays are in copyright, and at ten minutes it is the shortest the course lists, not the longest.",
+      explanation: "\"It marks the edge of the form: one voice, two figures, and a running time the licensing house lists as ten minutes.\" All five modern plays are in copyright, and at ten minutes it is the shortest the course lists, not the longest.",
       sourceLessonSlug: "mono-the-forms",
     },
     {
@@ -483,7 +483,7 @@ export const QUIZ_FORM: QuizContent = {
       prompt: "What does the lesson say about Krapp's Last Tape's cast and length, from its licensing house?",
       options: ["One actor, about ten minutes", "Two actors, about an hour", "One actor, about ninety minutes", "One actor, about an hour"],
       correctIndex: 3,
-      explanation: "\"One actor, about an hour (Concord Theatricals).\" Ten minutes is Not I.",
+      explanation: "\"One actor, about an hour,\" citing Concord Theatricals. Ten minutes is Not I.",
       sourceLessonSlug: "mono-the-forms",
     },
     {

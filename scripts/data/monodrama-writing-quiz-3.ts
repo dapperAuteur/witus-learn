@@ -64,7 +64,7 @@ export const QUIZ_BUILDING: QuizContent = {
       ],
       correctIndex: 0,
       explanation:
-        "One continuous stretch gives built-in tension and leaves no transitions to solve. Range across years is what the frame buys, and it is the thing a single sitting gives up.",
+        "One continuous stretch gives built-in tension and leaves no transitions to solve. Range across years is what the frame buys.",
       sourceLessonSlug: "mono-structures",
     },
     {
@@ -132,7 +132,7 @@ export const QUIZ_BUILDING: QuizContent = {
       options: ["69 now, and 30 on the tape", "69 now, and 49 on the tape", "69 now, and 39 on the tape", "59 now, and 39 on the tape"],
       correctIndex: 2,
       explanation:
-        "Elam describes \"a 69-year-old man\" listening to \"a younger, 39-year-old Krapp\" (pp. 44 to 45). \"Thirty\" confuses how far back the tape was made with how old the younger Krapp is.",
+        "Elam describes \"a 69-year-old man\" listening to \"a younger, 39-year-old Krapp\" (pp. 44 to 45). The 30 confuses how far back the tape was made (\"30 years prior\", lesson 3) with how old the younger Krapp is.",
       sourceLessonSlug: "mono-structures",
     },
     {
@@ -390,7 +390,7 @@ export const QUIZ_BUILDING: QuizContent = {
       ],
       correctIndex: 3,
       explanation:
-        "The turn is where the change becomes irreversible; the ending is what it meant. Placing the turn last reverses the order the lesson describes.",
+        "The turn is where the change becomes irreversible; the ending is what it meant. An ending in the middle cannot be what the story says about the change; lesson 2 says a piece may even turn on its last line, so position is not the difference.",
       sourceLessonSlug: "mono-endings",
     },
     {
@@ -458,7 +458,7 @@ export const QUIZ_BUILDING: QuizContent = {
       ],
       correctIndex: 1,
       explanation:
-        "Because a solo speaker can always turn and address the audience, telling them what it meant is very easy. The lesson never says solo pieces are too short for scenes; lesson 12 shows they run from ten minutes to ninety.",
+        "Because a solo speaker can always turn and address the audience, telling them what it meant is very easy. The lesson never says solo pieces are too short for scenes; the four plays in its table run from ten minutes to ninety.",
       sourceLessonSlug: "mono-endings",
     },
     {
@@ -601,7 +601,7 @@ export const QUIZ_BUILDING: QuizContent = {
       ],
       correctIndex: 0,
       explanation:
-        "Whether that exit is strength or surrender is left to the audience: the question the play's title leaves open. The husband's return is not in doubt in the lesson's account.",
+        "Whether that exit is strength or surrender is left to the audience: the question the play's title leaves open. The lesson raises no question about the husband; the one it names is strength or surrender.",
       sourceLessonSlug: "mono-endings",
     },
     {
@@ -734,7 +734,7 @@ export const QUIZ_BUILDING: QuizContent = {
       ],
       correctIndex: 3,
       explanation:
-        "When a reader says they drifted, the long unmarked stretches, where no texture changes, are the first place to look. An over-explained ending causes a different complaint, at a different point.",
+        "When a reader says they drifted, the long unmarked stretches, where no texture changes, are the first place to look.",
       sourceLessonSlug: "mono-endings",
     },
     {
@@ -778,7 +778,7 @@ export const QUIZ_BUILDING: QuizContent = {
       options: [
         "Move on to Pass 2 and return later",
         "Polish the sentences until it appears",
-        "Ask a reader what the change might be",
+        "Accept a piece with no change at all",
         "Stop revising and solve that first",
       ],
       correctIndex: 3,
@@ -1073,7 +1073,7 @@ export const QUIZ_BUILDING: QuizContent = {
       ],
       correctIndex: 0,
       explanation:
-        "Elam says a text for the stage \"is not a fixed literary object but a kind of provisional artefact, that has to be reinvented every time it goes on stage\" (p. 46). A fixed literary object is the view Beckett left behind.",
+        "Elam says a text for the stage \"is not a fixed literary object but a kind of provisional artefact, that has to be reinvented every time it goes on stage\" (p. 46). A fixed literary object is what Elam says the text is not.",
       sourceLessonSlug: "mono-revision",
     },
     {
