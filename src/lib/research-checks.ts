@@ -10435,6 +10435,65 @@ export const RESEARCH_CHECKS: ResearchCheck[] = [
       "indianapolismotorspeedway.com past results for 2007",
     ],
   },
+  // Monodrama I: Writing the Solo Piece, rebuilt 2026-12-26. Four facts held out of the lessons on purpose until a
+  // second source is fetched (packet decision 15 and "Where the sources disagree"); the lessons state only what is settled.
+  {
+    key: "monodrama-ebt-first-performance-day",
+    course: "monodrama-writing",
+    lesson: "mono-the-forms",
+    quote: "First performed at the Ludlow Fringe in 2013",
+    title: "Every Brilliant Thing: the day of its first performance",
+    severity: "low",
+    question: "On what day was Every Brilliant Thing first performed at the Ludlow Fringe Festival in 2013?",
+    claim:
+      "Lesson 3 says only \"First performed at the Ludlow Fringe in 2013\". One fetched source, the State Theatre Company South Australia's 2023 access guide, gives \"28 June 2013 at Ludlow Fringe Festival\"; the course gives the day only when a second, independent source agrees.",
+    stakes: "Low: the year and the festival are settled. A single-source day would be printed to teachers as fact.",
+    needs: [
+      "A second, independent source giving the day of the first performance (the published script's front matter, Paines Plough's or Pentabus's archive, a dated 2013 review or listing)",
+    ],
+    where: [
+      "Macmillan and Donahoe, Every Brilliant Thing (Oberon Books, 2015), first-performance page",
+      "Pentabus Theatre Company's production archive; Ludlow Fringe 2013 listings",
+    ],
+  },
+  {
+    key: "monodrama-not-i-premiere-day",
+    course: "monodrama-writing",
+    lesson: "mono-the-forms",
+    quote: "First performed in New York at Lincoln Center's Forum Theatre in 1972",
+    title: "Not I: the day of its 1972 premiere",
+    severity: "low",
+    question: "On what day in 1972 did Not I premiere at Lincoln Center's Forum Theatre in New York?",
+    claim:
+      "Lesson 3 gives the year only. Concord Theatricals' licensing page says it \"premiered in New York City at Lincoln Center's Forum Theatre on November 22, 1972\"; that is one source, so the day is held.",
+    stakes: "Low: the year, the theater and the cast are settled by the licensing page.",
+    needs: ["A second source for the premiere day: a published Beckett chronology, the Lincoln Center archive, or a dated review"],
+    where: ["Lincoln Center's performance archive", "A dated New York newspaper review of the 1972 Forum Theatre production"],
+  },
+  {
+    key: "monodrama-butcher-first-edition-year",
+    course: "monodrama-writing",
+    title: "Butcher's translation of the Poetics: year of the first edition",
+    severity: "low",
+    question: "In what year was S. H. Butcher's translation of Aristotle's Poetics first published?",
+    claim:
+      "The course cites the Project Gutenberg edition (1999) with the original composition date and omits the year of Butcher's first edition, because the year has not been read on a title page.",
+    stakes: "Low: the citation is complete without it. It would let the reference read \"(Original work published ...)\" for the translation.",
+    needs: ["The title page or catalog record of the first edition of Butcher's translation of the Poetics, with its year (the Gutenberg text names no source edition)"],
+    where: ["The Library of Congress catalog", "HathiTrust or the Internet Archive scan of the first edition"],
+  },
+  {
+    key: "monodrama-the-stronger-first-production",
+    course: "monodrama-writing",
+    title: "The Stronger: year of its first production",
+    severity: "low",
+    question: "When and where was Strindberg's The Stronger first performed?",
+    claim:
+      "The course gives no first-production year for The Stronger. It cites the play as printed in the Olands' 1912 translation and draws nothing from its stage history.",
+    stakes: "Low: no lesson states a date, so nothing is wrong today; a learner or teacher may ask.",
+    needs: ["The year and place of the first production, from a scholarly edition or a theater history that cites its source"],
+    where: ["A scholarly edition of Strindberg's plays with a production note", "A Strindberg chronology from a university press"],
+  },
 ];
 
 export function getResearchCheck(key: string): ResearchCheck | undefined {

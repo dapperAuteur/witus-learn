@@ -675,7 +675,7 @@ Not the narrator, not the most interesting person present: the one the change ha
 
 ## Sources
 - Smith, A. D. (1993). *Fires in the mirror: Crown Heights, Brooklyn and other identities*. Anchor Books.
-- Wright, D. (2004). *I am my own wife*. Faber & Faber.
+- Wright, D. (2004). *I am my own wife: Studies for a play about the life of Charlotte von Mahlsdorf*. Faber and Faber. https://lccn.loc.gov/2003021583
 - City Bureau. (n.d.). *Know your rights: Open meetings laws* (last updated October 11, 2024). Documenters Field Guide. https://fieldguide.documenters.org/`,
     },
     {
@@ -853,7 +853,7 @@ This is the diagnostic to run on any draft, in any medium, before you touch a se
 - City Bureau. (2024, October 11). *Note-taking assignment tips*. Documenters Field Guide.
 - Egri, L. (1946). *The art of dramatic writing*. Simon & Schuster.
 - Smith, A. D. (1993). *Fires in the mirror: Crown Heights, Brooklyn and other identities*. Anchor Books.
-- Wright, D. (2004). *I am my own wife*. Faber & Faber.`,
+- Wright, D. (2004). *I am my own wife: Studies for a play about the life of Charlotte von Mahlsdorf*. Faber and Faber. https://lccn.loc.gov/2003021583`,
     },
   ],
 };

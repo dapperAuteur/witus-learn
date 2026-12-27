@@ -723,13 +723,16 @@ export const JURISDICTION: JurisdictionFile = {
     },
 
     // ── ELA Grades 11-12 (2023) ────────────────────────────────────────────
+    // Re-read 2026-12-26 for Monodrama I (RC.1, RC.3, RC.13, W.3, W.4 added; the six existing texts checked against
+    // the same PDF and unchanged; the PDF prints "U.S.and" in RC.8, kept here with its space). Indiana's "(E)"
+    // essential-standard markers are omitted, as on every other entry in this file.
     {
       id: "in-ela-1112",
       subject: "English/Language Arts",
       name: "Indiana Academic Standards: Grades 11-12 English/Language Arts",
       publisher: "Indiana Department of Education (IDOE)",
       version: "2023",
-      fetchedOn: "2026-07-13",
+      fetchedOn: "2026-12-26",
       sourceUrl:
         "https://media.doe.in.gov/standards/indiana-academic-standards-grade-11-12-english_language-arts.pdf",
       adoption:
@@ -741,6 +744,19 @@ export const JURISDICTION: JurisdictionFile = {
           claimIds: ["bvc.media-fallacies-recurring", "media.misleading-statistics"],
           coverage: "full",
           note: "A media-literacy lesson recurs in every single episode of the BVC series, and the marketing course adds the consumer-protection half: named persuasion tactics, cherry-picked statistics, and truncated charts.",
+        },
+        {
+          code: "11-12.RC.1",
+          text: "Analyze what a text says explicitly and implicitly (e.g., inferences and interpretations) by citing strong and thorough textual evidence to support and explain how the evidence develops the analysis, including where the text leaves matters uncertain.",
+          claimIds: ["storytelling.stated-versus-meant"],
+          coverage: "full",
+          note: "Monodrama I has students name the change, owner, listener and turn of two complete texts (Strindberg's The Stronger, Browning's My Last Duchess) by printed page and line, and read what an unreliable speaker says against what the text shows, including what each text leaves open.",
+        },
+        {
+          code: "11-12.RC.3",
+          text: "Analyze and evaluate how an author's choices concerning how to structure specific parts of a work of literature (e.g., the choice of where to begin or end a story, the choice to provide a comedic or tragic resolution) contribute to its overall meaning and effect of a work.",
+          claimIds: ["storytelling.structure-choices"],
+          coverage: "full",
         },
         {
           code: "11-12.RC.7",
@@ -762,11 +778,32 @@ export const JURISDICTION: JurisdictionFile = {
           note: "Partial: the skill is modelled throughout, but the student is required to perform it only in the Coffee episode's project.",
         },
         {
+          code: "11-12.RC.13",
+          text: "Analyze the meaning of words and phrases as they are used in works of literature, including figurative, connotative, and denotative meanings; analyze the cumulative impact of specific word choices (e.g., imagery, allegory, and symbolism) on meaning and tone (e.g., how the language evokes a sense of time and place; how it sets a formal or informal tone).",
+          claimIds: ["storytelling.language-time-and-place"],
+          coverage: "partial",
+          note: "Partial: Monodrama I teaches how named details and transitions in language build a place and a time on an empty stage, the standard's own example; it does not teach figurative, connotative and denotative meaning, allegory or symbolism in general.",
+        },
+        {
           code: "11-12.W.1",
           text: "Write arguments in a variety of forms that: a. Introduce precise claim(s), establish the significance of the claim(s), distinguish the claim(s) from alternate or opposing claims, and create an organization that logically sequences claim(s), counterclaims, reasons, and evidence. b. Use rhetorical strategies to enhance the effectiveness of the claim. c. Develop claim(s) and counterclaims fairly and thoroughly, supplying the most relevant evidence for each while pointing out the strengths and limitations of both in a manner that anticipates the audience's knowledge level, concerns, values, and possible biases. d. Use effective and varied transitions as well as varied syntax to link the major sections of the text, create cohesion, and clarify the relationships between claim(s) and reasons, between reasons and evidence, and between claim(s) and counterclaims. e. Establish and maintain a consistent style and tone appropriate for the purpose and audience. f. Provide a concluding statement or section that follows and supports the argument presented.",
           claimIds: ["bvc.coffee-project-argument-paper"],
           coverage: "partial",
           note: "Partial: the Coffee project's Option D asks for exactly this (a thesis, primary sources, and a counterargument section addressing the strongest objection). But it is ONE optional project in ONE episode — this is not yet a writing programme, and we will not claim it is.",
+        },
+        {
+          code: "11-12.W.3",
+          text: "Write narrative compositions in a variety of forms that: a. Engage and orient the reader by setting out a problem, situation, or observation and its significance, establishing one or multiple point(s) of view, and introducing a narrator and/or characters. b. Create a smooth progression of experiences or events. c. Use narrative techniques, such as dialogue, pacing, description, reflection, and multiple plotlines to develop experiences, events, and/or characters. d. Use a variety of techniques to sequence events so that they build on one another to create a coherent whole and build toward a particular tone and outcome (e.g., a sense of mystery, suspense, growth, or resolution). e. Use precise words and phrases, telling details, and sensory language to convey a vivid picture of the experiences, events, setting, and/or characters. f. Provide an ending that follows and reflects on what is experienced, observed, or resolved over the course of the narrative.",
+          claimIds: ["storytelling.solo-narrative-writing"],
+          coverage: "full",
+          note: "Monodrama I's capstone is a complete solo narrative scored on a rubric whose rows follow a to f: orientation and the listener, sequence toward a turn, scene and named detail, and an ending that follows from the change.",
+        },
+        {
+          code: "11-12.W.4",
+          text: "Apply the writing process to all formal writing including but not limited to argumentative, informative, and narrative: a. Plan and develop, draft, and revise writing using appropriate reference materials. Rewrite, try a new approach, focusing on addressing what is most significant for a specific purpose and audience, and edit to produce and strengthen writing that is clear and coherent. b. Use technology to generate, produce, publish, and update individual or shared writing products in response to ongoing feedback, including new arguments or information. c. Utilize a standard style guide framework for in-text documentation, formatting, and works cited in order to properly credit sources in all writing types, utilizing multiple sources when appropriate.",
+          claimIds: ["storytelling.solo-revision"],
+          coverage: "partial",
+          note: "Partial: Monodrama I teaches part a (five ordered revision passes, two reader questions, and a revision record naming a real cut) on narrative writing only; it does not teach b (technology for publishing) or c (a style guide for documenting sources).",
         },
         {
           code: "11-12.W.5",

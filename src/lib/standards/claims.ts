@@ -6295,6 +6295,72 @@ export const COURSE_CLAIMS: CourseClaim[] = [
     courseSlugs: ["river-the-ohio-and-the-line"],
     lessons: ["1 · A river that was a legal line", "2 · The people on the northern bank"],
   },
+
+  // Monodrama I: Writing the Solo Piece (Storytelling series, STORY-PER1), rebuilt 2026-12-26. The first course mapped
+  // per lesson (rubric D6): lessonSlugs is the evidence, lessons is the same list for a reader.
+  {
+    id: "storytelling.solo-narrative-writing",
+    claim:
+      "Has students write a complete solo narrative for the stage: a defined listener, a sequence built toward a turn, moments scened rather than summarized, place and time built from named details, and an ending that follows from the change, scored on a rubric.",
+    courseSlugs: ["monodrama-writing"],
+    lessons: [
+      "6 · Who is the audience to your speaker?",
+      "8 · Building a world with no set",
+      "9 · Scene, summary, and the reliability problem",
+      "11 · Four structures that hold a solo piece up",
+      "12 · Endings, and how long a solo piece runs",
+      "16 · Capstone: a performable draft",
+    ],
+    lessonSlugs: {
+      "monodrama-writing": [
+        "mono-who-is-the-audience",
+        "mono-place-and-time",
+        "mono-scene-and-summary",
+        "mono-structures",
+        "mono-endings",
+        "mono-capstone",
+      ],
+    },
+  },
+  {
+    id: "storytelling.solo-revision",
+    claim:
+      "Teaches revision as five ordered passes (the change, the address, scene and summary, explaining, sentences), two reader questions set beside Liz Lerman's Critical Response Process, and a revision record that names a real cut.",
+    courseSlugs: ["monodrama-writing"],
+    lessons: ["13 · Revision: the five passes", "14 · Drill: diagnose the draft", "16 · Capstone: a performable draft"],
+    lessonSlugs: { "monodrama-writing": ["mono-revision", "mono-drill", "mono-capstone"] },
+  },
+  {
+    id: "storytelling.structure-choices",
+    claim:
+      "Analyzes how a playwright's structural choices (the kind of solo piece, where the turn falls, which of four structures carries it, and how it ends) shape a play's meaning, using Aristotle, Archer and four modern and two public-domain solo pieces.",
+    courseSlugs: ["monodrama-writing"],
+    lessons: [
+      "2 · The six words this whole series uses",
+      "3 · Four kinds of solo piece, and what each one buys",
+      "11 · Four structures that hold a solo piece up",
+      "12 · Endings, and how long a solo piece runs",
+    ],
+    lessonSlugs: {
+      "monodrama-writing": ["mono-the-six-terms", "mono-the-forms", "mono-structures", "mono-endings"],
+    },
+  },
+  {
+    id: "storytelling.stated-versus-meant",
+    claim:
+      "Has students cite page and line evidence from two complete texts to separate what a speaker says from what the text shows, including where the text leaves the question open (the Duke's \"skill / In speech\", Mme. X.'s claim to be \"the stronger one\").",
+    courseSlugs: ["monodrama-writing"],
+    lessons: ["4 · Read two whole solo pieces", "9 · Scene, summary, and the reliability problem"],
+    lessonSlugs: { "monodrama-writing": ["mono-read-two-pieces", "mono-scene-and-summary"] },
+  },
+  {
+    id: "storytelling.language-time-and-place",
+    claim:
+      "Teaches how a writer evokes a place and a time with words alone on an empty stage: the single named detail, the body as the set, and transitions by language with one consistent signal.",
+    courseSlugs: ["monodrama-writing"],
+    lessons: ["8 · Building a world with no set"],
+    lessonSlugs: { "monodrama-writing": ["mono-place-and-time"] },
+  },
 ];
 
 const byId = new Map(COURSE_CLAIMS.map((c) => [c.id, c]));

@@ -323,12 +323,11 @@ const BACKLOG: Record<string, string> = {
   // history courses their Common Core literacy mappings (RH.11-12.8, WHST.11-12.7/8). It is excused
   // for now on audience, not on rigour.
   "surplus-funds-basics": "OUT OF SCOPE for now, adult professional education. Revisit for the literacy strands",
-  // Monodrama I. Inert for the same reason as the two above (registered via seedAuthoredCourse, not
-  // the shorthand form this guard scans). Flagged as a GENUINE mapping candidate rather than an
-  // exemption: a course whose capstone is a written narrative draft with structural revision is a
-  // direct fit for the Common Core ELA writing strands (W.11-12.3 narrative writing, W.11-12.5
-  // revision), which is a closer fit than most of what the catalog has already mapped.
-  "monodrama-writing": "MAP THIS, not excused. Narrative-writing course, fits the ELA writing strands",
+  // Monodrama II and short-form drama. Inert for the same reason as the two above (registered via
+  // seedAuthoredCourse, not the shorthand form this guard scans), and flagged as genuine mapping
+  // candidates rather than exemptions. Monodrama I (monodrama-writing) was mapped per lesson on
+  // 2026-12-26 (Indiana 11-12.W.3, W.4, RC.1, RC.3, RC.13 and the Common Core RL and W strands) and
+  // its line here deleted.
   "monodrama-performing": "MAP THIS, not excused. Performance craft; check the arts standards rather than ELA",
   "short-form-drama": "MAP THIS, not excused. Dramatic writing, fits the ELA writing strands",
   // The strongest mapping candidate in the Storytelling group: civics content (how local government

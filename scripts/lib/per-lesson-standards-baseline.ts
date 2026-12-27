@@ -144,7 +144,6 @@ export const PER_LESSON_STANDARDS_BASELINE: readonly string[] = [
   "map-your-own-stack",
   "mockumentary",
   "monodrama-performing",
-  "monodrama-writing",
   "monsters-at-the-edge-of-the-map",
   "moving-abroad-101",
   "mudsock-how-a-rivalry-marks-a-boundary",
